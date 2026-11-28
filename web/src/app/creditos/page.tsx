@@ -16,6 +16,7 @@ const SOFTWARE: { name: string; license: string; url: string }[] = [
   { name: "Leaflet", license: "BSD-2-Clause", url: "https://leafletjs.com" },
   { name: "model-viewer (Google)", license: "Apache 2.0", url: "https://modelviewer.dev" },
   { name: "three.js", license: "MIT", url: "https://threejs.org" },
+  { name: "meshoptimizer", license: "MIT", url: "https://meshoptimizer.org" },
   { name: "Supabase", license: "Apache 2.0", url: "https://supabase.com" },
 ];
 

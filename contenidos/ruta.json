@@ -188,7 +188,7 @@
      "name": "Conjunto del santuario · recreación",
      "status": "Reconstrucción hipotética",
      "cls": "hi",
-     "text": "Basílica, hospital de peregrinos y palacio-monasterio tal como los recrean los paneles del yacimiento. Es una hipótesis de conjunto con proporciones aproximadas. Del palacio solo se conocen la huella de la prospección magnética y una excavación de unos 150 m², así que su alzado es una propuesta. La basílica se sustituirá por el modelo detallado en preparación.",
+     "text": "Basílica, hospital de peregrinos y palacio-monasterio tal como los recrean los paneles del yacimiento. Es una hipótesis de conjunto con proporciones aproximadas. Del palacio solo se conocen la huella de la prospección magnética y una excavación de unos 150 m², así que su alzado es una propuesta. La basílica tiene además un modelo detallado propio.",
      "legend": [],
      "src": "Panel «Palacio-monasterio» y panel de recreación virtual del yacimiento de Guarrazar"
     },
@@ -281,6 +281,33 @@
       ]
      ],
      "src": "Eger 2007; Rojas 2025"
+    },
+    {
+     "file": "basilica_reconstruccion.glb",
+     "name": "Basílica · reconstrucción",
+     "status": "Reconstrucción hipotética",
+     "cls": "hi",
+     "text": "Propuesta de restitución de la basílica: el volumen exterior y la relación entre la nave central y los cuerpos laterales. Las alturas, la cabecera, las ventanas y la decoración son hipótesis pendientes de validar con el equipo arqueológico.",
+     "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
+    },
+    {
+     "file": "xenodochium_reconstruccion.glb",
+     "name": "Hospital de peregrinos · reconstrucción",
+     "status": "Reconstrucción hipotética",
+     "cls": "hi",
+     "text": "Propuesta de restitución del edificio en L que se interpreta como xenodochium, con sus cuerpos, cubiertas y acceso. La planta alta, el acceso y los anexos son hipótesis; el desnivel y las fases deben cotejarse con la documentación de excavación.",
+     "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
+    },
+    {
+     "file": "manantial_reconstruccion.glb",
+     "name": "Edificio del manantial · reconstrucción",
+     "status": "Reconstrucción hipotética",
+     "cls": "hi",
+     "text": "Propuesta de restitución del edificio vinculado al manantial, con el recinto alargado y la capilla. La cubierta, el recinto y la capilla son hipótesis; la vista exterior debe leerse junto con la planta arqueológica.",
+     "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
    ],
    "fig3d": {
@@ -341,7 +368,7 @@
      "name": "Conjunto del santuario · recreación",
      "status": "Reconstrucción hipotética",
      "cls": "hi",
-     "text": "Basílica, hospital de peregrinos y palacio-monasterio tal como los recrean los paneles del yacimiento. Es una hipótesis de conjunto con proporciones aproximadas. Del palacio solo se conocen la huella de la prospección magnética y una excavación de unos 150 m², así que su alzado es una propuesta. La basílica se sustituirá por el modelo detallado en preparación.",
+     "text": "Basílica, hospital de peregrinos y palacio-monasterio tal como los recrean los paneles del yacimiento. Es una hipótesis de conjunto con proporciones aproximadas. Del palacio solo se conocen la huella de la prospección magnética y una excavación de unos 150 m², así que su alzado es una propuesta. La basílica tiene además un modelo detallado propio.",
      "legend": [],
      "src": "Panel «Palacio-monasterio» y panel de recreación virtual del yacimiento de Guarrazar"
     }
@@ -367,7 +394,18 @@
    "lat": 39.815707,
    "lon": -4.119209,
    "coordnote": "39.815707, -4.119209 (toma de campo)",
-   "hero": "DSC01448"
+   "hero": "DSC01448",
+   "models3d": [
+    {
+     "file": "basilica_reconstruccion.glb",
+     "name": "Basílica · reconstrucción",
+     "status": "Reconstrucción hipotética",
+     "cls": "hi",
+     "text": "Propuesta de restitución de la basílica: el volumen exterior y la relación entre la nave central y los cuerpos laterales. Las alturas, la cabecera, las ventanas y la decoración son hipótesis pendientes de validar con el equipo arqueológico.",
+     "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
+    }
+   ]
   },
   {
    "id": "guarrazar-3",
@@ -422,6 +460,15 @@
       ]
      ],
      "src": "Rojas 2025; restitución pendiente de validación"
+    },
+    {
+     "file": "xenodochium_reconstruccion.glb",
+     "name": "Hospital de peregrinos · reconstrucción",
+     "status": "Reconstrucción hipotética",
+     "cls": "hi",
+     "text": "Propuesta de restitución del edificio en L que se interpreta como xenodochium, con sus cuerpos, cubiertas y acceso. La planta alta, el acceso y los anexos son hipótesis; el desnivel y las fases deben cotejarse con la documentación de excavación.",
+     "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
    ]
   },
@@ -476,6 +523,15 @@
       ]
      ],
      "src": "Rojas 2025, nota 13"
+    },
+    {
+     "file": "manantial_reconstruccion.glb",
+     "name": "Edificio del manantial · reconstrucción",
+     "status": "Reconstrucción hipotética",
+     "cls": "hi",
+     "text": "Propuesta de restitución del edificio vinculado al manantial, con el recinto alargado y la capilla. La cubierta, el recinto y la capilla son hipótesis; la vista exterior debe leerse junto con la planta arqueológica.",
+     "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
    ]
   },

@@ -524,6 +524,10 @@ const routes: Route[] = [];
 const extensiones: Record<string, unknown>[] = [];
 const imagenesUsadas = new Map<string, Set<string>>();
 const modelosUsados = new Set<string>();
+/** Un modelo 3D está en `contenidos/3d` (los del repositorio) o en `3d/` de --origen (los del prototipo). */
+function modelPath(file: string): string | undefined {
+  return [path.join(configDir, "3d", file), path.join(origen!, "3d", file)].find((f) => fs.existsSync(f));
+}
 /** Lugar de cada clave: la de un lugar de la configuración o la de la parada que lo creó. */
 const siteByKey = new Map<string, Site>();
 
@@ -679,8 +683,8 @@ for (const recorrido of recorridos) {
     // Modelos 3D, con el sello de certeza del prototipo.
     const models: StopModel[] = (p.models3d ?? []).flatMap((m) => {
       const base = m.file.replace(/\.(glb|json)$/, "");
-      const file = fs.existsSync(path.join(origen!, "3d", `${base}.glb`)) ? `${base}.glb` : `${base}.json`;
-      if (!fs.existsSync(path.join(origen!, "3d", file))) {
+      const file = modelPath(`${base}.glb`) ? `${base}.glb` : `${base}.json`;
+      if (!modelPath(file)) {
         avisos.mediosQueFaltan.push(`3d/${file}`);
         return [];
       }
@@ -1059,7 +1063,7 @@ if (flag("copiar-medios")) {
   for (const p of fuente.stops) {
     if (p.audio) copy(path.join(origen, "audio", p.audio), path.join(webDir, "public/media/audio", p.audio));
   }
-  for (const file of modelosUsados) copy(path.join(origen, "3d", file), path.join(webDir, "public/media/3d", file));
+  for (const file of modelosUsados) copy(modelPath(file)!, path.join(webDir, "public/media/3d", file));
   if (videosDir && config.videos360?.base.startsWith("/media/")) {
     const dest = path.join(webDir, "public", config.videos360.base);
     for (const a of videosUsados) for (const f of [`${a}-4k.mp4`, `${a}-movil.mp4`, `${a}.jpg`]) copy(path.join(videosDir, f), path.join(dest, f));

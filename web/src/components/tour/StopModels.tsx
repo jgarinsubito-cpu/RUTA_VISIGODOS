@@ -11,7 +11,11 @@ import { prefersReducedMotion } from "@/lib/motion";
 import { CertaintyBadge, CertaintyLegend } from "@/components/shared/CertaintyBadge";
 
 let viewerLoaded: Promise<unknown> | null = null;
-const loadViewer = () => (viewerLoaded ??= import("@google/model-viewer"));
+/** Compressed models (meshopt) need their decoder: served by the app itself, so it also works offline. */
+const loadViewer = () =>
+  (viewerLoaded ??= import("@google/model-viewer").then(({ ModelViewerElement }) => {
+    ModelViewerElement.meshoptDecoderLocation = "/vendor/meshopt_decoder.js";
+  }));
 
 function Model({ model }: { model: StopModel }) {
   const [state, setState] = useState<"closed" | "loading" | "open" | "failed">("closed");
