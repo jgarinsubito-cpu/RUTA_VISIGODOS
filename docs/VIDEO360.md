@@ -72,3 +72,14 @@ Los cinco vídeos preparados ocuparán varios cientos de MB. Hay tres opciones:
 Falta además la autoría de las grabaciones.
 
 El visor se ha probado con un vídeo de prueba. Los cinco reales aún no: hay que prepararlos y revisar en un móvil la dirección inicial de cada uno.
+
+## Panorámicas 360° (imagen fija)
+
+Una parada también puede llevar panorámicas 360°: imágenes fijas equirrectangulares (2:1), como una fotografía del lugar o el interior renderizado de una reconstrucción. Aparecen en la sección «Panorámicas 360°», antes de los vídeos, y se miran igual: arrastrando, con las flechas, con + y −, con dos dedos o moviendo el móvil.
+
+- Si la panorámica es una reconstrucción, lleva el mismo sello de certeza que los modelos 3D (excavado, restituido, hipótesis, huella) y en qué se basa. Una fotografía del lugar no lleva sello.
+- El gestor exige una descripción de al menos 40 caracteres y avisa si falta el crédito.
+- Pesan poco (la del interior de la basílica de Guarrazar, 1,7 MB): **sí entran en la descarga sin conexión**.
+- Tamaño recomendado: 4096 × 2048 px, en WebP o JPEG.
+
+Código: `web/src/components/tour/StopPanoramas.tsx` (three.js). El tipo es `StopPanorama` en `domain/types.ts`. En `contenidos/ruta.json` se declaran en `panoramas360` de la parada (`file`, `name`, `text`; `status` si es una reconstrucción; `src`, `credit` y `startYaw` opcionales) y el archivo va en `contenidos/360/`. `--copiar-medios` lo copia a `web/public/media/360`.

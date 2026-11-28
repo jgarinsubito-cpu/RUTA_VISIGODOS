@@ -181,6 +181,19 @@ export default async function CreditosPage() {
         </Section>
       )}
 
+      {credits.panoramas.length > 0 && (
+        <Section id="panoramicas" title="Panorámicas 360°">
+          <ul>
+            {credits.panoramas.map((p) => (
+              <li key={p.where + p.name}>
+                <strong>{p.name}</strong> ({p.where}){p.source ? `. Basada en: ${p.source}` : ""}
+                {p.credit ? `. ${p.credit}` : <Val>{". [Autoría pendiente]"}</Val>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {credits.pieceImages.length > 0 && (
         <Section id="piezas" title="Fotografías de piezas de museo">
           <p>Se publican con permiso de cada museo y, en su caso, del titular de la pieza.</p>

@@ -12,6 +12,7 @@ Esta carpeta lleva los contenidos definitivos (recorridos, paradas, relatos, loc
 | `afirmaciones_fuente.py` | Contenidos | Borrador de las afirmaciones, casadas con las fichas maestras (FM-01, FM-02, FM-03) y las fichas de la Ruta 1. |
 | `tabla_validacion.py`, `aplicar_validacion.py` | Contenidos | Generan la tabla de validación en Excel para Rojas / Urbs Regia y aplican sus decisiones a `afirmaciones.json`. |
 | `3d/` | Contenidos | Modelos 3D que viven en el repositorio (reconstrucciones de la basílica, el hospital de peregrinos y el edificio del manantial de Guarrazar), comprimidos con meshopt. El importador los busca aquí antes que en `3d/` de `--origen`. |
+| `360/` | Contenidos | Panorámicas 360° (imagen fija, 2:1) que viven en el repositorio, como el interior de la basílica de Guarrazar. Se declaran en `panoramas360` de cada parada de `ruta.json`. |
 | `salida/` | El script | `catalogo.json` (versión completa), `registros.json` (filas para el gestor), `extensiones.json` (audio, galería y 3D, para la futura entidad Parada), `informe.md` y la plantilla de créditos. |
 
 Formato de `afirmaciones.json`:

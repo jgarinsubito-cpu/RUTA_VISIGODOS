@@ -169,6 +169,16 @@ export const StopVideo360Schema = z.object({
   credit: text(200).optional(),
 });
 
+export const StopPanoramaSchema = z.object({
+  src: z.union([imageSrc, mediaSrc]),
+  name: text(120),
+  description: text(1200),
+  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical"]).optional(),
+  source: text(300).optional(),
+  startYaw: z.number().min(-180).max(180).optional(),
+  credit: text(200).optional(),
+});
+
 const percent = z.number().min(0).max(100);
 export const IllustratedMapSchema = z.object({
   src: imageSrc,
@@ -218,6 +228,7 @@ const stopShape = {
   gallery: z.array(PlaceImageSchema).max(30),
   models: z.array(StopModelSchema).max(12).optional(),
   videos360: z.array(StopVideo360Schema).max(6).optional(),
+  panoramas: z.array(StopPanoramaSchema).max(6).optional(),
 };
 
 /** A stop as an editor writes it: its story list is derived when the catalog is built. */

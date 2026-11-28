@@ -315,7 +315,16 @@
     "cap": "Vista aérea de la reconstrucción hipotética del santuario integrada en el paisaje actual. A la izquierda, el edificio del manantial y la capilla funeraria de Crispín; a la derecha, la basílica y el hospital de peregrinos (xenodochium). El posible palacio-monasterio se representa solo con su huella en el terreno, arriba a la derecha.",
     "src": "A partir de los paneles del yacimiento de Guarrazar"
    },
-   "route": "urbana"
+   "route": "urbana",
+   "panoramas360": [
+    {
+     "file": "guarrazar-basilica-interior.webp",
+     "name": "Dentro de la basílica",
+     "status": "Reconstrucción hipotética",
+     "text": "El interior de la basílica visto desde la nave central: dos filas de columnas con arcos, las naves laterales y, al fondo, la cabecera con el altar tras los canceles. La posición de observación es fija. El pavimento, las ventanas, la decoración y la cabecera son decisiones de restitución pendientes de validación.",
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
+    }
+   ]
   },
   {
    "id": "casa-munecas",
@@ -403,6 +412,15 @@
      "cls": "hi",
      "text": "Propuesta de restitución de la basílica: el volumen exterior y la relación entre la nave central y los cuerpos laterales. Las alturas, la cabecera, las ventanas y la decoración son hipótesis pendientes de validar con el equipo arqueológico.",
      "legend": [],
+     "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
+    }
+   ],
+   "panoramas360": [
+    {
+     "file": "guarrazar-basilica-interior.webp",
+     "name": "Dentro de la basílica",
+     "status": "Reconstrucción hipotética",
+     "text": "El interior de la basílica visto desde la nave central: dos filas de columnas con arcos, las naves laterales y, al fondo, la cabecera con el altar tras los canceles. La posición de observación es fija. El pavimento, las ventanas, la decoración y la cabecera son decisiones de restitución pendientes de validación.",
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
    ]

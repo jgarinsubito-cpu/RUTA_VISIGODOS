@@ -74,6 +74,18 @@ describe("validateCatalog", () => {
     expect(parseCatalog({ ...c, stops: [{ ...c.stops[0], videos360: [{ ...video, src: "ftp://x/v.mp4" }] }] }).ok).toBe(false);
   });
 
+  it("asks every 360° panorama for a description, and warns without a credit", () => {
+    const c = clone(DEMO);
+    const panorama = { src: "/media/360/interior.webp", name: "Interior", description: "Interior." };
+    c.stops = [{ id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Basílica", indoor: true, gallery: [], storyIds: [], panoramas: [panorama] }];
+    expect(errorsFor(c, "stop-prueba").join()).toContain("descripción");
+    expect(validateCatalog(c).filter((i) => i.id === "stop-prueba" && i.severity === "warning").map((i) => i.message).join()).toContain("crédito");
+    c.stops[0].panoramas = [{ ...panorama, certainty: "hypothesis", description: "El interior de la basílica visto desde la nave central, con la cabecera al fondo." }];
+    expect(errorsFor(c, "stop-prueba")).toEqual([]);
+    expect(parseCatalog(c).ok).toBe(true);
+    expect(parseCatalog({ ...c, stops: [{ ...c.stops[0], panoramas: [{ ...panorama, src: "ftp://x/p.webp" }] }] }).ok).toBe(false);
+  });
+
   it("checks museum pieces: real places and claims, and photos only with permission", () => {
     const c = clone(DEMO);
     const piece = {

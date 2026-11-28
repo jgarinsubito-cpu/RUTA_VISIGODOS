@@ -4,7 +4,7 @@
  * (with the full transcript, required) and its image gallery (each image with its credits).
  */
 import { useId, useState } from "react";
-import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopVideo360 } from "@/domain/types";
+import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopPanorama, StopVideo360 } from "@/domain/types";
 import { CERTAINTY_DESCRIPTION, CERTAINTY_LABEL } from "@/components/shared/CertaintyBadge";
 import { adminActions } from "@/state/admin";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
@@ -267,6 +267,69 @@ function ModelsEditor({ models, onChange }: { models: StopModel[]; onChange: (m:
   );
 }
 
+/** 360° still images (photographs or rendered reconstructions), linked by address like the videos. */
+function PanoramasEditor({ panoramas, onChange }: { panoramas: StopPanorama[]; onChange: (p: StopPanorama[] | undefined) => void }) {
+  const patch = (i: number, p: Partial<StopPanorama>) => onChange(panoramas.map((v, j) => (j === i ? { ...v, ...p } : v)));
+  return (
+    <div className="flex flex-col gap-4">
+      <ol className="flex flex-col gap-4">
+        {panoramas.map((p, i) => (
+          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-semibold text-ink">Panorámica 360° {i + 1}</p>
+              <button type="button" onClick={() => onChange(panoramas.length > 1 ? panoramas.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar panorámica 360° ${i + 1}`} className={iconButton}>
+                <IconClose width={18} />
+              </button>
+            </div>
+            <TextField label="Nombre" value={p.name} path={`panoramas.${i}.name`} onChange={(name) => patch(i, { name: name ?? "" })} />
+            <TextField
+              label="Imagen"
+              value={p.src}
+              path={`panoramas.${i}.src`}
+              placeholder="/media/360/basilica-interior.webp"
+              hint="Imagen equirrectangular (2:1), de 4096 × 2048 px como máximo."
+              onChange={(src) => patch(i, { src: src ?? "" })}
+            />
+            <TextField
+              label="Descripción"
+              multiline
+              rows={4}
+              value={p.description}
+              path={`panoramas.${i}.description`}
+              hint="Qué se ve, en palabras: la leen quienes no pueden ver la panorámica. Si es una reconstrucción, qué se ha encontrado y qué se propone."
+              onChange={(description) => patch(i, { description: description ?? "" })}
+            />
+            <div className="grid gap-3 md:grid-cols-2">
+              <SelectField<ModelCertainty | "none">
+                label="Sello de certeza"
+                value={p.certainty ?? "none"}
+                path={`panoramas.${i}.certainty`}
+                options={[
+                  { value: "none", label: "Sin sello (fotografía del lugar)" },
+                  ...(Object.keys(CERTAINTY_LABEL) as ModelCertainty[]).map((c) => ({ value: c, label: CERTAINTY_LABEL[c] })),
+                ]}
+                onChange={(certainty) => patch(i, { certainty: certainty === "none" ? undefined : certainty })}
+              />
+              <TextField label="En qué se basa" optional value={p.source} path={`panoramas.${i}.source`} placeholder="Panel del yacimiento, memoria de excavación…" onChange={(source) => patch(i, { source })} />
+              <TextField label="Crédito" optional value={p.credit} path={`panoramas.${i}.credit`} placeholder="Render: … / Fotografía: …" onChange={(credit) => patch(i, { credit })} />
+              <NumberField
+                label="Dirección inicial (grados)"
+                value={p.startYaw ?? 0}
+                path={`panoramas.${i}.startYaw`}
+                hint="Hacia dónde mira al abrirse: 0 es el centro de la imagen; 90, a la derecha."
+                onChange={(startYaw) => patch(i, { startYaw: startYaw || undefined })}
+              />
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={() => onChange([...panoramas, { src: "", name: "", description: "" }])} className={`${btnSecondary} self-start`}>
+        Añadir una panorámica 360°
+      </button>
+    </div>
+  );
+}
+
 /**
  * 360° videos are too large for the content store: they are prepared with scripts/preparar-360.ts
  * and served from /media/360 or a video host; here they are linked by address (docs/VIDEO360.md).
@@ -406,6 +469,10 @@ export function StopForm({ data, set, catalog }: FormProps<"stop">) {
 
       <Section title="Modelos 3D" description="Cada modelo lleva un sello de certeza: lo excavado, lo restituido, la hipótesis o la huella de la prospección.">
         <ModelsEditor models={data.models ?? []} onChange={(models) => set({ models })} />
+      </Section>
+
+      <Section title="Panorámicas 360°" description="Imágenes fijas en 360°: fotografías del lugar o el interior de una reconstrucción, que lleva su sello de certeza. Entran en las descargas sin conexión.">
+        <PanoramasEditor panoramas={data.panoramas ?? []} onChange={(panoramas) => set({ panoramas })} />
       </Section>
 
       <Section title="Vídeos 360°" description="Grabaciones en 360° de la parada. Se preparan con el guion de vídeo 360 y se enlazan por su dirección; no se guardan en las descargas sin conexión.">

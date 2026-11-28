@@ -347,6 +347,25 @@ export interface StopVideo360 {
 }
 
 /**
+ * A 360° still image of a stop (equirectangular, 2:1): a photograph, or the rendered interior of
+ * a reconstruction. Looked around like a 360° video; light enough for an offline download.
+ */
+export interface StopPanorama {
+  /** The image: a path under /media or /images (bundled) or a public URL in the content store. */
+  src: string;
+  name: string;
+  /** What it shows, in words: required, for visitors who cannot see it. */
+  description: string;
+  /** The seal of a reconstruction; absent for a photograph of the place as it is. */
+  certainty?: ModelCertainty;
+  /** What a reconstruction is based on (panel, excavation report, publication). */
+  source?: string;
+  /** Where the camera looks first, in degrees from the image's centre (positive: to the right). */
+  startYaw?: number;
+  credit?: string;
+}
+
+/**
  * An illustrated (not to scale) map of a route, with a numbered pin per tour stop. Pins are
  * percentages of the image size.
  */
@@ -399,6 +418,8 @@ export interface Stop {
   models?: StopModel[];
   /** 360° videos recorded at the stop. */
   videos360?: StopVideo360[];
+  /** 360° still images: photographs or rendered reconstructions. */
+  panoramas?: StopPanorama[];
   /** Derived from the stories that point to this stop. */
   storyIds: StoryId[];
 }

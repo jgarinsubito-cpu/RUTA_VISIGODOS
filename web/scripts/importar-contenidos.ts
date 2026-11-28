@@ -42,6 +42,7 @@ import type {
   Stop,
   StopAudio,
   StopModel,
+  StopPanorama,
   StopVideo360,
   ModelCertainty,
   Story,
@@ -84,6 +85,8 @@ interface ParadaFuente {
   /** El relato cambió y la locución está por regrabar. */
   audioPendiente?: boolean;
   models3d?: Modelo3dFuente[];
+  /** Panorámicas 360° (imagen fija) que están en `contenidos/360`. */
+  panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
   fig3d?: { img: string; cap?: string; src?: string };
 }
 interface RecorridoFuente {
@@ -524,6 +527,14 @@ const routes: Route[] = [];
 const extensiones: Record<string, unknown>[] = [];
 const imagenesUsadas = new Map<string, Set<string>>();
 const modelosUsados = new Set<string>();
+const panoramasUsadas = new Set<string>();
+/** El sello de certeza que corresponde al estado escrito en la fuente. */
+function certaintyOf(status: string, cls?: string): ModelCertainty {
+  if (/excavad/i.test(status)) return "excavated";
+  if (/restitu/i.test(status)) return "restored";
+  if (/huella|geof/i.test(status) || cls === "geo") return "geophysical";
+  return "hypothesis";
+}
 /** Un modelo 3D está en `contenidos/3d` (los del repositorio) o en `3d/` de --origen (los del prototipo). */
 function modelPath(file: string): string | undefined {
   return [path.join(configDir, "3d", file), path.join(origen!, "3d", file)].find((f) => fs.existsSync(f));
@@ -689,16 +700,31 @@ for (const recorrido of recorridos) {
         return [];
       }
       modelosUsados.add(file);
-      const certainty: ModelCertainty = /excavad/i.test(m.status)
-        ? "excavated"
-        : /restitu/i.test(m.status)
-          ? "restored"
-          : /huella|geof/i.test(m.status) || m.cls === "geo"
-            ? "geophysical"
-            : "hypothesis";
+      const certainty = certaintyOf(m.status, m.cls);
       return [{ src: `/media/3d/${file}`, name: m.name.slice(0, 120), certainty, description: (m.text ?? m.name).slice(0, 1200), ...(m.src ? { source: m.src.slice(0, 300) } : {}) }];
     });
     if (models.length) avisos.revisar.push(`${p.id} (${name}): ${models.length} modelo(s) 3D pendientes de validar por Rojas (sello de certeza y explicación).`);
+
+    // Panorámicas 360°: con sello de certeza si son una reconstrucción (`status`).
+    const panoramas: StopPanorama[] = (p.panoramas360 ?? []).flatMap((m) => {
+      if (!fs.existsSync(path.join(configDir, "360", m.file))) {
+        avisos.mediosQueFaltan.push(`contenidos/360/${m.file}`);
+        return [];
+      }
+      panoramasUsadas.add(m.file);
+      return [
+        {
+          src: `/media/360/${m.file}`,
+          name: m.name.slice(0, 120),
+          description: m.text.slice(0, 1200),
+          ...(m.status ? { certainty: certaintyOf(m.status) } : {}),
+          ...(m.src ? { source: m.src.slice(0, 300) } : {}),
+          ...(m.startYaw ? { startYaw: m.startYaw } : {}),
+          ...(m.credit ? { credit: m.credit.slice(0, 200) } : {}),
+        },
+      ];
+    });
+    if (panoramas.some((x) => x.certainty)) avisos.revisar.push(`${p.id} (${name}): ${panoramas.length} panorámica(s) 360° de reconstrucción pendientes de validar por Rojas.`);
 
     const videos360 = videos360Of(p.id, name);
 
@@ -717,6 +743,7 @@ for (const recorrido of recorridos) {
       gallery,
       ...(models.length ? { models } : {}),
       ...(videos360.length ? { videos360 } : {}),
+      ...(panoramas.length ? { panoramas } : {}),
       storyIds: [],
     };
     stops.push(stop);
@@ -1064,6 +1091,7 @@ if (flag("copiar-medios")) {
     if (p.audio) copy(path.join(origen, "audio", p.audio), path.join(webDir, "public/media/audio", p.audio));
   }
   for (const file of modelosUsados) copy(modelPath(file)!, path.join(webDir, "public/media/3d", file));
+  for (const file of panoramasUsadas) copy(path.join(configDir, "360", file), path.join(webDir, "public/media/360", file));
   if (videosDir && config.videos360?.base.startsWith("/media/")) {
     const dest = path.join(webDir, "public", config.videos360.base);
     for (const a of videosUsados) for (const f of [`${a}-4k.mp4`, `${a}-movil.mp4`, `${a}.jpg`]) copy(path.join(videosDir, f), path.join(dest, f));

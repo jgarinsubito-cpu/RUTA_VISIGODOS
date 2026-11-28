@@ -41,6 +41,9 @@ export function tourFiles(href: string, pages: readonly string[], stops: readonl
     ...(t.stop?.audio ? [t.stop.audio.src] : []),
     ...(t.stop?.gallery.map((g) => g.src) ?? []),
     ...(t.stop?.models?.map((m) => m.src) ?? []),
+    // Compressed models need their decoder (see StopModels).
+    ...(t.stop?.models?.length ? ["/vendor/meshopt_decoder.js"] : []),
+    ...(t.stop?.panoramas?.map((p) => p.src) ?? []),
     ...(t.site.image ? [t.site.image.src] : []),
   ]);
   return [...new Set([href, ...pages, ...media, ...extra])];

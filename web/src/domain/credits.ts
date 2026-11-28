@@ -21,6 +21,8 @@ export interface Credits {
   models: { where: string; name: string; source?: string }[];
   /** 360° videos: where, what, and the recording credit (absent: not recorded yet). */
   videos360: { where: string; name: string; credit?: string }[];
+  /** 360° panoramas: where, what, what a reconstruction is based on, and the credit. */
+  panoramas: { where: string; name: string; source?: string; credit?: string }[];
   maps: { where: string; credit: string }[];
   /** Photos of museum pieces shown on the web (with the museum's permission). */
   pieceImages: { where: string; name: string; credit: string }[];
@@ -55,6 +57,7 @@ export function collectCredits(catalog: Catalog): Credits {
   const audio: Credits["audio"] = [];
   const models: Credits["models"] = [];
   const videos360: Credits["videos360"] = [];
+  const panoramas: Credits["panoramas"] = [];
   const modelBySrc = new Map<string, Credits["models"][number]>();
   const stops = [...(catalog.stops ?? [])].sort(
     (a, b) => collator.compare(siteName.get(a.siteId) ?? "", siteName.get(b.siteId) ?? "") || a.order - b.order,
@@ -65,6 +68,7 @@ export function collectCredits(catalog: Catalog): Credits {
     for (const img of stop.gallery) addImage(img, where);
     if (stop.audio) audio.push({ where, credit: stop.audio.credit?.trim() || undefined });
     for (const v of stop.videos360 ?? []) videos360.push({ where, name: v.name, credit: v.credit?.trim() || undefined });
+    for (const p of stop.panoramas ?? []) panoramas.push({ where, name: p.name, source: p.source, credit: p.credit?.trim() || undefined });
     for (const m of stop.models ?? []) {
       // A model shown at several stops is credited once, naming every stop.
       const known = modelBySrc.get(m.src);
@@ -98,6 +102,7 @@ export function collectCredits(catalog: Catalog): Credits {
     audio,
     models,
     videos360,
+    panoramas,
     maps,
     pieceImages,
     sources: [...sourceCount.values()].sort((a, b) => collator.compare(a.title, b.title)),

@@ -26,4 +26,4 @@ Probado en Chromium con la visita de Guarrazar: 13,1 MB; sin red se abre, avanza
 - En iPhone, el uso sin conexión funciona mejor con la app instalada en la pantalla de inicio; Safari limita el espacio de las webs sin instalar. Hay que probarlo en dispositivos reales antes de la presentación.
 - La geolocalización funciona sin datos (es GPS del móvil), pero los mapas no se descargan.
 
-Los vídeos 360° no entran en la descarga: se ven solo con conexión (docs/VIDEO360.md).
+Los vídeos 360° no entran en la descarga: se ven solo con conexión (docs/VIDEO360.md). Las panorámicas 360° (imagen fija) y los modelos 3D, con su descompresor, sí entran.

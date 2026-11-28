@@ -125,6 +125,12 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
       if (!video.credit) warn("stop", stop.id, `El vídeo 360° «${video.name}» no tiene crédito de autoría.`);
       if (!video.srcMobile) warn("stop", stop.id, `El vídeo 360° «${video.name}» no tiene versión ligera para móvil: pesará demasiado con datos.`);
     }
+    for (const panorama of stop.panoramas ?? []) {
+      if (panorama.description.trim().length < 40) {
+        error("stop", stop.id, `La panorámica 360° «${panorama.name}» necesita una descripción de lo que se ve, para quien no puede verla.`);
+      }
+      if (!panorama.credit) warn("stop", stop.id, `La panorámica 360° «${panorama.name}» no tiene crédito de autoría.`);
+    }
     if (stop.audio && stop.audio.transcript.trim().length < 40) {
       error("stop", stop.id, "La transcripción de la locución está incompleta: hace falta el texto entero.");
     }
