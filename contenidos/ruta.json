@@ -370,7 +370,9 @@
     "DSC01459"
    ],
    "hero": "PAISAJE3D",
-   "coordnote": "Ubicación pendiente de toma en campo",
+   "lat": 39.814703,
+   "lon": -4.119294,
+   "coordnote": "39.814703, -4.119294 (toma de campo)",
    "models3d": [
     {
      "file": "conjunto.glb",
@@ -504,7 +506,9 @@
    "audio": "g4.mp3",
    "audiolabel": "Locución",
    "photos": [],
-   "coordnote": "Ubicación pendiente de toma en campo",
+   "lat": 39.814213,
+   "lon": -4.118831,
+   "coordnote": "39.814213, -4.118831 (toma de campo)",
    "models3d": [
     {
      "file": "delubrum_sector.glb",
@@ -583,7 +587,9 @@
    "audio": "g6.mp3",
    "audiolabel": "Locución",
    "photos": [],
-   "coordnote": "Ubicación pendiente de toma en campo",
+   "lat": 39.815881,
+   "lon": -4.119858,
+   "coordnote": "39.815881, -4.119858 (toma de campo)",
    "models3d": [
     {
      "file": "area5_huella.glb",
@@ -645,7 +651,9 @@
     "DSC01504"
    ],
    "hero": "VB02",
-   "coordnote": "Ubicación pendiente de toma en campo"
+   "lat": 39.86601,
+   "lon": -4.039189,
+   "coordnote": "39.866010, -4.039189 (toma de campo)"
   },
   {
    "id": "vegabaja-3",
@@ -882,9 +890,9 @@
    "audio": "r3.mp3",
    "audiolabel": "Locución",
    "photos": [],
-   "lat": 39.8216,
-   "lon": -4.1035,
-   "coordnote": "Aproximada, estimada sobre el mapa del panel",
+   "lat": 39.820778,
+   "lon": -4.107694,
+   "coordnote": "39.820778, -4.107694 (toma de campo)",
    "mapname": "El coto minero de Guadamur",
    "ly": -6,
    "px": [
@@ -956,9 +964,9 @@
    "photos": [
     "DSC01484"
    ],
-   "lat": 39.802321,
-   "lon": -4.110331,
-   "coordnote": "Google Maps; finca privada, se ve desde el camino",
+   "lat": 39.802686,
+   "lon": -4.109995,
+   "coordnote": "39.802686, -4.109995 (toma de campo; finca privada, se ve desde el camino)",
    "mapname": "Torre de Cervatos",
    "px": [
     41.69,
@@ -1007,9 +1015,9 @@
     "DSC01487",
     "DSC01499"
    ],
-   "lat": 39.790435,
-   "lon": -4.16854,
-   "coordnote": "Google Maps; por verificar en campo",
+   "lat": 39.790337,
+   "lon": -4.168461,
+   "coordnote": "39.790337, -4.168461 (toma de campo)",
    "mapname": "Castillo de Polán",
    "px": [
     20.63,
