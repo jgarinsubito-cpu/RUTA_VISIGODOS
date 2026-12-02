@@ -10,6 +10,8 @@
  *     [--videos360 <carpeta>]  vídeos 360° ya preparados con scripts/preparar-360.ts (con su manifiesto.json)
  *     [--subir]           sube los registros al gestor «en revisión» (necesita variables de entorno)
  *     [--actualizar]      con --subir: también reemplaza registros que ya existen (vuelven a revisión)
+ *     [--subir-medios]    con --subir: sube antes fotos, audios, modelos 3D y vídeos 360° al almacén
+ *                         del gestor, y los registros llevan esas direcciones en vez de /media y /images
  *     [--incluir-borradores]  incluye afirmaciones aún no validadas (solo para previsualizar; nunca con --subir)
  *
  * Nunca publica nada: los registros entran «en revisión» y solo un validador los publica en /admin.
@@ -29,6 +31,7 @@ import path from "node:path";
 import { parseCatalog } from "@/domain/editorial/schema";
 import { validateCatalog } from "@/domain/editorial/validate";
 import { recordsFromCatalog } from "@/domain/editorial/records";
+import { bundledMediaPaths, mediaTarget, publicMediaUrl, replaceMediaPaths, type MediaBucket } from "@/lib/media-store";
 import type {
   Catalog,
   EvidenceLevel,
@@ -363,6 +366,10 @@ const todasLasAfirmaciones: AfirmacionEntrada[] = fs.existsSync(afirmacionesPath
   : [];
 if (flag("incluir-borradores") && flag("subir")) {
   console.error("--incluir-borradores es solo para previsualizar: no se puede combinar con --subir.");
+  process.exit(1);
+}
+if (flag("subir-medios") && !flag("subir")) {
+  console.error("--subir-medios va con --subir: los medios se suben junto con los registros que los enlazan.");
   process.exit(1);
 }
 // Solo las afirmaciones validadas por Rojas / Urbs Regia entran en el gestor.
@@ -1068,6 +1075,116 @@ if (flag("copiar-medios")) {
   console.log("Medios copiados a web/public/images/ruta y web/public/media.");
 }
 
+/* ---------- Medios al almacén del gestor ---------- */
+
+/** El archivo local de un medio de la app (/images/…, /media/…), si existe. */
+function archivoLocal(src: string): string | undefined {
+  const tras = (prefix: string) => (src.startsWith(prefix) ? src.slice(prefix.length) : undefined);
+  let name: string | undefined;
+  const candidatos: string[] = [];
+  if ((name = tras("/images/ruta/"))) {
+    candidatos.push(path.join(origen!, "img", name));
+    // El mapa ilustrado de un recorrido vive donde diga el prototipo.
+    for (const r of recorridos) if (r.illus && path.basename(r.illus.img) === name) candidatos.push(path.join(origen!, r.illus.img));
+  } else if ((name = tras("/media/audio/"))) candidatos.push(path.join(origen!, "audio", name));
+  else if ((name = tras("/media/3d/"))) candidatos.push(path.join(origen!, "3d", name));
+  else if ((name = tras("/media/piezas/"))) candidatos.push(path.join(configDir, "piezas", name));
+  else if (videosDir && config.videos360?.base.startsWith("/media/") && (name = tras(config.videos360.base))) candidatos.push(path.join(videosDir, name));
+  return candidatos.find((f) => fs.existsSync(f));
+}
+
+type Almacen = {
+  storage: {
+    from(bucket: string): {
+      list(folder: string, options: { limit: number; offset: number }): Promise<{ data: { name: string; metadata?: { size?: number } | null }[] | null; error: { message: string } | null }>;
+      upload(key: string, body: Buffer, options: { contentType: string; upsert: boolean }): Promise<{ error: { message: string } | null }>;
+      remove(keys: string[]): Promise<{ error: { message: string } | null }>;
+    };
+  };
+};
+
+/**
+ * Sube al almacén los medios que enlazan los registros y devuelve los registros con sus
+ * direcciones públicas. No repite lo que ya está subido con el mismo tamaño. Si algún medio no
+ * se puede subir, falla antes de tocar ningún registro: una parada no debe enlazar un archivo
+ * que no existe.
+ */
+async function subirMedios(db: Almacen, storeUrl: string): Promise<typeof registros> {
+  // Las fotos de piezas sin permiso del museo no salen del repositorio: el almacén es público.
+  const sinPermiso = new Set(pieces.flatMap((p) => p.images.filter((i) => i.permission !== "granted").map((i) => i.src)));
+  const videoBase = config.videos360?.base ?? "/media/360/";
+  const problemas: string[] = [];
+  const plan: { src: string; file: string; bucket: MediaBucket; key: string; contentType: string; bytes: number }[] = [];
+  for (const src of [...bundledMediaPaths(registros.map((r) => r.data))].sort()) {
+    if (sinPermiso.has(src)) continue;
+    const target = mediaTarget(src, videoBase);
+    if (!target) continue; // medios que van con la app (iconos, imágenes de demostración)
+    const file = archivoLocal(src);
+    if (!file) {
+      problemas.push(`${src}: no está en la carpeta de origen.`);
+      continue;
+    }
+    const bytes = fs.statSync(file).size;
+    if (target.maxBytes && bytes > target.maxBytes) {
+      problemas.push(`${src}: pesa ${(bytes / 1048576).toFixed(1)} MB y el almacén «${target.bucket}» admite ${target.maxBytes / 1048576} MB; redúcelo.`);
+      continue;
+    }
+    plan.push({ src, file, bucket: target.bucket, key: target.key, contentType: target.contentType, bytes });
+  }
+  const claves = new Map<string, string>();
+  for (const m of plan) {
+    const id = `${m.bucket}/${m.key}`;
+    if (claves.has(id)) problemas.push(`${m.src} y ${claves.get(id)} quedarían con el mismo nombre en el almacén (${id}); renombra uno.`);
+    claves.set(id, m.src);
+  }
+  if (problemas.length) throw new Error(`Medios que no se pueden subir (no se ha subido nada):\n- ${problemas.join("\n- ")}`);
+
+  // Lo que ya hay en cada carpeta del almacén, con su tamaño.
+  const subido = new Map<string, number>();
+  for (const carpeta of new Set(plan.map((m) => `${m.bucket}/${path.posix.dirname(m.key)}`))) {
+    const [bucket, ...resto] = carpeta.split("/");
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await db.storage.from(bucket).list(resto.join("/"), { limit: 1000, offset });
+      if (error) throw new Error(`No se pudo leer el almacén «${bucket}»: ${error.message}. ¿Están aplicadas las migraciones (supabase/instalar-todo.sql)?`);
+      for (const o of data ?? []) subido.set(`${carpeta}/${o.name}`, o.metadata?.size ?? -1);
+      if ((data ?? []).length < 1000) break;
+    }
+  }
+
+  let nuevos = 0;
+  let reemplazados = 0;
+  let iguales = 0;
+  const urls = new Map<string, string>();
+  for (const m of plan) {
+    const id = `${m.bucket}/${m.key}`;
+    const antes = subido.get(id);
+    if (antes === m.bytes) iguales++;
+    else {
+      const bucket = db.storage.from(m.bucket);
+      if (antes !== undefined) {
+        const quitar = await bucket.remove([m.key]);
+        if (quitar.error) throw new Error(`No se pudo reemplazar ${id}: ${quitar.error.message}`);
+      }
+      const { error } = await bucket.upload(m.key, fs.readFileSync(m.file), { contentType: m.contentType, upsert: false });
+      if (error) {
+        throw new Error(
+          `No se pudo subir ${m.src} (${(m.bytes / 1048576).toFixed(1)} MB) a «${m.bucket}»: ${error.message}. ` +
+            "Lo ya subido se conserva: al repetir la orden no se vuelve a subir. No se ha tocado ningún registro.",
+        );
+      }
+      if (antes === undefined) nuevos++;
+      else reemplazados++;
+    }
+    urls.set(m.src, publicMediaUrl(storeUrl, m));
+  }
+  const total = plan.reduce((n, m) => n + m.bytes, 0);
+  console.log(
+    `Almacén: ${nuevos} medios subidos, ${reemplazados} reemplazados, ${iguales} ya estaban (${(total / 1048576).toFixed(0)} MB en total).` +
+      (sinPermiso.size ? ` ${sinPermiso.size} fotos de piezas sin permiso del museo no se han subido.` : ""),
+  );
+  return registros.map((r) => ({ ...r, data: replaceMediaPaths(r.data, urls) }));
+}
+
 /* ---------- Subida al gestor ---------- */
 
 async function subir() {
@@ -1082,11 +1199,12 @@ async function subir() {
   const db = createClient(url, key, { auth: { persistSession: false } });
   const login = await db.auth.signInWithPassword({ email, password });
   if (login.error) throw new Error(`No se pudo iniciar sesión: ${login.error.message}`);
+  const paraSubir = flag("subir-medios") ? await subirMedios(db, url) : registros;
   const existing = await db.from("content_records").select("kind,id");
   if (existing.error) throw new Error(`No se pudieron leer los registros: ${existing.error.message}`);
   const taken = new Set((existing.data ?? []).map((r: { kind: string; id: string }) => `${r.kind}:${r.id}`));
-  const nuevos = registros.filter((r) => !taken.has(`${r.kind}:${r.id}`));
-  const repetidos = registros.filter((r) => taken.has(`${r.kind}:${r.id}`));
+  const nuevos = paraSubir.filter((r) => !taken.has(`${r.kind}:${r.id}`));
+  const repetidos = paraSubir.filter((r) => taken.has(`${r.kind}:${r.id}`));
   if (nuevos.length) {
     const { error } = await db.from("content_records").insert(nuevos);
     if (error) throw new Error(`No se pudieron crear los registros: ${error.message}`);

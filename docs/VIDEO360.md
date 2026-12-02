@@ -57,7 +57,7 @@ Los cinco vídeos preparados ocuparán varios cientos de MB. Hay tres opciones:
 
 - **Con la app**, en `/media/360/`. Es lo más sencillo si el alojamiento sirve archivos grandes con peticiones parciales (Range), que todos los habituales admiten.
 - **En un almacenamiento de objetos con CDN**, como Cloudflare R2, Bunny o S3 con CloudFront. Es lo recomendable para producción: se paga por tráfico y no carga el servidor de la app. Necesita CORS abierto para el dominio de la app, porque el visor lee el vídeo como textura.
-- **Supabase Storage**: solo con plan de pago, porque el plan gratuito limita cada archivo a 50 MB.
+- **Supabase Storage**: solo con plan de pago, porque el plan gratuito limita cada archivo a 50 MB. Con `base` en `/media/360/`, `importar-contenidos.ts --videos360 <carpeta preparada> --subir --subir-medios` los sube al almacén `stop-videos` (migración `20261202120000_stop_videos.sql`) y enlaza cada parada con su dirección pública. La subida es de una sola vez por archivo: si se corta con los más grandes, mejor un almacenamiento con CDN.
 
 ## Estado (05/11/2026)
 
