@@ -21,9 +21,13 @@ export function Gallery({ images, label }: { images: readonly PlaceImage[]; labe
               {img.caption && <span className="text-xs leading-snug text-ink">{img.caption}</span>}
               <span className="text-2xs text-ink-muted">
                 {img.author} ·{" "}
-                <a href={img.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                  {img.license}
-                </a>
+                {img.sourceUrl ? (
+                  <a href={img.sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                    {img.license}
+                  </a>
+                ) : (
+                  img.license
+                )}
               </span>
             </figcaption>
           </figure>

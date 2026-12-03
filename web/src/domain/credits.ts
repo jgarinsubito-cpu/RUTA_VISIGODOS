@@ -8,8 +8,8 @@ import type { Catalog, PlaceImage } from "./types";
 export interface ImageCredit {
   author: string;
   license: string;
-  /** Where the image is used and its file page, one entry per image. */
-  items: { where: string; alt: string; sourceUrl: string }[];
+  /** Where the image is used and its file page (if it has one), one entry per image. */
+  items: { where: string; alt: string; sourceUrl?: string }[];
 }
 
 export interface Credits {
@@ -49,7 +49,7 @@ export function collectCredits(catalog: Catalog): Credits {
       group = { author: img.author, license: img.license, items: [] };
       images.set(key, group);
     }
-    group.items.push({ where, alt: img.alt, sourceUrl: img.sourceUrl });
+    group.items.push({ where, alt: img.alt, ...(img.sourceUrl ? { sourceUrl: img.sourceUrl } : {}) });
   };
 
   for (const site of catalog.sites) if (site.image) addImage(site.image, site.name);

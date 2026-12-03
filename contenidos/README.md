@@ -7,7 +7,7 @@ Esta carpeta lleva los contenidos definitivos (recorridos, paradas, relatos, loc
 | Archivo | Quién lo edita | Para qué |
 | --- | --- | --- |
 | `config-importacion.json` | Contenidos | Datos de cada recorrido (nombre, resumen, transporte, temas) y ajustes por parada (visigoda o no, tipo, localidad). Lo marcado con «revisar» está por confirmar. |
-| `creditos-imagenes.csv` | Contenidos | Autor, licencia y URL de origen de cada imagen. Sin estos tres datos, la imagen no se publica. Se crea a partir de `salida/creditos-imagenes.plantilla.csv`. |
+| `creditos-imagenes.csv` | Contenidos | Autor y licencia de cada imagen, y la URL de origen (`https://…`) si procede de una página pública como Wikimedia Commons. Las imágenes propias o cedidas al proyecto dejan `url_fuente` vacía. Sin autor y licencia, la imagen no se publica. Se crea a partir de `salida/creditos-imagenes.plantilla.csv`. |
 | `afirmaciones.json` | Se genera con `afirmaciones_fuente.py`; lo actualiza `aplicar_validacion.py` | Afirmaciones de cada parada con nivel D/I/H/T, fuente y estado (`borrador`, `validada`, `pendiente-fuente`). Solo las validadas entran en el gestor. Sin ellas, el relato no entra como historia (el gestor exige que cada historia cite al menos una). |
 | `afirmaciones_fuente.py` | Contenidos | Borrador de las afirmaciones, casadas con las fichas maestras (FM-01, FM-02, FM-03) y las fichas de la Ruta 1. |
 | `tabla_validacion.py`, `aplicar_validacion.py` | Contenidos | Generan la tabla de validación en Excel para Rojas / Urbs Regia y aplican sus decisiones a `afirmaciones.json`. |

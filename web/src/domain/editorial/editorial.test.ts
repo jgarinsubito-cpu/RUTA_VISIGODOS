@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { demoCatalog } from "@/data/content";
 import type { Catalog } from "@/domain/types";
-import { parseCatalog, parseRecordData } from "./schema";
+import { parseCatalog, parseRecordData, PlaceImageSchema } from "./schema";
 import { hasErrors, validateCatalog, type CatalogIssue } from "./validate";
 import {
   buildCatalog,
@@ -252,5 +252,21 @@ describe("record data", () => {
     expect(newRecordId("site", "Recópolis", new Set())).toBe("site-recopolis");
     expect(newRecordId("site", "Recópolis", new Set(["site-recopolis"]))).toBe("site-recopolis-2");
     expect(newRecordId("claim", "Leovigildo fundó Recópolis hacia el año 578 en honor", new Set())).toBe("claim-leovigildo-fundo-recopolis-hacia-el-ano");
+  });
+});
+
+describe("image credits", () => {
+  const image = { src: "/images/ruta/MC01.jpg", width: 1800, height: 1200, alt: "Corona votiva", author: "Federico García Alva", license: "Cedida al proyecto" };
+
+  it("accepts a photo ceded to the project without a source page", () => {
+    expect(PlaceImageSchema.safeParse(image).success).toBe(true);
+  });
+
+  it("still requires author and licence, and an https address when a source page is given", () => {
+    expect(PlaceImageSchema.safeParse({ ...image, author: "" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, license: "" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, sourceUrl: "" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, sourceUrl: "http://example.org/foto" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, sourceUrl: "https://example.org/foto" }).success).toBe(true);
   });
 });

@@ -70,7 +70,7 @@ export const PlaceImageSchema = z.object({
   alt: text(300),
   author: text(200),
   license: text(80),
-  sourceUrl: httpsUrl,
+  sourceUrl: httpsUrl.optional(),
   caption: text(300).optional(),
   focus: z
     .string()

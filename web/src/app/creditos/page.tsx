@@ -103,11 +103,15 @@ export default async function CreditosPage() {
                   </summary>
                   <ul className="border-t border-stone px-4 py-3 text-sm">
                     {g.items.map((it) => (
-                      <li key={it.sourceUrl + it.where}>
+                      <li key={`${it.sourceUrl ?? it.alt}${it.where}`}>
                         {it.where}:{" "}
-                        <a href={it.sourceUrl} target="_blank" rel="noopener noreferrer">
-                          {it.alt}
-                        </a>
+                        {it.sourceUrl ? (
+                          <a href={it.sourceUrl} target="_blank" rel="noopener noreferrer">
+                            {it.alt}
+                          </a>
+                        ) : (
+                          it.alt
+                        )}
                       </li>
                     ))}
                   </ul>
