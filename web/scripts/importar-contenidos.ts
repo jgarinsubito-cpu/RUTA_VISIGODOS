@@ -16,7 +16,7 @@
  * Comprueba todo con las mismas reglas que el gestor (schema.ts y validate.ts) antes de escribir.
  *
  * Entradas opcionales del equipo de contenidos (en la carpeta de la configuración):
- *   creditos-imagenes.csv  autor, licencia y URL de cada imagen; sin ellos, la imagen no se publica.
+ *   creditos-imagenes.csv  autor y licencia de cada imagen (y URL de origen si la tiene); sin ellos, la imagen no se publica.
  *   afirmaciones.json      afirmaciones validadas por parada; sin ellas, los relatos no entran como
  *                          historias (el gestor exige que cada historia cite al menos una).
  *   ruta.json              textos de recorridos y paradas (la fuente de la web app); con --origen solo
@@ -498,7 +498,10 @@ function imageFor(file: string, stopName: string): PlaceImage | undefined {
     avisos.mediosQueFaltan.push(`img/${file}.jpg`);
     return undefined;
   }
-  if (!credit?.autor || !credit.licencia || !/^https:\/\//.test(credit.url_fuente ?? "")) {
+  // Una imagen propia o cedida al proyecto no tiene página de origen: bastan autor y licencia.
+  // Si se indica una dirección, tiene que ser https://.
+  const fuente = (credit?.url_fuente ?? "").trim();
+  if (!credit?.autor || !credit.licencia || (fuente !== "" && !/^https:\/\/[^\s"'<>]+$/.test(fuente))) {
     avisos.imagenesSinCredito.add(file);
     return undefined;
   }
@@ -514,7 +517,7 @@ function imageFor(file: string, stopName: string): PlaceImage | undefined {
     alt: (credit.alt || stopName).slice(0, 300),
     author: credit.autor.slice(0, 200),
     license: credit.licencia.slice(0, 80),
-    sourceUrl: credit.url_fuente,
+    ...(fuente ? { sourceUrl: fuente.slice(0, 500) } : {}),
     ...(credit.pie ? { caption: credit.pie.slice(0, 300) } : {}),
   };
 }
@@ -1043,7 +1046,7 @@ ${lista(avisos.historiasPartidas)}
 
 ## Imágenes sin créditos completos (no se publican)
 
-Faltan autor, licencia o URL de origen en \`creditos-imagenes.csv\`. Plantilla con todas las imágenes: \`creditos-imagenes.plantilla.csv\`.
+Faltan autor o licencia en \`creditos-imagenes.csv\`, o la URL de origen no empieza por https:// (puede ir vacía si la imagen es propia o cedida al proyecto). Plantilla con todas las imágenes: \`creditos-imagenes.plantilla.csv\`.
 
 ${lista([...avisos.imagenesSinCredito].sort())}
 

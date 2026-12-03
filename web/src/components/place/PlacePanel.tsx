@@ -99,6 +99,15 @@ function QuickActions({ site }: { site: Site }) {
   );
 }
 
+/** Only images that really come from Wikimedia Commons are credited to it. */
+function isCommons(url: string): boolean {
+  try {
+    return new URL(url).hostname === "commons.wikimedia.org";
+  } catch {
+    return false;
+  }
+}
+
 function PhotoCredit({ site }: { site: Site }) {
   if (!site.image) return <p className="text-xs text-ink-muted">Galería pendiente de fotografías con licencia.</p>;
   const { caption, author, license, sourceUrl } = site.image;
@@ -106,10 +115,15 @@ function PhotoCredit({ site }: { site: Site }) {
     <p className="text-xs text-ink-muted">
       {caption && <span className="block text-ink">{caption}</span>}
       Foto:{" "}
-      <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-        {author}
-      </a>{" "}
-      · {license} · Wikimedia Commons
+      {sourceUrl ? (
+        <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          {author}
+        </a>
+      ) : (
+        author
+      )}{" "}
+      · {license}
+      {sourceUrl && isCommons(sourceUrl) ? " · Wikimedia Commons" : ""}
     </p>
   );
 }
