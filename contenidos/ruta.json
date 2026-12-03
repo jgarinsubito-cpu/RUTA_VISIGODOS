@@ -59,7 +59,11 @@
    "hero": "MSS01",
    "photos": [
     "MSS01",
-    "MSS02"
+    "MSS02",
+    "MSS03",
+    "MSS04",
+    "MSS05",
+    "MSS06"
    ],
    "text": "Asómate al estrecho pasillo junto a la torre de El Salvador y mira hacia arriba. Lo que ves no es un muro: son tres ciudades apiladas.\nAbajo, grandes sillares de granito, toscos y pesados. Muchos parecen venir de edificios romanos. Más arriba, embutidas en el ladrillo, unas piezas alargadas de mármol con una hilera de pequeños dados en relieve. Son dentellones, el adorno típico de una cornisa clásica. Esa piedra coronó probablemente algún edificio de Toletum, la ciudad romana. Alguien la bajó de allí y la puso a trabajar como una pieza más del muro.\nEncima, el ladrillo fino y regular del alminar. Aquí hubo una mezquita, y esta torre fue desde donde se llamaba a la oración. Fíjate en los pequeños agujeros cuadrados del paramento: son mechinales, donde encajaban las vigas del andamio mientras se levantaba. Después de la conquista cristiana, la mezquita se consagró como iglesia del Salvador y la torre se convirtió en campanario.\n¿Y los visigodos? Estuvieron en medio, entre Roma y el islam. Toledo fue su capital y su ciudad no desapareció: se desmontó poco a poco y se reutilizó. La mejor prueba está dentro del conjunto: una pilastra visigoda con cuatro escenas de los Evangelios. Jesús cura a un ciego de nacimiento, llama a Lázaro para que salga del sepulcro, habla con la samaritana junto al pozo y siente cómo una mujer enferma le toca el manto. Apareció hacia 1949, reutilizada en los restos de la mezquita. Fíjate en que los personajes no tienen cabeza: se las quitaron a golpes de cincel. El arqueólogo Juan Manuel Rojas cree que fue cuando la pilastra se reutilizó en la mezquita.\nLos constructores andalusíes no veían ruinas, veían cantera. Gracias a eso, mirando una sola torre, puedes leer mil años de Toledo de abajo arriba.",
    "route": "urbana",
@@ -823,7 +827,13 @@
    "guion": "Antes de nada, un aviso: estas coronas son copias. Muy buenas copias. Las originales están en Madrid y en París.\nAhora fíjate en una cosa. Las coronas tienen cadenas arriba y cosas colgando abajo: letras, cruces, piedras. ¿Cómo se pondría un rey algo así en la cabeza? No se lo ponía. Estas coronas no se llevaban. Se colgaban.\nSe llaman coronas votivas. Un rey, un obispo o un noble encargaba una corona de oro y piedras preciosas, la llevaba a un santuario y la ofrecía. Allí quedaba, colgada sobre el altar, como un exvoto de lujo.\nBusca la que tiene letras colgando. Si las lees de seguido, dicen: «Recesvinto rey la ofrece». Recesvinto gobernó el reino visigodo desde Toledo entre los años 649 y 672. Hay otra corona con el nombre de un rey anterior, Suintila. La original ya no existe: la robaron del Palacio Real de Madrid en 1921 y nunca apareció.\nEl arqueólogo Juan Manuel Rojas tiene una lectura interesante. Debajo de las coronas de los reyes cuelga una cruz. Para él, el mensaje es claro: el rey es rey porque por encima de él está Cristo, el Rey de reyes.\nEstas coronas aparecieron en 1858 en Guarrazar, en Guadamur. Allí se está excavando hoy el santuario donde se ofrecieron, con su basílica, su manantial y su hospital de peregrinos. Si quieres saber dónde colgaban, esa es tu siguiente parada.",
    "audio": "c6.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "hero": "MC01",
+   "photos": [
+    "MC01",
+    "MC02",
+    "MC03",
+    "MC04"
+   ],
    "lat": 39.8584558,
    "lon": -4.0271249,
    "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
@@ -4595,6 +4605,214 @@
     [
      "Original",
      "Drive del piloto, fotos/nuevas noviembre/DSC01451.JPG"
+    ]
+   ]
+  },
+  "MC01": {
+   "title": "Réplica de una corona votiva con cabujones y colgantes",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC01.jpg",
+   "body": [
+    [
+     "p",
+     "Aro ancho de aspecto dorado, decorado con una retícula en relieve y cabujones ovalados, del que cuelgan piezas transparentes en forma de gota. Pende de cuatro cadenas reunidas en una anilla, como se colgaban estas ofrendas sobre el altar."
+    ]
+   ]
+  },
+  "MC02": {
+   "title": "Réplica de una corona votiva con colgantes, entre dos coronas de rejilla con cruz",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC02.jpg",
+   "body": [
+    [
+     "p",
+     "En el centro, una corona de aro ancho con cabujones y perlas, colgantes en todo el borde inferior y cadenas de eslabones en forma de hoja. A cada lado, una corona más pequeña de rejilla calada de la que cuelga una cruz."
+    ]
+   ]
+  },
+  "MC03": {
+   "title": "Tres réplicas de coronas votivas vistas desde abajo",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC03.jpg",
+   "body": [
+    [
+     "p",
+     "Vista en contrapicado de la vitrina: una corona de aro con cabujones en el centro y, a los lados, otras dos de menor tamaño, una de ellas de rejilla calada con cruz colgante."
+    ]
+   ]
+  },
+  "MC04": {
+   "title": "Réplica de una corona votiva con remate de cristal y cruz colgante",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC04.jpg",
+   "body": [
+    [
+     "p",
+     "Corona de aro con hileras de perlas y cabujones, colgantes en el borde y una cruz suspendida en el centro; las cadenas se reúnen arriba en un remate de hojas con una pieza de cristal. A los lados, coronas de rejilla calada con cruz."
+    ]
+   ]
+  },
+  "MSS03": {
+   "title": "La pilastra visigoda en el interior de la iglesia",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Pilastra visigoda con escenas de los Evangelios"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS03.jpg",
+   "body": [
+    [
+     "p",
+     "La pilastra, de piedra y labrada en relieve en toda su altura, sostiene uno de los arcos de la nave. Al fondo se ven un retablo y una reja de capilla."
+    ]
+   ]
+  },
+  "MSS04": {
+   "title": "Relieves de la pilastra: escenas superpuestas",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Pilastra visigoda con escenas de los Evangelios"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS04.jpg",
+   "body": [
+    [
+     "p",
+     "Cara de la pilastra con las escenas dispuestas una sobre otra, cada una con dos figuras de pie. Las cabezas de los personajes están picadas."
+    ]
+   ]
+  },
+  "MSS05": {
+   "title": "Detalle de dos escenas del relieve de la pilastra",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Pilastra visigoda con escenas de los Evangelios"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS05.jpg",
+   "body": [
+    [
+     "p",
+     "Primer plano de dos registros: en cada uno, dos figuras con túnica de pliegues marcados, enmarcadas por un borde con motivo de retícula. Se aprecia el picado de las cabezas."
+    ]
+   ]
+  },
+  "MSS06": {
+   "title": "Capitel de hojas sobre una columna de la nave",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Capitel reaprovechado sobre fuste de piedra"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS06.jpg",
+   "body": [
+    [
+     "p",
+     "Capitel de hojas muy desgastado que recibe un cimacio de piedra y el arranque de un arco de ladrillo. Cronología pendiente de confirmar."
     ]
    ]
   }
