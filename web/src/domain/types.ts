@@ -412,6 +412,22 @@ export interface StopAudio {
 }
 
 /**
+ * A podcast heard at a stop: a longer piece than the narration, usually an interview. A stop can
+ * have several. Light enough for an offline download.
+ */
+export interface StopPodcast {
+  /** MP3 under /media (bundled) or a public URL in the content media store. */
+  src: string;
+  name: string;
+  /** Who speaks and about what, in a line or two. */
+  description?: string;
+  durationSeconds: number;
+  /** Full text of the recording, shown on demand: required, for deaf visitors and noisy places. */
+  transcript: string;
+  credit?: string;
+}
+
+/**
  * A point inside a place where the guided tour stops (the brief's "punto de interés"): a dig area,
  * a room, a viewpoint. The planner works with places; the tour, the audio and the stop-by-stop
  * stories work with stops.
@@ -432,6 +448,8 @@ export interface Stop {
   /** Told only on routes that pass through the place, not in the place's own guided visit. */
   routeOnly?: boolean;
   audio?: StopAudio;
+  /** Podcasts to hear at the stop (interviews, longer pieces), in display order. */
+  podcasts?: StopPodcast[];
   /** Licensed images with credits, in display order. */
   gallery: PlaceImage[];
   /** 3D models, each with its certainty seal. */

@@ -39,6 +39,7 @@ import { Gallery, Paragraphs } from "@/components/shared/Gallery";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
 import { StopModels } from "@/components/tour/StopModels";
 import { StopPanoramas } from "@/components/tour/StopPanoramas";
+import { StopPodcasts } from "@/components/tour/StopPodcasts";
 import { StopVideos } from "@/components/tour/StopVideos";
 import { StopVideos360 } from "@/components/tour/StopVideos360";
 
@@ -340,6 +341,7 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
                           <StoryEvidence story={story} />
                         </article>
                       ))}
+                      {stop.podcasts && <StopPodcasts podcasts={stop.podcasts} />}
                       {stop.models && <StopModels models={stop.models} />}
                       {stop.videos && <StopVideos videos={stop.videos} />}
                       {stop.panoramas && <StopPanoramas panoramas={stop.panoramas} />}
@@ -371,6 +373,7 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
         </section>
       )}
 
+      {single?.podcasts && <StopPodcasts podcasts={single.podcasts} />}
       {single?.models && <StopModels models={single.models} />}
       {single?.videos && <StopVideos videos={single.videos} />}
       {single?.panoramas && <StopPanoramas panoramas={single.panoramas} />}

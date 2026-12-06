@@ -25,6 +25,7 @@ import { AudioPlayer } from "./AudioPlayer";
 import { OfflinePack, useOnline } from "./OfflinePack";
 import { StopModels } from "./StopModels";
 import { StopPanoramas } from "./StopPanoramas";
+import { StopPodcasts } from "./StopPodcasts";
 import { StopVideos } from "./StopVideos";
 import { StopVideos360 } from "./StopVideos360";
 import { PiecesSection } from "@/components/shared/PieceCard";
@@ -454,6 +455,7 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
         )}
       </section>
 
+      {stop.stop?.podcasts && <StopPodcasts podcasts={stop.stop.podcasts} />}
       {stop.stop?.models && <StopModels models={stop.stop.models} />}
       {stop.stop?.videos && <StopVideos videos={stop.stop.videos} />}
       {stop.stop?.panoramas && <StopPanoramas panoramas={stop.stop.panoramas} />}

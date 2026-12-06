@@ -209,6 +209,15 @@ export const StopAudioSchema = z.object({
   credit: text(200).optional(),
 });
 
+export const StopPodcastSchema = z.object({
+  src: mediaSrc,
+  name: text(120),
+  description: text(600).optional(),
+  durationSeconds: z.number().int().min(1).max(7200),
+  transcript: text(20000),
+  credit: text(200).optional(),
+});
+
 export const RouteSchema = z.object({
   id,
   slug: id,
@@ -236,6 +245,7 @@ const stopShape = {
   indoor: z.boolean().optional(),
   routeOnly: z.boolean().optional(),
   audio: StopAudioSchema.optional(),
+  podcasts: z.array(StopPodcastSchema).max(8).optional(),
   gallery: z.array(PlaceImageSchema).max(30),
   models: z.array(StopModelSchema).max(12).optional(),
   videos: z.array(StopVideoSchema).max(8).optional(),

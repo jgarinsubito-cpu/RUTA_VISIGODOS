@@ -4,7 +4,7 @@
  * (with the full transcript, required) and its image gallery (each image with its credits).
  */
 import { useId, useState } from "react";
-import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopPanorama, StopVideo, StopVideo360 } from "@/domain/types";
+import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopPanorama, StopPodcast, StopVideo, StopVideo360 } from "@/domain/types";
 import { CERTAINTY_DESCRIPTION, CERTAINTY_LABEL } from "@/components/shared/CertaintyBadge";
 import { adminActions } from "@/state/admin";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
@@ -330,6 +330,59 @@ function PanoramasEditor({ panoramas, onChange }: { panoramas: StopPanorama[]; o
   );
 }
 
+/** Podcasts of the stop (interviews, longer pieces): several per stop, each with its transcript. */
+function PodcastsEditor({ podcasts, onChange }: { podcasts: StopPodcast[]; onChange: (p: StopPodcast[] | undefined) => void }) {
+  const patch = (i: number, p: Partial<StopPodcast>) => onChange(podcasts.map((v, j) => (j === i ? { ...v, ...p } : v)));
+  return (
+    <div className="flex flex-col gap-4">
+      <ol className="flex flex-col gap-4">
+        {podcasts.map((p, i) => (
+          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-semibold text-ink">Pódcast {i + 1}</p>
+              <button type="button" onClick={() => onChange(podcasts.length > 1 ? podcasts.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar pódcast ${i + 1}`} className={iconButton}>
+                <IconClose width={18} />
+              </button>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              <TextField label="Nombre" value={p.name} path={`podcasts.${i}.name`} onChange={(name) => patch(i, { name: name ?? "" })} />
+              <NumberField label="Duración (segundos)" value={p.durationSeconds} path={`podcasts.${i}.durationSeconds`} onChange={(durationSeconds) => patch(i, { durationSeconds })} />
+            </div>
+            <TextField label="Audio" value={p.src} path={`podcasts.${i}.src`} placeholder="/media/podcast/podcast-concilios-rojas.mp3" onChange={(src) => patch(i, { src: src ?? "" })} />
+            <TextField
+              label="Descripción"
+              optional
+              multiline
+              rows={2}
+              value={p.description}
+              path={`podcasts.${i}.description`}
+              hint="Quién habla y de qué, en una o dos líneas."
+              onChange={(description) => patch(i, { description })}
+            />
+            <TextField
+              label="Transcripción"
+              multiline
+              rows={8}
+              value={p.transcript}
+              path={`podcasts.${i}.transcript`}
+              hint="El texto completo de lo que se dice: lo leen quienes no pueden oírlo."
+              onChange={(transcript) => patch(i, { transcript: transcript ?? "" })}
+            />
+            <TextField label="Crédito" optional value={p.credit} path={`podcasts.${i}.credit`} placeholder="Entrevista a … · Grabación: …" onChange={(credit) => patch(i, { credit })} />
+          </li>
+        ))}
+      </ol>
+      <button
+        type="button"
+        onClick={() => onChange([...podcasts, { src: "", name: "", durationSeconds: 60, transcript: "" }])}
+        className={`${btnSecondary} self-start`}
+      >
+        Añadir un pódcast
+      </button>
+    </div>
+  );
+}
+
 /**
  * Ordinary videos (interviews, pieces explained, footage): linked by address, like the 360° ones.
  * They are served from /media/video or a video host, never stored in an offline download.
@@ -533,6 +586,10 @@ export function StopForm({ data, set, catalog }: FormProps<"stop">) {
 
       <Section title="Locución" description="La grabación que se escucha en la parada, con su transcripción completa.">
         <AudioEditor audio={data.audio} onChange={(audio) => set({ audio })} />
+      </Section>
+
+      <Section title="Pódcast" description="Piezas más largas que la locución, como una entrevista. Una parada puede tener varios; entran en las descargas sin conexión.">
+        <PodcastsEditor podcasts={data.podcasts ?? []} onChange={(podcasts) => set({ podcasts })} />
       </Section>
 
       <Section title="Imágenes" description="Fotos, ilustraciones y reconstrucciones de la parada. Solo con autoría, licencia y página de origen.">

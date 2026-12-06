@@ -61,6 +61,20 @@ describe("validateCatalog", () => {
     expect(errors).toContain("dos tramos");
   });
 
+  it("lets a stop carry several podcasts, each with its full transcript, and warns without a credit", () => {
+    const c = clone(DEMO);
+    const podcast = { src: "/media/podcast/vitrina.mp3", name: "La vitrina de la Vega Baja", durationSeconds: 194, transcript: "Vitrina." };
+    const other = { src: "/media/podcast/concilios.mp3", name: "San Román", durationSeconds: 63, transcript: "Nos encontramos en la puerta de la antigua iglesia de San Román.", credit: "Entrevista: Equipo" };
+    c.stops = [{ id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Vitrina", indoor: true, gallery: [], storyIds: [], podcasts: [podcast, other] }];
+    expect(errorsFor(c, "stop-prueba").join()).toContain("pódcast «La vitrina de la Vega Baja» necesita su transcripción");
+    c.stops[0].podcasts = [{ ...podcast, transcript: "Nos encontramos ante la vitrina que condensa un pequeño resumen de los restos." }, other];
+    expect(errorsFor(c, "stop-prueba")).toEqual([]);
+    const warnings = validateCatalog(c).filter((i) => i.id === "stop-prueba" && i.severity === "warning").map((i) => i.message).join();
+    expect(warnings).toContain("pódcast «La vitrina de la Vega Baja» no tiene crédito");
+    expect(warnings).not.toContain("pódcast «San Román»");
+    expect(parseCatalog(c).ok).toBe(true);
+  });
+
   it("asks every video for a description, and warns without a credit or without subtitles or a transcript", () => {
     const c = clone(DEMO);
     const video = { src: "/media/video/rojas.mp4", name: "El hallazgo", description: "Rojas.", durationSeconds: 90 };

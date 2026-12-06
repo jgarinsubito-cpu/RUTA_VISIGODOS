@@ -168,6 +168,19 @@ export default async function CreditosPage() {
         </Section>
       )}
 
+      {credits.podcasts.length > 0 && (
+        <Section id="podcasts" title="Pódcast">
+          <ul>
+            {credits.podcasts.map((p) => (
+              <li key={p.where + p.name}>
+                <strong>{p.name}</strong> ({p.where})
+                {p.credit ? `. ${p.credit}` : <Val>{". [Autoría de la grabación pendiente]"}</Val>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {credits.videos.length > 0 && (
         <Section id="videos" title="Vídeos">
           <ul>
