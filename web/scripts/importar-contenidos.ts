@@ -43,6 +43,7 @@ import type {
   StopAudio,
   StopModel,
   StopPanorama,
+  StopVideo,
   StopVideo360,
   ModelCertainty,
   Story,
@@ -87,6 +88,11 @@ interface ParadaFuente {
   models3d?: Modelo3dFuente[];
   /** Panorámicas 360° (imagen fija) que están en `contenidos/360`. */
   panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
+  /**
+   * Vídeos corrientes (entrevistas, piezas explicadas): `file` está en `contenidos/video`, o `url`
+   * es su dirección https:// en un servidor de vídeo. `duration`, en segundos.
+   */
+  videos?: { file?: string; url?: string; poster?: string; name: string; text: string; duration: number; captions?: string; transcript?: string; credit?: string }[];
   fig3d?: { img: string; cap?: string; src?: string };
 }
 interface RecorridoFuente {
@@ -410,6 +416,7 @@ const avisos = {
   imagenesSinCredito: new Set<string>(),
   mediosQueFaltan: [] as string[],
   videos360: [] as string[],
+  videos: [] as string[],
   piezas: [] as string[],
   otros: [] as string[],
 };
@@ -528,6 +535,7 @@ const extensiones: Record<string, unknown>[] = [];
 const imagenesUsadas = new Map<string, Set<string>>();
 const modelosUsados = new Set<string>();
 const panoramasUsadas = new Set<string>();
+const videosDeParadaUsados = new Set<string>();
 /** El sello de certeza que corresponde al estado escrito en la fuente. */
 function certaintyOf(status: string, cls?: string): ModelCertainty {
   if (/excavad/i.test(status)) return "excavated";
@@ -728,6 +736,48 @@ for (const recorrido of recorridos) {
 
     const videos360 = videos360Of(p.id, name);
 
+    // Vídeos corrientes: un archivo de `contenidos/video` o una dirección https://.
+    const videos: StopVideo[] = (p.videos ?? []).flatMap((v) => {
+      const where = `${p.id} (${name}) · vídeo «${v.name}»`;
+      const local = (f: string) => {
+        if (!fs.existsSync(path.join(configDir, "video", f))) {
+          avisos.mediosQueFaltan.push(`contenidos/video/${f}`);
+          return undefined;
+        }
+        videosDeParadaUsados.add(f);
+        return `/media/video/${f}`;
+      };
+      const src = v.url?.startsWith("https://") ? v.url : v.file ? local(v.file) : undefined;
+      if (!src) {
+        if (!v.file && !v.url) avisos.videos.push(`${where}: falta el archivo (file) o la dirección (url); no se importa.`);
+        return [];
+      }
+      if (v.text.trim().length < 40) {
+        avisos.videos.push(`${where}: falta la descripción de lo que se ve y de quién habla; no se importa.`);
+        return [];
+      }
+      if (!Number.isInteger(v.duration) || v.duration < 1) {
+        avisos.videos.push(`${where}: falta la duración en segundos (duration); no se importa.`);
+        return [];
+      }
+      const poster = v.poster ? (v.poster.startsWith("https://") ? v.poster : local(v.poster)) : undefined;
+      const captions = v.captions ? (v.captions.startsWith("https://") ? v.captions : local(v.captions)) : undefined;
+      if (!v.credit) avisos.videos.push(`${where}: falta la autoría de la grabación.`);
+      if (!captions && !v.transcript) avisos.videos.push(`${where}: sin subtítulos ni transcripción.`);
+      return [
+        {
+          src,
+          ...(poster ? { poster } : {}),
+          name: v.name.slice(0, 120),
+          description: v.text.slice(0, 1200),
+          durationSeconds: v.duration,
+          ...(captions ? { captions } : {}),
+          ...(v.transcript ? { transcript: v.transcript.slice(0, 20000) } : {}),
+          ...(v.credit ? { credit: v.credit.slice(0, 200) } : {}),
+        },
+      ];
+    });
+
     const stop: Stop = {
       id: stopIdOf(p),
       siteId: site.id,
@@ -742,6 +792,7 @@ for (const recorrido of recorridos) {
       ...(audio ? { audio } : {}),
       gallery,
       ...(models.length ? { models } : {}),
+      ...(videos.length ? { videos } : {}),
       ...(videos360.length ? { videos360 } : {}),
       ...(panoramas.length ? { panoramas } : {}),
       storyIds: [],
@@ -1059,6 +1110,10 @@ ${lista(avisos.revisar)}
 
 ${lista(avisos.videos360)}
 
+## Vídeos de parada
+
+${lista(avisos.videos)}
+
 ## Piezas de museo
 
 ${lista(avisos.piezas)}
@@ -1092,6 +1147,7 @@ if (flag("copiar-medios")) {
   }
   for (const file of modelosUsados) copy(modelPath(file)!, path.join(webDir, "public/media/3d", file));
   for (const file of panoramasUsadas) copy(path.join(configDir, "360", file), path.join(webDir, "public/media/360", file));
+  for (const file of videosDeParadaUsados) copy(path.join(configDir, "video", file), path.join(webDir, "public/media/video", file));
   if (videosDir && config.videos360?.base.startsWith("/media/")) {
     const dest = path.join(webDir, "public", config.videos360.base);
     for (const a of videosUsados) for (const f of [`${a}-4k.mp4`, `${a}-movil.mp4`, `${a}.jpg`]) copy(path.join(videosDir, f), path.join(dest, f));

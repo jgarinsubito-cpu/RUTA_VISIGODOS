@@ -118,6 +118,15 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
         error("stop", stop.id, `El modelo 3D «${model.name}» necesita una explicación de qué se ha encontrado y qué se propone.`);
       }
     }
+    for (const video of stop.videos ?? []) {
+      if (video.description.trim().length < 40) {
+        error("stop", stop.id, `El vídeo «${video.name}» necesita una descripción de lo que se ve y de quién habla, para quien no puede verlo.`);
+      }
+      if (!video.credit) warn("stop", stop.id, `El vídeo «${video.name}» no tiene crédito de autoría.`);
+      if (!video.captions && !video.transcript) {
+        warn("stop", stop.id, `El vídeo «${video.name}» no tiene subtítulos ni transcripción: quien no oye no podrá seguirlo.`);
+      }
+    }
     for (const video of stop.videos360 ?? []) {
       if (video.description.trim().length < 40) {
         error("stop", stop.id, `El vídeo 360° «${video.name}» necesita una descripción de lo que se ve, para quien no puede verlo.`);

@@ -158,6 +158,17 @@ export const StopModelSchema = z.object({
   iosSrc: mediaSrc.optional(),
 });
 
+export const StopVideoSchema = z.object({
+  src: mediaSrc,
+  poster: z.union([imageSrc, mediaSrc]).optional(),
+  name: text(120),
+  description: text(1200),
+  durationSeconds: z.number().int().min(1).max(3600),
+  captions: mediaSrc.optional(),
+  transcript: text(20000).optional(),
+  credit: text(200).optional(),
+});
+
 export const StopVideo360Schema = z.object({
   src: mediaSrc,
   srcMobile: mediaSrc.optional(),
@@ -227,6 +238,7 @@ const stopShape = {
   audio: StopAudioSchema.optional(),
   gallery: z.array(PlaceImageSchema).max(30),
   models: z.array(StopModelSchema).max(12).optional(),
+  videos: z.array(StopVideoSchema).max(8).optional(),
   videos360: z.array(StopVideo360Schema).max(6).optional(),
   panoramas: z.array(StopPanoramaSchema).max(6).optional(),
 };

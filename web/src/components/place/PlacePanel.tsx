@@ -39,6 +39,7 @@ import { Gallery, Paragraphs } from "@/components/shared/Gallery";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
 import { StopModels } from "@/components/tour/StopModels";
 import { StopPanoramas } from "@/components/tour/StopPanoramas";
+import { StopVideos } from "@/components/tour/StopVideos";
 import { StopVideos360 } from "@/components/tour/StopVideos360";
 
 export interface PlacePanelProps {
@@ -340,6 +341,7 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
                         </article>
                       ))}
                       {stop.models && <StopModels models={stop.models} />}
+                      {stop.videos && <StopVideos videos={stop.videos} />}
                       {stop.panoramas && <StopPanoramas panoramas={stop.panoramas} />}
                       {stop.videos360 && <StopVideos360 videos={stop.videos360} />}
                       <Gallery images={stop.gallery} label={`Imágenes de ${stop.name}`} />
@@ -370,6 +372,7 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
       )}
 
       {single?.models && <StopModels models={single.models} />}
+      {single?.videos && <StopVideos videos={single.videos} />}
       {single?.panoramas && <StopPanoramas panoramas={single.panoramas} />}
       {single?.videos360 && <StopVideos360 videos={single.videos360} />}
       {single && single.gallery.length > 1 && <Gallery images={single.gallery.slice(1)} label={`Imágenes de ${site.name}`} />}

@@ -61,6 +61,22 @@ describe("validateCatalog", () => {
     expect(errors).toContain("dos tramos");
   });
 
+  it("asks every video for a description, and warns without a credit or without subtitles or a transcript", () => {
+    const c = clone(DEMO);
+    const video = { src: "/media/video/rojas.mp4", name: "El hallazgo", description: "Rojas.", durationSeconds: 90 };
+    c.stops = [{ id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Fuente", indoor: true, gallery: [], storyIds: [], videos: [video] }];
+    expect(errorsFor(c, "stop-prueba").join()).toContain("descripción");
+    const warnings = () => validateCatalog(c).filter((i) => i.id === "stop-prueba" && i.severity === "warning").map((i) => i.message).join();
+    expect(warnings()).toContain("crédito");
+    expect(warnings()).toContain("subtítulos ni transcripción");
+    const full = { ...video, description: "El arqueólogo Juan Manuel Rojas cuenta, ante la cámara, cómo apareció el tesoro en 1858." };
+    c.stops[0].videos = [full];
+    expect(errorsFor(c, "stop-prueba")).toEqual([]);
+    c.stops[0].videos = [{ ...full, credit: "Grabación: Equipo", transcript: "Las coronas se encontraron de una manera casual." }];
+    expect(warnings()).not.toContain("El hallazgo");
+    expect(parseCatalog({ ...c, stops: [{ ...c.stops[0], videos: [{ ...video, src: "ftp://x/v.mp4" }] }] }).ok).toBe(false);
+  });
+
   it("asks every 360° video for a description, and warns without a credit or a phone version", () => {
     const c = clone(DEMO);
     const video = { src: "/media/360/patio-4k.mp4", name: "El patio", description: "Patio.", durationSeconds: 90 };

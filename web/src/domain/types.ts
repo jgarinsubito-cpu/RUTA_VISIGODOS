@@ -327,6 +327,26 @@ export interface StopModel {
 }
 
 /**
+ * An ordinary video shown at a stop: an interview, a piece explained in front of its showcase,
+ * footage of the dig. Streamed, never part of an offline download (too large).
+ */
+export interface StopVideo {
+  /** MP4 (H.264 + AAC) under /media or a public URL in the content media store or a video host. */
+  src: string;
+  /** Still frame shown before playing (an image path or URL). */
+  poster?: string;
+  name: string;
+  /** What it shows and who speaks, in words: required, for visitors who cannot see it. */
+  description: string;
+  durationSeconds: number;
+  /** Subtitles (WebVTT) in Spanish, shown by the player. */
+  captions?: string;
+  /** Full text of what is said, shown on demand: for deaf visitors and noisy places. */
+  transcript?: string;
+  credit?: string;
+}
+
+/**
  * A 360° video recorded at a stop (equirectangular, 2:1): the visitor looks around by dragging,
  * with the keys or by moving the phone. Streamed, never part of an offline download (too large).
  */
@@ -416,6 +436,8 @@ export interface Stop {
   gallery: PlaceImage[];
   /** 3D models, each with its certainty seal. */
   models?: StopModel[];
+  /** Ordinary videos: interviews, pieces explained, footage of the place. */
+  videos?: StopVideo[];
   /** 360° videos recorded at the stop. */
   videos360?: StopVideo360[];
   /** 360° still images: photographs or rendered reconstructions. */

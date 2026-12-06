@@ -168,6 +168,19 @@ export default async function CreditosPage() {
         </Section>
       )}
 
+      {credits.videos.length > 0 && (
+        <Section id="videos" title="Vídeos">
+          <ul>
+            {credits.videos.map((v) => (
+              <li key={v.where + v.name}>
+                <strong>{v.name}</strong> ({v.where})
+                {v.credit ? `. ${v.credit}` : <Val>{". [Autoría de la grabación pendiente]"}</Val>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
       {credits.videos360.length > 0 && (
         <Section id="videos360" title="Vídeos 360°">
           <ul>
