@@ -75,6 +75,16 @@ describe("validateCatalog", () => {
     expect(parseCatalog(c).ok).toBe(true);
   });
 
+  it("lets a podcast carry a photo of who speaks, with its alternative text", () => {
+    const c = clone(DEMO);
+    const podcast = { src: "/media/podcast/concilios.mp3", name: "San Román", durationSeconds: 63, transcript: "Nos encontramos en la puerta de la antigua iglesia de San Román.", credit: "Entrevista: Equipo" };
+    const stop = { id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Puerta", indoor: false, gallery: [], storyIds: [] };
+    c.stops = [{ ...stop, podcasts: [{ ...podcast, image: { src: "/media/podcast/concilios.jpg", alt: "El arqueólogo, en la puerta del museo." } }] }];
+    expect(parseCatalog(c).ok).toBe(true);
+    c.stops = [{ ...stop, podcasts: [{ ...podcast, image: { src: "/media/podcast/concilios.jpg", alt: "" } }] }];
+    expect(parseCatalog(c).ok).toBe(false);
+  });
+
   it("asks every video for a description, and warns without a credit or without subtitles or a transcript", () => {
     const c = clone(DEMO);
     const video = { src: "/media/video/rojas.mp4", name: "El hallazgo", description: "Rojas.", durationSeconds: 90 };

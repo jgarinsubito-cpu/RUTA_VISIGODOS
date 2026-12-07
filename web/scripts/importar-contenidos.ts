@@ -90,7 +90,7 @@ interface ParadaFuente {
   /** Panorámicas 360° (imagen fija) que están en `contenidos/360`. */
   panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
   /** Pódcast de la parada: `file` está en `contenidos/podcast`; `transcript`, el texto completo. */
-  podcasts?: { file: string; name: string; text?: string; transcript: string; credit?: string }[];
+  podcasts?: { file: string; name: string; text?: string; transcript: string; credit?: string; image?: string; imageAlt?: string }[];
   /**
    * Vídeos corrientes (entrevistas, piezas explicadas): `file` está en `contenidos/video`, o `url`
    * es su dirección https:// en un servidor de vídeo. `duration`, en segundos.
@@ -760,6 +760,16 @@ for (const recorrido of recorridos) {
       }
       if (!m.credit) avisos.podcasts.push(`${where}: falta el crédito.`);
       podcastsUsados.add(m.file);
+      // Foto de quien habla: un archivo de `contenidos/podcast`, con su texto alternativo.
+      let image: StopPodcast["image"];
+      if (m.image) {
+        if (!fs.existsSync(path.join(configDir, "podcast", m.image))) avisos.mediosQueFaltan.push(`contenidos/podcast/${m.image}`);
+        else if (!m.imageAlt?.trim()) avisos.podcasts.push(`${where}: la foto no tiene texto alternativo (imageAlt); no se importa la foto.`);
+        else {
+          podcastsUsados.add(m.image);
+          image = { src: `/media/podcast/${m.image}`, alt: m.imageAlt.trim().slice(0, 300) };
+        }
+      }
       return [
         {
           src: `/media/podcast/${m.file}`,
@@ -768,6 +778,7 @@ for (const recorrido of recorridos) {
           durationSeconds: Math.max(1, Math.round(seconds)),
           transcript: m.transcript.trim().slice(0, 20000),
           ...(m.credit ? { credit: m.credit.slice(0, 200) } : {}),
+          ...(image ? { image } : {}),
         },
       ];
     });

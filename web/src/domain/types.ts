@@ -425,6 +425,11 @@ export interface StopPodcast {
   /** Full text of the recording, shown on demand: required, for deaf visitors and noisy places. */
   transcript: string;
   credit?: string;
+  /**
+   * A photo of who speaks, where they are speaking (a still from the recording, usually). Its
+   * `alt` says who and where, for visitors who cannot see it.
+   */
+  image?: { src: string; alt: string };
 }
 
 /**

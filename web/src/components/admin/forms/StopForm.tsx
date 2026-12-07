@@ -369,6 +369,26 @@ function PodcastsEditor({ podcasts, onChange }: { podcasts: StopPodcast[]; onCha
               onChange={(transcript) => patch(i, { transcript: transcript ?? "" })}
             />
             <TextField label="Crédito" optional value={p.credit} path={`podcasts.${i}.credit`} placeholder="Entrevista a … · Grabación: …" onChange={(credit) => patch(i, { credit })} />
+            <div className="grid gap-3 md:grid-cols-2">
+              <TextField
+                label="Foto"
+                optional
+                value={p.image?.src}
+                path={`podcasts.${i}.image.src`}
+                placeholder="/media/podcast/podcast-concilios-rojas.jpg"
+                hint="Quien habla, en el lugar donde lo cuenta. Apaisada (16:9)."
+                onChange={(src) => patch(i, { image: src ? { src, alt: p.image?.alt ?? "" } : undefined })}
+              />
+              {p.image && (
+                <TextField
+                  label="Texto alternativo de la foto"
+                  value={p.image.alt}
+                  path={`podcasts.${i}.image.alt`}
+                  hint="Quién aparece y dónde, para quien no puede verla."
+                  onChange={(alt) => patch(i, { image: { src: p.image!.src, alt: alt ?? "" } })}
+                />
+              )}
+            </div>
           </li>
         ))}
       </ol>

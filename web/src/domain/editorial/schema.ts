@@ -216,6 +216,7 @@ export const StopPodcastSchema = z.object({
   durationSeconds: z.number().int().min(1).max(7200),
   transcript: text(20000),
   credit: text(200).optional(),
+  image: z.object({ src: z.union([imageSrc, mediaSrc]), alt: text(300) }).optional(),
 });
 
 export const RouteSchema = z.object({

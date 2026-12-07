@@ -39,7 +39,7 @@ export function offlineSupported(): boolean {
 export function tourFiles(href: string, pages: readonly string[], stops: readonly TourStop[], extra: readonly string[] = []): string[] {
   const media = stops.flatMap((t) => [
     ...(t.stop?.audio ? [t.stop.audio.src] : []),
-    ...(t.stop?.podcasts?.map((p) => p.src) ?? []),
+    ...(t.stop?.podcasts?.flatMap((p) => (p.image ? [p.src, p.image.src] : [p.src])) ?? []),
     ...(t.stop?.gallery.map((g) => g.src) ?? []),
     ...(t.stop?.models?.map((m) => m.src) ?? []),
     // Compressed models need their decoder (see StopModels).
