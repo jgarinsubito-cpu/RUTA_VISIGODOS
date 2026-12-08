@@ -158,7 +158,29 @@
    "text": "Si te acercas desde el sur, entre olivos y pinos, el castillo aparece de golpe sobre la loma. Primero ves la torre del homenaje, un prisma enorme de granito de unos treinta metros. Después, su coronamiento: un matacán corrido sobre ménsulas escalonadas, garitones cilíndricos colgados de las esquinas y almenas rematadas en punta. Es el estilo de las fortalezas señoriales toledanas del siglo XV.\nLo mandó levantar Pedro López de Ayala, a quien Enrique IV hizo conde de Fuensalida. Las obras empezaron hacia 1468, y en pocos años se levantaron el palacio, la torre del homenaje, el foso y la barrera. Era un castillo para defenderse y también para mostrarse. Tiene foso seco y cubos con la base en talud para que no se acercaran escalas ni arietes. Tiene troneras preparadas ya para armas de fuego. Y tiene una liza, un pasillo entre dos murallas donde un asaltante quedaba atrapado bajo el fuego cruzado. Sobre la puerta del palacio, los escudos del linaje recuerdan quién mandaba aquí. En 1502 se alojó en él Felipe el Hermoso.\nDentro, el castillo cuenta otra historia: la de la gran restauración que emprendió el conde del Asalto entre 1887 y 1900. La escalera monumental, neogótica, es obra suya: no consta que antes hubiera otra. El patio con suelo en damero, las ventanas góticas caladas y los zócalos de azulejo son en buena parte una recreación romántica de cómo debía ser una casa noble medieval. En el friso de la escalera aún se lee un verso de la Salve: in hac lacrimarum valle, «en este valle de lágrimas».\nPero sal y mira hacia el campo. A pocos kilómetros, junto a un manantial, unos campesinos encontraron en 1858 el Tesoro de Guarrazar: coronas votivas de oro y piedras preciosas que los reyes visigodos ofrecían a Dios. Una de ellas lleva colgando, letra a letra, el nombre del rey Recesvinto. Cuando aquellas coronas se escondieron bajo tierra, este castillo aún tardaría más de siete siglos en existir. Ahora vigila la llanura donde estuvieron enterradas.",
    "info": "Visitas guiadas: lunes, martes y miércoles, con pases a las 10:00 y a las 11:30 (duración, hora y media). Los fines de semana el castillo acoge bodas y eventos. (Guía del castillo, 2026)",
    "route": "urbana",
-   "audioPendiente": true
+   "audioPendiente": true,
+   "videos": [
+    {
+     "file": "guadamur-castillo-zaguan.mp4",
+     "poster": "guadamur-castillo-zaguan.jpg",
+     "name": "El zaguán del castillo",
+     "text": "Mari Carmen Zapata Carvajal explica, en el zaguán del castillo de Guadamur, cómo se cortó la bóveda para construir la escalera y muestra el repostero restaurado por artesanos del pueblo.",
+     "duration": 72,
+     "captions": "guadamur-castillo-zaguan.vtt",
+     "transcript": "Nos encontramos en el zaguán del castillo de Guadamur. Realmente, es de la primigenia construcción del castillo, aunque en la rehabilitación de los siglos XIX-XX este abovedado de este zaguán se cortó construyendo esta imponente escalera, puesto que la primigenia la tenemos justamente ahí enfrente, y dando luz también a este zaguán al hacer vidrieras desde el patio, que es también un lugar bastante raro en las construcciones medievales, puesto que está en la primera planta. Bueno, aquí a mi izquierda nos encontramos con un repostero. Aquí, en Guadamur, puesto que abunda mucho la historia y el arte, hay mucho artista en este pueblo: hay una fábrica, hay unos artesanos que se dedican a la elaboración de estos reposteros, y este, concretamente, ha sido restaurado por esta casa de artesanos.",
+     "credit": "Grabación: Federico García Alva."
+    },
+    {
+     "file": "guadamur-castillo-historia.mp4",
+     "poster": "guadamur-castillo-historia.jpg",
+     "name": "Historia y uso actual del castillo",
+     "text": "Mari Carmen Zapata Carvajal cuenta, ante la puerta del castillo de Guadamur, cuándo se construyó, quién lo restauró y qué zonas pueden verse hoy en la visita.",
+     "duration": 73,
+     "captions": "guadamur-castillo-historia.vtt",
+     "transcript": "Este castillo fue construido en el siglo XV. En el 1470 tenemos constancia de que ya estaba terminado de construir. Posteriormente, hasta el siglo XIX, pasó de unas manos a otras, pero realmente estuvo en manos de tres propietarios de Guadamur, que, realmente, estaba en condiciones críticas, pero no hicieron nada: simplemente, albergar a personas necesitadas en él. Y, posteriormente, el conde de Asalto, aproximadamente a finales del XIX y principios del XX, fue cuando hizo una restauración masiva. Y gracias a esta restauración el castillo se mantiene en pie, como lo podemos ver. Sí, por supuesto, hay salas. Este castillo, cuando esta última persona que lo ha comprado ha venido a él, también se ha hecho una gran restauración y rehabilitación, pero estaba amueblado totalmente. Ahora, con el paso de los días, están rehabilitando diferentes zonas, pero realmente hay zonas habitables y zonas en las que, a las personas que vienen a hacer turismo y a conocerlo, pues podemos enseñárselo.",
+     "credit": "Grabación: Federico García Alva."
+    }
+   ]
   },
   {
    "id": "centro-guarrazar",
@@ -324,6 +346,18 @@
      "text": "El interior de la basílica visto desde la nave central: dos filas de columnas con arcos, las naves laterales y, al fondo, la cabecera con el altar tras los canceles. La posición de observación es fija. El pavimento, las ventanas, la decoración y la cabecera son decisiones de restitución pendientes de validación.",
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
+   ],
+   "videos": [
+    {
+     "file": "guadamur-alcaldesa.mp4",
+     "poster": "guadamur-alcaldesa.jpg",
+     "name": "La alcaldesa de Guadamur",
+     "text": "María del Sagrario Gutiérrez Fernández, alcaldesa de Guadamur, cuenta ante la cámara cómo nació el Centro de Interpretación y qué ofrece hoy el pueblo al visitante: castillo, museos, alojamiento, aceite y la ermita.",
+     "duration": 167,
+     "captions": "guadamur-alcaldesa.vtt",
+     "transcript": "El centro de interpretación nace como consecuencia de la intención de poner en valor el descubrimiento del tesoro en Guadamur, en 1858. Nunca se había excavado. Se excavó en 1859. Isabel II manda a Amador de los Ríos a hacer un estudio de lo que se había encontrado aquí y lo cierran despachándose con que las coronas procedían de Toledo. Es verdad que en todo el pueblo conocíamos que hay un paraje en el que en superficie aparecían todavía restos y que, evidentemente, ahí había algún tipo de construcción que nunca se había excavado. De modo que en el 2007 empezamos a buscar fórmulas para poner en valor ese descubrimiento del tesoro y decidimos hacer un centro de interpretación del tesoro y buscar financiación para poder excavar. Hicimos el centro de interpretación, que es lo que vais a poder ver ahora, y ese centro de interpretación nos está sirviendo como un revulsivo de dinamismo cultural y atractivo turístico, porque nosotros tenemos, además, un castillo del siglo XV, tenemos un Museo de Muñecas, tenemos un centro de artes y costumbres populares, y Guadamur se ha convertido en un destino turístico al lado de Toledo, a diez minutos, y al lado del Puy du Fou, que está a seis kilómetros. Entonces, el centro de interpretación, que se construye en el 2007, nos posibilita dar un paso más allá, iniciar excavaciones con el arqueólogo Juan Manuel Rojas, que está haciendo un trabajo magnífico y que nos ha permitido descubrir varias estructuras que nos permiten ya saber qué es lo que fue Guarrazar. Y ahora mismo, en Guadamur, ofrecemos esa oferta de atracción cultural hacia el mundo visigodo. Si vienen a Guadamur, pueden alojarse en cualquiera de los alojamientos turísticos. Tenemos más de treinta viviendas de alojamiento turístico, donde van a estar cómodamente atendidos. Y productos típicos: aquí lo más característico es el aceite de oliva. Nosotros estamos en la comarca de los Montes de Toledo y el aceite de oliva virgen que se produce en Guadamur ha sido premiado en la feria de AOVE con medalla de oro en múltiples ediciones. De modo que pueden llevarse eso, pueden visitar nuestra ermita, donde existe un icono bizantino, donde podemos imaginar cómo eran ofrecidas esas coronas, porque allí también tenemos unas coronas, réplicas del tesoro visigodo de Guarrazar, que se conserva, el original, en el Museo Arqueológico Nacional, y que aquí lo que vean serán todo réplicas.",
+     "credit": "Grabación: Federico García Alva."
+    }
    ]
   },
   {
@@ -350,7 +384,29 @@
    ],
    "text": "Después del oro de los reyes visigodos, Guadamur guarda otro tesoro, mucho más reciente y más cercano: el de la infancia. Estás ante la Casa de Muñecas Salyperla, en la Costanilla de San Antón, a unos pasos del Centro de Interpretación.\nMira primero la casa. Es una casa de pueblo que el Ayuntamiento compró y rehabilitó con un trampantojo: lo que parecen vigas de madera y marcos de piedra es cemento modelado y pintado. En la fachada lateral luce un escudo coronado. Abajo, a la altura de tus ojos, corre un zócalo de mosaico que cuenta un cuento: el de la vida de Guadamur, con sus costumbres, sus fiestas y su música. Busca la cigüeña, el sol, los fuegos artificiales y los niños de fiesta. La música tiene su sitio porque el pueblo tiene una banda de casi doscientos años y en casi todas las casas ha habido músicos.\nDentro está la colección de Mari Carmen Zapata, a quien todos conocen como Salyperla. Empezó en 2004, casi sin proponérselo, buscando las muñecas que había tenido de niña. Hoy reúne más de mil. En 2022 montó aquí su museo en tres meses, con el apoyo del Ayuntamiento de Guadamur, y lo abrió ese otoño.\nLa visita ocupa dos plantas. En la primera sala están los personajes de la televisión, del cine de dibujos y de los cuentos. En las siguientes, las vitrinas se ordenan por fábricas, cada una con sus fechas: Novo Gama, b.b., Famosa, Guillem y Vicedo, Jesmar, Berjusa y muchas más. Ella lo define como un paseo por la historia de la muñeca española desde los años sesenta hasta los noventa.\nBusca los detalles de sus cartelas. Las Laborcitas de Guillem y Vicedo tenían un mecanismo de cuerda con llave que movía los bracitos como si tejiesen. La enfermera Pupita llevaba su propio botiquín. Y en lo alto de una vitrina hay una muñeca vestida de verde con corona: la Loli de Richard Regalado, editada en 2019, que interpreta a Juana I de Castilla. En Guadamur se cuenta que Juana, siendo todavía princesa y ya casada con Felipe el Hermoso, visitó el castillo y fue agasajada con una gran bienvenida. Por eso Salyperla eligió a esta reina para su princesa.\nLas coronas de Guarrazar eran ofrendas de reyes. Estas muñecas fueron regalos de Reyes. Las dos colecciones cuentan cómo vivía la gente de su tiempo, y las dos se conservan porque alguien decidió guardarlas.",
    "info": "Entradas: 4 € en la Oficina de Turismo, junto al castillo (925 29 15 60). Abierto todos los días salvo jueves, de 10:00 a 14:00. Visita guiada por Salyperla de domingo a miércoles; mejor llamar antes. (Blog del museo, 2024)",
-   "route": "urbana"
+   "route": "urbana",
+   "videos": [
+    {
+     "file": "guadamur-munecas-museo.mp4",
+     "poster": "guadamur-munecas-museo.jpg",
+     "name": "El museo de muñecas",
+     "text": "Mari Carmen Zapata Carvajal cuenta cómo llegó a Guadamur la colección de Salyperla y qué muñecas reúne, de los años veinte al 2000. Se oye su voz sobre fotografías de la casa y de las vitrinas.",
+     "duration": 96,
+     "captions": "guadamur-munecas-museo.vtt",
+     "transcript": "Bueno, pues porque la coleccionista, Salyperla, que es la madre de todo este conjunto de muñecas, vino a Guadamur, expuso que las tenía en su casa y se decidió, por parte del Ayuntamiento y junto con Turismo, traer el museo aquí, a Guadamur. Se compró esta casa de pueblo, se rehabilitó y, bueno, pues aquí tenemos el museo. Aquí se cuenta la historia de casi tres generaciones, porque va de los años treinta o cuarenta hasta casi la actualidad. Efectivamente. Aquí hay muñecas de fabricantes desde muy pronto, desde los años veinte y treinta, prácticamente hasta vitrinas con muñecas del año 2000. Efectivamente, porque incluso estas del rincón que tenemos aquí son muñecas de concursos, que han salido en concursos, en dibujos animados, en programas de televisión, como puede ser Heidi, Pedro, Pippi Calzaslargas, los payasos de la tele… O sea, un recorrido por toda la sociedad actual y un poquito menos actual. ¿Son todas de origen español o hay muñecas extranjeras? Son todas de origen español, de fabricación española, de fábricas que han cesado ya en su fabricación y otras, como Famosa, que aún siguen vigentes y fabricando. España ha sido uno de los mayores fabricantes de juguetes.",
+     "credit": "Fotografías y grabación: Federico García Alva."
+    },
+    {
+     "file": "guadamur-munecas-casa-mural.mp4",
+     "poster": "guadamur-munecas-casa-mural.jpg",
+     "name": "La casa y el mural de azulejos",
+     "text": "Mari Carmen Zapata Carvajal explica el trampantojo de la fachada, el mural de azulejos del zócalo y la tradición musical de Guadamur. Se oye su voz sobre fotografías de la casa y del mural.",
+     "duration": 80,
+     "captions": "guadamur-munecas-casa-mural.vtt",
+     "transcript": "El Museo de las Muñecas está localizado en una casa muy especial. ¿Nos puedes contar el origen de la casa, cómo se rehabilitó y, sobre todo, qué representa el mural de azulejos que la rodea? Pues la casa se rehabilitó con un trampantojo y, además, en la parte baja, en el zócalo, se hizo un mural, un mural que representa un cuento, pero un cuento con pasajes por toda la vida de Guadamur, o sea, las costumbres, la música, el Ayuntamiento, que somos todos, y realmente, pues, todos esos pasajes de la historia y de usos y costumbres que acontecen en la localidad. Has comentado el tema de la música. ¿Cómo es de importante la música en Guadamur? Pues importantísima, porque tenemos una banda que ya tiene casi doscientos años y, además, en todas las casas de Guadamur ha habido músicos. Hay músicos y, por consiguiente, instrumentos, aunque en estos momentos no formen parte de la banda, porque, de padres a hijos, incluso gente nueva, por unas circunstancias u otras han dejado de tocar en la banda, pero siguen siendo músicos.",
+     "credit": "Fotografías y grabación: Federico García Alva."
+    }
+   ]
   },
   {
    "id": "guarrazar-1",
