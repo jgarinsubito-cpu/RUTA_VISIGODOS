@@ -858,74 +858,11 @@
      "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
     },
     {
-     "file": "pieza_pilastra_fabrica_armas.glb",
-     "name": "Pilastra de la Fábrica de Armas",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Caliza, siglo VII, de la Fábrica de Armas de Toledo. Tres fragmentos con decoración vegetal y de espirales, colocados como los presenta el museo: esa disposición no demuestra cómo continuaba la pilastra original. Los grosores, el relieve y los reversos son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
-     "file": "pieza_friso_cruz_patada.glb",
-     "name": "Friso con cruz patada y flores de cuatro pétalos",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Caliza, siglo VII, de procedencia desconocida según la cartela. El frente procede de la fotografía; el grosor, la profundidad del relieve y el volumen posterior son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
      "file": "pieza_medio_capitel_escalona.glb",
      "name": "Medio capitel de Escalona",
      "status": "Modelo de interpretación",
      "cls": "int",
      "text": "Caliza, siglos VI-VII, de Escalona (Toledo). Mitad conservada de un capitel con volutas, pencas, espirales y un ciervo corriendo; no se ha completado por simetría. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
-     "file": "pieza_capitel_santiago_mayor.glb",
-     "name": "Capitel de Santiago el Mayor · solo el frente",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Caliza, siglo VII, de la iglesia de Santiago el Mayor de Toledo. Capitel erosionado con restos de dos filas de hojas de acanto. Solo se representa el frente fotografiado, como un relieve: el grosor que se ve es un cierre técnico y no el de la pieza. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
-     "file": "pieza_ladrillo_crismon.glb",
-     "name": "Ladrillo con crismón bajo arco",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Barro cocido, siglos IV-V, de procedencia desconocida según la cartela. El crismón, los trazos del arco y el reborde inferior proceden de la fotografía. La profundidad de las incisiones, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
-     "file": "pieza_ladrillo_crismon_ave_palma.glb",
-     "name": "Ladrillo con crismón, ave y palma",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Barro cocido, siglos IV-V, de procedencia desconocida según la cartela. El crismón, el ave, la palma y la rotura superior proceden de la fotografía; el motivo perdido en la rotura no se ha completado. El grosor, el reverso y la profundidad de las incisiones son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
-     "file": "pieza_ladrillo_geometrico.glb",
-     "name": "Ladrillo de decoración geométrica",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Barro cocido, siglos IV-V, de procedencia desconocida según la cartela. El motivo geométrico, las cenefas y las pérdidas del borde proceden de la fotografía. El grosor, el reverso y la profundidad del relieve son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
-     "legend": [],
-     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
-    },
-    {
-     "file": "pieza_jarro_liturgico.glb",
-     "name": "Jarro litúrgico",
-     "status": "Modelo de interpretación",
-     "cls": "int",
-     "text": "Bronce, siglo VII, de procedencia desconocida; depósito del Museo Arqueológico Nacional. La silueta, el asa y las bandas visibles proceden de la fotografía. La parte posterior, la sección y el interior son una hipótesis: las bandas se han prolongado alrededor del cuerpo. La inscripción, erosionada, no se ha transcrito ni completado. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
      "legend": [],
      "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
     }
