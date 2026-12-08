@@ -444,7 +444,10 @@
    "guion": "Imagina que llegas aquí después de días de camino. Cansado, quizá enfermo. Has venido a buscar el agua del manantial, a rezar en la basílica. ¿Dónde duermes?\nProbablemente, aquí. Estos muros son de un edificio grande para su época: dos salas alargadas que forman una L, con habitaciones a su alrededor, un porche y un patio. Y tenía dos plantas. Lo sabemos porque en 2021 apareció esta escalera, de cuatro peldaños. Arriba, las paredes serían de adobe. Abajo, de piedra y barro, con muros de casi ochenta centímetros.\nLos arqueólogos lo llaman xenodochium, una palabra griega que significa «lugar para los extranjeros». Era un albergue y un hospital al mismo tiempo, algo habitual en los grandes santuarios cristianos de la época. Está justo al lado de la cabecera de la basílica, donde estaba el altar.\nPero no todos los investigadores están de acuerdo. Hay quien piensa que aquí dormían monjes, no peregrinos. Las reglas de los monasterios de entonces pedían exactamente eso: un dormitorio común, junto a la iglesia. ¿Hospital o monasterio? Aún no hay respuesta.\nAlgunos detalles hablan de la gente que estuvo aquí. En una habitación aparecieron trocitos de piedra caliza: trabajaba un cantero, quizá tallando las piezas de la basílica. Bajo un muro, una tumba, puesta en el momento de levantar el edificio. Y en lo alto del tejado, una cruz de piedra dentro de una corona de laurel, que se veía desde lejos.\nEsa cruz, o lo que queda de ella, está en el Centro de Interpretación. Merece la pena ir a verla.",
    "audio": "g3.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "DSC01465",
+    "DSC01008"
+   ],
    "lat": 39.815966,
    "lon": -4.11875,
    "coordnote": "39.815966, -4.118750 (toma de campo)",
@@ -494,7 +497,8 @@
      "legend": [],
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
-   ]
+   ],
+   "hero": "DSC01465"
   },
   {
    "id": "guarrazar-4",
@@ -629,7 +633,8 @@
    "audio": "v1.mp3",
    "audiolabel": "Locución",
    "photos": [
-    "VB08"
+    "VB08",
+    "DSC01834"
    ],
    "hero": "VB08",
    "lat": 39.860775,
@@ -652,7 +657,8 @@
    "photos": [
     "VB02",
     "VB07",
-    "DSC01504"
+    "DSC01504",
+    "DSC01838"
    ],
    "hero": "VB02",
    "lat": 39.86601,
@@ -717,7 +723,8 @@
    "audio": "v5.mp3",
    "audiolabel": "Locución",
    "photos": [
-    "VB01"
+    "VB01",
+    "DSC01512"
    ],
    "hero": "VB01",
    "lat": 39.859679,
@@ -899,7 +906,10 @@
    "guion": "Esa ruina alta que ves en el campo es un recuerdo de la última fiebre minera del valle. Aquí no se buscaba plomo, sino grafito, una forma del carbono.\nA principios del siglo XX se registraron en Guadamur diecinueve concesiones para explotarlo.\nNo es una historia visigoda, pero sí una historia del mismo suelo. Los filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de cien años.",
    "audio": "r3.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "DSC01481",
+    "DSC01482"
+   ],
    "lat": 39.820778,
    "lon": -4.107694,
    "coordnote": "39.820778, -4.107694 (toma de campo)",
@@ -908,7 +918,8 @@
    "px": [
     55.62,
     36.24
-   ]
+   ],
+   "hero": "DSC01481"
   },
   {
    "id": "territorio-4",
@@ -4813,6 +4824,129 @@
     [
      "p",
      "Capitel de hojas muy desgastado que recibe un cimacio de piedra y el arranque de un arco de ladrillo. Cronología pendiente de confirmar."
+    ]
+   ]
+  },
+  "DSC01481": {
+   "title": "Ruina de ladrillo de la antigua mina, entre olivos y retamas",
+   "table": [
+    [
+     "Elemento principal",
+     "Ruina de ladrillo de la antigua mina, entre olivos y retamas"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01481.JPG"
+    ]
+   ]
+  },
+  "DSC01482": {
+   "title": "La ruina de la antigua mina en su paisaje, sobre una ladera de olivos",
+   "table": [
+    [
+     "Elemento principal",
+     "La ruina de la antigua mina en su paisaje, sobre una ladera de olivos"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01482.JPG"
+    ]
+   ]
+  },
+  "DSC01465": {
+   "title": "Muros excavados del edificio interpretado como hospital de peregrinos, acordonados, con los olivos al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "Muros excavados del edificio interpretado como hospital de peregrinos, acordonados, con los olivos al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01465.JPG"
+    ]
+   ]
+  },
+  "DSC01008": {
+   "title": "El edificio interpretado como hospital de peregrinos, visto a contraluz desde el borde de la excavación",
+   "table": [
+    [
+     "Elemento principal",
+     "El edificio interpretado como hospital de peregrinos, visto a contraluz desde el borde de la excavación"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de octubre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/yacimiento Guarrazar/DSC01008.JPG"
+    ]
+   ]
+  },
+  "DSC01838": {
+   "title": "La puerta del Cambrón desde el interior de la muralla, con sus dos torres y el arco de paso",
+   "table": [
+    [
+     "Elemento principal",
+     "La puerta del Cambrón desde el interior de la muralla, con sus dos torres y el arco de paso"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01838.JPG"
+    ]
+   ]
+  },
+  "DSC01834": {
+   "title": "Imagen de santa Leocadia en la hornacina de la puerta del Cambrón",
+   "table": [
+    [
+     "Elemento principal",
+     "Imagen de santa Leocadia en la hornacina de la puerta del Cambrón"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01834.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Identificación de la imagen como santa Leocadia"
+    ]
+   ]
+  },
+  "DSC01512": {
+   "title": "El llano de la Vega Baja, con el perfil de Toledo al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "El llano de la Vega Baja, con el perfil de Toledo al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01512.JPG"
     ]
    ]
   }
