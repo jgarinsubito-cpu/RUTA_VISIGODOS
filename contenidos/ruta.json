@@ -772,7 +772,27 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_friso_credo.glb",
+     "name": "Friso con inscripción alusiva al Credo",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. El frente, con la inscripción incisa, las dos cenefas de círculos enlazados, la cruz inferior y las roturas, procede de la fotografía; las letras no se han completado ni redibujado. El grosor, la profundidad del relieve y el reverso son aproximados, y la decoración lateral que cita la cartela no se ha restituido. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_ti_domini.glb",
+     "name": "Friso con la inscripción «TI DOMINI»",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. El frente decorado, las letras y las roturas proceden de la fotografía; las letras no se han completado. La profundidad del relieve y el grosor son aproximados y el reverso es liso. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    }
+   ]
   },
   {
    "id": "concilios-4",
@@ -790,7 +810,126 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_placa_figurada_tamujas.glb",
+     "name": "Placa figurada de Las Tamujas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Mármol, siglo VII, de la finca Las Tamujas, en Malpica de Tajo. La figura bajo la venera, las cenefas y las roturas proceden de la fotografía. El grosor, el relieve y el reverso son aproximados, y las zonas que tapan los soportes del museo se han dejado lisas. El modelo no elige entre las interpretaciones de la figura que recoge la cartela. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_arreo_crismon_saucedo.glb",
+     "name": "Arreo de caballo con crismón de El Saucedo",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Bronce, siglos IV-V, de la villa romana de El Saucedo, en Talavera la Nueva. El disco con el crismón calado y el borde irregular proceden de la fotografía. La curvatura, el grosor y el reverso son aproximados; no se han añadido correas ni herrajes. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_relieve_san_lucas.glb",
+     "name": "Relieve del evangelista san Lucas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Piedra, siglos VI-VII, del Miradero de Toledo. Relieve o placa de cancel con el toro alado, símbolo de san Lucas, con aureola y libro. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_placa_nicho_venera.glb",
+     "name": "Placa-nicho con venera",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, del Cigarral del Aserradero, en Toledo. Fragmento con una venera y una cenefa inferior de rombos. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_pilastra_san_salvador.glb",
+     "name": "Pilastra de la iglesia de El Salvador",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Modelo de la pilastra original, que está en la iglesia de El Salvador; el museo expone una reproducción. Las escenas, las arquerías y los motivos vegetales del fuste proceden de fotografías del original. El reverso y los lados del remate son lisos y el grosor es aproximado; la zona quemada de la base no se ha reconstruido. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_pilastra_fabrica_armas.glb",
+     "name": "Pilastra de la Fábrica de Armas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Fábrica de Armas de Toledo. Tres fragmentos con decoración vegetal y de espirales, colocados como los presenta el museo: esa disposición no demuestra cómo continuaba la pilastra original. Los grosores, el relieve y los reversos son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_cruz_patada.glb",
+     "name": "Friso con cruz patada y flores de cuatro pétalos",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de procedencia desconocida según la cartela. El frente procede de la fotografía; el grosor, la profundidad del relieve y el volumen posterior son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_medio_capitel_escalona.glb",
+     "name": "Medio capitel de Escalona",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglos VI-VII, de Escalona (Toledo). Mitad conservada de un capitel con volutas, pencas, espirales y un ciervo corriendo; no se ha completado por simetría. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_capitel_santiago_mayor.glb",
+     "name": "Capitel de Santiago el Mayor · solo el frente",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la iglesia de Santiago el Mayor de Toledo. Capitel erosionado con restos de dos filas de hojas de acanto. Solo se representa el frente fotografiado, como un relieve: el grosor que se ve es un cierre técnico y no el de la pieza. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_ladrillo_crismon.glb",
+     "name": "Ladrillo con crismón bajo arco",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Barro cocido, siglos IV-V, de procedencia desconocida según la cartela. El crismón, los trazos del arco y el reborde inferior proceden de la fotografía. La profundidad de las incisiones, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_ladrillo_crismon_ave_palma.glb",
+     "name": "Ladrillo con crismón, ave y palma",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Barro cocido, siglos IV-V, de procedencia desconocida según la cartela. El crismón, el ave, la palma y la rotura superior proceden de la fotografía; el motivo perdido en la rotura no se ha completado. El grosor, el reverso y la profundidad de las incisiones son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_ladrillo_geometrico.glb",
+     "name": "Ladrillo de decoración geométrica",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Barro cocido, siglos IV-V, de procedencia desconocida según la cartela. El motivo geométrico, las cenefas y las pérdidas del borde proceden de la fotografía. El grosor, el reverso y la profundidad del relieve son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_jarro_liturgico.glb",
+     "name": "Jarro litúrgico",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Bronce, siglo VII, de procedencia desconocida; depósito del Museo Arqueológico Nacional. La silueta, el asa y las bandas visibles proceden de la fotografía. La parte posterior, la sección y el interior son una hipótesis: las bandas se han prolongado alrededor del cuerpo. La inscripción, erosionada, no se ha transcrito ni completado. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    }
+   ]
   },
   {
    "id": "concilios-5",
@@ -808,7 +947,72 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_cruz_vega_baja.glb",
+     "name": "Cruz de bronce dorado de la Vega Baja",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Bronce dorado, siglo VII, de la Vega Baja de Toledo. Cruz griega con decoración vegetal en los brazos. El frente y el contorno proceden de la fotografía; el grosor, el relieve y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_columnilla_vega_baja.glb",
+     "name": "Columnilla con capitel de volutas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Mármol, siglo VII, de la Vega Baja de Toledo. Fuste incompleto con collarino y capitel de pencas y volutas. Los motivos tallados y la silueta del frente proceden de la fotografía; las secciones y la profundidad del relieve son aproximadas y el dorso es liso. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_columnilla_arcos_imbricados.glb",
+     "name": "Columnilla con arcos imbricados",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. Fragmento de fuste con arcos que se solapan como escamas, y su basa. La decoración solo se representa en el frente fotografiado y se desvanece hacia los lados; el diámetro y las profundidades son aproximados y el reverso es liso. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_fragmento_arqueta_vega_baja.glb",
+     "name": "Fragmento de arqueta de hueso",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Hueso, siglos VI-VII, de la Vega Baja de Toledo. Fragmento tallado con dos figuras junto a una estructura central; la arqueta completa no se ha reconstruido. La cartela recoge como posibilidad que sea la escena de Jesús y la samaritana. La profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_circulos_secantes.glb",
+     "name": "Friso de círculos secantes y flores",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. Los círculos secantes componen flores de ocho pétalos. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_vegetal_acanto.glb",
+     "name": "Friso con hojas de acanto",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Piedra, siglos VII-VIII, de la Vega Baja de Toledo. De un tallo arrancan hojas de acanto y dos hojas acorazonadas. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_imposta_semicirculos_trifolios.glb",
+     "name": "Imposta de semicírculos y trifolios",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. Decoración de semicírculos imbricados con botón central y trifolios. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    }
+   ]
   },
   {
    "id": "concilios-6",
