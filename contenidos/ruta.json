@@ -861,7 +861,9 @@
    "guion": "Escucha. Si hay silencio, quizá oigas el agua. Aquí brotan manantiales que nunca se secan, y esa es la primera razón por la que la gente eligió este lugar.\nMira a tu alrededor: dos vaguadas, tierra buena y agua todo el año. No es casualidad que en unas cuarenta hectáreas haya restos de casi todas las épocas, desde la Edad del Cobre hasta la Edad Media. En el siglo VII, sobre uno de estos manantiales se levantó el santuario de las coronas.\nPero el agua siguió trabajando mucho después. El acueducto y el pozo de la Huerta Larga regaban huertas hasta hace unos treinta años. Y la Casa de Higinio fue una huerta familiar hasta la segunda mitad del siglo pasado.\nAgua, caminos y plomo. Con estas tres pistas vamos a entender por qué Guarrazar está justo aquí.",
    "audio": "r1.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "TERRITORIO_MAPA"
+   ],
    "lat": 39.815966,
    "lon": -4.11875,
    "coordnote": "Toma de campo, en el yacimiento",
@@ -870,7 +872,8 @@
    "px": [
     51.91,
     44.0
-   ]
+   ],
+   "hero": "TERRITORIO_MAPA"
   },
   {
    "id": "territorio-2",
@@ -885,7 +888,9 @@
    "guion": "Estás en un valle con metal. Bajo estos campos hay filones de galena, una piedra gris y brillante de la que se saca plomo, y también algo de plata. Muy cerca de aquí hubo una explotación.\n¿Y el nombre? Guarrazar podría venir del árabe y significar «valle del plomo». Si fuera así, el nombre recordaría una actividad que dio vida al lugar después de los visigodos, en época andalusí. Es una idea sugerente, pero de momento es una hipótesis.\nLo que sí sabemos es que el plomo siguió atrayendo a la gente. A finales del siglo XIX se registraron en Guadamur dieciséis concesiones para explotar minas de plomo.",
    "audio": "r2.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "TERRITORIO_MAPA"
+   ],
    "lat": 39.8177,
    "lon": -4.1189,
    "coordnote": "Aproximada, estimada sobre el mapa del panel",
@@ -894,7 +899,8 @@
    "px": [
     51.56,
     31.03
-   ]
+   ],
+   "hero": "TERRITORIO_MAPA"
   },
   {
    "id": "territorio-3",
@@ -5101,6 +5107,30 @@
     [
      "Por confirmar",
      "Que la zona excavada es la basílica"
+    ]
+   ]
+  },
+  "TERRITORIO_MAPA": {
+   "title": "El territorio de Guarrazar, entre Guadamur y Toledo",
+   "ref": "Ilustración interpretativa",
+   "table": [
+    [
+     "Tipo",
+     "Ilustración interpretativa (generada con IA y pendiente de validación)"
+    ],
+    [
+     "Créditos",
+     "Ilustración: Súbito Red."
+    ],
+    [
+     "Por confirmar",
+     "La posición de minas, molinos y caminos con Rojas"
+    ]
+   ],
+   "body": [
+    [
+     "p",
+     "Vista aérea interpretativa del territorio actual, con Toledo y el Tajo al fondo. Sitúa Guarrazar junto al arroyo Guajaraz, entre Guadamur y Argés, y rotula la mina de Guarrazar, el coto minero de Guadamur, las minas de La Trinidad, los molinos de la Casquilla y de Alegre, Cervatos, Polán y el paso del Tajo en Portusa. Las distancias y la posición de los lugares son aproximadas."
     ]
    ]
   }
