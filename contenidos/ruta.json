@@ -404,7 +404,9 @@
    "audiolabel": "Locución",
    "photos": [
     "DSC01448",
-    "DSC01451"
+    "DSC01451",
+    "DSC01460",
+    "DSC01462"
    ],
    "lat": 39.815707,
    "lon": -4.119209,
@@ -446,7 +448,8 @@
    "audiolabel": "Locución",
    "photos": [
     "DSC01465",
-    "DSC01008"
+    "DSC01008",
+    "DSC01470"
    ],
    "lat": 39.815966,
    "lon": -4.11875,
@@ -4947,6 +4950,69 @@
     [
      "Original",
      "Drive del piloto, fotos/nuevas noviembre/DSC01512.JPG"
+    ]
+   ]
+  },
+  "DSC01470": {
+   "title": "Estancia excavada con muros de mampostería, en la zona del edificio interpretado como hospital de peregrinos",
+   "table": [
+    [
+     "Elemento principal",
+     "Estancia excavada con muros de mampostería, en la zona del edificio interpretado como hospital de peregrinos"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01470.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Que la estructura pertenece al hospital de peregrinos"
+    ]
+   ]
+  },
+  "DSC01460": {
+   "title": "La zona de la basílica de Guarrazar vista desde arriba, con los bancos para visitantes y los olivares al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "La zona de la basílica de Guarrazar vista desde arriba, con los bancos para visitantes y los olivares al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01460.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Que la zona excavada es la basílica"
+    ]
+   ]
+  },
+  "DSC01462": {
+   "title": "Muros excavados y acordonados en la zona de la basílica, con el paisaje de olivares al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "Muros excavados y acordonados en la zona de la basílica, con el paisaje de olivares al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01462.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Que la zona excavada es la basílica"
     ]
    ]
   }
