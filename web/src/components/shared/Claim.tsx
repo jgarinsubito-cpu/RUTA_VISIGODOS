@@ -24,11 +24,21 @@ export function ClaimSource({ claim }: { claim: ValidatedClaim }) {
   );
 }
 
+/** Shown on claims that visitors can read before the scientific adviser has validated them. */
+export function PendingValidation() {
+  return (
+    <p className="self-start rounded-full border border-warn px-2 py-0.5 text-2xs font-semibold text-warn">
+      Pendiente de validación
+    </p>
+  );
+}
+
 /** Evidence badge, text and source, without a frame. */
 export function ClaimBody({ claim, textSize = "text-sm" }: { claim: ValidatedClaim; textSize?: string }) {
   return (
     <>
       <EvidenceBadge level={claim.evidence} attribution={claim.evidence === "I" ? claim.attribution : undefined} />
+      {claim.validation === "pending" ? <PendingValidation /> : null}
       <p className={`${textSize} text-ink`}>{claim.text}</p>
       <ClaimSource claim={claim} />
     </>

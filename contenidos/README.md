@@ -41,7 +41,9 @@ python3 tabla_validacion.py <carpeta del prototipo> Validacion.xlsx   # tabla pa
 python3 aplicar_validacion.py Validacion.xlsx --validador "J. M. Rojas"
 ```
 
-Después se vuelve a ejecutar el importador. Para ver cómo quedaría todo con los borradores, `--incluir-borradores` (nunca junto con `--subir`).
+Después se vuelve a ejecutar el importador.
+
+Para enseñar la plataforma completa antes de que termine la validación, `--pendientes-de-validacion` importa también las afirmaciones no validadas, marcadas: la app las muestra con la etiqueta «Pendiente de validación» en la ficha, en el recorrido y en las fuentes del asistente. Admite `--subir`. Al validarlas y volver a importar con `--actualizar`, la etiqueta desaparece. Para ver cómo quedaría todo con los borradores, `--incluir-borradores` (nunca junto con `--subir`).
 
 ## Dónde se editan los textos
 

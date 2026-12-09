@@ -128,6 +128,7 @@ const claimShape = {
   attribution: text(300).optional(),
   source: SourceRefSchema,
   keywords: z.array(text(60)).max(30),
+  validation: z.enum(["pending"]).optional(),
 };
 
 /** A claim as an editor writes it: its publication status and version come from the workflow. */

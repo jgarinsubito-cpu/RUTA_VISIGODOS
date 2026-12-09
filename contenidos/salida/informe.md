@@ -1,6 +1,6 @@
 # Informe de importación
 
-Generado el 2026-12-09 16:21 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
+Generado el 2026-12-09 16:36 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
 
 ## Resultado
 
@@ -9,10 +9,10 @@ Generado el 2026-12-09 16:21 UTC con los textos de `contenidos/ruta.json` y los 
 | Rutas | 2 |
 | Lugares | 20 |
 | Paradas | 35 (35 con audio) |
-| Afirmaciones | 0 (226 más sin validar, fuera de la importación) |
-| Historias | 0 |
+| Afirmaciones | 277 (277 con la etiqueta «Pendiente de validación») |
+| Historias | 44 |
 | Imágenes publicables (con créditos) | 81 |
-| Registros para el gestor (en revisión) | 85 |
+| Registros para el gestor (en revisión) | 406 |
 
 **Comprobación con las reglas del gestor:** sin errores; se puede importar.
 
@@ -22,13 +22,11 @@ Generado el 2026-12-09 16:21 UTC con los textos de `contenidos/ruta.json` y los 
 
 ## Advertencias del gestor
 
-- Lugar visigodo sin fichas publicadas: el asistente no podrá contar su historia. (11: yacimiento-guarrazar, vega-baja, museo-concilios, museo-santa-cruz, santa-justa, cuevas-hercules, el-salvador, san-bartolome, centro-guarrazar, territorio-2, territorio-6)
 - Sin foto: se mostrará un fondo de color. (4: museo-santa-cruz, territorio-4, territorio-5, territorio-7)
 - «suburbio» también es una palabra que el asistente usa para entender la pregunta («suburbio»). (1: vega-baja)
 - Coordenadas aproximadas: tómalas en campo antes de publicar. (8: covarrubias, casa-munecas, vegabaja-3, vegabaja-5, territorio-2, territorio-4, territorio-5, territorio-7)
 - La panorámica 360° «Dentro de la basílica» no tiene crédito de autoría. (2: centro-guarrazar, guarrazar-2)
 - Sin coordenadas: la llegada no se detectará sola; el visitante avanzará a mano. (2: guarrazar-5, vegabaja-4)
-- No tiene afirmaciones: el asistente no podrá hablar de ella. (27: piece-trientes-ervigio-egica-witiza, piece-placa-el-carpio-de-tajo, piece-sarcofago-orantes, piece-hebilla-fibula-trilaminar, piece-concilios-pilastra-san-salvador, piece-concilios-relieve-san-lucas, piece-concilios-inscripcion-ritmica, piece-concilios-inscripcion-ti-domini, piece-concilios-inscripcion-qui-credit, piece-concilios-capitel-escalona, piece-concilios-placa-nicho, piece-concilios-credo-epigrafico, piece-concilios-imposta, piece-concilios-friso-acanto, piece-concilios-friso-octopetalas, piece-concilios-friso-cruz-patada, piece-concilios-arqueta, piece-concilios-llave, piece-concilios-capitel-pencas, piece-concilios-columnilla, piece-concilios-basa, piece-concilios-fuste, piece-concilios-coronas-guarrazar, piece-concilios-placa-tamujas, piece-concilios-lapida-imma-frita, piece-concilios-lapida-sagenis, piece-concilios-capiteles-san-roman)
 - Una foto sin permiso del museo: no se muestran hasta que conste. (4: piece-trientes-ervigio-egica-witiza, piece-placa-el-carpio-de-tajo, piece-sarcofago-orantes, piece-hebilla-fibula-trilaminar)
 
 ## Locuciones por regrabar
@@ -41,41 +39,7 @@ Su relato se ha corregido en `ruta.json` y la locución antigua ya no coincide: 
 
 El gestor exige que cada historia cite al menos una afirmación validada de su parada. Estas paradas tienen relato pero ninguna afirmación validada en `afirmaciones.json`; su relato está completo en `extensiones.json` y en la ficha se ve el primer párrafo como descripción.
 
-- santa-justa
-- cuevas-hercules
-- el-salvador
-- santo-tome
-- san-bartolome
-- covarrubias
-- castillo-guadamur
-- centro-guarrazar
-- casa-munecas
-- guarrazar-1
-- guarrazar-2
-- guarrazar-3
-- guarrazar-4
-- guarrazar-5
-- guarrazar-6
-- vegabaja-1
-- vegabaja-2
-- vegabaja-3
-- vegabaja-4
-- vegabaja-5
-- concilios-1
-- concilios-2
-- concilios-3
-- concilios-4
-- concilios-5
-- concilios-6
-- territorio-1
-- territorio-2
-- territorio-3
-- territorio-4
-- territorio-5
-- territorio-6
-- territorio-7
-- territorio-8
-- territorio-9
+- Nada.
 
 ## Relatos divididos
 
@@ -151,37 +115,10 @@ Faltan autor o licencia en `creditos-imagenes.csv`, o la URL de origen no empiez
 
 ## Piezas de museo
 
-- Trientes de los reyes Ervigio, Égica y Witiza: 2 afirmación(es) sin validar; no se importan.
 - Trientes de los reyes Ervigio, Égica y Witiza: la foto trientes-vega-baja.jpg no tiene permiso del museo; no se mostrará.
-- Placa decorativa de El Carpio de Tajo: 1 afirmación(es) sin validar; no se importan.
 - Placa decorativa de El Carpio de Tajo: la foto placa-el-carpio-de-tajo.jpg no tiene permiso del museo; no se mostrará.
-- Fragmento de sarcófago con orantes e imposición de manos: 1 afirmación(es) sin validar; no se importan.
 - Fragmento de sarcófago con orantes e imposición de manos: la foto sarcofago-orantes.jpg no tiene permiso del museo; no se mostrará.
-- Hebilla de cinturón y fíbula trilaminar: 1 afirmación(es) sin validar; no se importan.
 - Hebilla de cinturón y fíbula trilaminar: la foto hebilla-y-fibula.jpg no tiene permiso del museo; no se mostrará.
-- Pilastra de la iglesia de San Salvador (reproducción): 3 afirmación(es) sin validar; no se importan.
-- Relieve con representación del evangelista San Lucas: 2 afirmación(es) sin validar; no se importan.
-- Inscripción rítmica: 1 afirmación(es) sin validar; no se importan.
-- Inscripción litúrgica «TI DOMINI»: 3 afirmación(es) sin validar; no se importan.
-- Inscripción litúrgica «QUI CREDIT IN EUM NON IUDICABITUR»: 3 afirmación(es) sin validar; no se importan.
-- Capitel con ciervo corriendo: 3 afirmación(es) sin validar; no se importan.
-- Placa nicho: 1 afirmación(es) sin validar; no se importan.
-- Fragmentos de credo epigráfico: 4 afirmación(es) sin validar; no se importan.
-- Imposta con semicírculos imbricados: 1 afirmación(es) sin validar; no se importan.
-- Friso con hojas de acanto: 1 afirmación(es) sin validar; no se importan.
-- Friso con flores octopétalas: 1 afirmación(es) sin validar; no se importan.
-- Friso con cruz patada: 1 afirmación(es) sin validar; no se importan.
-- Arqueta (píxide) de hueso: 5 afirmación(es) sin validar; no se importan.
-- Llave de bronce: 1 afirmación(es) sin validar; no se importan.
-- Capitel con pencas y volutas: 1 afirmación(es) sin validar; no se importan.
-- Columnilla de mármol: 1 afirmación(es) sin validar; no se importan.
-- Basa prismática: 1 afirmación(es) sin validar; no se importan.
-- Fuste octogonal: 1 afirmación(es) sin validar; no se importan.
-- Reproducciones de las coronas de Guarrazar: 3 afirmación(es) sin validar; no se importan.
-- Placa de las Tamujas: 4 afirmación(es) sin validar; no se importan.
-- Lápida funeraria de Imma Frita: 1 afirmación(es) sin validar; no se importan.
-- Lápida funeraria de Sagenis: 1 afirmación(es) sin validar; no se importan.
-- Capiteles visigodos de la nave de San Román: 3 afirmación(es) sin validar; no se importan.
 
 ## Medios que faltan en el origen
 
@@ -189,6 +126,11 @@ Faltan autor o licencia en `creditos-imagenes.csv`, o la URL de origen no empiez
 
 ## Otros avisos
 
+- centro-guarrazar: tiene 11 afirmaciones; cada historia cita solo las 10 primeras.
+- guarrazar-1: tiene 15 afirmaciones; cada historia cita solo las 10 primeras.
+- guarrazar-2: tiene 15 afirmaciones; cada historia cita solo las 10 primeras.
+- guarrazar-5: tiene 11 afirmaciones; cada historia cita solo las 10 primeras.
+- vegabaja-1: tiene 11 afirmaciones; cada historia cita solo las 10 primeras.
 - Los textos de portada y del asistente (preguntas de inicio, ejemplos, vocabulario) son provisionales: revísalos en «Portada y asistente».
 
 ## Pendiente del modelo

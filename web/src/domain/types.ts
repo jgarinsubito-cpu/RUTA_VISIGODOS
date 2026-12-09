@@ -47,6 +47,11 @@ export interface ValidatedClaim {
   version: number;
   /** Search keywords (lowercase, unaccented) used by retrieval. */
   keywords: string[];
+  /**
+   * "pending": shown to visitors before the scientific adviser has validated it, always with the
+   * label «Pendiente de validación». Absent once validated.
+   */
+  validation?: "pending";
 }
 
 export interface Story {

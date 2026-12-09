@@ -13,6 +13,8 @@
  *     [--subir-medios]    con --subir: sube antes fotos, audios, modelos 3D y vídeos 360° al almacén
  *                         del gestor, y los registros llevan esas direcciones en vez de /media y /images
  *     [--incluir-borradores]  incluye afirmaciones aún no validadas (solo para previsualizar; nunca con --subir)
+ *     [--pendientes-de-validacion]  incluye las afirmaciones aún no validadas marcadas como «Pendiente de
+ *                         validación»: la app las muestra con esa etiqueta. Sí admite --subir.
  *
  * Nunca publica nada: los registros entran «en revisión» y solo un validador los publica en /admin.
  * Comprueba todo con las mismas reglas que el gestor (schema.ts y validate.ts) antes de escribir.
@@ -385,7 +387,10 @@ if (flag("subir-medios") && !flag("subir")) {
   process.exit(1);
 }
 // Solo las afirmaciones validadas por Rojas / Urbs Regia entran en el gestor.
-const afirmaciones = flag("incluir-borradores") ? todasLasAfirmaciones : todasLasAfirmaciones.filter((a) => a.estado === "validada");
+// Con --pendientes-de-validacion entran también las demás, marcadas para que la app las rotule.
+const conPendientes = flag("pendientes-de-validacion");
+const sinValidar = (a: { estado?: string }) => a.estado !== "validada";
+const afirmaciones = flag("incluir-borradores") || conPendientes ? todasLasAfirmaciones : todasLasAfirmaciones.filter((a) => a.estado === "validada");
 const afirmacionesSinValidar = todasLasAfirmaciones.length - afirmaciones.length;
 
 /* ---------- Piezas de museo (contenidos/piezas.json) ---------- */
@@ -872,6 +877,7 @@ for (const recorrido of recorridos) {
         status: "published",
         version: 1,
         keywords: a.palabrasClave,
+        ...(conPendientes && sinValidar(a) ? { validation: "pending" as const } : {}),
       });
     }
     const partes = chunkParagraphs(relato, 1500);
@@ -971,7 +977,7 @@ for (const pz of piezasEntrada?.piezas ?? []) {
   if (pz.revisar) avisos.revisar.push(`${pz.nombre}: ${pz.revisar}`);
   const claimSite = origenSite ?? museo;
   const fuentePieza = piezasEntrada!.fuentes?.[pz.museo] ?? piezasEntrada!.fuente;
-  const propias = pz.afirmaciones.filter((a) => flag("incluir-borradores") || a.estado === "validada");
+  const propias = pz.afirmaciones.filter((a) => flag("incluir-borradores") || conPendientes || a.estado === "validada");
   if (propias.length < pz.afirmaciones.length) avisos.piezas.push(`${pz.nombre}: ${pz.afirmaciones.length - propias.length} afirmación(es) sin validar; no se importan.`);
   for (const a of claimSite ? propias : []) {
     const fuente = a.fuente ?? fuentePieza;
@@ -985,6 +991,7 @@ for (const pz of piezasEntrada?.piezas ?? []) {
       status: "published",
       version: 1,
       keywords: a.claves,
+      ...(conPendientes && sinValidar(a) ? { validation: "pending" as const } : {}),
     });
   }
   const images: Piece["images"] = [];
@@ -1120,7 +1127,7 @@ Generado el ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC con l
 | Rutas | ${routes.length} |
 | Lugares | ${sites.length} |
 | Paradas | ${stops.length} (${stops.filter((x) => x.audio).length} con audio) |
-| Afirmaciones | ${claims.length}${afirmacionesSinValidar ? ` (${afirmacionesSinValidar} más sin validar, fuera de la importación)` : ""}${flag("incluir-borradores") ? " (incluye borradores: solo previsualización)" : ""} |
+| Afirmaciones | ${claims.length}${afirmacionesSinValidar ? ` (${afirmacionesSinValidar} más sin validar, fuera de la importación)` : ""}${flag("incluir-borradores") ? " (incluye borradores: solo previsualización)" : ""}${conPendientes ? ` (${claims.filter((c) => c.validation === "pending").length} con la etiqueta «Pendiente de validación»)` : ""} |
 | Historias | ${stories.length} |
 | Imágenes publicables (con créditos) | ${stops.reduce((n, x) => n + x.gallery.length, 0)} |
 | Registros para el gestor (en revisión) | ${registros.length} |
