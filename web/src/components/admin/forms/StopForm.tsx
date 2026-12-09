@@ -4,7 +4,7 @@
  * (with the full transcript, required) and its image gallery (each image with its credits).
  */
 import { useId, useState } from "react";
-import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopPanorama, StopVideo360 } from "@/domain/types";
+import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopPanorama, StopPodcast, StopVideo, StopVideo360 } from "@/domain/types";
 import { CERTAINTY_DESCRIPTION, CERTAINTY_LABEL } from "@/components/shared/CertaintyBadge";
 import { adminActions } from "@/state/admin";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
@@ -330,6 +330,151 @@ function PanoramasEditor({ panoramas, onChange }: { panoramas: StopPanorama[]; o
   );
 }
 
+/** Podcasts of the stop (interviews, longer pieces): several per stop, each with its transcript. */
+function PodcastsEditor({ podcasts, onChange }: { podcasts: StopPodcast[]; onChange: (p: StopPodcast[] | undefined) => void }) {
+  const patch = (i: number, p: Partial<StopPodcast>) => onChange(podcasts.map((v, j) => (j === i ? { ...v, ...p } : v)));
+  return (
+    <div className="flex flex-col gap-4">
+      <ol className="flex flex-col gap-4">
+        {podcasts.map((p, i) => (
+          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-semibold text-ink">Pódcast {i + 1}</p>
+              <button type="button" onClick={() => onChange(podcasts.length > 1 ? podcasts.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar pódcast ${i + 1}`} className={iconButton}>
+                <IconClose width={18} />
+              </button>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              <TextField label="Nombre" value={p.name} path={`podcasts.${i}.name`} onChange={(name) => patch(i, { name: name ?? "" })} />
+              <NumberField label="Duración (segundos)" value={p.durationSeconds} path={`podcasts.${i}.durationSeconds`} onChange={(durationSeconds) => patch(i, { durationSeconds })} />
+            </div>
+            <TextField label="Audio" value={p.src} path={`podcasts.${i}.src`} placeholder="/media/podcast/podcast-concilios-rojas.mp3" onChange={(src) => patch(i, { src: src ?? "" })} />
+            <TextField
+              label="Descripción"
+              optional
+              multiline
+              rows={2}
+              value={p.description}
+              path={`podcasts.${i}.description`}
+              hint="Quién habla y de qué, en una o dos líneas."
+              onChange={(description) => patch(i, { description })}
+            />
+            <TextField
+              label="Transcripción"
+              multiline
+              rows={8}
+              value={p.transcript}
+              path={`podcasts.${i}.transcript`}
+              hint="El texto completo de lo que se dice: lo leen quienes no pueden oírlo."
+              onChange={(transcript) => patch(i, { transcript: transcript ?? "" })}
+            />
+            <TextField label="Crédito" optional value={p.credit} path={`podcasts.${i}.credit`} placeholder="Entrevista a … · Grabación: …" onChange={(credit) => patch(i, { credit })} />
+            <div className="grid gap-3 md:grid-cols-2">
+              <TextField
+                label="Foto"
+                optional
+                value={p.image?.src}
+                path={`podcasts.${i}.image.src`}
+                placeholder="/media/podcast/podcast-concilios-rojas.jpg"
+                hint="Quien habla, en el lugar donde lo cuenta. Apaisada (16:9)."
+                onChange={(src) => patch(i, { image: src ? { src, alt: p.image?.alt ?? "" } : undefined })}
+              />
+              {p.image && (
+                <TextField
+                  label="Texto alternativo de la foto"
+                  value={p.image.alt}
+                  path={`podcasts.${i}.image.alt`}
+                  hint="Quién aparece y dónde, para quien no puede verla."
+                  onChange={(alt) => patch(i, { image: { src: p.image!.src, alt: alt ?? "" } })}
+                />
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button
+        type="button"
+        onClick={() => onChange([...podcasts, { src: "", name: "", durationSeconds: 60, transcript: "" }])}
+        className={`${btnSecondary} self-start`}
+      >
+        Añadir un pódcast
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Ordinary videos (interviews, pieces explained, footage): linked by address, like the 360° ones.
+ * They are served from /media/video or a video host, never stored in an offline download.
+ */
+function VideosEditor({ videos, onChange }: { videos: StopVideo[]; onChange: (v: StopVideo[] | undefined) => void }) {
+  const patch = (i: number, p: Partial<StopVideo>) => onChange(videos.map((v, j) => (j === i ? { ...v, ...p } : v)));
+  return (
+    <div className="flex flex-col gap-4">
+      <ol className="flex flex-col gap-4">
+        {videos.map((v, i) => (
+          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-sm font-semibold text-ink">Vídeo {i + 1}</p>
+              <button type="button" onClick={() => onChange(videos.length > 1 ? videos.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar vídeo ${i + 1}`} className={iconButton}>
+                <IconClose width={18} />
+              </button>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              <TextField label="Nombre" value={v.name} path={`videos.${i}.name`} onChange={(name) => patch(i, { name: name ?? "" })} />
+              <NumberField label="Duración (segundos)" value={v.durationSeconds} path={`videos.${i}.durationSeconds`} onChange={(durationSeconds) => patch(i, { durationSeconds })} />
+            </div>
+            <TextField
+              label="Vídeo"
+              value={v.src}
+              path={`videos.${i}.src`}
+              placeholder="/media/video/rojas-hallazgo.mp4"
+              hint="MP4 (H.264 y AAC), mejor a 1280×720 y unos 2 Mb/s: un minuto pesa unos 15 MB."
+              onChange={(src) => patch(i, { src: src ?? "" })}
+            />
+            <TextField label="Imagen de portada" optional value={v.poster} path={`videos.${i}.poster`} placeholder="/media/video/rojas-hallazgo.jpg" onChange={(poster) => patch(i, { poster })} />
+            <TextField
+              label="Descripción"
+              multiline
+              rows={3}
+              value={v.description}
+              path={`videos.${i}.description`}
+              hint="Qué se ve y quién habla, en palabras: la leen quienes no pueden ver el vídeo."
+              onChange={(description) => patch(i, { description: description ?? "" })}
+            />
+            <TextField
+              label="Subtítulos (WebVTT)"
+              optional
+              value={v.captions}
+              path={`videos.${i}.captions`}
+              placeholder="/media/video/rojas-hallazgo.vtt"
+              onChange={(captions) => patch(i, { captions })}
+            />
+            <TextField
+              label="Transcripción"
+              optional
+              multiline
+              rows={6}
+              value={v.transcript}
+              path={`videos.${i}.transcript`}
+              hint="El texto completo de lo que se dice. Hace falta al menos la transcripción o los subtítulos."
+              onChange={(transcript) => patch(i, { transcript })}
+            />
+            <TextField label="Crédito" optional value={v.credit} path={`videos.${i}.credit`} placeholder="Grabación: … · Entrevista a …" onChange={(credit) => patch(i, { credit })} />
+          </li>
+        ))}
+      </ol>
+      <button
+        type="button"
+        onClick={() => onChange([...videos, { src: "", name: "", description: "", durationSeconds: 60 }])}
+        className={`${btnSecondary} self-start`}
+      >
+        Añadir un vídeo
+      </button>
+    </div>
+  );
+}
+
 /**
  * 360° videos are too large for the content store: they are prepared with scripts/preparar-360.ts
  * and served from /media/360 or a video host; here they are linked by address (docs/VIDEO360.md).
@@ -463,12 +608,20 @@ export function StopForm({ data, set, catalog }: FormProps<"stop">) {
         <AudioEditor audio={data.audio} onChange={(audio) => set({ audio })} />
       </Section>
 
+      <Section title="Pódcast" description="Piezas más largas que la locución, como una entrevista. Una parada puede tener varios; entran en las descargas sin conexión.">
+        <PodcastsEditor podcasts={data.podcasts ?? []} onChange={(podcasts) => set({ podcasts })} />
+      </Section>
+
       <Section title="Imágenes" description="Fotos, ilustraciones y reconstrucciones de la parada. Solo con autoría, licencia y página de origen.">
         <GalleryEditor gallery={data.gallery} name={data.name || "esta parada"} onChange={(gallery) => set({ gallery })} />
       </Section>
 
       <Section title="Modelos 3D" description="Cada modelo lleva un sello de certeza: lo excavado, lo restituido, la hipótesis o la huella de la prospección.">
         <ModelsEditor models={data.models ?? []} onChange={(models) => set({ models })} />
+      </Section>
+
+      <Section title="Vídeos" description="Entrevistas, piezas explicadas ante su vitrina o imágenes del lugar. Se enlazan por su dirección; no se guardan en las descargas sin conexión.">
+        <VideosEditor videos={data.videos ?? []} onChange={(videos) => set({ videos })} />
       </Section>
 
       <Section title="Panorámicas 360°" description="Imágenes fijas en 360°: fotografías del lugar o el interior de una reconstrucción, que lleva su sello de certeza. Entran en las descargas sin conexión.">

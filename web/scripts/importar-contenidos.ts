@@ -43,6 +43,8 @@ import type {
   StopAudio,
   StopModel,
   StopPanorama,
+  StopPodcast,
+  StopVideo,
   StopVideo360,
   ModelCertainty,
   Story,
@@ -87,6 +89,13 @@ interface ParadaFuente {
   models3d?: Modelo3dFuente[];
   /** Panorámicas 360° (imagen fija) que están en `contenidos/360`. */
   panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
+  /** Pódcast de la parada: `file` está en `contenidos/podcast`; `transcript`, el texto completo. */
+  podcasts?: { file: string; name: string; text?: string; transcript: string; credit?: string; image?: string; imageAlt?: string }[];
+  /**
+   * Vídeos corrientes (entrevistas, piezas explicadas): `file` está en `contenidos/video`, o `url`
+   * es su dirección https:// en un servidor de vídeo. `duration`, en segundos.
+   */
+  videos?: { file?: string; url?: string; poster?: string; name: string; text: string; duration: number; captions?: string; transcript?: string; credit?: string }[];
   fig3d?: { img: string; cap?: string; src?: string };
 }
 interface RecorridoFuente {
@@ -410,6 +419,8 @@ const avisos = {
   imagenesSinCredito: new Set<string>(),
   mediosQueFaltan: [] as string[],
   videos360: [] as string[],
+  videos: [] as string[],
+  podcasts: [] as string[],
   piezas: [] as string[],
   otros: [] as string[],
 };
@@ -531,6 +542,8 @@ const extensiones: Record<string, unknown>[] = [];
 const imagenesUsadas = new Map<string, Set<string>>();
 const modelosUsados = new Set<string>();
 const panoramasUsadas = new Set<string>();
+const videosDeParadaUsados = new Set<string>();
+const podcastsUsados = new Set<string>();
 /** El sello de certeza que corresponde al estado escrito en la fuente. */
 function certaintyOf(status: string, cls?: string): ModelCertainty {
   if (/excavad/i.test(status)) return "excavated";
@@ -731,6 +744,90 @@ for (const recorrido of recorridos) {
 
     const videos360 = videos360Of(p.id, name);
 
+    // Pódcast: archivos de `contenidos/podcast`, cada uno con su transcripción completa.
+    const podcasts: StopPodcast[] = (p.podcasts ?? []).flatMap((m) => {
+      const where = `${p.id} (${name}) · pódcast «${m.name}»`;
+      const file = path.join(configDir, "podcast", m.file);
+      if (!fs.existsSync(file)) {
+        avisos.mediosQueFaltan.push(`contenidos/podcast/${m.file}`);
+        return [];
+      }
+      if ((m.transcript ?? "").trim().length < 40) {
+        avisos.podcasts.push(`${where}: falta la transcripción completa; no se importa.`);
+        return [];
+      }
+      const seconds = probe(file).duration;
+      if (!seconds) {
+        avisos.podcasts.push(`${where}: no se pudo medir la duración del audio; no se importa.`);
+        return [];
+      }
+      if (!m.credit) avisos.podcasts.push(`${where}: falta el crédito.`);
+      podcastsUsados.add(m.file);
+      // Foto de quien habla: un archivo de `contenidos/podcast`, con su texto alternativo.
+      let image: StopPodcast["image"];
+      if (m.image) {
+        if (!fs.existsSync(path.join(configDir, "podcast", m.image))) avisos.mediosQueFaltan.push(`contenidos/podcast/${m.image}`);
+        else if (!m.imageAlt?.trim()) avisos.podcasts.push(`${where}: la foto no tiene texto alternativo (imageAlt); no se importa la foto.`);
+        else {
+          podcastsUsados.add(m.image);
+          image = { src: `/media/podcast/${m.image}`, alt: m.imageAlt.trim().slice(0, 300) };
+        }
+      }
+      return [
+        {
+          src: `/media/podcast/${m.file}`,
+          name: m.name.slice(0, 120),
+          ...(m.text ? { description: m.text.slice(0, 600) } : {}),
+          durationSeconds: Math.max(1, Math.round(seconds)),
+          transcript: m.transcript.trim().slice(0, 20000),
+          ...(m.credit ? { credit: m.credit.slice(0, 200) } : {}),
+          ...(image ? { image } : {}),
+        },
+      ];
+    });
+
+    // Vídeos corrientes: un archivo de `contenidos/video` o una dirección https://.
+    const videos: StopVideo[] = (p.videos ?? []).flatMap((v) => {
+      const where = `${p.id} (${name}) · vídeo «${v.name}»`;
+      const local = (f: string) => {
+        if (!fs.existsSync(path.join(configDir, "video", f))) {
+          avisos.mediosQueFaltan.push(`contenidos/video/${f}`);
+          return undefined;
+        }
+        videosDeParadaUsados.add(f);
+        return `/media/video/${f}`;
+      };
+      const src = v.url?.startsWith("https://") ? v.url : v.file ? local(v.file) : undefined;
+      if (!src) {
+        if (!v.file && !v.url) avisos.videos.push(`${where}: falta el archivo (file) o la dirección (url); no se importa.`);
+        return [];
+      }
+      if (v.text.trim().length < 40) {
+        avisos.videos.push(`${where}: falta la descripción de lo que se ve y de quién habla; no se importa.`);
+        return [];
+      }
+      if (!Number.isInteger(v.duration) || v.duration < 1) {
+        avisos.videos.push(`${where}: falta la duración en segundos (duration); no se importa.`);
+        return [];
+      }
+      const poster = v.poster ? (v.poster.startsWith("https://") ? v.poster : local(v.poster)) : undefined;
+      const captions = v.captions ? (v.captions.startsWith("https://") ? v.captions : local(v.captions)) : undefined;
+      if (!v.credit) avisos.videos.push(`${where}: falta la autoría de la grabación.`);
+      if (!captions && !v.transcript) avisos.videos.push(`${where}: sin subtítulos ni transcripción.`);
+      return [
+        {
+          src,
+          ...(poster ? { poster } : {}),
+          name: v.name.slice(0, 120),
+          description: v.text.slice(0, 1200),
+          durationSeconds: v.duration,
+          ...(captions ? { captions } : {}),
+          ...(v.transcript ? { transcript: v.transcript.slice(0, 20000) } : {}),
+          ...(v.credit ? { credit: v.credit.slice(0, 200) } : {}),
+        },
+      ];
+    });
+
     const stop: Stop = {
       id: stopIdOf(p),
       siteId: site.id,
@@ -743,8 +840,10 @@ for (const recorrido of recorridos) {
       // Asignada a un lugar de otro recorrido: se cuenta en la ruta, no en la visita de ese lugar.
       ...(over.lugar ? { routeOnly: true } : {}),
       ...(audio ? { audio } : {}),
+      ...(podcasts.length ? { podcasts } : {}),
       gallery,
       ...(models.length ? { models } : {}),
+      ...(videos.length ? { videos } : {}),
       ...(videos360.length ? { videos360 } : {}),
       ...(panoramas.length ? { panoramas } : {}),
       storyIds: [],
@@ -1062,6 +1161,14 @@ ${lista(avisos.revisar)}
 
 ${lista(avisos.videos360)}
 
+## Pódcast
+
+${lista(avisos.podcasts)}
+
+## Vídeos de parada
+
+${lista(avisos.videos)}
+
 ## Piezas de museo
 
 ${lista(avisos.piezas)}
@@ -1095,6 +1202,8 @@ if (flag("copiar-medios")) {
   }
   for (const file of modelosUsados) copy(modelPath(file)!, path.join(webDir, "public/media/3d", file));
   for (const file of panoramasUsadas) copy(path.join(configDir, "360", file), path.join(webDir, "public/media/360", file));
+  for (const file of podcastsUsados) copy(path.join(configDir, "podcast", file), path.join(webDir, "public/media/podcast", file));
+  for (const file of videosDeParadaUsados) copy(path.join(configDir, "video", file), path.join(webDir, "public/media/video", file));
   if (videosDir && config.videos360?.base.startsWith("/media/")) {
     const dest = path.join(webDir, "public", config.videos360.base);
     for (const a of videosUsados) for (const f of [`${a}-4k.mp4`, `${a}-movil.mp4`, `${a}.jpg`]) copy(path.join(videosDir, f), path.join(dest, f));

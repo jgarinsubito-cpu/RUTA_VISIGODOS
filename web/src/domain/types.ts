@@ -330,6 +330,26 @@ export interface StopModel {
 }
 
 /**
+ * An ordinary video shown at a stop: an interview, a piece explained in front of its showcase,
+ * footage of the dig. Streamed, never part of an offline download (too large).
+ */
+export interface StopVideo {
+  /** MP4 (H.264 + AAC) under /media or a public URL in the content media store or a video host. */
+  src: string;
+  /** Still frame shown before playing (an image path or URL). */
+  poster?: string;
+  name: string;
+  /** What it shows and who speaks, in words: required, for visitors who cannot see it. */
+  description: string;
+  durationSeconds: number;
+  /** Subtitles (WebVTT) in Spanish, shown by the player. */
+  captions?: string;
+  /** Full text of what is said, shown on demand: for deaf visitors and noisy places. */
+  transcript?: string;
+  credit?: string;
+}
+
+/**
  * A 360° video recorded at a stop (equirectangular, 2:1): the visitor looks around by dragging,
  * with the keys or by moving the phone. Streamed, never part of an offline download (too large).
  */
@@ -395,6 +415,27 @@ export interface StopAudio {
 }
 
 /**
+ * A podcast heard at a stop: a longer piece than the narration, usually an interview. A stop can
+ * have several. Light enough for an offline download.
+ */
+export interface StopPodcast {
+  /** MP3 under /media (bundled) or a public URL in the content media store. */
+  src: string;
+  name: string;
+  /** Who speaks and about what, in a line or two. */
+  description?: string;
+  durationSeconds: number;
+  /** Full text of the recording, shown on demand: required, for deaf visitors and noisy places. */
+  transcript: string;
+  credit?: string;
+  /**
+   * A photo of who speaks, where they are speaking (a still from the recording, usually). Its
+   * `alt` says who and where, for visitors who cannot see it.
+   */
+  image?: { src: string; alt: string };
+}
+
+/**
  * A point inside a place where the guided tour stops (the brief's "punto de interés"): a dig area,
  * a room, a viewpoint. The planner works with places; the tour, the audio and the stop-by-stop
  * stories work with stops.
@@ -415,10 +456,14 @@ export interface Stop {
   /** Told only on routes that pass through the place, not in the place's own guided visit. */
   routeOnly?: boolean;
   audio?: StopAudio;
+  /** Podcasts to hear at the stop (interviews, longer pieces), in display order. */
+  podcasts?: StopPodcast[];
   /** Licensed images with credits, in display order. */
   gallery: PlaceImage[];
   /** 3D models, each with its certainty seal. */
   models?: StopModel[];
+  /** Ordinary videos: interviews, pieces explained, footage of the place. */
+  videos?: StopVideo[];
   /** 360° videos recorded at the stop. */
   videos360?: StopVideo360[];
   /** 360° still images: photographs or rendered reconstructions. */

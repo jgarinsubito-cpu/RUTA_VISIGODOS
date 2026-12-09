@@ -1,5 +1,7 @@
 # Vídeos 360°
 
+> Los vídeos corrientes (entrevistas, piezas explicadas) son otro tipo de contenido: ver `docs/VIDEOS.md`.
+
 Las paradas pueden llevar vídeos 360° (equirrectangulares, 2:1). En la ficha del lugar y en el recorrido guiado aparecen en la sección «En 360°». Cada vídeo es una tarjeta con su nombre, su duración, una descripción de lo que se ve y su crédito. El visor se carga solo cuando el visitante pulsa «Ver en 360°».
 
 ## Cómo se ve
