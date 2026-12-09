@@ -8,23 +8,23 @@
         "archivo": "SJ04",
         "src": "/images/ruta/SJ04.jpg",
         "alt": "Primer plano de la base y fuste de la pilastra / jamba litúrgica hispanovisigoda (SJ03.jpg)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SJ05",
         "src": "/images/ruta/SJ05.jpg",
         "alt": "Primer plano del tramo superior del fuste de la pilastra / jamba litúrgica hispanovisigoda (SJ03.jpg)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SJ01",
         "src": "/images/ruta/SJ01.jpg",
         "alt": "Lápida funeraria o fundacional islámica con epigrafía cúfica/arábiga (spolium o testigo embutido en fachada)",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "Pilastra 39.858916, -4.023354 · Lápida 39.858943, -4.023346"
+    "notaCoordenadas": "Toma de campo · Pilastra 39.858916, -4.023354 · Lápida 39.858943, -4.023346"
   },
   {
     "stopId": "stop-cuevas-hercules",
@@ -35,35 +35,35 @@
         "archivo": "CH07",
         "src": "/images/ruta/CH07.jpg",
         "alt": "Vista general del muro exterior con aparejo toledano y concentración de piezas de acarreo (spolia) hispanovisigodas y clasicistas",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CH08",
         "src": "/images/ruta/CH08.jpg",
         "alt": "Fachada exterior de acceso institucional, rotulación en bronce y testigos pétreos integrados en el revoco",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CH01",
         "src": "/images/ruta/CH01.jpg",
         "alt": "Relieve visigodo o tardorromano reaprovechado como pieza de acarreo (spolium)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CH02",
         "src": "/images/ruta/CH02.jpg",
         "alt": "Friso o placa de cancel hispanovisigodo reutilizado como dintel/sillar de acarreo (spolium)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CH06",
         "src": "/images/ruta/CH06.jpg",
         "alt": "Fragmento de placa o cancel litúrgico hispanovisigodo con roleos vegetales y tallos sogueados (spolium)",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "39.858681, -4.024278"
+    "notaCoordenadas": "39.858681, -4.024278 (toma de campo)"
   },
   {
     "stopId": "stop-el-salvador",
@@ -74,17 +74,41 @@
         "archivo": "MSS01",
         "src": "/images/ruta/MSS01.jpg",
         "alt": "Estratigrafía muraria con piezas de acarreo (spolia) romanas y tardorromanas/visigodas embutidas en la torre-alminar",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "MSS02",
         "src": "/images/ruta/MSS02.jpg",
         "alt": "Detalle de cornisas, entablamentos clásicos y molduras con dentellones reaprovechados (spolia)",
-        "conCreditos": false
+        "conCreditos": true
+      },
+      {
+        "archivo": "MSS03",
+        "src": "/images/ruta/MSS03.jpg",
+        "alt": "La pilastra visigoda en el interior de la iglesia",
+        "conCreditos": true
+      },
+      {
+        "archivo": "MSS04",
+        "src": "/images/ruta/MSS04.jpg",
+        "alt": "Relieves de la pilastra: escenas superpuestas",
+        "conCreditos": true
+      },
+      {
+        "archivo": "MSS05",
+        "src": "/images/ruta/MSS05.jpg",
+        "alt": "Detalle de dos escenas del relieve de la pilastra",
+        "conCreditos": true
+      },
+      {
+        "archivo": "MSS06",
+        "src": "/images/ruta/MSS06.jpg",
+        "alt": "Capitel de hojas sobre una columna de la nave",
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "39.85673, -4.026982"
+    "notaCoordenadas": "39.856730, -4.026982 (toma de campo, fachada)"
   },
   {
     "stopId": "stop-santo-tome",
@@ -95,17 +119,17 @@
         "archivo": "ST01",
         "src": "/images/ruta/ST01.jpg",
         "alt": "Torre campanario mudéjar (cuerpos superiores y alero de coronamiento)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "ST02",
         "src": "/images/ruta/ST02.jpg",
         "alt": "Hornacina avenerada renacentista embutida (spolium) y cuerpo bajo de campanas de la torre mudéjar",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "39.856931, -4.027827"
+    "notaCoordenadas": "39.856931, -4.027827 (toma de campo)"
   },
   {
     "stopId": "stop-san-bartolome",
@@ -116,41 +140,41 @@
         "archivo": "SB09",
         "src": "/images/ruta/SB09.jpg",
         "alt": "Alzado completo de la torre con el friso visigodo, el vano geminado y la roseta",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SB10",
         "src": "/images/ruta/SB10.jpg",
         "alt": "Ajimez de arcos de herradura sobre columnilla, con alfiz",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SB02",
         "src": "/images/ruta/SB02.jpg",
         "alt": "Friso corrido de relieves hispanovisigodos reaprovechados (spolia), fuste de sillería ciclópea y cuerpo de campanas",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SB01",
         "src": "/images/ruta/SB01.jpg",
         "alt": "Torre campanario y ábside/cabecera gótico-mudéjar con vanos ciegos y arquillos polilobulados",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SB07",
         "src": "/images/ruta/SB07.jpg",
         "alt": "Paño mural con acumulación de placas escultóricas hispanovisigodas empotradas en hiladas horizontales (spolia)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "SB08",
         "src": "/images/ruta/SB08.jpg",
         "alt": "Medallón circular / roseta floral hispanovisigoda aislada reaprovechada como sillar de acarreo (spolium)",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "39.855051, -4.025905"
+    "notaCoordenadas": "39.855051, -4.025905 (toma de campo)"
   },
   {
     "stopId": "stop-covarrubias",
@@ -161,13 +185,13 @@
         "archivo": "FC02",
         "src": "/images/ruta/FC02.jpg",
         "alt": "Detalle del cuerpo superior (ático con tríptico de hornacinas, heráldica y tondo de la Virgen) y entablamento intermedio",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "FC03",
         "src": "/images/ruta/FC03.jpg",
         "alt": "Primer plano del cuerpo superior (ático con tríptico de hornacinas, heráldica, tenantes y tondo de la Virgen)",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -182,59 +206,59 @@
         "archivo": "CG01",
         "src": "/images/ruta/CG01.jpg",
         "alt": "Vista panorámica exterior de la Torre del Homenaje y adarve del recinto interior sobre el bosque perimetral",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG05",
         "src": "/images/ruta/CG05.jpg",
         "alt": "Vista en contrapicado del flanco oriental: antemuro/foso en primer plano, cubos semicilíndricos intermedios y coronamiento almenado del palacio residencial",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG06",
         "src": "/images/ruta/CG06.jpg",
         "alt": "Vista de la Torre del Homenaje",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG11",
         "src": "/images/ruta/CG11.jpg",
         "alt": "Perspectiva longitudinal del corredor de la liza norte/oeste, cubos cilíndricos del recinto señorial, matacanes y poterna exterior de la barbacana",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG14",
         "src": "/images/ruta/CG14.jpg",
         "alt": "Galería y descansillo superior de la escalera principal (acceso a la planta noble)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG18",
         "src": "/images/ruta/CG18.jpg",
         "alt": "Ventanal gótico trífora (ajimez de tres luces) con alfiz, tracería calada y parteluces sobre zócalo de granito",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG19",
         "src": "/images/ruta/CG19.jpg",
         "alt": "Aseo / Cuarto de baño nobiliario habilitado en el interior de un torreón o garitón cilíndrico",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG21",
         "src": "/images/ruta/CG21.jpg",
         "alt": "Hueco de la escalera principal y galería alta (vista en perspectiva descendente hacia el vestíbulo inferior)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CG13",
         "src": "/images/ruta/CG13.jpg",
         "alt": "Vestíbulo interior y escalera monumental de acceso a la planta noble",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "Entrada 39.810541, -4.14652 · Exterior 39.810733, -4.145816"
+    "notaCoordenadas": "Toma de campo; punto medio entre la entrada (39.810541, -4.146520) y el exterior (39.810733, -4.145816)"
   },
   {
     "stopId": "stop-centro-guarrazar",
@@ -245,37 +269,37 @@
         "archivo": "LAS_PIEZAS_DE_LAS_VITRINAS",
         "src": "/images/ruta/LAS_PIEZAS_DE_LAS_VITRINAS.jpg",
         "alt": "Las piezas de las vitrinas",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CI01",
         "src": "/images/ruta/CI01.jpg",
-        "alt": "Vitrina 1",
-        "conCreditos": false
+        "alt": "Vitrina 1 del Centro de Interpretación de Guarrazar, con las piezas numeradas del 01 al 11",
+        "conCreditos": true
       },
       {
         "archivo": "CI02",
         "src": "/images/ruta/CI02.jpg",
-        "alt": "Vitrina 2",
-        "conCreditos": false
+        "alt": "Vitrina 2 del Centro de Interpretación de Guarrazar, con las piezas numeradas del 12 al 18",
+        "conCreditos": true
       },
       {
         "archivo": "CI03",
         "src": "/images/ruta/CI03.jpg",
-        "alt": "Vitrina 3",
-        "conCreditos": false
+        "alt": "Vitrina 3 del Centro de Interpretación de Guarrazar, con las piezas numeradas del 19 al 22",
+        "conCreditos": true
       },
       {
         "archivo": "CI04",
         "src": "/images/ruta/CI04.jpg",
-        "alt": "Vitrina 4",
-        "conCreditos": false
+        "alt": "Vitrina 4 del Centro de Interpretación de Guarrazar, con las piezas numeradas del 23 al 29",
+        "conCreditos": true
       },
       {
         "archivo": "CI05",
         "src": "/images/ruta/CI05.jpg",
-        "alt": "Vitrina 5",
-        "conCreditos": false
+        "alt": "Vitrina 5 del Centro de Interpretación de Guarrazar, con las piezas numeradas del 30 al 33",
+        "conCreditos": true
       }
     ],
     "figura": {
@@ -283,7 +307,7 @@
       "cap": "Vista aérea de la reconstrucción hipotética del santuario integrada en el paisaje actual. A la izquierda, el edificio del manantial y la capilla funeraria de Crispín; a la derecha, la basílica y el hospital de peregrinos (xenodochium). El posible palacio-monasterio se representa solo con su huella en el terreno, arriba a la derecha.",
       "src": "A partir de los paneles del yacimiento de Guarrazar"
     },
-    "notaCoordenadas": "39.812014, -4.146336 (corregida de la lista original)"
+    "notaCoordenadas": "39.812014, -4.146336 (toma de campo)"
   },
   {
     "stopId": "stop-casa-munecas",
@@ -294,43 +318,43 @@
         "archivo": "CM01",
         "src": "/images/ruta/CM01.jpg",
         "alt": "Fachada principal de la casa-museo en la esquina de la Costanilla de San Antón",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "CM02",
         "src": "/images/ruta/CM02.jpg",
         "alt": "Fachada lateral con escudo coronado y zócalo de mosaico",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC00950",
         "src": "/images/ruta/DSC00950.jpg",
         "alt": "Pasillo de vitrinas de la planta baja",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC00952",
         "src": "/images/ruta/DSC00952.jpg",
         "alt": "Vitrina de Novo Gama (1955–1975) y, al fondo, vitrina de b.b. (1964–1988)",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC00947",
         "src": "/images/ruta/DSC00947.jpg",
         "alt": "Vitrina de Guillem y Vicedo: Laborcitas, Chatín y Chatina, y Lissi con su mueble",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC00955",
         "src": "/images/ruta/DSC00955.jpg",
         "alt": "Vitrina de la enfermera Pupita y el calienta-bigudíes Mini Kit de Poch",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC00956",
         "src": "/images/ruta/DSC00956.jpg",
         "alt": "La Loli de Richard Regalado como Juana I de Castilla",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -345,17 +369,17 @@
         "archivo": "PAISAJE3D",
         "src": "/images/ruta/PAISAJE3D.jpg",
         "alt": "Reconstrucción hipotética del santuario en el paisaje",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01459",
         "src": "/images/ruta/DSC01459.jpg",
         "alt": "Vista general del yacimiento de Guarrazar entre olivos",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "Ubicación pendiente de toma en campo"
+    "notaCoordenadas": "39.814703, -4.119294 (toma de campo)"
   },
   {
     "stopId": "stop-guarrazar-2",
@@ -366,13 +390,25 @@
         "archivo": "DSC01448",
         "src": "/images/ruta/DSC01448.jpg",
         "alt": "Zanjas de cimentación y basas de mármol de la basílica de Guarrazar",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01451",
         "src": "/images/ruta/DSC01451.jpg",
         "alt": "Basa de mármol de una columna de la basílica de Guarrazar",
-        "conCreditos": false
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01460",
+        "src": "/images/ruta/DSC01460.jpg",
+        "alt": "La zona de la basílica de Guarrazar vista desde arriba, con los bancos para visitantes y los olivares al fondo",
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01462",
+        "src": "/images/ruta/DSC01462.jpg",
+        "alt": "Muros excavados y acordonados en la zona de la basílica, con el paisaje de olivares al fondo",
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -382,7 +418,26 @@
     "stopId": "stop-guarrazar-3",
     "siteId": "site-yacimiento-guarrazar",
     "paradaOrigen": "guarrazar-3",
-    "galeriaCompleta": [],
+    "galeriaCompleta": [
+      {
+        "archivo": "DSC01465",
+        "src": "/images/ruta/DSC01465.jpg",
+        "alt": "Muros excavados del edificio interpretado como hospital de peregrinos, acordonados, con los olivos al fondo",
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01008",
+        "src": "/images/ruta/DSC01008.jpg",
+        "alt": "El edificio interpretado como hospital de peregrinos, visto a contraluz desde el borde de la excavación",
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01470",
+        "src": "/images/ruta/DSC01470.jpg",
+        "alt": "Estancia excavada con muros de mampostería, en la zona del edificio interpretado como hospital de peregrinos",
+        "conCreditos": true
+      }
+    ],
     "figura": null,
     "notaCoordenadas": "39.815966, -4.118750 (toma de campo)"
   },
@@ -392,7 +447,7 @@
     "paradaOrigen": "guarrazar-4",
     "galeriaCompleta": [],
     "figura": null,
-    "notaCoordenadas": "Ubicación pendiente de toma en campo"
+    "notaCoordenadas": "39.814213, -4.118831 (toma de campo)"
   },
   {
     "stopId": "stop-guarrazar-5",
@@ -408,7 +463,7 @@
     "paradaOrigen": "guarrazar-6",
     "galeriaCompleta": [],
     "figura": null,
-    "notaCoordenadas": "Ubicación pendiente de toma en campo"
+    "notaCoordenadas": "39.815881, -4.119858 (toma de campo)"
   },
   {
     "stopId": "stop-vegabaja-1",
@@ -419,7 +474,13 @@
         "archivo": "VB08",
         "src": "/images/ruta/VB08.jpg",
         "alt": "Cimientos del edificio de Santa Leocadia",
-        "conCreditos": false
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01834",
+        "src": "/images/ruta/DSC01834.jpg",
+        "alt": "Imagen de santa Leocadia en la hornacina de la puerta del Cambrón",
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -434,23 +495,29 @@
         "archivo": "VB02",
         "src": "/images/ruta/VB02.jpg",
         "alt": "Una calle del suburbio",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "VB07",
         "src": "/images/ruta/VB07.jpg",
         "alt": "Del georradar a la excavación",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01504",
         "src": "/images/ruta/DSC01504.jpg",
         "alt": "Restos de la gran calle en la Vega Baja, con el peñón de Toledo al fondo",
-        "conCreditos": false
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01838",
+        "src": "/images/ruta/DSC01838.jpg",
+        "alt": "La puerta del Cambrón desde el interior de la muralla, con sus dos torres y el arco de paso",
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "Ubicación pendiente de toma en campo"
+    "notaCoordenadas": "39.866010, -4.039189 (toma de campo)"
   },
   {
     "stopId": "stop-vegabaja-3",
@@ -461,31 +528,31 @@
         "archivo": "VB03",
         "src": "/images/ruta/VB03.jpg",
         "alt": "Casa con patio",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "VB04",
         "src": "/images/ruta/VB04.jpg",
         "alt": "Cómo se levantaba un muro",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01507",
         "src": "/images/ruta/DSC01507.jpg",
         "alt": "Muros de piedra de una casa excavada en la Vega Baja",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01509",
         "src": "/images/ruta/DSC01509.jpg",
         "alt": "Muros de una vivienda excavada en la Vega Baja",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01513",
         "src": "/images/ruta/DSC01513.jpg",
         "alt": "Restos de muros de un edificio excavado en la Vega Baja",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -500,7 +567,7 @@
         "archivo": "VB09",
         "src": "/images/ruta/VB09.jpg",
         "alt": "Cimientos de San Pedro el Verde",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -515,7 +582,13 @@
         "archivo": "VB01",
         "src": "/images/ruta/VB01.jpg",
         "alt": "La Vega Baja entre el Tajo y la ciudad",
-        "conCreditos": false
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01512",
+        "src": "/images/ruta/DSC01512.jpg",
+        "alt": "El llano de la Vega Baja, con el perfil de Toledo al fondo",
+        "conCreditos": true
       }
     ],
     "figura": null,
@@ -565,7 +638,32 @@
     "stopId": "stop-concilios-6",
     "siteId": "site-museo-concilios",
     "paradaOrigen": "concilios-6",
-    "galeriaCompleta": [],
+    "galeriaCompleta": [
+      {
+        "archivo": "MC01",
+        "src": "/images/ruta/MC01.jpg",
+        "alt": "Réplica de una corona votiva con cabujones y colgantes",
+        "conCreditos": true
+      },
+      {
+        "archivo": "MC02",
+        "src": "/images/ruta/MC02.jpg",
+        "alt": "Réplica de una corona votiva con colgantes, entre dos coronas de rejilla con cruz",
+        "conCreditos": true
+      },
+      {
+        "archivo": "MC03",
+        "src": "/images/ruta/MC03.jpg",
+        "alt": "Tres réplicas de coronas votivas vistas desde abajo",
+        "conCreditos": true
+      },
+      {
+        "archivo": "MC04",
+        "src": "/images/ruta/MC04.jpg",
+        "alt": "Réplica de una corona votiva con remate de cristal y cruz colgante",
+        "conCreditos": true
+      }
+    ],
     "figura": null,
     "notaCoordenadas": "Museo de los Concilios, C. San Román s/n (Google Maps)"
   },
@@ -573,7 +671,14 @@
     "stopId": "stop-territorio-1",
     "siteId": "site-yacimiento-guarrazar",
     "paradaOrigen": "territorio-1",
-    "galeriaCompleta": [],
+    "galeriaCompleta": [
+      {
+        "archivo": "TERRITORIO_MAPA",
+        "src": "/images/ruta/TERRITORIO_MAPA.jpg",
+        "alt": "Mapa ilustrado del territorio de Guarrazar, con Guadamur, Argés, Polán, el arroyo Guajaraz y Toledo al fondo",
+        "conCreditos": true
+      }
+    ],
     "figura": null,
     "notaCoordenadas": "Toma de campo, en el yacimiento"
   },
@@ -581,7 +686,14 @@
     "stopId": "stop-territorio-2",
     "siteId": "site-territorio-2",
     "paradaOrigen": "territorio-2",
-    "galeriaCompleta": [],
+    "galeriaCompleta": [
+      {
+        "archivo": "TERRITORIO_MAPA",
+        "src": "/images/ruta/TERRITORIO_MAPA.jpg",
+        "alt": "Mapa ilustrado del territorio de Guarrazar, con Guadamur, Argés, Polán, el arroyo Guajaraz y Toledo al fondo",
+        "conCreditos": true
+      }
+    ],
     "figura": null,
     "notaCoordenadas": "Aproximada, estimada sobre el mapa del panel"
   },
@@ -589,9 +701,22 @@
     "stopId": "stop-territorio-3",
     "siteId": "site-territorio-3",
     "paradaOrigen": "territorio-3",
-    "galeriaCompleta": [],
+    "galeriaCompleta": [
+      {
+        "archivo": "DSC01481",
+        "src": "/images/ruta/DSC01481.jpg",
+        "alt": "Ruina de ladrillo de la antigua mina, entre olivos y retamas",
+        "conCreditos": true
+      },
+      {
+        "archivo": "DSC01482",
+        "src": "/images/ruta/DSC01482.jpg",
+        "alt": "La ruina de la antigua mina en su paisaje, sobre una ladera de olivos",
+        "conCreditos": true
+      }
+    ],
     "figura": null,
-    "notaCoordenadas": "Aproximada, estimada sobre el mapa del panel"
+    "notaCoordenadas": "39.820778, -4.107694 (toma de campo)"
   },
   {
     "stopId": "stop-territorio-4",
@@ -618,11 +743,11 @@
         "archivo": "DSC01484",
         "src": "/images/ruta/DSC01484.jpg",
         "alt": "La Torre de Cervatos entre árboles, al fondo de un camino de tierra y un campo arado",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "Google Maps; finca privada, se ve desde el camino"
+    "notaCoordenadas": "39.802686, -4.109995 (toma de campo; finca privada, se ve desde el camino)"
   },
   {
     "stopId": "stop-territorio-7",
@@ -641,23 +766,23 @@
         "archivo": "DSC01494",
         "src": "/images/ruta/DSC01494.jpg",
         "alt": "Castillo de Polán desde la plaza, con la torre del homenaje y los restos del muro",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01487",
         "src": "/images/ruta/DSC01487.jpg",
         "alt": "Torre del homenaje del castillo de Polán",
-        "conCreditos": false
+        "conCreditos": true
       },
       {
         "archivo": "DSC01499",
         "src": "/images/ruta/DSC01499.jpg",
         "alt": "Castillo de Polán a contraluz, con la torre del homenaje y un torreón",
-        "conCreditos": false
+        "conCreditos": true
       }
     ],
     "figura": null,
-    "notaCoordenadas": "Google Maps; por verificar en campo"
+    "notaCoordenadas": "39.790337, -4.168461 (toma de campo)"
   },
   {
     "stopId": "stop-territorio-9",
