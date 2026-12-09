@@ -75,6 +75,22 @@ NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMA
 
 `--subir` solo crea los registros que no existen. Con `--actualizar` también reemplaza los existentes, que vuelven a revisión. Si el informe tiene errores, no se sube nada.
 
+### Medios en producción: `--subir-medios`
+
+En producción los medios no van con la app (`web/public` está fuera de git): se suben al almacén del gestor. Añade `--subir-medios` a la orden de subida:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMAIL=… GESTOR_PASSWORD=… \
+  npx tsx scripts/importar-contenidos.ts --origen <carpeta> --subir --subir-medios
+```
+
+- Sube lo que enlazan los registros: fotos y mapas ilustrados (`place-images`), locuciones (`stop-audio`), modelos 3D (`stop-models`) y, con `--videos360`, los vídeos 360° que van con la app (`stop-videos`). Los registros entran con la dirección pública de cada medio en vez de `/media/…` e `/images/…`.
+- Se puede repetir: lo que ya está subido con el mismo tamaño no se vuelve a subir, y lo que ha cambiado (una locución regrabada con el mismo nombre) se reemplaza.
+- Si los registros ya se subieron sin medios, añade `--actualizar` para que tomen las direcciones nuevas; vuelven a revisión.
+- Las fotos de piezas sin permiso del museo no se suben: el almacén es público. Cuando el permiso conste como «concedido» en `piezas.json`, se suben en la siguiente pasada.
+- Si un medio falta o pesa más de lo que admite su almacén (5 MB las fotos, 30 MB los audios, 50 MB los modelos), no se sube nada y la orden dice cuál.
+- Los vídeos 360° necesitan la migración `20261202120000_stop_videos.sql` y, por su tamaño, un plan de pago de Supabase (docs/VIDEO360.md).
+
 ## Cómo se convierte cada cosa
 
 - Un recorrido de tipo **visita** (Guarrazar, Vega Baja, Concilios) es **un lugar con varias paradas** (`lugares` en la configuración); en la app tiene su visita guiada. Concilios es «interior»: se avanza a mano.
@@ -83,7 +99,7 @@ NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMA
 - El primer párrafo del relato es la descripción del lugar. El relato completo entra como historia de la parada cuando tiene afirmaciones validadas; si pasa de 1.500 caracteres, se divide en varias historias.
 - El tiempo de visita suma las locuciones de sus paradas.
 - Los modelos 3D, las figuras y el mapa ilustrado quedan en `extensiones.json` hasta que el modelo los admita.
-- `--copiar-medios` copia fotos y audios a `web/public` (unos 60 MB, fuera de git). En producción se suben al almacén del gestor.
+- `--copiar-medios` copia fotos y audios a `web/public` (unos 60 MB, fuera de git), para trabajar en local. En producción se suben al almacén del gestor con `--subir-medios`.
 - Horarios y accesibilidad quedan «sin verificar» hasta que producción los compruebe.
 - Las coordenadas son aproximadas salvo las de «toma de campo». Las paradas sin coordenada usan el centro de su recorrido y salen en el informe.
 
