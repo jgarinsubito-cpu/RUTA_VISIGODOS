@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { demoCatalog } from "@/data/content";
 import type { Catalog } from "@/domain/types";
-import { parseCatalog, parseRecordData } from "./schema";
+import { parseCatalog, parseRecordData, PlaceImageSchema } from "./schema";
 import { hasErrors, validateCatalog, type CatalogIssue } from "./validate";
 import {
   buildCatalog,
@@ -59,6 +59,46 @@ describe("validateCatalog", () => {
     expect(errors).toContain("no está en el recorrido");
     expect(errors).toContain("transcripción completa");
     expect(errors).toContain("dos tramos");
+  });
+
+  it("lets a stop carry several podcasts, each with its full transcript, and warns without a credit", () => {
+    const c = clone(DEMO);
+    const podcast = { src: "/media/podcast/vitrina.mp3", name: "La vitrina de la Vega Baja", durationSeconds: 194, transcript: "Vitrina." };
+    const other = { src: "/media/podcast/concilios.mp3", name: "San Román", durationSeconds: 63, transcript: "Nos encontramos en la puerta de la antigua iglesia de San Román.", credit: "Entrevista: Equipo" };
+    c.stops = [{ id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Vitrina", indoor: true, gallery: [], storyIds: [], podcasts: [podcast, other] }];
+    expect(errorsFor(c, "stop-prueba").join()).toContain("pódcast «La vitrina de la Vega Baja» necesita su transcripción");
+    c.stops[0].podcasts = [{ ...podcast, transcript: "Nos encontramos ante la vitrina que condensa un pequeño resumen de los restos." }, other];
+    expect(errorsFor(c, "stop-prueba")).toEqual([]);
+    const warnings = validateCatalog(c).filter((i) => i.id === "stop-prueba" && i.severity === "warning").map((i) => i.message).join();
+    expect(warnings).toContain("pódcast «La vitrina de la Vega Baja» no tiene crédito");
+    expect(warnings).not.toContain("pódcast «San Román»");
+    expect(parseCatalog(c).ok).toBe(true);
+  });
+
+  it("lets a podcast carry a photo of who speaks, with its alternative text", () => {
+    const c = clone(DEMO);
+    const podcast = { src: "/media/podcast/concilios.mp3", name: "San Román", durationSeconds: 63, transcript: "Nos encontramos en la puerta de la antigua iglesia de San Román.", credit: "Entrevista: Equipo" };
+    const stop = { id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Puerta", indoor: false, gallery: [], storyIds: [] };
+    c.stops = [{ ...stop, podcasts: [{ ...podcast, image: { src: "/media/podcast/concilios.jpg", alt: "El arqueólogo, en la puerta del museo." } }] }];
+    expect(parseCatalog(c).ok).toBe(true);
+    c.stops = [{ ...stop, podcasts: [{ ...podcast, image: { src: "/media/podcast/concilios.jpg", alt: "" } }] }];
+    expect(parseCatalog(c).ok).toBe(false);
+  });
+
+  it("asks every video for a description, and warns without a credit or without subtitles or a transcript", () => {
+    const c = clone(DEMO);
+    const video = { src: "/media/video/rojas.mp4", name: "El hallazgo", description: "Rojas.", durationSeconds: 90 };
+    c.stops = [{ id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Fuente", indoor: true, gallery: [], storyIds: [], videos: [video] }];
+    expect(errorsFor(c, "stop-prueba").join()).toContain("descripción");
+    const warnings = () => validateCatalog(c).filter((i) => i.id === "stop-prueba" && i.severity === "warning").map((i) => i.message).join();
+    expect(warnings()).toContain("crédito");
+    expect(warnings()).toContain("subtítulos ni transcripción");
+    const full = { ...video, description: "El arqueólogo Juan Manuel Rojas cuenta, ante la cámara, cómo apareció el tesoro en 1858." };
+    c.stops[0].videos = [full];
+    expect(errorsFor(c, "stop-prueba")).toEqual([]);
+    c.stops[0].videos = [{ ...full, credit: "Grabación: Equipo", transcript: "Las coronas se encontraron de una manera casual." }];
+    expect(warnings()).not.toContain("El hallazgo");
+    expect(parseCatalog({ ...c, stops: [{ ...c.stops[0], videos: [{ ...video, src: "ftp://x/v.mp4" }] }] }).ok).toBe(false);
   });
 
   it("asks every 360° video for a description, and warns without a credit or a phone version", () => {
@@ -252,5 +292,21 @@ describe("record data", () => {
     expect(newRecordId("site", "Recópolis", new Set())).toBe("site-recopolis");
     expect(newRecordId("site", "Recópolis", new Set(["site-recopolis"]))).toBe("site-recopolis-2");
     expect(newRecordId("claim", "Leovigildo fundó Recópolis hacia el año 578 en honor", new Set())).toBe("claim-leovigildo-fundo-recopolis-hacia-el-ano");
+  });
+});
+
+describe("image credits", () => {
+  const image = { src: "/images/ruta/MC01.jpg", width: 1800, height: 1200, alt: "Corona votiva", author: "Federico García Alva", license: "Cedida al proyecto" };
+
+  it("accepts a photo ceded to the project without a source page", () => {
+    expect(PlaceImageSchema.safeParse(image).success).toBe(true);
+  });
+
+  it("still requires author and licence, and an https address when a source page is given", () => {
+    expect(PlaceImageSchema.safeParse({ ...image, author: "" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, license: "" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, sourceUrl: "" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, sourceUrl: "http://example.org/foto" }).success).toBe(false);
+    expect(PlaceImageSchema.safeParse({ ...image, sourceUrl: "https://example.org/foto" }).success).toBe(true);
   });
 });

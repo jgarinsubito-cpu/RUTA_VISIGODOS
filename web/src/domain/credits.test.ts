@@ -38,6 +38,14 @@ describe("collectCredits", () => {
     expect(total).toBe(unique.size);
   });
 
+  it("credits a photo ceded to the project, which has no file page, by author and licence alone", () => {
+    const own: PlaceImage = { ...img("/own.jpg", "Federico García Alva", "Cedida al proyecto"), sourceUrl: undefined };
+    const catalog = withStops([{ id: "s1", siteId: GUARRAZAR.id, order: 1, name: "Basílica", gallery: [own], storyIds: [] }]);
+    const group = collectCredits(catalog).images.find((g) => g.author === "Federico García Alva")!;
+    expect(group.license).toBe("Cedida al proyecto");
+    expect(group.items).toEqual([{ where: `${GUARRAZAR.name} · Basílica`, alt: "Foto /own.jpg" }]);
+  });
+
   it("lists narrations, flags the ones without a credit, and lists models and maps", () => {
     const catalog = withStops([
       {
@@ -49,6 +57,8 @@ describe("collectCredits", () => {
         storyIds: [],
         audio: { src: "/1.mp3", durationSeconds: 60, label: "Locución", transcript: "Texto", credit: "Voz: Marta" },
         models: [{ src: "/b.glb", name: "Basílica", certainty: "hypothesis", description: "Propuesta", source: "Panel del yacimiento" }],
+        podcasts: [{ src: "/media/podcast/r.mp3", name: "El hallazgo, por Rojas", durationSeconds: 240, transcript: "Texto", credit: "Entrevista: Equipo" }],
+        videos: [{ src: "/media/video/rojas.mp4", name: "El hallazgo", description: "Entrevista", durationSeconds: 120, credit: "Grabación: Equipo" }],
         videos360: [{ src: "/media/360/b-4k.mp4", name: "La basílica en 360°", description: "Vista", durationSeconds: 60, credit: "Grabación: Equipo" }],
         panoramas: [{ src: "/media/360/b.webp", name: "Interior", description: "Vista", certainty: "hypothesis", source: "Panel", credit: "Render: Equipo" }],
       },
@@ -69,6 +79,8 @@ describe("collectCredits", () => {
       { where: `${GUARRAZAR.name} · Hospital`, credit: undefined },
     ]);
     expect(credits.missingAudioCredits).toBe(1);
+    expect(credits.podcasts).toEqual([{ where: `${GUARRAZAR.name} · Basílica`, name: "El hallazgo, por Rojas", credit: "Entrevista: Equipo" }]);
+    expect(credits.videos).toEqual([{ where: `${GUARRAZAR.name} · Basílica`, name: "El hallazgo", credit: "Grabación: Equipo" }]);
     expect(credits.videos360).toEqual([{ where: `${GUARRAZAR.name} · Basílica`, name: "La basílica en 360°", credit: "Grabación: Equipo" }]);
     expect(credits.panoramas).toEqual([{ where: `${GUARRAZAR.name} · Basílica`, name: "Interior", source: "Panel", credit: "Render: Equipo" }]);
     expect(credits.models).toEqual([

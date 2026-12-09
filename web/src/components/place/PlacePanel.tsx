@@ -39,6 +39,8 @@ import { Gallery, Paragraphs } from "@/components/shared/Gallery";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
 import { StopModels } from "@/components/tour/StopModels";
 import { StopPanoramas } from "@/components/tour/StopPanoramas";
+import { StopPodcasts } from "@/components/tour/StopPodcasts";
+import { StopVideos } from "@/components/tour/StopVideos";
 import { StopVideos360 } from "@/components/tour/StopVideos360";
 
 export interface PlacePanelProps {
@@ -99,6 +101,15 @@ function QuickActions({ site }: { site: Site }) {
   );
 }
 
+/** Only images that really come from Wikimedia Commons are credited to it. */
+function isCommons(url: string): boolean {
+  try {
+    return new URL(url).hostname === "commons.wikimedia.org";
+  } catch {
+    return false;
+  }
+}
+
 function PhotoCredit({ site }: { site: Site }) {
   if (!site.image) return <p className="text-xs text-ink-muted">Galería pendiente de fotografías con licencia.</p>;
   const { caption, author, license, sourceUrl } = site.image;
@@ -106,10 +117,15 @@ function PhotoCredit({ site }: { site: Site }) {
     <p className="text-xs text-ink-muted">
       {caption && <span className="block text-ink">{caption}</span>}
       Foto:{" "}
-      <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-        {author}
-      </a>{" "}
-      · {license} · Wikimedia Commons
+      {sourceUrl ? (
+        <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+          {author}
+        </a>
+      ) : (
+        author
+      )}{" "}
+      · {license}
+      {sourceUrl && isCommons(sourceUrl) ? " · Wikimedia Commons" : ""}
     </p>
   );
 }
@@ -339,7 +355,9 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
                           <StoryEvidence story={story} />
                         </article>
                       ))}
+                      {stop.podcasts && <StopPodcasts podcasts={stop.podcasts} />}
                       {stop.models && <StopModels models={stop.models} />}
+                      {stop.videos && <StopVideos videos={stop.videos} />}
                       {stop.panoramas && <StopPanoramas panoramas={stop.panoramas} />}
                       {stop.videos360 && <StopVideos360 videos={stop.videos360} />}
                       <Gallery images={stop.gallery} label={`Imágenes de ${stop.name}`} />
@@ -369,7 +387,9 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
         </section>
       )}
 
+      {single?.podcasts && <StopPodcasts podcasts={single.podcasts} />}
       {single?.models && <StopModels models={single.models} />}
+      {single?.videos && <StopVideos videos={single.videos} />}
       {single?.panoramas && <StopPanoramas panoramas={single.panoramas} />}
       {single?.videos360 && <StopVideos360 videos={single.videos360} />}
       {single && single.gallery.length > 1 && <Gallery images={single.gallery.slice(1)} label={`Imágenes de ${site.name}`} />}

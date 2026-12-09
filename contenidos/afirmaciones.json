@@ -3036,7 +3036,7 @@
   },
   {
     "id": "claim-territorio-2-01",
-    "parada": "territorio-2",
+    "parada": "territorio-1",
     "texto": "El subsuelo de Guadamur tiene filones de galena argentífera, de la que se obtienen plomo y plata, y de grafito.",
     "nivel": "D",
     "fuente": {
@@ -3054,7 +3054,7 @@
   },
   {
     "id": "claim-territorio-2-02",
-    "parada": "territorio-2",
+    "parada": "territorio-1",
     "texto": "A finales del siglo XIX se registraron en Guadamur 16 concesiones para explotar minas de plomo.",
     "nivel": "D",
     "fuente": {
@@ -3071,7 +3071,7 @@
   },
   {
     "id": "claim-territorio-2-03",
-    "parada": "territorio-2",
+    "parada": "territorio-1",
     "texto": "El nombre de Guarrazar derivaría de un nombre árabe que significa «valle del plomo».",
     "nivel": "H",
     "fuente": {
@@ -3089,7 +3089,7 @@
   },
   {
     "id": "claim-territorio-2-04",
-    "parada": "territorio-2",
+    "parada": "territorio-1",
     "texto": "La minería pudo ser la actividad principal de la zona en época andalusí, lo que explicaría la continuidad de la ocupación.",
     "nivel": "H",
     "fuente": {
@@ -3141,7 +3141,7 @@
   },
   {
     "id": "claim-territorio-4-01",
-    "parada": "territorio-4",
+    "parada": "territorio-1",
     "texto": "Los molinos de La Casquilla y de Alegre, en el arroyo Guajaraz, son testigos de la actividad «industrial» de la zona en la Edad Moderna y parte de la Contemporánea.",
     "nivel": "D",
     "fuente": {
@@ -3158,7 +3158,7 @@
   },
   {
     "id": "claim-territorio-4-02",
-    "parada": "territorio-4",
+    "parada": "territorio-1",
     "texto": "Guarrazar está en la vaguada donde confluyen el camino de Toledo y el del Molino de la Casquilla.",
     "nivel": "D",
     "fuente": {
@@ -3175,7 +3175,7 @@
   },
   {
     "id": "claim-territorio-5-01",
-    "parada": "territorio-5",
+    "parada": "territorio-1",
     "texto": "El molino de Alegre está en el arroyo Guajaraz, en término de Argés.",
     "nivel": "D",
     "fuente": {
@@ -3191,7 +3191,7 @@
   },
   {
     "id": "claim-territorio-6-01",
-    "parada": "territorio-6",
+    "parada": "territorio-8",
     "texto": "La Torre de Cervatos y los castillos de Guadamur y Polán son las tres fortalezas del territorio; según el panel, controlaban sobre todo las vías de comunicación.",
     "nivel": "D",
     "fuente": {
@@ -3208,7 +3208,7 @@
   },
   {
     "id": "claim-territorio-6-02",
-    "parada": "territorio-6",
+    "parada": "territorio-8",
     "texto": "El camino de Toledo al puerto Marchés se identifica con la calzada romana de Toledo a Mérida.",
     "nivel": "I",
     "atribucion": "Panel del yacimiento",
@@ -3226,7 +3226,7 @@
   },
   {
     "id": "claim-territorio-6-03",
-    "parada": "territorio-6",
+    "parada": "territorio-8",
     "texto": "El trazado más corto entre Mérida y Toledo pasaba por Cervatos (mapa de Coello, 1889).",
     "nivel": "D",
     "fuente": {
@@ -3244,7 +3244,7 @@
   },
   {
     "id": "claim-territorio-7-01",
-    "parada": "territorio-7",
+    "parada": "territorio-3",
     "texto": "Al sur de Guadamur estaban las minas de galena argentífera de La Trinidad, entre las explotaciones más importantes del término.",
     "nivel": "D",
     "fuente": {

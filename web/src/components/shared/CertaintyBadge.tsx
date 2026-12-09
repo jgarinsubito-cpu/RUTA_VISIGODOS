@@ -1,6 +1,7 @@
 /**
- * Certainty seal of a 3D reconstruction: what was excavated, what is restored from it, what is a
- * hypothesis, and what is only the footprint of a geophysical survey. Text and glyph shape carry
+ * Certainty seal of a 3D model: what was excavated, what is restored from it, what is a
+ * hypothesis, what is only the footprint of a geophysical survey, and what is a museum piece
+ * modelled from photographs. Text and glyph shape carry
  * the meaning, never colour alone.
  */
 import type { ModelCertainty } from "@/domain/types";
@@ -10,6 +11,7 @@ export const CERTAINTY_LABEL: Record<ModelCertainty, string> = {
   restored: "Restituido",
   hypothesis: "Hipótesis",
   geophysical: "Huella geofísica",
+  interpretive: "Modelo de interpretación",
 };
 
 export const CERTAINTY_DESCRIPTION: Record<ModelCertainty, string> = {
@@ -17,6 +19,7 @@ export const CERTAINTY_DESCRIPTION: Record<ModelCertainty, string> = {
   restored: "Completado a partir de restos excavados y de paralelos conocidos.",
   hypothesis: "Una propuesta de cómo pudo ser; no hay restos que la confirmen.",
   geophysical: "La planta que detectó la prospección bajo tierra, sin excavar.",
+  interpretive: "Una pieza de museo modelada a partir de fotografías. Solo el frente es fiel; el relieve, el grosor, el reverso y la escala son aproximados.",
 };
 
 function Glyph({ certainty }: { certainty: ModelCertainty }) {
@@ -39,6 +42,13 @@ function Glyph({ certainty }: { certainty: ModelCertainty }) {
       return (
         <svg {...common}>
           <rect x="1" y="1" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth={1.4} strokeDasharray="2 1.4" />
+        </svg>
+      );
+    case "interpretive": // solid front, dashed back
+      return (
+        <svg {...common}>
+          <rect x="4" y="1" width="7" height="7" rx="1" fill="none" stroke="currentColor" strokeWidth={1.2} strokeDasharray="1.6 1.2" />
+          <rect x="1" y="4" width="7" height="7" rx="1" fill="currentColor" />
         </svg>
       );
     default: // dotted footprint

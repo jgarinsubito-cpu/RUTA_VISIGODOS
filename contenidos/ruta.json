@@ -18,8 +18,7 @@
     "SJ01"
    ],
    "text": "Baja la vista. Ahí, a la altura de tus tobillos, en la esquina del muro de la iglesia de las Santas Justa y Rufina, hay una piedra que no se parece a ninguna otra de la calle. Es una pilastra labrada hace unos mil trescientos años, cuando Toledo era la capital del reino visigodo.\nFíjate en su decoración. Por el centro sube un eje vegetal, como un árbol de la vida, con hojas que se abren a pares. A los lados trepan dos tallos ondulantes con pequeños racimos. Abajo, una red de rombos y triángulos. Todo está tallado a bisel: el cantero no esculpía volúmenes, sino que cortaba planos inclinados para que la luz rasante hiciera el resto. Es la manera de tallar de la escultura visigoda de Toledo.\nEsta piedra no nació aquí. Es material de derribo: viene de algún edificio visigodo que se desmontó, como casi todas las piezas de esta época que verás por la ciudad. Siglos después, alguien la vio sólida y la usó como guardacantón para proteger la esquina. Arriba aún se ve la voluta de su antiguo capitel, y también los golpes de puntero que le dieron para que agarrara el revoco. Durante mucho tiempo estuvo escondida.\nAhora levanta los ojos. Unos pasos más allá, enmarcada en ladrillo, hay otra piedra: una lápida con siete u ocho renglones de escritura cúfica. Su primera línea todavía se lee: «En el nombre de Dios, el Clemente, el Misericordioso». Es andalusí, de cuando Toledo se llamaba Tulaytula.\nDos piedras en la misma fachada. Una rezó en latín; la otra, en árabe. Ninguna está en su lugar original, y sin embargo las dos siguen aquí. Así es Toledo: una ciudad que no tira nada, que construye con lo que hubo antes. Durante esta ruta vas a encontrar muchas piedras como estas. Aprende a mirarlas aquí.",
-   "route": "urbana",
-   "audioPendiente": true
+   "route": "urbana"
   },
   {
    "id": "cuevas-hercules",
@@ -41,8 +40,7 @@
     "CH06"
    ],
    "text": "Estás en el callejón de San Ginés. Bajo tus pies hay una gran cisterna de época romana, abovedada, a la que la tradición llamó «Cuevas de Hércules». Sobre ella se levantó durante siglos la iglesia de San Ginés, hoy desaparecida. Pero mira el muro que tienes delante: es un libro abierto.\nEl paramento sigue el aparejo toledano, con cajones de mampostería encintados por ladrillo. Entre ellos asoman piedras blancas que no encajan. Busca una corona trenzada con un círculo en el centro. Busca una red de flores de cuatro pétalos, tallos retorcidos como cuerdas, palmetas y hojas. Y, junto a la puerta de acceso, la mitad de una cruz de brazos ensanchados dentro de un cordón trenzado: el emblema de triunfo que los cristianos visigodos grababan en sus canceles.\nSon fragmentos de época visigoda, tallados a bisel. Algunos investigadores creen que venían del conjunto episcopal de la ciudad, el de la iglesia del obispo de Toledo, que estaría muy cerca de aquí. Lo desmontaron y sus piedras se reutilizaron como material cuando se construyó la parroquia medieval. Hoy, las restauraciones las han dejado a la vista en pequeñas ventanas abiertas en el revoco.\nY ahora, la leyenda. Cuenta la tradición que aquí había un palacio encantado, cerrado con candados desde los tiempos de Hércules, y que cada rey añadía uno nuevo. Don Rodrigo, el último rey visigodo, quiso ver qué guardaba. Dentro solo encontró un lienzo con jinetes de turbante pintados y un aviso: quien abriera aquella puerta perdería su reino. Poco después, en el año 711, llegaron por el sur.\nEs una leyenda, no historia. Pero la contaban los toledanos de la Edad Media para explicarse el final del reino. Y las piedras de este muro sí son reales: lo que quedó de ese mundo.",
-   "route": "urbana",
-   "audioPendiente": true
+   "route": "urbana"
   },
   {
    "id": "el-salvador",
@@ -59,11 +57,14 @@
    "hero": "MSS01",
    "photos": [
     "MSS01",
-    "MSS02"
+    "MSS02",
+    "MSS03",
+    "MSS04",
+    "MSS05",
+    "MSS06"
    ],
    "text": "Asómate al estrecho pasillo junto a la torre de El Salvador y mira hacia arriba. Lo que ves no es un muro: son tres ciudades apiladas.\nAbajo, grandes sillares de granito, toscos y pesados. Muchos parecen venir de edificios romanos. Más arriba, embutidas en el ladrillo, unas piezas alargadas de mármol con una hilera de pequeños dados en relieve. Son dentellones, el adorno típico de una cornisa clásica. Esa piedra coronó probablemente algún edificio de Toletum, la ciudad romana. Alguien la bajó de allí y la puso a trabajar como una pieza más del muro.\nEncima, el ladrillo fino y regular del alminar. Aquí hubo una mezquita, y esta torre fue desde donde se llamaba a la oración. Fíjate en los pequeños agujeros cuadrados del paramento: son mechinales, donde encajaban las vigas del andamio mientras se levantaba. Después de la conquista cristiana, la mezquita se consagró como iglesia del Salvador y la torre se convirtió en campanario.\n¿Y los visigodos? Estuvieron en medio, entre Roma y el islam. Toledo fue su capital y su ciudad no desapareció: se desmontó poco a poco y se reutilizó. La mejor prueba está dentro del conjunto: una pilastra visigoda con cuatro escenas de los Evangelios. Jesús cura a un ciego de nacimiento, llama a Lázaro para que salga del sepulcro, habla con la samaritana junto al pozo y siente cómo una mujer enferma le toca el manto. Apareció hacia 1949, reutilizada en los restos de la mezquita. Fíjate en que los personajes no tienen cabeza: se las quitaron a golpes de cincel. El arqueólogo Juan Manuel Rojas cree que fue cuando la pilastra se reutilizó en la mezquita.\nLos constructores andalusíes no veían ruinas, veían cantera. Gracias a eso, mirando una sola torre, puedes leer mil años de Toledo de abajo arriba.",
-   "route": "urbana",
-   "audioPendiente": true
+   "route": "urbana"
   },
   {
    "id": "santo-tome",
@@ -83,8 +84,7 @@
     "ST02"
    ],
    "text": "Muchos llegan a Santo Tomé por un cuadro: el Entierro del señor de Orgaz, de El Greco. Antes de entrar, levanta la vista hacia la torre. Cuenta otra parte de la misma historia.\nEs una torre mudéjar de ladrillo, de hacia 1300. Sube por ella con la mirada. Primero, un vano en arco de herradura con el borde lobulado. Después, una fila de arquillos ciegos entrelazados, con finas columnillas de cerámica vidriada verde y melada que brillan cuando les da el sol. Arriba, el cuerpo de campanas con tres arcos bajo un mismo recuadro. Remata un alero de canecillos de ladrillo y una veleta de forja.\nLa torre se levantó sobre el alminar de una mezquita anterior. Quien la mandó reconstruir fue Gonzalo Ruiz de Toledo, señor de Orgaz. Es el mismo caballero al que, según la tradición, San Esteban y San Agustín bajaron del cielo para enterrarlo con sus propias manos. Es la escena que pintó El Greco más de dos siglos después.\nEn la torre, busca una pequeña hornacina de piedra con una concha tallada. No es de aquí: alguien la trajo de otro edificio y la incrustó en el ladrillo medieval. Unos creen que es visigoda y otros que es aún más antigua. Aquí también se aprovechaba todo.\n¿Por qué Santo Tomé en una ruta visigoda? Por Orgaz. A unos treinta kilómetros al sur, en tierras de aquel señorío, están los Hitos y Arisgotas, dos de los conjuntos visigodos más importantes de la provincia. El nombre que lees en el cuadro más famoso de Toledo te lleva hasta ellos.",
-   "route": "urbana",
-   "audioPendiente": true
+   "route": "urbana"
   },
   {
    "id": "san-bartolome",
@@ -108,8 +108,7 @@
     "SB08"
    ],
    "text": "El callejón es estrecho y sube. Al fondo, la torre de San Bartolomé domina la perspectiva. A primera vista parece una torre mudéjar más: cajones de piedra, ladrillo, un arco de herradura polilobulado cegado bajo su recuadro y, arriba, el cuerpo de campanas. Pero detente a media altura.\nAhí, entre los bloques de granito, corre una línea horizontal de placas blancas. Es como un collar. Tiene rosetas de ocho pétalos, flores de cuatro hojas y hojas en forma de lanza dispuestas en círculo. Son placas decorativas visigodas de los siglos VI y VII, colocadas una detrás de otra como si fueran un friso hecho a propósito.\nNo lo eran. Es material de derribo, que venía de algún edificio visigodo desmontado. Los albañiles medievales recortaron las placas para que encajaran en sus hiladas. En una de ellas incluso abrieron una saetera para ventilar la escalera interior, y la placa quedó partida por la mitad.\nSigue buscando en el paramento. Encontrarás cintas entrelazadas en forma de ocho, celosías de rombos y una flor aislada de diez pétalos con un botón en el centro, encajada entre dos piedras como si fuera un mampuesto más. En el ábside de la iglesia hay otro rosetón de ocho pétalos de la misma época.\nEs la misma técnica a bisel, con aristas vivas y sombras marcadas, que verás en otras piezas visigodas de Toledo. Siglos después, aquí volvieron a ponerse a la vista de todos.",
-   "route": "urbana",
-   "audioPendiente": true
+   "route": "urbana"
   },
   {
    "id": "covarrubias",
@@ -129,8 +128,7 @@
     "FC03"
    ],
    "text": "Estás ante la portada de la iglesia del monasterio de San Clemente, obra de un escultor del Renacimiento toledano. Tómate un minuto, porque está llena de figuras.\nAbajo, un arco de medio punto con rosetas en las dovelas. En las esquinas, figuras aladas de la Fama sostienen medallones; en uno se ve el perfil de un guerrero coronado de laurel, a la manera de una moneda romana. Encima corre un friso abarrotado de niños, faunos, tritones y hojas de acanto. Más arriba, tres hornacinas con conchas. En el centro está San Clemente papa, con tiara y báculo, bendiciendo. A los lados, dos santos monjes. Lo corona un gran medallón con la Virgen y el Niño entre rayos de sol. Y la puerta conserva su clavazón de hierro forjado.\nDetrás de esta portada, Alonso de Covarrubias rehízo en el siglo XVI la iglesia del monasterio, con su cúpula y su ábside. Por estar en un callejón, casi nadie se detiene aquí.\n¿Qué hace esta portada en una ruta visigoda? Mira el contraste. En las fachadas que has visto hasta ahora, las piedras antiguas estaban escondidas en los muros, recortadas y reutilizadas. Aquí, el pasado clásico se copia con orgullo. Los humanistas del siglo XVI miraban a Roma como modelo, y Toledo, la antigua capital de un reino, quería estar a su altura.\nEsa misma curiosidad por la Antigüedad fue la que, siglos después, empezó a recoger y estudiar las piezas visigodas que hoy se exponen en los museos. A pocos pasos de aquí, en la iglesia de San Román, está el Museo de los Concilios y de la Cultura Visigoda. Es tu siguiente parada natural.",
-   "route": "urbana",
-   "audioPendiente": true
+   "route": "urbana"
   },
   {
    "id": "castillo-guadamur",
@@ -158,7 +156,28 @@
    "text": "Si te acercas desde el sur, entre olivos y pinos, el castillo aparece de golpe sobre la loma. Primero ves la torre del homenaje, un prisma enorme de granito de unos treinta metros. Después, su coronamiento: un matacán corrido sobre ménsulas escalonadas, garitones cilíndricos colgados de las esquinas y almenas rematadas en punta. Es el estilo de las fortalezas señoriales toledanas del siglo XV.\nLo mandó levantar Pedro López de Ayala, a quien Enrique IV hizo conde de Fuensalida. Las obras empezaron hacia 1468, y en pocos años se levantaron el palacio, la torre del homenaje, el foso y la barrera. Era un castillo para defenderse y también para mostrarse. Tiene foso seco y cubos con la base en talud para que no se acercaran escalas ni arietes. Tiene troneras preparadas ya para armas de fuego. Y tiene una liza, un pasillo entre dos murallas donde un asaltante quedaba atrapado bajo el fuego cruzado. Sobre la puerta del palacio, los escudos del linaje recuerdan quién mandaba aquí. En 1502 se alojó en él Felipe el Hermoso.\nDentro, el castillo cuenta otra historia: la de la gran restauración que emprendió el conde del Asalto entre 1887 y 1900. La escalera monumental, neogótica, es obra suya: no consta que antes hubiera otra. El patio con suelo en damero, las ventanas góticas caladas y los zócalos de azulejo son en buena parte una recreación romántica de cómo debía ser una casa noble medieval. En el friso de la escalera aún se lee un verso de la Salve: in hac lacrimarum valle, «en este valle de lágrimas».\nPero sal y mira hacia el campo. A pocos kilómetros, junto a un manantial, unos campesinos encontraron en 1858 el Tesoro de Guarrazar: coronas votivas de oro y piedras preciosas que los reyes visigodos ofrecían a Dios. Una de ellas lleva colgando, letra a letra, el nombre del rey Recesvinto. Cuando aquellas coronas se escondieron bajo tierra, este castillo aún tardaría más de siete siglos en existir. Ahora vigila la llanura donde estuvieron enterradas.",
    "info": "Visitas guiadas: lunes, martes y miércoles, con pases a las 10:00 y a las 11:30 (duración, hora y media). Los fines de semana el castillo acoge bodas y eventos. (Guía del castillo, 2026)",
    "route": "urbana",
-   "audioPendiente": true
+   "videos": [
+    {
+     "file": "guadamur-castillo-zaguan.mp4",
+     "poster": "guadamur-castillo-zaguan.jpg",
+     "name": "El zaguán del castillo",
+     "text": "Mari Carmen Zapata Carvajal explica, en el zaguán del castillo de Guadamur, cómo se cortó la bóveda para construir la escalera y muestra el repostero restaurado por artesanos del pueblo.",
+     "duration": 72,
+     "captions": "guadamur-castillo-zaguan.vtt",
+     "transcript": "Nos encontramos en el zaguán del castillo de Guadamur. Realmente, es de la primigenia construcción del castillo, aunque en la rehabilitación de los siglos XIX-XX este abovedado de este zaguán se cortó construyendo esta imponente escalera, puesto que la primigenia la tenemos justamente ahí enfrente, y dando luz también a este zaguán al hacer vidrieras desde el patio, que es también un lugar bastante raro en las construcciones medievales, puesto que está en la primera planta. Bueno, aquí a mi izquierda nos encontramos con un repostero. Aquí, en Guadamur, puesto que abunda mucho la historia y el arte, hay mucho artista en este pueblo: hay una fábrica, hay unos artesanos que se dedican a la elaboración de estos reposteros, y este, concretamente, ha sido restaurado por esta casa de artesanos.",
+     "credit": "Grabación: Federico García Alva."
+    },
+    {
+     "file": "guadamur-castillo-historia.mp4",
+     "poster": "guadamur-castillo-historia.jpg",
+     "name": "Historia y uso actual del castillo",
+     "text": "Mari Carmen Zapata Carvajal cuenta, ante la puerta del castillo de Guadamur, cuándo se construyó, quién lo restauró y qué zonas pueden verse hoy en la visita.",
+     "duration": 73,
+     "captions": "guadamur-castillo-historia.vtt",
+     "transcript": "Este castillo fue construido en el siglo XV. En el 1470 tenemos constancia de que ya estaba terminado de construir. Posteriormente, hasta el siglo XIX, pasó de unas manos a otras, pero realmente estuvo en manos de tres propietarios de Guadamur, que, realmente, estaba en condiciones críticas, pero no hicieron nada: simplemente, albergar a personas necesitadas en él. Y, posteriormente, el conde de Asalto, aproximadamente a finales del XIX y principios del XX, fue cuando hizo una restauración masiva. Y gracias a esta restauración el castillo se mantiene en pie, como lo podemos ver. Sí, por supuesto, hay salas. Este castillo, cuando esta última persona que lo ha comprado ha venido a él, también se ha hecho una gran restauración y rehabilitación, pero estaba amueblado totalmente. Ahora, con el paso de los días, están rehabilitando diferentes zonas, pero realmente hay zonas habitables y zonas en las que, a las personas que vienen a hacer turismo y a conocerlo, pues podemos enseñárselo.",
+     "credit": "Grabación: Federico García Alva."
+    }
+   ]
   },
   {
    "id": "centro-guarrazar",
@@ -324,6 +343,18 @@
      "text": "El interior de la basílica visto desde la nave central: dos filas de columnas con arcos, las naves laterales y, al fondo, la cabecera con el altar tras los canceles. La posición de observación es fija. El pavimento, las ventanas, la decoración y la cabecera son decisiones de restitución pendientes de validación.",
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
+   ],
+   "videos": [
+    {
+     "file": "guadamur-alcaldesa.mp4",
+     "poster": "guadamur-alcaldesa.jpg",
+     "name": "La alcaldesa de Guadamur",
+     "text": "María del Sagrario Gutiérrez Fernández, alcaldesa de Guadamur, cuenta ante la cámara cómo nació el Centro de Interpretación y qué ofrece hoy el pueblo al visitante: castillo, museos, alojamiento, aceite y la ermita.",
+     "duration": 167,
+     "captions": "guadamur-alcaldesa.vtt",
+     "transcript": "El centro de interpretación nace como consecuencia de la intención de poner en valor el descubrimiento del tesoro en Guadamur, en 1858. Nunca se había excavado. Se excavó en 1859. Isabel II manda a Amador de los Ríos a hacer un estudio de lo que se había encontrado aquí y lo cierran despachándose con que las coronas procedían de Toledo. Es verdad que en todo el pueblo conocíamos que hay un paraje en el que en superficie aparecían todavía restos y que, evidentemente, ahí había algún tipo de construcción que nunca se había excavado. De modo que en el 2007 empezamos a buscar fórmulas para poner en valor ese descubrimiento del tesoro y decidimos hacer un centro de interpretación del tesoro y buscar financiación para poder excavar. Hicimos el centro de interpretación, que es lo que vais a poder ver ahora, y ese centro de interpretación nos está sirviendo como un revulsivo de dinamismo cultural y atractivo turístico, porque nosotros tenemos, además, un castillo del siglo XV, tenemos un Museo de Muñecas, tenemos un centro de artes y costumbres populares, y Guadamur se ha convertido en un destino turístico al lado de Toledo, a diez minutos, y al lado del Puy du Fou, que está a seis kilómetros. Entonces, el centro de interpretación, que se construye en el 2007, nos posibilita dar un paso más allá, iniciar excavaciones con el arqueólogo Juan Manuel Rojas, que está haciendo un trabajo magnífico y que nos ha permitido descubrir varias estructuras que nos permiten ya saber qué es lo que fue Guarrazar. Y ahora mismo, en Guadamur, ofrecemos esa oferta de atracción cultural hacia el mundo visigodo. Si vienen a Guadamur, pueden alojarse en cualquiera de los alojamientos turísticos. Tenemos más de treinta viviendas de alojamiento turístico, donde van a estar cómodamente atendidos. Y productos típicos: aquí lo más característico es el aceite de oliva. Nosotros estamos en la comarca de los Montes de Toledo y el aceite de oliva virgen que se produce en Guadamur ha sido premiado en la feria de AOVE con medalla de oro en múltiples ediciones. De modo que pueden llevarse eso, pueden visitar nuestra ermita, donde existe un icono bizantino, donde podemos imaginar cómo eran ofrecidas esas coronas, porque allí también tenemos unas coronas, réplicas del tesoro visigodo de Guarrazar, que se conserva, el original, en el Museo Arqueológico Nacional, y que aquí lo que vean serán todo réplicas.",
+     "credit": "Grabación: Federico García Alva."
+    }
    ]
   },
   {
@@ -350,7 +381,29 @@
    ],
    "text": "Después del oro de los reyes visigodos, Guadamur guarda otro tesoro, mucho más reciente y más cercano: el de la infancia. Estás ante la Casa de Muñecas Salyperla, en la Costanilla de San Antón, a unos pasos del Centro de Interpretación.\nMira primero la casa. Es una casa de pueblo que el Ayuntamiento compró y rehabilitó con un trampantojo: lo que parecen vigas de madera y marcos de piedra es cemento modelado y pintado. En la fachada lateral luce un escudo coronado. Abajo, a la altura de tus ojos, corre un zócalo de mosaico que cuenta un cuento: el de la vida de Guadamur, con sus costumbres, sus fiestas y su música. Busca la cigüeña, el sol, los fuegos artificiales y los niños de fiesta. La música tiene su sitio porque el pueblo tiene una banda de casi doscientos años y en casi todas las casas ha habido músicos.\nDentro está la colección de Mari Carmen Zapata, a quien todos conocen como Salyperla. Empezó en 2004, casi sin proponérselo, buscando las muñecas que había tenido de niña. Hoy reúne más de mil. En 2022 montó aquí su museo en tres meses, con el apoyo del Ayuntamiento de Guadamur, y lo abrió ese otoño.\nLa visita ocupa dos plantas. En la primera sala están los personajes de la televisión, del cine de dibujos y de los cuentos. En las siguientes, las vitrinas se ordenan por fábricas, cada una con sus fechas: Novo Gama, b.b., Famosa, Guillem y Vicedo, Jesmar, Berjusa y muchas más. Ella lo define como un paseo por la historia de la muñeca española desde los años sesenta hasta los noventa.\nBusca los detalles de sus cartelas. Las Laborcitas de Guillem y Vicedo tenían un mecanismo de cuerda con llave que movía los bracitos como si tejiesen. La enfermera Pupita llevaba su propio botiquín. Y en lo alto de una vitrina hay una muñeca vestida de verde con corona: la Loli de Richard Regalado, editada en 2019, que interpreta a Juana I de Castilla. En Guadamur se cuenta que Juana, siendo todavía princesa y ya casada con Felipe el Hermoso, visitó el castillo y fue agasajada con una gran bienvenida. Por eso Salyperla eligió a esta reina para su princesa.\nLas coronas de Guarrazar eran ofrendas de reyes. Estas muñecas fueron regalos de Reyes. Las dos colecciones cuentan cómo vivía la gente de su tiempo, y las dos se conservan porque alguien decidió guardarlas.",
    "info": "Entradas: 4 € en la Oficina de Turismo, junto al castillo (925 29 15 60). Abierto todos los días salvo jueves, de 10:00 a 14:00. Visita guiada por Salyperla de domingo a miércoles; mejor llamar antes. (Blog del museo, 2024)",
-   "route": "urbana"
+   "route": "urbana",
+   "videos": [
+    {
+     "file": "guadamur-munecas-museo.mp4",
+     "poster": "guadamur-munecas-museo.jpg",
+     "name": "El museo de muñecas",
+     "text": "Mari Carmen Zapata Carvajal cuenta cómo llegó a Guadamur la colección de Salyperla y qué muñecas reúne, de los años veinte al 2000. Se oye su voz sobre fotografías de la casa y de las vitrinas.",
+     "duration": 96,
+     "captions": "guadamur-munecas-museo.vtt",
+     "transcript": "Bueno, pues porque la coleccionista, Salyperla, que es la madre de todo este conjunto de muñecas, vino a Guadamur, expuso que las tenía en su casa y se decidió, por parte del Ayuntamiento y junto con Turismo, traer el museo aquí, a Guadamur. Se compró esta casa de pueblo, se rehabilitó y, bueno, pues aquí tenemos el museo. Aquí se cuenta la historia de casi tres generaciones, porque va de los años treinta o cuarenta hasta casi la actualidad. Efectivamente. Aquí hay muñecas de fabricantes desde muy pronto, desde los años veinte y treinta, prácticamente hasta vitrinas con muñecas del año 2000. Efectivamente, porque incluso estas del rincón que tenemos aquí son muñecas de concursos, que han salido en concursos, en dibujos animados, en programas de televisión, como puede ser Heidi, Pedro, Pippi Calzaslargas, los payasos de la tele… O sea, un recorrido por toda la sociedad actual y un poquito menos actual. ¿Son todas de origen español o hay muñecas extranjeras? Son todas de origen español, de fabricación española, de fábricas que han cesado ya en su fabricación y otras, como Famosa, que aún siguen vigentes y fabricando. España ha sido uno de los mayores fabricantes de juguetes.",
+     "credit": "Fotografías y grabación: Federico García Alva."
+    },
+    {
+     "file": "guadamur-munecas-casa-mural.mp4",
+     "poster": "guadamur-munecas-casa-mural.jpg",
+     "name": "La casa y el mural de azulejos",
+     "text": "Mari Carmen Zapata Carvajal explica el trampantojo de la fachada, el mural de azulejos del zócalo y la tradición musical de Guadamur. Se oye su voz sobre fotografías de la casa y del mural.",
+     "duration": 80,
+     "captions": "guadamur-munecas-casa-mural.vtt",
+     "transcript": "El Museo de las Muñecas está localizado en una casa muy especial. ¿Nos puedes contar el origen de la casa, cómo se rehabilitó y, sobre todo, qué representa el mural de azulejos que la rodea? Pues la casa se rehabilitó con un trampantojo y, además, en la parte baja, en el zócalo, se hizo un mural, un mural que representa un cuento, pero un cuento con pasajes por toda la vida de Guadamur, o sea, las costumbres, la música, el Ayuntamiento, que somos todos, y realmente, pues, todos esos pasajes de la historia y de usos y costumbres que acontecen en la localidad. Has comentado el tema de la música. ¿Cómo es de importante la música en Guadamur? Pues importantísima, porque tenemos una banda que ya tiene casi doscientos años y, además, en todas las casas de Guadamur ha habido músicos. Hay músicos y, por consiguiente, instrumentos, aunque en estos momentos no formen parte de la banda, porque, de padres a hijos, incluso gente nueva, por unas circunstancias u otras han dejado de tocar en la banda, pero siguen siendo músicos.",
+     "credit": "Fotografías y grabación: Federico García Alva."
+    }
+   ]
   },
   {
    "id": "guarrazar-1",
@@ -400,7 +453,9 @@
    "audiolabel": "Locución",
    "photos": [
     "DSC01448",
-    "DSC01451"
+    "DSC01451",
+    "DSC01460",
+    "DSC01462"
    ],
    "lat": 39.815707,
    "lon": -4.119209,
@@ -425,6 +480,17 @@
      "text": "El interior de la basílica visto desde la nave central: dos filas de columnas con arcos, las naves laterales y, al fondo, la cabecera con el altar tras los canceles. La posición de observación es fija. El pavimento, las ventanas, la decoración y la cabecera son decisiones de restitución pendientes de validación.",
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
+   ],
+   "podcasts": [
+    {
+     "file": "podcast-basilica-guarrazar-rojas.mp3",
+     "name": "La basílica donde colgaban las coronas, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, sobre los restos de la basílica de Guarrazar, cómo era el edificio y cómo imagina la ofrenda de una corona por el rey.",
+     "transcript": "La basílica, después del lugar en el que se encontraba el manantial, es el edificio principal, digamos, donde se producían todas las ceremonias y donde se encontraban las coronas votivas que habían entregado obispos, abades, nobles y los reyes, al menos Recesvinto y Suintila.\n\nAquí, en este espacio, por supuesto, nos lo tenemos que imaginar, y lo podemos ver en alguna recreación, cómo estaba hecho con suelos de mármol; se levantaban las columnas de mármol en este lugar. Un espacio que calculamos que tendría aproximadamente quinientos metros cuadrados de espacio interior, es decir, un espacio bastante grande. La magnitud y la calidad de los materiales nos da una idea bastante aproximada de la importancia que tendría este sitio.\n\nAcogerían a muchísima gente en esos quinientos metros cuadrados. Sabemos que con seguridad habría muchos actos religiosos, misas, que se llenaría cuando estuvieran en épocas festivas con los peregrinos, pero sin lugar a dudas en el momento en el que el rey viniera a entregar su corona votiva para que estuviera colgada en el ábside. Sería un acto importantísimo en el que, al menos, toda la nobleza, o gran parte de la nobleza, y sobre todo la corte que le acompañaba, estaría llenando sobre todo las naves laterales, y el rey desfilando por la nave central para ofrecer la corona en el altar mayor.\n\nPorque nos tenemos que imaginar una ofrenda realizada por los propios peregrinos, y en este caso los reyes, haciéndola en persona. Los reyes nunca ofrecerían algo mandando a un emisario, sino que las ofrendas, como cualquier oferente, cualquier peregrino que viniera a ofrecer algo, lo tendría que hacer personalmente.\n\nEn este espacio que vemos aquí puede costar trabajo imaginárselo, tal y como lo encontramos ahora, después de siglos de ruina y después de haberse abandonado el santuario, que lo han habitado lo que hoy en día se llaman okupas, es decir, gente que se metió a vivir dentro de lo que era el recinto de lo que había sido la iglesia, la basílica. Nos lo tenemos que imaginar realmente con suelos de mármol, con las columnas, etcétera, y con pinturas, posiblemente todo pintado, con zócalos al menos de mármol también. Es decir, una iglesia muy, muy rica, que no dudamos que en los próximos años nos dará bastantes más datos y, creo que por supuesto, muchas alegrías.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "lugar-basilica-guarrazar.jpg",
+     "imageAlt": "La excavación de la basílica de Guarrazar, acordonada, con los olivos al fondo."
+    }
    ]
   },
   {
@@ -440,7 +506,11 @@
    "guion": "Imagina que llegas aquí después de días de camino. Cansado, quizá enfermo. Has venido a buscar el agua del manantial, a rezar en la basílica. ¿Dónde duermes?\nProbablemente, aquí. Estos muros son de un edificio grande para su época: dos salas alargadas que forman una L, con habitaciones a su alrededor, un porche y un patio. Y tenía dos plantas. Lo sabemos porque en 2021 apareció esta escalera, de cuatro peldaños. Arriba, las paredes serían de adobe. Abajo, de piedra y barro, con muros de casi ochenta centímetros.\nLos arqueólogos lo llaman xenodochium, una palabra griega que significa «lugar para los extranjeros». Era un albergue y un hospital al mismo tiempo, algo habitual en los grandes santuarios cristianos de la época. Está justo al lado de la cabecera de la basílica, donde estaba el altar.\nPero no todos los investigadores están de acuerdo. Hay quien piensa que aquí dormían monjes, no peregrinos. Las reglas de los monasterios de entonces pedían exactamente eso: un dormitorio común, junto a la iglesia. ¿Hospital o monasterio? Aún no hay respuesta.\nAlgunos detalles hablan de la gente que estuvo aquí. En una habitación aparecieron trocitos de piedra caliza: trabajaba un cantero, quizá tallando las piezas de la basílica. Bajo un muro, una tumba, puesta en el momento de levantar el edificio. Y en lo alto del tejado, una cruz de piedra dentro de una corona de laurel, que se veía desde lejos.\nEsa cruz, o lo que queda de ella, está en el Centro de Interpretación. Merece la pena ir a verla.",
    "audio": "g3.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "DSC01465",
+    "DSC01008",
+    "DSC01470"
+   ],
    "lat": 39.815966,
    "lon": -4.11875,
    "coordnote": "39.815966, -4.118750 (toma de campo)",
@@ -490,6 +560,18 @@
      "legend": [],
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
+   ],
+   "hero": "DSC01465",
+   "podcasts": [
+    {
+     "file": "podcast-hospital-peregrinos-guarrazar-rojas.mp3",
+     "name": "El hospital de peregrinos, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, en el yacimiento, por qué su equipo interpreta este edificio como un xenodochium: el hospital donde el santuario acogía a los peregrinos.",
+     "transcript": "El *xenodochium* era un lugar donde acogían a los peregrinos. Sé que es una palabra rara, pero es la palabra que empleaban en la antigüedad, pues san Isidoro, todos los clásicos, cuando mencionaban el hospital o el asilo donde se acogía a los peregrinos para curarles, para atenderles, cuando venían a un santuario, ese era el *xenodochium*.\n\nUn espacio que nos lo tenemos que imaginar con las medidas de la época, la calidad del espacio que hubiera en la época, pero como algo parecido a un hospital de hace cincuenta o sesenta años en un país occidental; es decir, naves rectangulares, donde las camas se situaban unas al lado de otras, puestas junto a la pared y dejando un pasillo central. Así es como creemos que estaba situado esto.\n\nY otra de las razones importantes por las que creemos que esto es un *xenodochium* es precisamente porque se encuentra situado al lado de la basílica, del edificio religioso por excelencia, donde estaba el *sancta sanctorum*, el altar con las reliquias, y donde se ofrecían todas las coronas que se conocen y otras muchas ofrendas que hacían los peregrinos. Estar situado al lado del lugar donde se realizaban todos los actos religiosos, para ellos, para los peregrinos, debía ser un lugar fundamental, buscando ante todo la sanación o la búsqueda de una curación de algún familiar, pero muchas veces las rogativas que se hacen a nivel personal, que puedan ser atendidas; y donde mejor, indudablemente, podía darse ese caso es en el santuario. Cuanto más cerca del lugar donde se encuentra la reliquia, donde se encuentra el altar dedicado, en este caso, que estaría dedicado a la Virgen, pues mucho mejor.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "lugar-hospital-peregrinos-guarrazar.jpg",
+     "imageAlt": "Los muros excavados del edificio que se interpreta como hospital de peregrinos, en Guarrazar."
+    }
    ]
   },
   {
@@ -504,8 +586,12 @@
    "text": "Este es el corazón del santuario. Sobre el manantial se levantó un edificio alargado, de más de 30 metros de largo y unos 7 de ancho, con los muros apoyados directamente en la roca. Dentro, la roca se talló para formar bañeras dispuestas por parejas a ambos lados de un pasillo central. Cada bañera medía algo más de 2 metros de largo y unos 60 centímetros de ancho, y el agua brotaba dentro de ellas.\nSe han encontrado 20 bañeras en la parte excavada, que es aproximadamente un tercio del edificio. Si todo él tuvo el mismo uso, pudo haber más de cuarenta. Se usaron hasta bien entrado el siglo VIII. En 2025 se restauraron dos de ellas para que el visitante pueda imaginar cómo eran.\n¿Qué se hacía aquí? Los excavadores lo identifican con un delubrum, el lugar que San Isidoro describe como un recinto con agua donde los fieles se purificaban. Proponen que los peregrinos se bañaban buscando curación, como hoy en Lourdes. Otros investigadores creen que para Isidoro el delubrum era un baptisterio, y que estas bañeras serían un anexo de una iglesia cercana, para baños curativos o de purificación.\nUn dato curioso: los análisis de 2014 muestran que esta agua no tiene propiedades medicinales. Lo que atraía a la gente era la fe en su poder, no su composición.\nCuando el santuario se abandonó, algunas bañeras se usaron como tumbas.",
    "guion": "Escucha. ¿Oyes el agua? Este manantial no se seca nunca, y es la razón de que exista todo lo demás.\nEn el siglo VII, aquí había un edificio largo, de más de treinta metros, construido justo encima del agua. Por fuera, un muro de piedra. Por dentro, algo sorprendente: bañeras talladas en la roca, por parejas, una al lado de otra, a ambos lados de un pasillo. Y en el fondo de cada una, el agua brotando.\nLos arqueólogos han encontrado veinte. Pero solo han excavado un tercio del edificio. Pudo haber más de cuarenta.\n¿Para qué servían? Juan Manuel Rojas, el arqueólogo que las descubrió, las relaciona con un texto de San Isidoro de Sevilla. Isidoro habla del delubrum, un lugar con agua donde los fieles entraban para purificarse. Rojas lo compara con Lourdes: gente que viene de lejos a bañarse en un agua santa, esperando curarse.\nNo todos los expertos lo ven igual. Para algunos, el delubrum de Isidoro era un baptisterio, y estas bañeras serían otra cosa: un lugar de baños curativos junto a una iglesia. Lo que nadie discute es que aquí la gente se metía en el agua con un propósito religioso.\nY hay algo más. En 2014 se analizó esta agua. No tiene ninguna propiedad medicinal. Lo que traía a la gente hasta aquí no era la química del agua. Era la fe en el poder de este lugar.\nDos de las bañeras se han restaurado. Los escalones de sus extremos son una propuesta de los arqueólogos, inspirada en lo que escribió Isidoro. Míralas, y piensa en quien bajó a ellas hace trece siglos.",
    "audio": "g4.mp3",
+   "hero": "GM01",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "GM01",
+    "GM02"
+   ],
    "lat": 39.814213,
    "lon": -4.118831,
    "coordnote": "39.814213, -4.118831 (toma de campo)",
@@ -555,6 +641,17 @@
      "legend": [],
      "src": "Reconstrucción 3D a partir de las figuras de J. M. Rojas y A. Cuartero; pendiente de validación arqueológica"
     }
+   ],
+   "podcasts": [
+    {
+     "file": "podcast-manantial-guarrazar-rojas.mp3",
+     "name": "El manantial sagrado de Guarrazar, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica su lectura del edificio del manantial de Guarrazar como lugar de baños rituales, a partir de un texto de san Isidoro.",
+     "transcript": "Este lugar es *delubrum*, que es como designa san Isidoro, en sus *Etimologías*, el edificio donde los antiguos se purificaban antes de entrar en los templos, que deberían ser manantiales sagrados.\n\nLuego dice san Isidoro una frase que es muy interesante: «hoy día», es decir, nos está situando ya a principios del siglo VII, que es cuando él escribe, más o menos. Para que la gente se pueda hacer una idea: la época de Sisebuto, Suintila, Sisenando, esa es la época en la que está san Isidoro ejerciendo el obispado en Sevilla. Y escribe también sus famosos libros, sus famosas *Etimologías*. Él dice: «Hoy día son aquellos templos con fuentes sagradas donde los fieles —ya habla de fieles, no habla de antiguos, así en general—, donde los fieles son regenerados y purificados».\n\nEs decir, que es un edificio ligado, sin lugar a dudas, a un templo, a un santuario, donde hay un manantial que consideran que no es un manantial cualquiera; es decir, que es un lugar donde las aguas tienen la capacidad de purificar, o para hacerse las consabidas abluciones que se solían hacer mucho en la antigüedad.\n\nDebemos estar muy afortunados, porque no conocemos prácticamente ningún resto similar. Estamos tratando de encontrarlos, lógicamente, para tener algún paralelo a nivel europeo, pero no encontramos nada que pueda decirse que es algo similar en Europa. Con lo cual, lo que tenemos aquí se debe considerar una joya, porque además de ser único podemos decir que encaja perfectamente en la idea de santuario asociado a esa gran basílica tan rica, con mármoles, en la que se hicieron todas esas ofrendas en la época visigoda.\n\nNosotros estamos reconstruyendo ahora, con las descripciones de cómo serían esas bañeras, tanto por la descripción que hace san Isidoro como la que hace san Ildefonso. Eran bañeras con tres escalones, dice, tres de bajada y tres de subida; es decir, que simbolizan como el descenso a los infiernos, como si fuera el momento de la muerte, y el ascenso, que simboliza la resurrección, es decir, el renacimiento, que es lo que en definitiva vendrían a hacer los peregrinos.\n\nY para entenderlo muy bien, con otro ejemplo que sucede en la actualidad, tenemos Nuestra Señora de Lourdes, el santuario de Lourdes. Los peregrinos, quienes van con fe y quieren participar, hay mucha gente que entra en un lugar donde está el agua que viene del manantial sagrado y hacen su baño ritual. Así es como tenemos [?] inmersión, entrar y salir, simplemente entrada y salida; es decir, entrada como si entraras en un sarcófago, por la muerte, y la salida, renacido. Ese renacimiento hay que entenderlo, para los creyentes, como un renacimiento espiritual.\n\nEs lo que pretendemos que se entienda en este lugar, con unos restos que hoy en día parece que no tienen una gran monumentalidad, pero que desde el punto de vista simbólico nos encontramos con algo que tiene una gran carga simbólica, una gran carga para lo que sería la fe en la antigüedad.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva. Foto: Inma Guiu.",
+     "image": "rojas-manantial-guarrazar.jpg",
+     "imageAlt": "Juan Manuel Rojas señala los restos excavados en la zona del manantial de Guarrazar."
+    }
    ]
   },
   {
@@ -571,7 +668,18 @@
    "audio": "g5.mp3",
    "audiolabel": "Locución",
    "photos": [],
-   "coordnote": "Ubicación pendiente de toma en campo"
+   "coordnote": "Ubicación pendiente de toma en campo",
+   "podcasts": [
+    {
+     "file": "podcast-guarrazar-hallazgo-rojas.mp3",
+     "name": "El encuentro de las coronas, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas cuenta cómo apareció el tesoro en 1858, cómo se vendió por partes y por qué el orfebre José Navarro lo llevó a Francia. El relato del hallazgo es, como él mismo dice, casi una leyenda.",
+     "transcript": "[Presentación] En agosto de 1858, en días de tormenta, unos vecinos de Guadamur encontraron junto a una fuente uno de los grandes tesoros de la Europa altomedieval. El arqueólogo Juan Manuel Rojas cuenta cómo apareció y por qué una parte acabó en Francia.\n\n[Juan Manuel Rojas] Las coronas se encontraron de una manera casual, anecdótica, que era cuando venían una familia, un matrimonio con su hija, regresaban de Toledo a la localidad de Guadamur, y cuando pasaban por la fuente de Guarrazar, es decir, el manantial que da lugar al yacimiento, a que exista ese yacimiento, ese santuario, pues ellos no sabían que allí habría existido nada, pero pararon y de manera casual iban a descansar. Y la hija decidió, según cuentan, y parece ser que es así, y es algo bastante natural y que hay que darle crédito, la hija se apartó para poder orinar.\n\nClaro, fue a hacer pis [?], pero cuando se puso en el lugar donde se podía esconder un poco, resulta que en ese sitio era donde se había descubierto, por una lluvia muy fuerte que había existido en esos días, se había producido un corrimiento de tierra y había dejado a la vista una pequeña losa que para ellos, para estos señores del pueblo, pues les llamó la atención. La chica llamó a los padres y decidieron mover la losa. Al moverla, ahí estaba buena parte del tesoro a la vista, detrás de mucho barro y demás.\n\n¿Qué hicieron? Intentar sacarlo. Pero como había mucho barro, vieron que había una cantidad muy grande para poderlo mover y que les podrían ver, porque era de día. Decidieron taparlo con mucho cuidado y volver de noche.\n\nDespués de [?] haberlas llevado a casa, lavado, deciden venderlas a trozos a los plateros que había en Toledo en aquella época, en el siglo XIX. Estamos hablando de agosto de 1858. Como no le debió satisfacer lo que le pagaban a este señor, pues decidió vendérselo a un platero o un orfebre de cierta entidad. En realidad se trataba del orfebre que había hecho la corona a la reina Isabel II. Este señor, después de comprarles el tesoro a los señores de Guadamur, a la familia Morales, decide recomponerlo, y él lo vende a Francia [?].\n\nEn el siglo XIX no existía una ley de patrimonio, y entonces era fácil que cualquiera que se encontraba un tesoro, pues lo podría vender al primer marchante que se encontrara. El orfebre José Navarro, después de recomponerlo, él sí que era muy consciente de la entidad, de la importancia que tenía este tesoro, y lo que decide es vendérselo al gobierno de Francia.\n\n¿Qué razón lleva a tomar esa decisión? Pues precisamente había sido, como él dice, eso lo sabemos porque hay dos cartas que escribe a un subsecretario de Estado que le está pidiendo explicaciones, y él se disculpa diciendo: «No, la razón por la que yo he vendido es porque cuando hice la corona a la reina Isabel II estuve cinco años sin cobrarla. Y pensando que en esta ocasión, si se lo vendía otra vez al Estado español, no volvería a cobrarlo, pues hice esta venta al gobierno de Francia».\n\n[Cierre] Fueron más de veintitrés coronas. Hoy se conservan diez: la mayoría en el Museo Arqueológico Nacional de Madrid y otras en París.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Locución de la presentación: Súbito Red. Grabación: Federico García Alva. Foto: Inma Guiu.",
+     "image": "lugar-manantial-guarrazar.jpg",
+     "imageAlt": "El manantial de Guarrazar: una charca bordeada de piedras, con el campo y los olivos al fondo."
+    }
+   ]
   },
   {
    "id": "guarrazar-6",
@@ -625,12 +733,24 @@
    "audio": "v1.mp3",
    "audiolabel": "Locución",
    "photos": [
-    "VB08"
+    "VB08",
+    "DSC01834"
    ],
    "hero": "VB08",
    "lat": 39.860775,
    "lon": -4.034559,
-   "coordnote": "39.860775, -4.034559 (toma de campo)"
+   "coordnote": "39.860775, -4.034559 (toma de campo)",
+   "podcasts": [
+    {
+     "file": "podcast-cristo-de-la-vega-rojas.mp3",
+     "name": "El Cristo de la Vega y Santa Leocadia, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas cuenta, en el Cristo de la Vega, la tradición de la basílica martirial de Santa Leocadia y señala la columna que queda de aquel espacio.",
+     "transcript": "Estamos en el Cristo de la Vega, que es el lugar en el que la tradición y los trabajos arqueológicos que se realizaron en los años setenta señalan la existencia de la iglesia, de la basílica martirial de Santa Leocadia. No solamente se trata de un lugar donde hubo una simple basílica: estamos hablando del lugar donde la tradición nos está hablando de la existencia de la mártir que es patrona de la ciudad de Toledo.\n\n¿Hasta qué punto llega su importancia? Pues, ni más ni menos, que era el lugar tradicional donde los toledanos de la Edad Media, e incluso de la Edad Moderna, pretendieron siempre enterrarse en su entorno, es decir, tanto lo que era en la basílica y a su alrededor. Las iglesias martiriales son las preferidas para los enterramientos de la cristiandad en las ciudades.\n\nEn este caso, aquí donde nos encontramos, quizá uno de los pocos restos que se conservan en este maravilloso entorno del Cristo de la Vega es esta columna estriada de mármol con su capitel, todavía también de esa época, que [?] como un pequeño resto que nos indica esa existencia del yacimiento y de este espacio sagrado y muy apreciado para los toledanos de la Edad Media y la Edad Moderna.\n\nHoy en día, aunque se ha perdido esa tradición, el lugar sigue resultando un espacio, sin duda, muy atractivo para visitar.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "podcast-cristo-de-la-vega-rojas.jpg",
+     "imageAlt": "Juan Manuel Rojas junto a la columna del Cristo de la Vega, con la ermita al fondo."
+    }
+   ]
   },
   {
    "id": "vegabaja-2",
@@ -648,12 +768,24 @@
    "photos": [
     "VB02",
     "VB07",
-    "DSC01504"
+    "DSC01504",
+    "DSC01838"
    ],
    "hero": "VB02",
    "lat": 39.86601,
    "lon": -4.039189,
-   "coordnote": "39.866010, -4.039189 (toma de campo)"
+   "coordnote": "39.866010, -4.039189 (toma de campo)",
+   "podcasts": [
+    {
+     "file": "podcast-gran-avenida-vega-baja-rojas.mp3",
+     "name": "La gran avenida de la ciudad visigoda, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, sobre el terreno, la avenida que comunicaba el suburbio de la Vega Baja con la ciudad alta, pasando por la basílica de Santa Leocadia.",
+     "transcript": "Entre las muchas cosas interesantes que tiene la Vega Baja son los restos de las vías de comunicación. Ahora, en el lugar en el que nos encontramos, es lo que se puede considerar una de las grandes avenidas de esta ciudad, de la parte de lo que era el *suburbium*.\n\nLo interesante no es solamente que se pudieran cruzar dos carretas, la anchura que tiene, sino que resultaba un punto de comunicación entre la zona del aula regia y la *urbs*, donde se encontraba otro centro de poder importante, como es la basílica de Santa María, donde estaba la sede episcopal de Toledo.\n\nY antes de subir a la *urbs* también se pasaba por la basílica de Santa Leocadia, la basílica martirial, que es el centro más emblemático para los toledanos de la época, lugar preferido por nobles, por reyes, por obispos y por los ciudadanos para enterrarse en su entorno.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "rojas-vega-baja.jpg",
+     "imageAlt": "Juan Manuel Rojas entre los muros excavados de la Vega Baja de Toledo."
+    }
+   ]
   },
   {
    "id": "vegabaja-3",
@@ -713,12 +845,24 @@
    "audio": "v5.mp3",
    "audiolabel": "Locución",
    "photos": [
-    "VB01"
+    "VB01",
+    "DSC01512"
    ],
    "hero": "VB01",
    "lat": 39.859679,
    "lon": -4.032601,
-   "coordnote": "39.859679, -4.032601 (toma de campo; provisional)"
+   "coordnote": "39.859679, -4.032601 (toma de campo; provisional)",
+   "podcasts": [
+    {
+     "file": "podcast-vega-baja-ciudad-rojas.mp3",
+     "name": "La Vega Baja, el suburbio de la capital visigoda, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica qué es la Vega Baja de Toledo: el barrio de la capital visigoda con sus grandes edificios, sus calles y sus casas en torno a un patio.",
+     "transcript": "Este espacio de Toledo en el que nos encontramos se ha conocido tradicionalmente como la Vega Baja, en contraposición con la Vega Alta, que es el lugar por donde entra el río a Toledo. Este es el lugar por donde sale el río ya de lo que es el casco histórico. Geológicamente ha dejado una terraza baja que ha sido utilizada a lo largo de la historia para el asentamiento de la ciudad.\n\nDesde época romana está constatada la existencia de varias villas romanas, algunas de ellas incluso con mosaicos, como la que se encontró en la Fábrica de Armas en los años veinte del siglo XX. Y a principios del siglo XXI es cuando se quiere acometer un trabajo de urbanización. Con los trabajos arqueológicos que se realizan como documentación previa, lo que se localiza es el espacio urbano de lo que debió ser el *suburbium* de la capital del reino visigodo.\n\nUn *suburbium* que, literalmente, tal y como dice san Isidoro en sus *Etimologías*, es la parte inferior de la *urbs*; el *suburbium*, que está debajo de la *urbs*. Pero no se puede entender como un espacio simplemente suburbano y socialmente marginal, sino que precisamente lo que se encontraba en este espacio eran edificios del más alto nivel en la época visigoda. Estamos hablando del aula regia, de la iglesia martirial de Santa Leocadia, la patrona de Toledo, y, al lado del aula regia, también la iglesia llamada pretoriense de los Santos Pedro y Pablo.\n\nAlrededor de estos grandes edificios se encontraba un gran espacio urbano en el que se ha constatado la existencia de calles, calles de distinto nivel. Algunas, sin lugar a dudas, podríamos decir que eran grandes avenidas para la época, porque en ellas se podrían cruzar incluso carretas. La mayoría de las casas que se han encontrado nos están hablando también de espacios en los que había crujías o salones, cocinas, todo lo necesario para una vivienda, pero circunscrito alrededor de un patio, de un gran patio. Esa es la característica fundamental del urbanismo que encontramos en este sitio.\n\nEstamos hablando de más de setenta hectáreas, que sepamos hoy en día, posiblemente incluso más de cien hectáreas. Quedan muchos trabajos arqueológicos por hacer. Es un lugar que, si se iba a construir en un principio, eso quedó paralizado: tan solo unas áreas deportivas y el área universitaria, algunos aparcamientos. Pero por ahora estamos hablando de la existencia del yacimiento arqueológico, quizá, de la tardoantigüedad más extenso de los que se conocen hasta ahora en Europa.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "rojas-vega-baja.jpg",
+     "imageAlt": "Juan Manuel Rojas entre los muros excavados de la Vega Baja de Toledo."
+    }
+   ]
   },
   {
    "id": "concilios-1",
@@ -736,7 +880,18 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "podcasts": [
+    {
+     "file": "podcast-concilios-rojas.mp3",
+     "name": "San Román y el Museo de los Concilios, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas presenta el museo desde la puerta de San Román y explica desde cuándo los reyes visigodos son católicos.",
+     "transcript": "Nos encontramos en la puerta de la iglesia, de la antigua iglesia de San Román, hoy llamado Museo de los Concilios por [?] la cultura visigoda, porque aquí es donde se encuentran la mayor parte de los restos arqueológicos de esta época, de la época visigoda, que se han encontrado en las excavaciones de Toledo [?].\n\nEntre ellos destacan el famoso Tesoro de Guarrazar, aunque, ojo, se trata de reproducciones, porque el original se encuentra en el Museo Arqueológico Nacional de Madrid y también en el Museo Cluny de París.\n\n—¿En qué momento los reyes visigodos empiezan a ser reyes católicos?\n\nY después del tercer Concilio de Toledo, la conversión de Recaredo, desde Recaredo en adelante, que Recaredo es el hijo de Leovigildo. Estamos hablando del año 589, cuando se produce la conversión. Desde el 589 en adelante todos son católicos.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "podcast-concilios-rojas.jpg",
+     "imageAlt": "Juan Manuel Rojas ante la puerta de la iglesia de San Román, sede del Museo de los Concilios."
+    }
+   ]
   },
   {
    "id": "concilios-2",
@@ -772,7 +927,38 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_friso_credo.glb",
+     "name": "Friso con inscripción alusiva al Credo",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. El frente, con la inscripción incisa, las dos cenefas de círculos enlazados, la cruz inferior y las roturas, procede de la fotografía; las letras no se han completado ni redibujado. El grosor, la profundidad del relieve y el reverso son aproximados, y la decoración lateral que cita la cartela no se ha restituido. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_ti_domini.glb",
+     "name": "Friso con la inscripción «TI DOMINI»",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. El frente decorado, las letras y las roturas proceden de la fotografía; las letras no se han completado. La profundidad del relieve y el grosor son aproximados y el reverso es liso. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    }
+   ],
+   "podcasts": [
+    {
+     "file": "podcast-credo-concilios-rojas.mp3",
+     "name": "El Credo epigráfico y el arrianismo, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, ante los fragmentos del Credo labrado en piedra, por qué el Credo separaba a católicos y arrianos y qué se fijó en el concilio de Nicea.",
+     "transcript": "En esta otra vitrina tenemos varias inscripciones, de las pocas que se encuentran de época visigoda. Son muy escasas, sobre todo escritas en piedra. Pero creemos que las más interesantes pueden ser estos dos fragmentos que tenemos dentro de este panel y que, en realidad, nos están hablando de una inscripción que había en la iglesia o en la basílica martirial de Santa Leocadia; junto a ella, donde estuvo, ahí fue donde se encontraron, en el siglo XX. Y lo interesante es que forman parte de un credo. Se conoce como credo epigráfico precisamente por encontrarse labrado en una piedra.\n\n¿Qué tiene de interesante que sea un credo? Pues la gente: «Ah, sí, un credo». Para la época visigoda tenemos que tener en cuenta que el credo era una de las razones fundamentales para poder determinar lo que era la Iglesia católica de la Iglesia arriana. Ya que hablamos de los arrianos, vamos a decir que los arrianos, que mucha gente piensa que es otra religión distinta, en realidad es una herejía, pero son cristianos. El arrianismo era cristianismo.\n\nEn el concilio celebrado en Nicea, en el año 325, los obispos de toda la cristiandad, principalmente eran de la zona de Oriente, aunque tengo que decir una cosa: el obispo que promovió que se celebrara ese concilio era un obispo de Córdoba llamado Osio, que era muy amigo de Constantino, otra de las cosas que normalmente no se sabe. Este obispo promovió precisamente este concilio ecuménico porque estaban viendo en el cristianismo cómo la herejía arriana iba tomando cada vez mayor importancia y decidieron cortarla por lo sano.\n\nEl credo está dictando lo que es realmente el catolicismo. Punto por punto, palabra por palabra, realmente el credo está diciendo a los católicos, sobre todo, que Jesús, Cristo, era hijo de Dios, engendrado y no creado, tal y como decían los arrianos. Es decir, que si hubiera sido creado por Dios Padre, realmente creado, hubiera sido igual que cualquier hombre. Y, sin embargo, los católicos afirmaban, y es parte fundamental de la fe católica, que Jesús es parte del Padre, igual que lo que es la Santísima Trinidad: el Padre, el Hijo y el Espíritu Santo, tres cosas y en realidad una misma.\n\nY a partir de Nicea, con la creación del credo, se fija el dogma católico para frenar la no creencia en la Santísima Trinidad.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "lugar-credo-epigrafico.jpg",
+     "imageAlt": "Los dos fragmentos del Credo labrado en piedra, encajados en un panel que completa el texto, en el Museo de los Concilios."
+    }
+   ]
   },
   {
    "id": "concilios-4",
@@ -790,7 +976,74 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_placa_figurada_tamujas.glb",
+     "name": "Placa figurada de Las Tamujas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Mármol, siglo VII, de la finca Las Tamujas, en Malpica de Tajo. La figura bajo la venera, las cenefas y las roturas proceden de la fotografía. El grosor, el relieve y el reverso son aproximados, y las zonas que tapan los soportes del museo se han dejado lisas. El modelo no elige entre las interpretaciones de la figura que recoge la cartela. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_arreo_crismon_saucedo.glb",
+     "name": "Arreo de caballo con crismón de El Saucedo",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Bronce, siglos IV-V, de la villa romana de El Saucedo, en Talavera la Nueva. El disco con el crismón calado y el borde irregular proceden de la fotografía. La curvatura, el grosor y el reverso son aproximados; no se han añadido correas ni herrajes. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_relieve_san_lucas.glb",
+     "name": "Relieve del evangelista san Lucas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Piedra, siglos VI-VII, del Miradero de Toledo. Relieve o placa de cancel con el toro alado, símbolo de san Lucas, con aureola y libro. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_placa_nicho_venera.glb",
+     "name": "Placa-nicho con venera",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, del Cigarral del Aserradero, en Toledo. Fragmento con una venera y una cenefa inferior de rombos. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_pilastra_san_salvador.glb",
+     "name": "Pilastra de la iglesia de El Salvador",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Modelo de la pilastra original, que está en la iglesia de El Salvador; el museo expone una reproducción. Las escenas, las arquerías y los motivos vegetales del fuste proceden de fotografías del original. El reverso y los lados del remate son lisos y el grosor es aproximado; la zona quemada de la base no se ha reconstruido. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_medio_capitel_escalona.glb",
+     "name": "Medio capitel de Escalona",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglos VI-VII, de Escalona (Toledo). Mitad conservada de un capitel con volutas, pencas, espirales y un ciervo corriendo; no se ha completado por simetría. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    }
+   ],
+   "podcasts": [
+    {
+     "file": "podcast-pilastra-san-salvador-rojas.mp3",
+     "name": "La pilastra de San Salvador, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas recorre, ante la réplica del museo, las cuatro escenas de los Evangelios talladas en la pilastra y explica por qué sus personajes no tienen cara.",
+     "transcript": "Nos encontramos ante una réplica de la pilastra conocida como pilastra de San Salvador, por la iglesia de aquí, de Toledo, donde se encuentra originalmente esa pilastra de mármol. Lo interesante de esta pilastra, a diferencia de otras muchas que tienen elementos representativos de elementos vegetales o geométricos, lo interesante de todo esto es que en este caso tiene cuatro escenas de los Evangelios, muy conocidas, además, porque eran muy utilizadas en otras basílicas; sabemos que eran muy representadas estas escenas en otras pinturas, por ejemplo en Rávena tenemos algunas de ellas, en San Apolinar el Nuevo.\n\nY está representando la curación del ciego de nacimiento. Se ve que esta es la figura de Jesús, tocándole los ojos.\n\nA continuación tenemos la escena en la que Jesús le está diciendo a Lázaro «sal afuera». No como se suele decir vulgarmente, «Lázaro, levántate y anda». No, los Evangelios dicen literalmente: «Lázaro, sal afuera». Pues está representando a Lázaro puesto ya de pie, como si hubiera salido en la puerta del sepulcro.\n\nLa siguiente escena es la del diálogo de Jesús con la samaritana. En este caso, Jesús normalmente está representado como un personaje más alto que el resto. Y aquí, Jesús parece que es más bajo. Pero no, no es que sea más bajo: es que en realidad está sentado al lado del pozo. La samaritana es esta que está en este otro lado.\n\nY abajo encontramos la escena en la que se encuentra Jesús, que está en posición de pie, y el personaje de la hemorroísa, que está agachada y le está tocando el manto, tal y como dicen los Evangelios. Es la hemorroísa y la hija de Jairo, en ese capítulo.\n\nCualquiera que pueda ver estas imágenes, lo primero que se va a preguntar es por qué no existe la cara de ninguno de los personajes. Es tan sencillo como que en realidad la pilastra fue reutilizada en una mezquita de aquí, de Toledo, una de las mezquitas más antiguas, y los musulmanes no querían tener las representaciones humanas y, sobre todo, que no existieran las caras de los personajes. Esa es la razón principal.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "rojas-pilastra-concilios.jpg",
+     "imageAlt": "Juan Manuel Rojas señala una de las escenas de la réplica de la pilastra de San Salvador, en el Museo de los Concilios."
+    }
+   ]
   },
   {
    "id": "concilios-5",
@@ -808,7 +1061,83 @@
    "photos": [],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_cruz_vega_baja.glb",
+     "name": "Cruz de bronce dorado de la Vega Baja",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Bronce dorado, siglo VII, de la Vega Baja de Toledo. Cruz griega con decoración vegetal en los brazos. El frente y el contorno proceden de la fotografía; el grosor, el relieve y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_columnilla_vega_baja.glb",
+     "name": "Columnilla con capitel de volutas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Mármol, siglo VII, de la Vega Baja de Toledo. Fuste incompleto con collarino y capitel de pencas y volutas. Los motivos tallados y la silueta del frente proceden de la fotografía; las secciones y la profundidad del relieve son aproximadas y el dorso es liso. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_columnilla_arcos_imbricados.glb",
+     "name": "Columnilla con arcos imbricados",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. Fragmento de fuste con arcos que se solapan como escamas, y su basa. La decoración solo se representa en el frente fotografiado y se desvanece hacia los lados; el diámetro y las profundidades son aproximados y el reverso es liso. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_fragmento_arqueta_vega_baja.glb",
+     "name": "Fragmento de arqueta de hueso",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Hueso, siglos VI-VII, de la Vega Baja de Toledo. Fragmento tallado con dos figuras junto a una estructura central; la arqueta completa no se ha reconstruido. La cartela recoge como posibilidad que sea la escena de Jesús y la samaritana. La profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_circulos_secantes.glb",
+     "name": "Friso de círculos secantes y flores",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. Los círculos secantes componen flores de ocho pétalos. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_friso_vegetal_acanto.glb",
+     "name": "Friso con hojas de acanto",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Piedra, siglos VII-VIII, de la Vega Baja de Toledo. De un tallo arrancan hojas de acanto y dos hojas acorazonadas. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_imposta_semicirculos_trifolios.glb",
+     "name": "Imposta de semicírculos y trifolios",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Caliza, siglo VII, de la Vega Baja de Toledo. Decoración de semicírculos imbricados con botón central y trifolios. El frente y las roturas proceden de la fotografía; la profundidad del relieve, el grosor y el reverso son aproximados. Es un modelo hecho a partir de fotografías tomadas en el museo, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías de Federico García Alva en el Museo de los Concilios y de la Cultura Visigoda; datos de la cartela del museo. Pendiente de validación arqueológica"
+    }
+   ],
+   "podcasts": [
+    {
+     "file": "podcast-vega-baja-vitrina-rojas.mp3",
+     "name": "La vitrina de la Vega Baja, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, ante la vitrina, qué se ha encontrado en la Vega Baja: las columnillas, la cruz, las monedas y el bote de marfil con Jesús y la samaritana.",
+     "transcript": "[Presentación] Fuera de las murallas de Toledo, en la llanura del noroeste, creció la capital del reino visigodo. El arqueólogo Juan Manuel Rojas la recorre a través de sus piezas en el Museo de los Concilios.\n\n[Juan Manuel Rojas] Nos encontramos ante la vitrina que condensa un pequeño resumen de los restos arqueológicos que se han encontrado en las excavaciones arqueológicas de la Vega Baja. La Vega Baja, para quien no lo conozca, es un terreno que hoy en día se encuentra prácticamente desocupado de edificios y es donde se hallaba buena parte de lo que era la ciudad de época visigoda.\n\nEn concreto, aparte de la zona urbana, había la basílica martirial, estaba la basílica también de los Santos Apóstoles Pedro y Pablo, conocida como la iglesia pretoriense, porque era aneja y estaba directamente relacionada con el palacio real.\n\nLas excavaciones que se realizaron en 2001 y, a partir de ahí, en 2005 o 2006 para un proyecto de urbanización dieron lugar al descubrimiento no solamente de los restos urbanos, sino también de una buena cantidad de restos arqueológicos, restos arquitectónicos y demás, que un resumen de todo ello es lo que tenemos aquí en esta vitrina.\n\nEn concreto, estas pequeñas columnas que observamos aquí detrás en realidad son parteluces de grandes edificios, pero no eran columnas, digamos, de las columnas que podía tener ninguna basílica ni nada. Pero, ojo, elementos muy interesantes desde el punto de vista de lo que es la representación de elementos simbólicos. No solamente de los elementos arquitectónicos, como lo que vemos aquí, que aunque nos parezca una simple decoración, realmente se trata de elementos simbólicos, es decir, que tienen un mensaje críptico [?], es decir, algo que está encerrado ahí, que ellos nos querían decir y que los arqueólogos estamos tratando de descifrar.\n\nPero si pasamos un poquito más a ver otros elementos, nos vamos a dar cuenta de que hay elementos también muy significativos, como por ejemplo una cruz que tenemos, que es un elemento bastante explícito. Las monedas, es decir, bueno, sí, la moneda tiene una cara del rey, pero también dentro de la inscripción se encuentran inscritas las cruces, simbolizando que es un rey cristiano. En concreto, son reyes católicos ya.\n\nY luego hay un elemento que se puede destacar como mucho, mucho más significativo, muy excepcional, como es un bote que se supone que era o bien para relicario o para guardar piezas de gran interés, porque está hecho de marfil y era circular en su momento. Casualmente, de lo poco que se ha conservado, la parte que se ha conservado es una representación muy explícita del Evangelio en el que Jesús tiene el diálogo con la samaritana junto al pozo.\n\nPiezas, sin duda, todas ellas muy interesantes y a tener muy en cuenta.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Locución de la presentación: Súbito Red. Grabación: Federico García Alva.",
+     "image": "lugar-vitrina-vega-baja.jpg",
+     "imageAlt": "La vitrina de la Vega Baja en el Museo de los Concilios, con fragmentos de escultura visigoda."
+    }
+   ]
   },
   {
    "id": "concilios-6",
@@ -823,10 +1152,36 @@
    "guion": "Antes de nada, un aviso: estas coronas son copias. Muy buenas copias. Las originales están en Madrid y en París.\nAhora fíjate en una cosa. Las coronas tienen cadenas arriba y cosas colgando abajo: letras, cruces, piedras. ¿Cómo se pondría un rey algo así en la cabeza? No se lo ponía. Estas coronas no se llevaban. Se colgaban.\nSe llaman coronas votivas. Un rey, un obispo o un noble encargaba una corona de oro y piedras preciosas, la llevaba a un santuario y la ofrecía. Allí quedaba, colgada sobre el altar, como un exvoto de lujo.\nBusca la que tiene letras colgando. Si las lees de seguido, dicen: «Recesvinto rey la ofrece». Recesvinto gobernó el reino visigodo desde Toledo entre los años 649 y 672. Hay otra corona con el nombre de un rey anterior, Suintila. La original ya no existe: la robaron del Palacio Real de Madrid en 1921 y nunca apareció.\nEl arqueólogo Juan Manuel Rojas tiene una lectura interesante. Debajo de las coronas de los reyes cuelga una cruz. Para él, el mensaje es claro: el rey es rey porque por encima de él está Cristo, el Rey de reyes.\nEstas coronas aparecieron en 1858 en Guarrazar, en Guadamur. Allí se está excavando hoy el santuario donde se ofrecieron, con su basílica, su manantial y su hospital de peregrinos. Si quieres saber dónde colgaban, esa es tu siguiente parada.",
    "audio": "c6.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "hero": "MC01",
+   "photos": [
+    "MC01",
+    "MC02",
+    "MC03",
+    "MC04"
+   ],
    "lat": 39.8584558,
    "lon": -4.0271249,
-   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)"
+   "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "podcasts": [
+    {
+     "file": "podcast-coronas-votivas-rojas.mp3",
+     "name": "Qué es una corona votiva, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, ante las reproducciones de las coronas, qué es una corona votiva y por qué no se hacía para llevarla en la cabeza.",
+     "transcript": "¿Qué es una corona votiva? Votivo es algo que es un exvoto, algo que se ofrece, una ofrenda que se hacía en cualquier templo de cualquier religión. En este caso, a las iglesias, a las basílicas de la época visigoda del siglo VII, todo lo que tenemos aquí detrás.\n\nPero me imagino que alguien que nos pueda ver, que pueda escuchar lo que estoy diciendo, pueda pensar lo que yo había pensado y lo que creo que mucha gente habría pensado. Cuando yo de pequeño había visto que la corona de Recesvinto decía «corona votiva del rey Recesvinto», yo me preguntaba: pero ¿qué hacía el rey con esa corona, con todos esos colgantes y una cadena? ¿Para qué servía esa corona?\n\nNo era una corona, aunque sea de tamaño real. El rey Recesvinto, o esta que tenemos aquí, el rey Suintila, no las utilizaban para ponérselas en la cabeza. Realmente son coronas hechas, fabricadas específicamente para ser colocadas junto a un altar. En este caso sería el altar de la basílica de Guarrazar.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "lugar-corona-votiva-detalle.jpg",
+     "imageAlt": "Réplica de una corona votiva de Guarrazar, colgada de sus cadenas, en el Museo de los Concilios."
+    },
+    {
+     "file": "podcast-coronas-vitrina-rojas.mp3",
+     "name": "Las coronas del tesoro y su escondite, por Juan Manuel Rojas",
+     "text": "El arqueólogo Juan Manuel Rojas explica, ante las reproducciones del museo, el simbolismo de las coronas de Recesvinto y Suintila, quién las ofreció y cómo se cree que acabaron escondidas.",
+     "transcript": "Nos encontramos delante de la vitrina en la que se encuentran las famosas coronas del tesoro de Guarrazar. Se trata de reproducciones de esas coronas. Muy bien hechas, eso es cierto. Y además, algo importante: sobre todo tenemos que poner atención en las decoraciones, pero que en realidad, más que decoraciones, se trata de elementos simbólicos que representan estas coronas.\n\nLas más interesantes de todo el conjunto: las coronas de Recesvinto, del rey Recesvinto, y la corona del rey Suintila. Interesantísimo. ¿Por qué? Pues, por un lado, porque están completas, con su cruz, que nos está diciendo el interés que tiene la corona: decir que el rey es rey precisamente porque existe el Rey de Reyes, que alguien está por encima de él, que es Jesucristo. Por la cruz que está coronada, Jesucristo es el Rey de Reyes, que está por encima de él.\n\nEstas son ofrendas que habrían hecho los reyes, junto con obispos, abades, etcétera, a la famosa basílica que estamos encontrando en el yacimiento arqueológico de Guarrazar. Allí, en la basílica, sería donde estarían colgadas, después de haber sido ofrecidas por estos señores, por obispos, abades, como hemos dicho, y por los propios reyes, cada uno en su momento, lógicamente.\n\n¿Por qué se encontraron las coronas en el yacimiento arqueológico de Guarrazar? Porque se supone que, en el momento de la invasión árabe, los monjes que regentaban el santuario de Guarrazar las recogieron de la basílica, donde estaban expuestas, y las escondieron en un sitio que parece que, dado que se encontraron en el siglo XIX, estuvo muy bien calculado el escondite. Pero pensaban volver, por eso las dejaron ahí, porque ellos se marcharon, huyeron hacia el norte con las reliquias, parece ser. Y en el siglo XIX fue cuando se encontraron.\n\nTambién tenemos que decir que no se encontraron solo las que tenemos aquí, es decir, que ahora son diez. Se ha calculado que eran entre veintitrés y veinticuatro coronas, metidas en dos arquetas: una arqueta tendría unas once o doce y la otra, de manera similar, además de otros objetos religiosos, cálices, una paloma de consagrar, etcétera. Todo ello constituye el tesoro que se ha calculado como más importante de la Alta Edad Media y de la tardoantigüedad europea.",
+     "credit": "Entrevista a Juan Manuel Rojas, arqueólogo. Grabación: Federico García Alva.",
+     "image": "lugar-vitrina-coronas.jpg",
+     "imageAlt": "La vitrina con las réplicas de las coronas y cruces del tesoro de Guarrazar, en el Museo de los Concilios."
+    }
+   ]
   },
   {
    "id": "territorio-1",
@@ -837,11 +1192,13 @@
    "sub": "",
    "zone": "Guadamur",
    "title": "El agua de Guarrazar",
-   "text": "Todo empieza en el agua. Guarrazar está en una vaguada con manantiales permanentes, junto a dos vaguadas con buena tierra para el cultivo de huerta. Para los arqueólogos, el agua, la tierra fértil y la cercanía de filones de mineral explican que aquí se concentren tantos restos: en un perímetro de más de 40 hectáreas se han localizado restos desde la Edad del Cobre hasta la Edad Media. El santuario visigodo, con su edificio levantado sobre el manantial, es solo uno de esos momentos.\nEl agua siguió siendo útil mucho después. El acueducto y el pozo de la Huerta Larga, en el paraje de Guarrazar, recuerdan que aquí hubo huertas con agua abundante hasta hace apenas tres décadas. La llamada Casa de Higinio, junto al yacimiento, fue una explotación familiar de huerta hasta la segunda mitad del siglo XX. Hoy esas huertas ya no se cultivan.",
-   "guion": "Escucha. Si hay silencio, quizá oigas el agua. Aquí brotan manantiales que nunca se secan, y esa es la primera razón por la que la gente eligió este lugar.\nMira a tu alrededor: dos vaguadas, tierra buena y agua todo el año. No es casualidad que en unas cuarenta hectáreas haya restos de casi todas las épocas, desde la Edad del Cobre hasta la Edad Media. En el siglo VII, sobre uno de estos manantiales se levantó el santuario de las coronas.\nPero el agua siguió trabajando mucho después. El acueducto y el pozo de la Huerta Larga regaban huertas hasta hace unos treinta años. Y la Casa de Higinio fue una huerta familiar hasta la segunda mitad del siglo pasado.\nAgua, caminos y plomo. Con estas tres pistas vamos a entender por qué Guarrazar está justo aquí.",
-   "audio": "r1.mp3",
+   "text": "Todo empieza en el agua. Guarrazar está en una vaguada con manantiales permanentes, junto a dos vaguadas con buena tierra para el cultivo de huerta. Para los arqueólogos, el agua, la tierra fértil y la cercanía de filones de mineral explican que aquí se concentren tantos restos: en un perímetro de más de 40 hectáreas se han localizado restos desde la Edad del Cobre hasta la Edad Media. El santuario visigodo, con su edificio levantado sobre el manantial, es solo uno de esos momentos.\nEl agua siguió siendo útil mucho después. El acueducto y el pozo de la Huerta Larga, en el paraje de Guarrazar, recuerdan que aquí hubo huertas con agua abundante hasta hace apenas tres décadas. La llamada Casa de Higinio, junto al yacimiento, fue una explotación familiar de huerta hasta la segunda mitad del siglo XX. Hoy esas huertas ya no se cultivan.\nEl agua también movió molinos. Las ruinas de los molinos de La Casquilla y de Alegre, en las márgenes del arroyo Guajaraz, son importantes testigos de las actividades «industriales» que tuvo esta zona durante la Edad Moderna y parte de la Contemporánea. El de La Casquilla, también llamado del Tío Lego, está en término de Guadamur; el de Alegre, aguas abajo, ya en término de Argés. Guarrazar está en la vaguada donde confluyen el camino de Toledo y el camino del Molino de la Casquilla. Los molinos no tienen acceso fácil y este recorrido no llega hasta ellos.\nEl subsuelo de Guadamur tiene filones importantes de galena argentífera, un mineral del que se obtienen plomo y plata, y también de grafito. Por eso, a lo largo de la historia se han hecho aquí explotaciones mineras de cierta importancia. El mapa del panel del yacimiento sitúa una de las de galena en el propio Guarrazar, a pocos pasos del santuario. A finales del siglo XIX se registraron en el municipio 16 concesiones para explotar minas de plomo.\nEl nombre del lugar podría guardar esa memoria. Guarrazar derivaría de un nombre árabe que significa «valle del plomo». Si es así, la minería pudo ser la actividad principal de la zona durante la época andalusí, y eso explicaría que el yacimiento siguiera ocupado entonces. Es una hipótesis que todavía no han confirmado las excavaciones. Tampoco hay pruebas de que el plomo de este valle se usara en el santuario visigodo.",
+   "guion": "Escucha. Si hay silencio, quizá oigas el agua. Aquí brotan manantiales que nunca se secan, y esa es la primera razón por la que la gente eligió este lugar.\nMira a tu alrededor: dos vaguadas, tierra buena y agua todo el año. No es casualidad que en unas cuarenta hectáreas haya restos de casi todas las épocas, desde la Edad del Cobre hasta la Edad Media. En el siglo VII, sobre uno de estos manantiales se levantó el santuario de las coronas.\nPero el agua siguió trabajando mucho después. El acueducto y el pozo de la Huerta Larga regaban huertas hasta hace unos treinta años. Y la Casa de Higinio fue una huerta familiar hasta la segunda mitad del siglo pasado.\nY bajo la tierra, el metal. Bajo estos campos hay filones de galena, una piedra gris y brillante de la que se saca plomo, y también algo de plata. Muy cerca de aquí hubo una explotación.\n¿Y el nombre? Guarrazar podría venir del árabe y significar «valle del plomo». Si fuera así, el nombre recordaría una actividad que dio vida al lugar después de los visigodos, en época andalusí. Es una idea sugerente, pero de momento es una hipótesis. Tampoco hay pruebas de que ese plomo se usara en el santuario.\nLo que sí sabemos es que el plomo siguió atrayendo a la gente. A finales del siglo XIX se registraron en Guadamur dieciséis concesiones para explotar minas de plomo.\nAgua, caminos y plomo. Con estas tres pistas vamos a entender por qué Guarrazar está justo aquí.",
+   "audio": "r1b.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "TERRITORIO_MAPA"
+   ],
    "lat": 39.815966,
    "lon": -4.11875,
    "coordnote": "Toma de campo, en el yacimiento",
@@ -850,46 +1207,26 @@
    "px": [
     51.91,
     44.0
-   ]
-  },
-  {
-   "id": "territorio-2",
-   "n": 28,
-   "k": 2,
-   "route": "territorio",
-   "name": "El valle del plomo",
-   "sub": "",
-   "zone": "Guadamur",
-   "title": "El valle del plomo",
-   "text": "El subsuelo de Guadamur tiene filones importantes de galena argentífera, un mineral del que se obtienen plomo y plata, y también de grafito. Por eso, a lo largo de la historia se han hecho aquí explotaciones mineras de cierta importancia. El mapa del panel del yacimiento sitúa una de las de galena en el propio Guarrazar, a pocos pasos del santuario. A finales del siglo XIX se registraron en el municipio 16 concesiones para explotar minas de plomo.\nEl nombre del lugar podría guardar esa memoria. Guarrazar derivaría de un nombre árabe que significa «valle del plomo». Si es así, la minería pudo ser la actividad principal de la zona durante la época andalusí, y eso explicaría que el yacimiento siguiera ocupado entonces. Es una hipótesis que todavía no han confirmado las excavaciones. Tampoco hay pruebas de que el plomo de este valle se usara en el santuario visigodo.",
-   "guion": "Estás en un valle con metal. Bajo estos campos hay filones de galena, una piedra gris y brillante de la que se saca plomo, y también algo de plata. Muy cerca de aquí hubo una explotación.\n¿Y el nombre? Guarrazar podría venir del árabe y significar «valle del plomo». Si fuera así, el nombre recordaría una actividad que dio vida al lugar después de los visigodos, en época andalusí. Es una idea sugerente, pero de momento es una hipótesis.\nLo que sí sabemos es que el plomo siguió atrayendo a la gente. A finales del siglo XIX se registraron en Guadamur dieciséis concesiones para explotar minas de plomo.",
-   "audio": "r2.mp3",
-   "audiolabel": "Locución",
-   "photos": [],
-   "lat": 39.8177,
-   "lon": -4.1189,
-   "coordnote": "Aproximada, estimada sobre el mapa del panel",
-   "mapname": "El valle del plomo",
-   "ly": -8,
-   "px": [
-    51.56,
-    31.03
-   ]
+   ],
+   "hero": "TERRITORIO_MAPA"
   },
   {
    "id": "territorio-3",
-   "n": 29,
-   "k": 3,
+   "n": 28,
+   "k": 2,
    "route": "territorio",
    "name": "El coto minero de Guadamur",
    "sub": "",
    "zone": "Guadamur",
    "title": "El coto minero de Guadamur",
-   "text": "Además de plomo, el subsuelo de Guadamur tiene grafito, una forma del carbono. Al noreste del yacimiento estaba el coto minero de Guadamur, dedicado a su explotación. El panel del yacimiento recoge que a principios del siglo XX se habían registrado 19 concesiones para explotar grafito en el municipio. La construcción en ruinas que se ve en el campo es uno de los testigos de esa actividad.\nEsta parada no habla de los visigodos, sino de la larga vida minera del valle: los mismos filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de un siglo.",
-   "guion": "Esa ruina alta que ves en el campo es un recuerdo de la última fiebre minera del valle. Aquí no se buscaba plomo, sino grafito, una forma del carbono.\nA principios del siglo XX se registraron en Guadamur diecinueve concesiones para explotarlo.\nNo es una historia visigoda, pero sí una historia del mismo suelo. Los filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de cien años.",
-   "audio": "r3.mp3",
+   "text": "Además de plomo, el subsuelo de Guadamur tiene grafito, una forma del carbono. Al noreste del yacimiento estaba el coto minero de Guadamur, dedicado a su explotación. El panel del yacimiento recoge que a principios del siglo XX se habían registrado 19 concesiones para explotar grafito en el municipio. La construcción en ruinas que se ve en el campo es uno de los testigos de esa actividad. Está en un terreno vallado: se mira desde el camino, entre los árboles.\nPara el plomo hubo otras explotaciones. Al sur de Guadamur estaban las minas de La Trinidad, de galena argentífera, el mineral del que se obtienen plomo y plata. El mapa del panel del yacimiento las incluye entre las explotaciones más importantes de las que hay constancia en el término, desde la Edad Media hasta el siglo XX. Están en fincas privadas y este recorrido no llega hasta ellas.\nEsta parada no habla de los visigodos, sino de la larga vida minera del valle: los mismos filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de un siglo.",
+   "guion": "Busca un claro entre los árboles. Detrás de la valla, en el campo, se ve una ruina alta. No se puede entrar: la miramos desde aquí.\nEs un recuerdo de la última fiebre minera del valle. Aquí no se buscaba plomo, sino grafito, una forma del carbono. A principios del siglo XX se registraron en Guadamur diecinueve concesiones para explotarlo.\nEl plomo se buscó en otros puntos. Al sur del pueblo estaban las minas de La Trinidad, que el panel de Guarrazar cuenta entre las explotaciones más importantes del término.\nNo es una historia visigoda, pero sí una historia del mismo suelo. Los filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de cien años.",
+   "audio": "r3b.mp3",
    "audiolabel": "Locución",
-   "photos": [],
+   "photos": [
+    "DSC01481",
+    "DSC01482"
+   ],
    "lat": 39.820778,
    "lon": -4.107694,
    "coordnote": "39.820778, -4.107694 (toma de campo)",
@@ -898,117 +1235,21 @@
    "px": [
     55.62,
     36.24
-   ]
-  },
-  {
-   "id": "territorio-4",
-   "n": 30,
-   "k": 4,
-   "route": "territorio",
-   "name": "Molino de la Casquilla o del Tío Lego",
-   "sub": "",
-   "zone": "Guadamur",
-   "title": "Molino de la Casquilla o del Tío Lego",
-   "text": "Las ruinas de los molinos de La Casquilla y de Alegre, en las márgenes del arroyo Guajaraz, son importantes testigos de las actividades «industriales» que tuvo esta zona durante la Edad Moderna y parte de la Contemporánea. El de La Casquilla, también llamado del Tío Lego, está en término de Guadamur.\nEste molino tiene además una relación directa con Guarrazar: el yacimiento está en la vaguada donde confluyen el camino de Toledo y el camino del Molino de la Casquilla. El nombre del molino figura también entre los topónimos del municipio que recuerdan antiguas actividades de explotación.",
-   "guion": "Estamos junto al arroyo Guajaraz. Entre la vegetación quedan las ruinas del molino de La Casquilla, al que en Guadamur también llaman del Tío Lego.\nDurante siglos, el agua de este arroyo movió molinos. Eran la «industria» del campo en la Edad Moderna y buena parte de la Contemporánea.\nY hay un detalle que nos lleva de vuelta a Guarrazar. El yacimiento está justo donde se juntaban dos caminos: el que venía de Toledo y el que venía de este molino. Los caminos de hoy siguen, a veces, los pasos de hace siglos.",
-   "audio": "r4.mp3",
-   "audiolabel": "Locución",
-   "photos": [],
-   "lat": 39.8198,
-   "lon": -4.0911,
-   "coordnote": "Aproximada, estimada sobre el mapa del panel",
-   "mapname": "Molino de la Casquilla",
-   "ly": 4,
-   "la": "start",
-   "px": [
-    56.28,
-    43.04
-   ]
-  },
-  {
-   "id": "territorio-5",
-   "n": 31,
-   "k": 5,
-   "route": "territorio",
-   "name": "Molino de Alegre",
-   "sub": "",
-   "zone": "Guadamur",
-   "title": "Molino de Alegre",
-   "text": "Aguas abajo, ya en término de Argés, está el molino de Alegre. Como el de La Casquilla, es uno de los molinos del arroyo Guajaraz que el panel del yacimiento destaca como patrimonio: sus ruinas informan sobre las actividades «industriales» de la zona en la Edad Moderna y parte de la Contemporánea.\nLos dos molinos, separados por algo más de un kilómetro, muestran que el agua que hizo posible el santuario siguió organizando la vida del territorio muchos siglos después.",
-   "guion": "Seguimos el arroyo Guajaraz. Este es el molino de Alegre, ya en término de Argés.\nDos molinos en poco más de un kilómetro. Durante siglos, aquí se aprovechó cada metro de corriente.\nPiensa en el camino que hemos hecho: el agua de Guarrazar atrajo a los primeros pobladores, sostuvo un santuario en el siglo VII y, mucho después, movió molinos como este. El paisaje cambia de dueños y de usos, pero el agua sigue mandando.",
-   "audio": "r5.mp3",
-   "audiolabel": "Locución",
-   "photos": [],
-   "lat": 39.810127,
-   "lon": -4.093895,
-   "coordnote": "Google Maps; por verificar en campo",
-   "mapname": "Molino de Alegre",
-   "px": [
-    68.9,
-    51.43
-   ]
-  },
-  {
-   "id": "territorio-6",
-   "n": 32,
-   "k": 6,
-   "route": "territorio",
-   "name": "Torre de Cervatos y el camino de Mérida",
-   "sub": "",
-   "zone": "Guadamur",
-   "title": "Torre de Cervatos y el camino de Mérida",
-   "text": "La Torre de Cervatos es una de las tres fortalezas de este territorio, junto con los castillos de Guadamur y de Polán. Que haya tres en tan pocos kilómetros cuadrados muestra un interés por controlar el territorio. Pero, según el panel del yacimiento, ese control se centraba en realidad en las vías de comunicación, que desde la prehistoria han sido fundamentales para la economía.\nPor aquí pasaba el camino de Toledo al puerto Marchés, que el panel identifica con la calzada romana de Toledo a Mérida. El mapa de Coello, de 1889, ya mostraba que el trazado más corto entre Mérida y Toledo pasaba por Cervatos, a poco más de un kilómetro al sur de Guarrazar. Los peregrinos y viajeros del siglo VII tenían el santuario muy cerca de una de las grandes rutas del reino.",
-   "guion": "Esa torre es la de Cervatos. Está en una finca privada, así que la miramos desde aquí.\nAhora fíjate en el camino. Por esta zona pasaba la ruta más corta entre Toledo y Mérida, dos de las grandes ciudades de Hispania. Guarrazar queda a poco más de un kilómetro al norte.\nTres fortalezas en pocos kilómetros: Cervatos, Guadamur y Polán. No vigilaban campos, sino caminos. Quien controlaba los caminos controlaba el comercio, los viajeros y las noticias. Y un santuario junto a una gran ruta estaba al alcance de muchos peregrinos.",
-   "audio": "r6.mp3",
-   "audiolabel": "Locución",
-   "photos": [
-    "DSC01484"
    ],
-   "lat": 39.802686,
-   "lon": -4.109995,
-   "coordnote": "39.802686, -4.109995 (toma de campo; finca privada, se ve desde el camino)",
-   "mapname": "Torre de Cervatos",
-   "px": [
-    41.69,
-    61.85
-   ],
-   "hero": "DSC01484"
-  },
-  {
-   "id": "territorio-7",
-   "n": 33,
-   "k": 7,
-   "route": "territorio",
-   "name": "Minas de La Trinidad",
-   "sub": "",
-   "zone": "Guadamur",
-   "title": "Minas de La Trinidad",
-   "text": "Al sur de Guadamur estaban las minas de La Trinidad, otra explotación de galena argentífera, el mineral del que se obtienen plomo y plata. El mapa del panel del yacimiento las incluye entre las explotaciones más importantes de las que hay constancia en el término, desde la Edad Media hasta el siglo XX. De ellas queda a la vista alguno de sus pozos.\nCon esta parada se cierra el hilo del plomo: un recurso que quizá dio nombre a Guarrazar y que se siguió explotando, con interrupciones, hasta hace poco más de un siglo.",
-   "guion": "Volvemos al plomo. Estas son las minas de La Trinidad, y lo que ves es uno de sus pozos.\nAquí se sacaba galena, la misma piedra que encontramos junto al yacimiento. El panel de Guarrazar las cuenta entre las explotaciones más importantes del término de Guadamur.\nSi el nombre de Guarrazar significa de verdad «valle del plomo», aquí tienes la prueba de que ese plomo existía y se buscaba. Lo que todavía no sabemos es desde cuándo.",
-   "audio": "r7.mp3",
-   "audiolabel": "Locución",
-   "photos": [],
-   "lat": 39.7934,
-   "lon": -4.1475,
-   "coordnote": "Aproximada, estimada sobre el mapa del panel",
-   "mapname": "Minas de La Trinidad",
-   "px": [
-    21.65,
-    60.15
-   ]
+   "hero": "DSC01481"
   },
   {
    "id": "territorio-8",
-   "n": 34,
-   "k": 8,
+   "n": 29,
+   "k": 3,
    "route": "territorio",
    "name": "Castillo de Polán",
    "sub": "",
    "zone": "Guadamur",
    "title": "Castillo de Polán",
-   "text": "El castillo de Polán es la tercera de las fortalezas que el panel del yacimiento relaciona con los caminos del territorio. Junto a Polán pasaba uno de los caminos que salían del paso de Portusa, en el Tajo, hacia Noez, Cuerva, Las Ventas y el puerto del Milagro, ya en los Montes de Toledo.\nComo Guadamur y Cervatos, Polán se entiende mejor mirando el mapa de caminos que mirando las murallas. Las tres fortalezas están a pocos kilómetros unas de otras y vigilaban las rutas que cruzaban esta tierra.",
-   "guion": "Este es el castillo de Polán, la tercera fortaleza del recorrido.\nDesde aquí salía un camino hacia el sur, hacia Noez, Cuerva y los Montes de Toledo. Venía del norte, de un lugar llamado Portusa, donde se cruzaba el Tajo en barca.\nCervatos, Polán, Guadamur. Si unes los tres en un mapa, verás que no están puestos al azar: cada uno mira a un camino. Vamos ahora a Guadamur, donde todos esos caminos se cruzan.",
-   "audio": "r8.mp3",
+   "text": "El castillo de Polán es la tercera de las fortalezas que el panel del yacimiento relaciona con los caminos del territorio. Junto a Polán pasaba uno de los caminos que salían del paso de Portusa, en el Tajo, hacia Noez, Cuerva, Las Ventas y el puerto del Milagro, ya en los Montes de Toledo.\nComo Guadamur y Cervatos, Polán se entiende mejor mirando el mapa de caminos que mirando las murallas. Las tres fortalezas están a pocos kilómetros unas de otras y vigilaban las rutas que cruzaban esta tierra.\nLa Torre de Cervatos está en una finca privada y queda fuera de este recorrido. Por aquí pasaba el camino de Toledo al puerto Marchés, que el panel identifica con la calzada romana de Toledo a Mérida. El mapa de Coello, de 1889, ya mostraba que el trazado más corto entre Mérida y Toledo pasaba por Cervatos, a poco más de un kilómetro al sur de Guarrazar. Los peregrinos y viajeros del siglo VII tenían el santuario muy cerca de una de las grandes rutas del reino.",
+   "guion": "Este es el castillo de Polán. Con el de Guadamur y la Torre de Cervatos, es una de las tres fortalezas de este territorio.\nDesde aquí salía un camino hacia el sur, hacia Noez, Cuerva y los Montes de Toledo. Venía del norte, de un lugar llamado Portusa, donde se cruzaba el Tajo en barca.\nCervatos, Polán, Guadamur. Si unes los tres en un mapa, verás que no están puestos al azar: cada uno mira a un camino. Vamos ahora a Guadamur, donde todos esos caminos se cruzan.",
+   "audio": "r8b.mp3",
    "audiolabel": "Locución",
    "photos": [
     "DSC01494",
@@ -1027,8 +1268,8 @@
   },
   {
    "id": "territorio-9",
-   "n": 35,
-   "k": 9,
+   "n": 30,
+   "k": 4,
    "route": "territorio",
    "name": "Guadamur",
    "sub": "",
@@ -3842,60 +4083,76 @@
     [
      "Fuente",
      "Cartelas del Centro de Interpretación, transcritas de la fotografía"
+    ],
+    [
+     "Numeración",
+     "Los números 01 a 11 de la imagen remiten a esta leyenda"
+    ],
+    [
+     "Autor",
+     "Fotografía de Federico García Alva; retoque y numeración de Súbito Red"
+    ],
+    [
+     "Original",
+     "DSC00970.JPG"
     ]
    ],
    "items": [
     [
-     "Hacha pulimentada y punzón de hueso",
+     "01 y 02 · Hacha pulimentada y punzón de hueso",
      "Hallados en la zona del edificio del asilo-hospital (xenodochium) de Santa María de Sorbaces."
     ],
     [
-     "Guarrazar en la Prehistoria",
-     "Estos utensilios, junto con fragmentos de vasijas de cerámica, son evidencia de que el cerro situado al norte del manantial estuvo habitado durante la Edad del Cobre (IV y III milenio antes de Cristo)."
+     "03 · Fragmento de vaso campaniforme",
+     "Hallado en el cerro donde en época visigoda se construyó la basílica. Conserva pasta blanca en las líneas con impresión puntillada."
     ],
     [
-     "Cultura del vaso campaniforme",
-     "En los últimos siglos de la Edad del Cobre (entre los siglos XXII y XIX a. C.) se desarrolló en Europa un fenómeno social conocido así por fabricar vasijas de cerámica con forma de campana, profusamente decoradas en el exterior, que se usaban principalmente para rituales. El fragmento hallado en el cerro donde en época visigoda se construyó la basílica conserva pasta blanca en las líneas con impresión puntillada."
-    ],
-    [
-     "Guarrazar en la época prerromana",
-     "Varios fragmentos de cerámica indican una ocupación humana importante desde, al menos, el siglo IV antes de Cristo, que se prolongaría hasta la llegada de los visigodos en el siglo V. Algunos pertenecen a piezas importadas de Italia, lo que hace pensar en gente con alto poder adquisitivo y en ofrendas a un santuario que hubiera en el entorno de la fuente de Guarrazar."
-    ],
-    [
-     "Fragmento de cerámica de tipo «campaniense» (siglo III a. C.)",
+     "04 · Fragmento de cerámica de tipo «campaniense» (siglo III a. C.)",
      "Cerámica fabricada en el entorno de Nápoles entre los siglos IV y II a. C. Imitaba a las griegas de barniz negro y se consideraba un objeto de lujo."
     ],
     [
-     "Fragmento de vasija de gran tamaño con estampillado de rosetas y cordón con impresiones (siglos IV–III a. C.)",
-     "Cerámica característica de las culturas indígenas de esta zona, que antes de la llegada de los romanos se denominaba Carpetania."
+     "05 · Fragmento de vasija con rosetas (siglos IV–III a. C.)",
+     "Vasija de gran tamaño con estampillado de rosetas y cordón con impresiones. Cerámica característica de las culturas indígenas de esta zona, que antes de la llegada de los romanos se denominaba Carpetania."
     ],
     [
-     "Guarrazar en la época romana",
-     "La presencia de restos escultóricos y de cerámica de época romana hace pensar en la posibilidad de que en este paraje hubiera existido un santuario ya en esa época."
-    ],
-    [
-     "Dedos del pie derecho de una estatua monumental",
+     "06 · Dedos del pie derecho de una estatua monumental",
      "Fabricada en mármol."
     ],
     [
-     "Fragmento de cerámica «sigillata» itálica (principios del siglo I d. C.)",
+     "07 · Fragmento de cerámica «sigillata» itálica (principios del siglo I d. C.)",
      "El gusto por estas cerámicas de barniz rojo, en los inicios del Imperio romano, llegó a sustituir a las de barniz negro."
     ],
     [
-     "Figurita de terracota",
+     "08 · Figurita de terracota",
      "Representa a una mujer de época romana. Podría ser parte de un juguete, un exvoto o la representación de algún antepasado."
     ],
     [
-     "Trozo de anillo de plata hispanovisigodo",
+     "09 · Trozo de anillo de plata hispanovisigodo",
      "Hallado en la excavación del asilo-hospital (xenodochium)."
     ],
     [
-     "Varillas de bronce",
+     "10 · Varillas de bronce",
      "Halladas en el cerro norte de Guarrazar. Podrían haber pertenecido a un laboratorio farmacéutico del santuario hispanovisigodo de Santa María de Sorbaces."
     ],
     [
-     "Llave hispanovisigoda",
-     "Hallada entre los restos del derrumbe del asilo-hospital. Se acompaña de una lámina con las partes de una llave y el funcionamiento de una cerradura de época romana."
+     "11 · Llave hispanovisigoda",
+     "Hallada entre los restos del derrumbe del edificio del asilo-hospital (xenodochium) de Santa María de Sorbaces."
+    ],
+    [
+     "Contexto · Guarrazar en la Prehistoria",
+     "La presencia de utensilios prehistóricos, como el hacha pulimentada y el punzón de hueso, junto con fragmentos de vasijas de cerámica, es evidencia de que el cerro situado al norte del manantial estuvo habitado durante la Edad del Cobre (IV y III milenio antes de Cristo)."
+    ],
+    [
+     "Contexto · Cultura del vaso campaniforme",
+     "En los últimos siglos de la Edad del Cobre (entre los siglos XXII y XIX a. C.) se desarrolló en Europa un fenómeno social conocido así por fabricar vasijas de cerámica con forma de campana, profusamente decoradas en el exterior, que se usaban principalmente para rituales."
+    ],
+    [
+     "Contexto · Guarrazar en la época prerromana",
+     "Varios fragmentos de cerámica indican una ocupación humana importante desde, al menos, el siglo IV antes de Cristo, que se prolongaría hasta la llegada de los visigodos en el siglo V. Algunos pertenecen a piezas importadas de Italia, lo que hace pensar en gente con alto poder adquisitivo y en ofrendas a un santuario que hubiera en el entorno de la fuente de Guarrazar."
+    ],
+    [
+     "Contexto · Guarrazar en la época romana",
+     "La presencia de restos escultóricos y de cerámica de época romana hace pensar en la posibilidad de que en este paraje hubiera existido un santuario ya en esa época."
     ]
    ]
   },
@@ -3906,40 +4163,60 @@
     [
      "Fuente",
      "Cartelas del Centro de Interpretación, transcritas de la fotografía"
+    ],
+    [
+     "Numeración",
+     "Los números 12 a 18 de la imagen remiten a esta leyenda"
+    ],
+    [
+     "Autor",
+     "Fotografía de Federico García Alva; retoque y numeración de Súbito Red"
+    ],
+    [
+     "Original",
+     "DSC00971.JPG"
     ]
    ],
    "items": [
     [
-     "Ollita o puchero",
-     "Utilizado por quienes ocuparon el asilo-hospital de peregrinos (xenodochium) durante la primera mitad del siglo VIII, en los años posteriores al abandono del santuario tras la invasión árabe de 711. Se acompaña de su reconstrucción a partir de los trozos descubiertos."
+     "12 · Olla",
+     "Descubierta entre los restos de una de las casas construidas dentro de la basílica entre el final del siglo VIII y la primera mitad del IX. Los abundantes restos de hollín en el exterior indican su largo uso en la cocina. La cartela de la vitrina está colocada bajo esta pieza."
     ],
     [
-     "Olla",
-     "Descubierta entre los restos de una de las casas construidas dentro de la basílica entre el final del siglo VIII y la primera mitad del IX. Los abundantes restos de hollín en el exterior indican su largo uso en la cocina."
+     "13 · Cerámica decorada con pequeños trazos de pintura roja",
+     "Procede de los restos de una de las casas construidas dentro de la basílica, dejados por quienes la ocuparon a finales del siglo VIII y en la primera mitad del IX. El texto de la cartela está mal compuesto en el original; se da aquí ordenado."
     ],
     [
-     "Cerámica decorada con pequeños trazos de pintura roja",
-     "Procede de los restos de una de las casas construidas dentro de la basílica, dejados por quienes la ocuparon a finales del siglo VIII y en la primera mitad del IX."
+     "14 · Ollita o puchero",
+     "Utilizado por quienes ocuparon el asilo-hospital de peregrinos (xenodochium) durante la primera mitad del siglo VIII, en los años posteriores al abandono del santuario tras la invasión árabe de 711. La cartela de la vitrina está colocada bajo esta pieza."
     ],
     [
-     "Modelo de candil de piquera",
-     "Lámina del candil usado habitualmente en las casas andalusíes."
+     "15 · Borde de cerámica",
+     "Solo se ve parte del borde, abajo a la izquierda, junto a la lámina del candil de piquera. Su cartela queda fuera de la fotografía; pendiente de identificar."
     ],
     [
-     "Ataifor o escudilla (siglos XI–XII)",
-     "Reconstrucción ideal a partir de restos hallados en Guarrazar (según P. A. Alonso)."
+     "16 · Fragmento cerámico decorado",
+     "Fragmento con decoración en verde y negro, situado bajo la lámina de reconstrucción del ataifor. Su cartela queda fuera de la fotografía; su relación con esa lámina está por verificar."
     ],
     [
-     "Tremis o triente de Chindasvinto",
-     "Acuñado en Toledo durante su reinado (642–653). En el anverso, busto del rey con su nombre abreviado y la abreviatura REX; en el reverso, otro busto con las palabras TOLETO PIVS. Chindasvinto asoció al trono a su hijo Recesvinto, que le sucedió en 653. Moneda de colección particular."
+     "17 · Felús del wālīato andalusí (711–756)",
+     "Lleva en el anverso la profesión de fe musulmana en dos líneas: «No hay más Dios / que Dios (Allāh)», y en el reverso la misión profética de Mahoma: «Mahoma / enviado de Allāh», también en dos líneas. Parece presentar una reacuñación en el reverso, ya que se observan algunos trazos en oblicuo bajo la palabra Muḥammad (texto de R. L. García Lerga)."
     ],
     [
-     "Felús del valiato andalusí (711–756)",
-     "Lleva en el anverso la profesión de fe musulmana en dos líneas: «No hay más Dios que Dios (Allah)», y en el reverso la misión profética de Mahoma. Parece presentar una reacuñación (texto de R. L. García Lerga)."
+     "18 · Handús o fragmento de dírham",
+     "De al-Ẓāfir Abū Muḥammad Ismāʿīl, de la taifa de Toledo (siglo XI). El dírham es una moneda de plata; el de Guarrazar presenta varios recortes para devaluarlo (texto de R. L. García Lerga)."
     ],
     [
-     "Handús o fragmento de dírham",
-     "De al-Zafir Abu Muhammad Ismail, de la taifa de Toledo (siglo XI). El dírham es una moneda de plata; el de Guarrazar presenta varios recortes para devaluarlo (texto de R. L. García Lerga)."
+     "Lámina · Ataifor o escudilla (siglos XI–XII)",
+     "Reconstrucción ideal a partir de restos hallados en Guarrazar (según P. A. Alonso), con el fondo, la base y el pie."
+    ],
+    [
+     "Contexto · Candil de piquera",
+     "La vitrina incluye una lámina con el modelo de candil usado habitualmente en las casas andalusíes; no aparece en esta imagen."
+    ],
+    [
+     "Contexto · Tremis o triente de Chindasvinto",
+     "Acuñado en Toledo durante su reinado (642–653). En el anverso, busto del rey con su nombre abreviado y la abreviatura REX; en el reverso, otro busto con las palabras TOLETO PIVS. Chindasvinto asoció al trono a su hijo Recesvinto, que le sucedió en 653. Moneda de colección particular. No aparece en esta imagen."
     ]
    ]
   },
@@ -3950,24 +4227,44 @@
     [
      "Fuente",
      "Cartelas del Centro de Interpretación, transcritas de la fotografía"
+    ],
+    [
+     "Numeración",
+     "Los números 19 a 22 de la imagen remiten a esta leyenda"
+    ],
+    [
+     "Autor",
+     "Fotografía de Federico García Alva; retoque y numeración de Súbito Red"
+    ],
+    [
+     "Original",
+     "DSC00974.JPG"
     ]
    ],
    "items": [
     [
-     "Cimacio de caliza (siglo VII)",
+     "19 · Cimacio de caliza (siglo VII)",
      "Hallado entre los restos del derrumbe del edificio del asilo-hospital (xenodochium) de Santa María de Sorbaces."
     ],
     [
-     "Columnilla de mármol (siglo VII)",
+     "20 · Columnilla de mármol (siglo VII)",
      "Hallada entre los restos del derrumbe del asilo-hospital."
     ],
     [
-     "Fragmento de salmer de arcos geminados de herradura monolíticos (siglo VII)",
-     "Encontrado en la zona de la basílica, aunque podría proceder de cualquier otro edificio del santuario. Una lámina sitúa estas piezas (friso, imposta, cimacio, salmer, capitel y columnilla) en una ventana con arcos geminados de herradura."
+     "21 · Fragmento de salmer de arcos geminados de herradura monolíticos (siglo VII)",
+     "Encontrado en la zona de la basílica, aunque podría proceder de cualquier otro edificio del santuario."
     ],
     [
-     "Fragmento de friso de caliza (siglo VII)",
-     "Podría haber formado parte de la ornamentación y la representación simbólica de la basílica. Se acompaña de una reconstrucción ideal del interior de la basílica."
+     "22 · Fragmento de friso de caliza (siglo VII)",
+     "Podría haber formado parte de la ornamentación y la representación simbólica de la basílica."
+    ],
+    [
+     "Contexto · Ventana con arcos geminados de herradura",
+     "Una lámina de la vitrina sitúa estas piezas en una ventana: friso, salmer, cimacio, imposta, capitel, columnilla monolítica y basa."
+    ],
+    [
+     "Contexto · Interior de la basílica",
+     "Otra lámina ofrece una reconstrucción ideal del interior de la basílica, con el ábside o capilla mayor, el altar y los canceles."
     ]
    ]
   },
@@ -3978,32 +4275,48 @@
     [
      "Fuente",
      "Cartelas del Centro de Interpretación, transcritas de la fotografía"
+    ],
+    [
+     "Numeración",
+     "Los números 23 a 29 de la imagen remiten a esta leyenda"
+    ],
+    [
+     "Autor",
+     "Fotografía de Federico García Alva; retoque y numeración de Súbito Red"
+    ],
+    [
+     "Original",
+     "DSC00976.JPG"
     ]
    ],
    "items": [
     [
-     "Fragmentos de un cancel de mármol (siglo VII)",
-     "Probablemente separaba el espacio de la capilla mayor del resto de la iglesia. El panel explica que los canceles separaban el santuario, donde estaba el altar, del aula y los coros donde se situaban los asistentes; que los fragmentos hallados sean de mármol da idea de la calidad de la basílica."
+     "23 y 24 · Fragmentos de un cancel de mármol (siglo VII)",
+     "Fragmentos de varias piezas de un cancel que, probablemente, separaba el espacio de la capilla mayor del resto de la iglesia."
     ],
     [
-     "Fragmento de barrotera de mármol (siglo VII)",
-     "Servía para fijar y estabilizar el cancel de la iglesia."
+     "25 · Fragmento pétreo",
+     "Pieza que sobresale por delante de la repisa superior. La vitrina no tiene cartela para ella; pendiente de identificar."
     ],
     [
-     "Fragmento de teja plana romana (tégula)",
+     "26 · Fragmento de teja plana romana (tégula)",
      "Habría formado parte del tejado de la basílica."
     ],
     [
-     "Extremo superior de una columna de mármol veteado",
+     "27 · Fragmento de barrotera de mármol (siglo VII)",
+     "Servía para fijar y estabilizar el cancel de la iglesia."
+    ],
+    [
+     "28 · Extremo superior de una columna de mármol veteado",
      "Habría pertenecido a la columnata de la basílica."
     ],
     [
-     "Fragmento de friso de caliza (siglo VII)",
-     "Conserva un número romano que indicaría el lugar donde debía colocarse en el edificio. Parece tratarse del número XVIIII, aunque el cantero escribió la V invertida."
+     "29 · Fragmento de friso de caliza con un número romano (siglo VII)",
+     "Conserva un número romano que indicaría el lugar donde debía colocarse en el edificio. Parece tratarse del número XVIIII, aunque el cantero grabó la V invertida."
     ],
     [
-     "Pieza central",
-     "Sin cartela visible en la fotografía; pendiente de identificar."
+     "Contexto · El cancel de la basílica",
+     "Los canceles separaban el santuario, donde estaba el altar, del aula y los coros donde se situaban los asistentes. Que los fragmentos hallados sean de mármol da idea de la calidad de las piezas arquitectónicas de la basílica."
     ]
    ]
   },
@@ -4014,20 +4327,36 @@
     [
      "Fuente",
      "Cartelas del Centro de Interpretación, transcritas de la fotografía"
+    ],
+    [
+     "Numeración",
+     "Los números 30 a 33 de la imagen remiten a esta leyenda"
+    ],
+    [
+     "Autor",
+     "Fotografía de Federico García Alva; retoque y numeración de Súbito Red"
+    ],
+    [
+     "Original",
+     "DSC00979.JPG"
     ]
    ],
    "items": [
     [
-     "Cruz con láurea",
-     "Fabricada en piedra caliza. Hallada entre el derrumbe del asilo-hospital de peregrinos (xenodochium) del santuario de Santa María de Sorbaces (actual Guarrazar). El dibujo muestra la pieza completa, con una pata para sujetarla en la cumbrera del edificio."
+     "30 · Fragmento pétreo",
+     "Pieza con rebajes tallados, arriba a la izquierda. La vitrina no tiene cartela para ella; pendiente de identificar."
     ],
     [
-     "Imposta",
+     "31 · Fragmento pétreo",
+     "Pieza alargada con rebajes tallados, debajo de la 30. La vitrina no tiene cartela para ella; pendiente de identificar."
+    ],
+    [
+     "32 · Cruz con láurea",
+     "Fabricada en piedra caliza. Hallada entre el derrumbe del asilo-hospital de peregrinos (xenodochium) del santuario de Santa María de Sorbaces (actual Guarrazar). Tenía una pata para sujetarla en la cumbrera del edificio."
+    ],
+    [
+     "33 · Imposta",
      "Fabricada en piedra caliza, probablemente en el siglo VI. Sus roleos enmarcan lo que parecen racimos, lo que hace pensar en un edificio religioso cristiano. En la parte superior conserva un número romano que indicaría el lugar en que debía colocarse."
-    ],
-    [
-     "Sillares con rebajes",
-     "Dos bloques de caliza con cajeados en su cara frontal. Sin cartela visible en la fotografía."
     ]
    ]
   },
@@ -4595,6 +4924,424 @@
     [
      "Original",
      "Drive del piloto, fotos/nuevas noviembre/DSC01451.JPG"
+    ]
+   ]
+  },
+  "MC01": {
+   "title": "Réplica de una corona votiva con cabujones y colgantes",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC01.jpg",
+   "body": [
+    [
+     "p",
+     "Aro ancho de aspecto dorado, decorado con una retícula en relieve y cabujones ovalados, del que cuelgan piezas transparentes en forma de gota. Pende de cuatro cadenas reunidas en una anilla, como se colgaban estas ofrendas sobre el altar."
+    ]
+   ]
+  },
+  "MC02": {
+   "title": "Réplica de una corona votiva con colgantes, entre dos coronas de rejilla con cruz",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC02.jpg",
+   "body": [
+    [
+     "p",
+     "En el centro, una corona de aro ancho con cabujones y perlas, colgantes en todo el borde inferior y cadenas de eslabones en forma de hoja. A cada lado, una corona más pequeña de rejilla calada de la que cuelga una cruz."
+    ]
+   ]
+  },
+  "MC03": {
+   "title": "Tres réplicas de coronas votivas vistas desde abajo",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC03.jpg",
+   "body": [
+    [
+     "p",
+     "Vista en contrapicado de la vitrina: una corona de aro con cabujones en el centro y, a los lados, otras dos de menor tamaño, una de ellas de rejilla calada con cruz colgante."
+    ]
+   ]
+  },
+  "MC04": {
+   "title": "Réplica de una corona votiva con remate de cristal y cruz colgante",
+   "table": [
+    [
+     "Museo",
+     "Museo de los Concilios y de la Cultura Visigoda (iglesia de San Román, Toledo)"
+    ],
+    [
+     "Pieza",
+     "Réplica de coronas votivas del tesoro de Guarrazar"
+    ],
+    [
+     "Originales",
+     "Museo Arqueológico Nacional (Madrid) y Museo de Cluny (París)"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisar con la cartela del museo"
+    ]
+   ],
+   "ref": "MC04.jpg",
+   "body": [
+    [
+     "p",
+     "Corona de aro con hileras de perlas y cabujones, colgantes en el borde y una cruz suspendida en el centro; las cadenas se reúnen arriba en un remate de hojas con una pieza de cristal. A los lados, coronas de rejilla calada con cruz."
+    ]
+   ]
+  },
+  "MSS03": {
+   "title": "La pilastra visigoda en el interior de la iglesia",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Pilastra visigoda con escenas de los Evangelios"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS03.jpg",
+   "body": [
+    [
+     "p",
+     "La pilastra, de piedra y labrada en relieve en toda su altura, sostiene uno de los arcos de la nave. Al fondo se ven un retablo y una reja de capilla."
+    ]
+   ]
+  },
+  "MSS04": {
+   "title": "Relieves de la pilastra: escenas superpuestas",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Pilastra visigoda con escenas de los Evangelios"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS04.jpg",
+   "body": [
+    [
+     "p",
+     "Cara de la pilastra con las escenas dispuestas una sobre otra, cada una con dos figuras de pie. Las cabezas de los personajes están picadas."
+    ]
+   ]
+  },
+  "MSS05": {
+   "title": "Detalle de dos escenas del relieve de la pilastra",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Pilastra visigoda con escenas de los Evangelios"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS05.jpg",
+   "body": [
+    [
+     "p",
+     "Primer plano de dos registros: en cada uno, dos figuras con túnica de pliegues marcados, enmarcadas por un borde con motivo de retícula. Se aprecia el picado de las cabezas."
+    ]
+   ]
+  },
+  "MSS06": {
+   "title": "Capitel de hojas sobre una columna de la nave",
+   "table": [
+    [
+     "Monumento / Edificio",
+     "Iglesia de El Salvador (Toledo)"
+    ],
+    [
+     "Elemento principal",
+     "Capitel reaprovechado sobre fuste de piedra"
+    ],
+    [
+     "Estado de la ficha",
+     "Borrador del 3/12/2026 a partir de la fotografía; pendiente de revisión"
+    ]
+   ],
+   "ref": "MSS06.jpg",
+   "body": [
+    [
+     "p",
+     "Capitel de hojas muy desgastado que recibe un cimacio de piedra y el arranque de un arco de ladrillo. Cronología pendiente de confirmar."
+    ]
+   ]
+  },
+  "DSC01481": {
+   "title": "Ruina de ladrillo de la antigua mina, entre olivos y retamas",
+   "table": [
+    [
+     "Elemento principal",
+     "Ruina de ladrillo de la antigua mina, entre olivos y retamas"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01481.JPG"
+    ]
+   ]
+  },
+  "DSC01482": {
+   "title": "La ruina de la antigua mina en su paisaje, sobre una ladera de olivos",
+   "table": [
+    [
+     "Elemento principal",
+     "La ruina de la antigua mina en su paisaje, sobre una ladera de olivos"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01482.JPG"
+    ]
+   ]
+  },
+  "DSC01465": {
+   "title": "Muros excavados del edificio interpretado como hospital de peregrinos, acordonados, con los olivos al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "Muros excavados del edificio interpretado como hospital de peregrinos, acordonados, con los olivos al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01465.JPG"
+    ]
+   ]
+  },
+  "DSC01008": {
+   "title": "El edificio interpretado como hospital de peregrinos, visto a contraluz desde el borde de la excavación",
+   "table": [
+    [
+     "Elemento principal",
+     "El edificio interpretado como hospital de peregrinos, visto a contraluz desde el borde de la excavación"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de octubre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/yacimiento Guarrazar/DSC01008.JPG"
+    ]
+   ]
+  },
+  "DSC01838": {
+   "title": "La puerta del Cambrón desde el interior de la muralla, con sus dos torres y el arco de paso",
+   "table": [
+    [
+     "Elemento principal",
+     "La puerta del Cambrón desde el interior de la muralla, con sus dos torres y el arco de paso"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01838.JPG"
+    ]
+   ]
+  },
+  "DSC01834": {
+   "title": "Imagen de santa Leocadia en la hornacina de la puerta del Cambrón",
+   "table": [
+    [
+     "Elemento principal",
+     "Imagen de santa Leocadia en la hornacina de la puerta del Cambrón"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01834.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Identificación de la imagen como santa Leocadia"
+    ]
+   ]
+  },
+  "DSC01512": {
+   "title": "El llano de la Vega Baja, con el perfil de Toledo al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "El llano de la Vega Baja, con el perfil de Toledo al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01512.JPG"
+    ]
+   ]
+  },
+  "DSC01470": {
+   "title": "Estancia excavada con muros de mampostería, en la zona del edificio interpretado como hospital de peregrinos",
+   "table": [
+    [
+     "Elemento principal",
+     "Estancia excavada con muros de mampostería, en la zona del edificio interpretado como hospital de peregrinos"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01470.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Que la estructura pertenece al hospital de peregrinos"
+    ]
+   ]
+  },
+  "DSC01460": {
+   "title": "La zona de la basílica de Guarrazar vista desde arriba, con los bancos para visitantes y los olivares al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "La zona de la basílica de Guarrazar vista desde arriba, con los bancos para visitantes y los olivares al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01460.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Que la zona excavada es la basílica"
+    ]
+   ]
+  },
+  "DSC01462": {
+   "title": "Muros excavados y acordonados en la zona de la basílica, con el paisaje de olivares al fondo",
+   "table": [
+    [
+     "Elemento principal",
+     "Muros excavados y acordonados en la zona de la basílica, con el paisaje de olivares al fondo"
+    ],
+    [
+     "Autor",
+     "Federico García Alva (sesión de noviembre de 2026)"
+    ],
+    [
+     "Original",
+     "Drive del piloto, fotos/nuevas noviembre/DSC01462.JPG"
+    ],
+    [
+     "Por confirmar",
+     "Que la zona excavada es la basílica"
+    ]
+   ]
+  },
+  "TERRITORIO_MAPA": {
+   "title": "El territorio de Guarrazar, entre Guadamur y Toledo",
+   "ref": "Ilustración interpretativa",
+   "table": [
+    [
+     "Tipo",
+     "Ilustración interpretativa (generada con IA y pendiente de validación)"
+    ],
+    [
+     "Créditos",
+     "Ilustración: Súbito Red."
+    ],
+    [
+     "Por confirmar",
+     "La posición de minas, molinos y caminos con Rojas"
+    ]
+   ],
+   "body": [
+    [
+     "p",
+     "Vista aérea interpretativa del territorio actual, con Toledo y el Tajo al fondo. Sitúa Guarrazar junto al arroyo Guajaraz, entre Guadamur y Argés, y rotula la mina de Guarrazar, el coto minero de Guadamur, las minas de La Trinidad, los molinos de la Casquilla y de Alegre, Cervatos, Polán y el paso del Tajo en Portusa. Las distancias y la posición de los lugares son aproximadas."
     ]
    ]
   }

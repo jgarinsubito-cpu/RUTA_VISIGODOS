@@ -70,7 +70,7 @@ export const PlaceImageSchema = z.object({
   alt: text(300),
   author: text(200),
   license: text(80),
-  sourceUrl: httpsUrl,
+  sourceUrl: httpsUrl.optional(),
   caption: text(300).optional(),
   focus: z
     .string()
@@ -128,6 +128,7 @@ const claimShape = {
   attribution: text(300).optional(),
   source: SourceRefSchema,
   keywords: z.array(text(60)).max(30),
+  validation: z.enum(["pending"]).optional(),
 };
 
 /** A claim as an editor writes it: its publication status and version come from the workflow. */
@@ -152,10 +153,21 @@ export const StorySchema = z.object({
 export const StopModelSchema = z.object({
   src: mediaSrc,
   name: text(120),
-  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical"]),
+  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical", "interpretive"]),
   description: text(1200),
   source: text(300).optional(),
   iosSrc: mediaSrc.optional(),
+});
+
+export const StopVideoSchema = z.object({
+  src: mediaSrc,
+  poster: z.union([imageSrc, mediaSrc]).optional(),
+  name: text(120),
+  description: text(1200),
+  durationSeconds: z.number().int().min(1).max(3600),
+  captions: mediaSrc.optional(),
+  transcript: text(20000).optional(),
+  credit: text(200).optional(),
 });
 
 export const StopVideo360Schema = z.object({
@@ -173,7 +185,7 @@ export const StopPanoramaSchema = z.object({
   src: z.union([imageSrc, mediaSrc]),
   name: text(120),
   description: text(1200),
-  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical"]).optional(),
+  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical", "interpretive"]).optional(),
   source: text(300).optional(),
   startYaw: z.number().min(-180).max(180).optional(),
   credit: text(200).optional(),
@@ -196,6 +208,16 @@ export const StopAudioSchema = z.object({
   label: text(60),
   transcript: text(12000),
   credit: text(200).optional(),
+});
+
+export const StopPodcastSchema = z.object({
+  src: mediaSrc,
+  name: text(120),
+  description: text(600).optional(),
+  durationSeconds: z.number().int().min(1).max(7200),
+  transcript: text(20000),
+  credit: text(200).optional(),
+  image: z.object({ src: z.union([imageSrc, mediaSrc]), alt: text(300) }).optional(),
 });
 
 export const RouteSchema = z.object({
@@ -225,8 +247,10 @@ const stopShape = {
   indoor: z.boolean().optional(),
   routeOnly: z.boolean().optional(),
   audio: StopAudioSchema.optional(),
+  podcasts: z.array(StopPodcastSchema).max(8).optional(),
   gallery: z.array(PlaceImageSchema).max(30),
   models: z.array(StopModelSchema).max(12).optional(),
+  videos: z.array(StopVideoSchema).max(8).optional(),
   videos360: z.array(StopVideo360Schema).max(6).optional(),
   panoramas: z.array(StopPanoramaSchema).max(6).optional(),
 };

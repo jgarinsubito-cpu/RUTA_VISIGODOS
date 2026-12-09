@@ -10,13 +10,17 @@
  *     [--videos360 <carpeta>]  vídeos 360° ya preparados con scripts/preparar-360.ts (con su manifiesto.json)
  *     [--subir]           sube los registros al gestor «en revisión» (necesita variables de entorno)
  *     [--actualizar]      con --subir: también reemplaza registros que ya existen (vuelven a revisión)
+ *     [--subir-medios]    con --subir: sube antes fotos, audios, modelos 3D y vídeos 360° al almacén
+ *                         del gestor, y los registros llevan esas direcciones en vez de /media y /images
  *     [--incluir-borradores]  incluye afirmaciones aún no validadas (solo para previsualizar; nunca con --subir)
+ *     [--pendientes-de-validacion]  incluye las afirmaciones aún no validadas marcadas como «Pendiente de
+ *                         validación»: la app las muestra con esa etiqueta. Sí admite --subir.
  *
  * Nunca publica nada: los registros entran «en revisión» y solo un validador los publica en /admin.
  * Comprueba todo con las mismas reglas que el gestor (schema.ts y validate.ts) antes de escribir.
  *
  * Entradas opcionales del equipo de contenidos (en la carpeta de la configuración):
- *   creditos-imagenes.csv  autor, licencia y URL de cada imagen; sin ellos, la imagen no se publica.
+ *   creditos-imagenes.csv  autor y licencia de cada imagen (y URL de origen si la tiene); sin ellos, la imagen no se publica.
  *   afirmaciones.json      afirmaciones validadas por parada; sin ellas, los relatos no entran como
  *                          historias (el gestor exige que cada historia cite al menos una).
  *   ruta.json              textos de recorridos y paradas (la fuente de la web app); con --origen solo
@@ -29,6 +33,7 @@ import path from "node:path";
 import { parseCatalog } from "@/domain/editorial/schema";
 import { validateCatalog } from "@/domain/editorial/validate";
 import { recordsFromCatalog } from "@/domain/editorial/records";
+import { bundledMediaPaths, mediaTarget, publicMediaUrl, replaceMediaPaths, type MediaBucket } from "@/lib/media-store";
 import type {
   Catalog,
   EvidenceLevel,
@@ -43,6 +48,8 @@ import type {
   StopAudio,
   StopModel,
   StopPanorama,
+  StopPodcast,
+  StopVideo,
   StopVideo360,
   ModelCertainty,
   Story,
@@ -87,6 +94,13 @@ interface ParadaFuente {
   models3d?: Modelo3dFuente[];
   /** Panorámicas 360° (imagen fija) que están en `contenidos/360`. */
   panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
+  /** Pódcast de la parada: `file` está en `contenidos/podcast`; `transcript`, el texto completo. */
+  podcasts?: { file: string; name: string; text?: string; transcript: string; credit?: string; image?: string; imageAlt?: string }[];
+  /**
+   * Vídeos corrientes (entrevistas, piezas explicadas): `file` está en `contenidos/video`, o `url`
+   * es su dirección https:// en un servidor de vídeo. `duration`, en segundos.
+   */
+  videos?: { file?: string; url?: string; poster?: string; name: string; text: string; duration: number; captions?: string; transcript?: string; credit?: string }[];
   fig3d?: { img: string; cap?: string; src?: string };
 }
 interface RecorridoFuente {
@@ -368,8 +382,15 @@ if (flag("incluir-borradores") && flag("subir")) {
   console.error("--incluir-borradores es solo para previsualizar: no se puede combinar con --subir.");
   process.exit(1);
 }
+if (flag("subir-medios") && !flag("subir")) {
+  console.error("--subir-medios va con --subir: los medios se suben junto con los registros que los enlazan.");
+  process.exit(1);
+}
 // Solo las afirmaciones validadas por Rojas / Urbs Regia entran en el gestor.
-const afirmaciones = flag("incluir-borradores") ? todasLasAfirmaciones : todasLasAfirmaciones.filter((a) => a.estado === "validada");
+// Con --pendientes-de-validacion entran también las demás, marcadas para que la app las rotule.
+const conPendientes = flag("pendientes-de-validacion");
+const sinValidar = (a: { estado?: string }) => a.estado !== "validada";
+const afirmaciones = flag("incluir-borradores") || conPendientes ? todasLasAfirmaciones : todasLasAfirmaciones.filter((a) => a.estado === "validada");
 const afirmacionesSinValidar = todasLasAfirmaciones.length - afirmaciones.length;
 
 /* ---------- Piezas de museo (contenidos/piezas.json) ---------- */
@@ -410,6 +431,8 @@ const avisos = {
   imagenesSinCredito: new Set<string>(),
   mediosQueFaltan: [] as string[],
   videos360: [] as string[],
+  videos: [] as string[],
+  podcasts: [] as string[],
   piezas: [] as string[],
   otros: [] as string[],
 };
@@ -498,7 +521,10 @@ function imageFor(file: string, stopName: string): PlaceImage | undefined {
     avisos.mediosQueFaltan.push(`img/${file}.jpg`);
     return undefined;
   }
-  if (!credit?.autor || !credit.licencia || !/^https:\/\//.test(credit.url_fuente ?? "")) {
+  // Una imagen propia o cedida al proyecto no tiene página de origen: bastan autor y licencia.
+  // Si se indica una dirección, tiene que ser https://.
+  const fuente = (credit?.url_fuente ?? "").trim();
+  if (!credit?.autor || !credit.licencia || (fuente !== "" && !/^https:\/\/[^\s"'<>]+$/.test(fuente))) {
     avisos.imagenesSinCredito.add(file);
     return undefined;
   }
@@ -514,7 +540,7 @@ function imageFor(file: string, stopName: string): PlaceImage | undefined {
     alt: (credit.alt || stopName).slice(0, 300),
     author: credit.autor.slice(0, 200),
     license: credit.licencia.slice(0, 80),
-    sourceUrl: credit.url_fuente,
+    ...(fuente ? { sourceUrl: fuente.slice(0, 500) } : {}),
     ...(credit.pie ? { caption: credit.pie.slice(0, 300) } : {}),
   };
 }
@@ -528,8 +554,11 @@ const extensiones: Record<string, unknown>[] = [];
 const imagenesUsadas = new Map<string, Set<string>>();
 const modelosUsados = new Set<string>();
 const panoramasUsadas = new Set<string>();
+const videosDeParadaUsados = new Set<string>();
+const podcastsUsados = new Set<string>();
 /** El sello de certeza que corresponde al estado escrito en la fuente. */
 function certaintyOf(status: string, cls?: string): ModelCertainty {
+  if (/interpretaci/i.test(status) || cls === "int") return "interpretive";
   if (/excavad/i.test(status)) return "excavated";
   if (/restitu/i.test(status)) return "restored";
   if (/huella|geof/i.test(status) || cls === "geo") return "geophysical";
@@ -728,6 +757,90 @@ for (const recorrido of recorridos) {
 
     const videos360 = videos360Of(p.id, name);
 
+    // Pódcast: archivos de `contenidos/podcast`, cada uno con su transcripción completa.
+    const podcasts: StopPodcast[] = (p.podcasts ?? []).flatMap((m) => {
+      const where = `${p.id} (${name}) · pódcast «${m.name}»`;
+      const file = path.join(configDir, "podcast", m.file);
+      if (!fs.existsSync(file)) {
+        avisos.mediosQueFaltan.push(`contenidos/podcast/${m.file}`);
+        return [];
+      }
+      if ((m.transcript ?? "").trim().length < 40) {
+        avisos.podcasts.push(`${where}: falta la transcripción completa; no se importa.`);
+        return [];
+      }
+      const seconds = probe(file).duration;
+      if (!seconds) {
+        avisos.podcasts.push(`${where}: no se pudo medir la duración del audio; no se importa.`);
+        return [];
+      }
+      if (!m.credit) avisos.podcasts.push(`${where}: falta el crédito.`);
+      podcastsUsados.add(m.file);
+      // Foto de quien habla: un archivo de `contenidos/podcast`, con su texto alternativo.
+      let image: StopPodcast["image"];
+      if (m.image) {
+        if (!fs.existsSync(path.join(configDir, "podcast", m.image))) avisos.mediosQueFaltan.push(`contenidos/podcast/${m.image}`);
+        else if (!m.imageAlt?.trim()) avisos.podcasts.push(`${where}: la foto no tiene texto alternativo (imageAlt); no se importa la foto.`);
+        else {
+          podcastsUsados.add(m.image);
+          image = { src: `/media/podcast/${m.image}`, alt: m.imageAlt.trim().slice(0, 300) };
+        }
+      }
+      return [
+        {
+          src: `/media/podcast/${m.file}`,
+          name: m.name.slice(0, 120),
+          ...(m.text ? { description: m.text.slice(0, 600) } : {}),
+          durationSeconds: Math.max(1, Math.round(seconds)),
+          transcript: m.transcript.trim().slice(0, 20000),
+          ...(m.credit ? { credit: m.credit.slice(0, 200) } : {}),
+          ...(image ? { image } : {}),
+        },
+      ];
+    });
+
+    // Vídeos corrientes: un archivo de `contenidos/video` o una dirección https://.
+    const videos: StopVideo[] = (p.videos ?? []).flatMap((v) => {
+      const where = `${p.id} (${name}) · vídeo «${v.name}»`;
+      const local = (f: string) => {
+        if (!fs.existsSync(path.join(configDir, "video", f))) {
+          avisos.mediosQueFaltan.push(`contenidos/video/${f}`);
+          return undefined;
+        }
+        videosDeParadaUsados.add(f);
+        return `/media/video/${f}`;
+      };
+      const src = v.url?.startsWith("https://") ? v.url : v.file ? local(v.file) : undefined;
+      if (!src) {
+        if (!v.file && !v.url) avisos.videos.push(`${where}: falta el archivo (file) o la dirección (url); no se importa.`);
+        return [];
+      }
+      if (v.text.trim().length < 40) {
+        avisos.videos.push(`${where}: falta la descripción de lo que se ve y de quién habla; no se importa.`);
+        return [];
+      }
+      if (!Number.isInteger(v.duration) || v.duration < 1) {
+        avisos.videos.push(`${where}: falta la duración en segundos (duration); no se importa.`);
+        return [];
+      }
+      const poster = v.poster ? (v.poster.startsWith("https://") ? v.poster : local(v.poster)) : undefined;
+      const captions = v.captions ? (v.captions.startsWith("https://") ? v.captions : local(v.captions)) : undefined;
+      if (!v.credit) avisos.videos.push(`${where}: falta la autoría de la grabación.`);
+      if (!captions && !v.transcript) avisos.videos.push(`${where}: sin subtítulos ni transcripción.`);
+      return [
+        {
+          src,
+          ...(poster ? { poster } : {}),
+          name: v.name.slice(0, 120),
+          description: v.text.slice(0, 1200),
+          durationSeconds: v.duration,
+          ...(captions ? { captions } : {}),
+          ...(v.transcript ? { transcript: v.transcript.slice(0, 20000) } : {}),
+          ...(v.credit ? { credit: v.credit.slice(0, 200) } : {}),
+        },
+      ];
+    });
+
     const stop: Stop = {
       id: stopIdOf(p),
       siteId: site.id,
@@ -740,8 +853,10 @@ for (const recorrido of recorridos) {
       // Asignada a un lugar de otro recorrido: se cuenta en la ruta, no en la visita de ese lugar.
       ...(over.lugar ? { routeOnly: true } : {}),
       ...(audio ? { audio } : {}),
+      ...(podcasts.length ? { podcasts } : {}),
       gallery,
       ...(models.length ? { models } : {}),
+      ...(videos.length ? { videos } : {}),
       ...(videos360.length ? { videos360 } : {}),
       ...(panoramas.length ? { panoramas } : {}),
       storyIds: [],
@@ -762,6 +877,7 @@ for (const recorrido of recorridos) {
         status: "published",
         version: 1,
         keywords: a.palabrasClave,
+        ...(conPendientes && sinValidar(a) ? { validation: "pending" as const } : {}),
       });
     }
     const partes = chunkParagraphs(relato, 1500);
@@ -861,7 +977,7 @@ for (const pz of piezasEntrada?.piezas ?? []) {
   if (pz.revisar) avisos.revisar.push(`${pz.nombre}: ${pz.revisar}`);
   const claimSite = origenSite ?? museo;
   const fuentePieza = piezasEntrada!.fuentes?.[pz.museo] ?? piezasEntrada!.fuente;
-  const propias = pz.afirmaciones.filter((a) => flag("incluir-borradores") || a.estado === "validada");
+  const propias = pz.afirmaciones.filter((a) => flag("incluir-borradores") || conPendientes || a.estado === "validada");
   if (propias.length < pz.afirmaciones.length) avisos.piezas.push(`${pz.nombre}: ${pz.afirmaciones.length - propias.length} afirmación(es) sin validar; no se importan.`);
   for (const a of claimSite ? propias : []) {
     const fuente = a.fuente ?? fuentePieza;
@@ -875,6 +991,7 @@ for (const pz of piezasEntrada?.piezas ?? []) {
       status: "published",
       version: 1,
       keywords: a.claves,
+      ...(conPendientes && sinValidar(a) ? { validation: "pending" as const } : {}),
     });
   }
   const images: Piece["images"] = [];
@@ -1010,7 +1127,7 @@ Generado el ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC con l
 | Rutas | ${routes.length} |
 | Lugares | ${sites.length} |
 | Paradas | ${stops.length} (${stops.filter((x) => x.audio).length} con audio) |
-| Afirmaciones | ${claims.length}${afirmacionesSinValidar ? ` (${afirmacionesSinValidar} más sin validar, fuera de la importación)` : ""}${flag("incluir-borradores") ? " (incluye borradores: solo previsualización)" : ""} |
+| Afirmaciones | ${claims.length}${afirmacionesSinValidar ? ` (${afirmacionesSinValidar} más sin validar, fuera de la importación)` : ""}${flag("incluir-borradores") ? " (incluye borradores: solo previsualización)" : ""}${conPendientes ? ` (${claims.filter((c) => c.validation === "pending").length} con la etiqueta «Pendiente de validación»)` : ""} |
 | Historias | ${stories.length} |
 | Imágenes publicables (con créditos) | ${stops.reduce((n, x) => n + x.gallery.length, 0)} |
 | Registros para el gestor (en revisión) | ${registros.length} |
@@ -1043,7 +1160,7 @@ ${lista(avisos.historiasPartidas)}
 
 ## Imágenes sin créditos completos (no se publican)
 
-Faltan autor, licencia o URL de origen en \`creditos-imagenes.csv\`. Plantilla con todas las imágenes: \`creditos-imagenes.plantilla.csv\`.
+Faltan autor o licencia en \`creditos-imagenes.csv\`, o la URL de origen no empieza por https:// (puede ir vacía si la imagen es propia o cedida al proyecto). Plantilla con todas las imágenes: \`creditos-imagenes.plantilla.csv\`.
 
 ${lista([...avisos.imagenesSinCredito].sort())}
 
@@ -1058,6 +1175,14 @@ ${lista(avisos.revisar)}
 ## Vídeos 360°
 
 ${lista(avisos.videos360)}
+
+## Pódcast
+
+${lista(avisos.podcasts)}
+
+## Vídeos de parada
+
+${lista(avisos.videos)}
 
 ## Piezas de museo
 
@@ -1092,12 +1217,124 @@ if (flag("copiar-medios")) {
   }
   for (const file of modelosUsados) copy(modelPath(file)!, path.join(webDir, "public/media/3d", file));
   for (const file of panoramasUsadas) copy(path.join(configDir, "360", file), path.join(webDir, "public/media/360", file));
+  for (const file of podcastsUsados) copy(path.join(configDir, "podcast", file), path.join(webDir, "public/media/podcast", file));
+  for (const file of videosDeParadaUsados) copy(path.join(configDir, "video", file), path.join(webDir, "public/media/video", file));
   if (videosDir && config.videos360?.base.startsWith("/media/")) {
     const dest = path.join(webDir, "public", config.videos360.base);
     for (const a of videosUsados) for (const f of [`${a}-4k.mp4`, `${a}-movil.mp4`, `${a}.jpg`]) copy(path.join(videosDir, f), path.join(dest, f));
   }
   for (const file of fotosDePiezas) copy(path.join(configDir, "piezas", file), path.join(webDir, "public/media/piezas", file));
   console.log("Medios copiados a web/public/images/ruta y web/public/media.");
+}
+
+/* ---------- Medios al almacén del gestor ---------- */
+
+/** El archivo local de un medio de la app (/images/…, /media/…), si existe. */
+function archivoLocal(src: string): string | undefined {
+  const tras = (prefix: string) => (src.startsWith(prefix) ? src.slice(prefix.length) : undefined);
+  let name: string | undefined;
+  const candidatos: string[] = [];
+  if ((name = tras("/images/ruta/"))) {
+    candidatos.push(path.join(origen!, "img", name));
+    // El mapa ilustrado de un recorrido vive donde diga el prototipo.
+    for (const r of recorridos) if (r.illus && path.basename(r.illus.img) === name) candidatos.push(path.join(origen!, r.illus.img));
+  } else if ((name = tras("/media/audio/"))) candidatos.push(path.join(origen!, "audio", name));
+  else if ((name = tras("/media/3d/"))) candidatos.push(path.join(origen!, "3d", name));
+  else if ((name = tras("/media/piezas/"))) candidatos.push(path.join(configDir, "piezas", name));
+  else if (videosDir && config.videos360?.base.startsWith("/media/") && (name = tras(config.videos360.base))) candidatos.push(path.join(videosDir, name));
+  return candidatos.find((f) => fs.existsSync(f));
+}
+
+type Almacen = {
+  storage: {
+    from(bucket: string): {
+      list(folder: string, options: { limit: number; offset: number }): Promise<{ data: { name: string; metadata?: { size?: number } | null }[] | null; error: { message: string } | null }>;
+      upload(key: string, body: Buffer, options: { contentType: string; upsert: boolean }): Promise<{ error: { message: string } | null }>;
+      remove(keys: string[]): Promise<{ error: { message: string } | null }>;
+    };
+  };
+};
+
+/**
+ * Sube al almacén los medios que enlazan los registros y devuelve los registros con sus
+ * direcciones públicas. No repite lo que ya está subido con el mismo tamaño. Si algún medio no
+ * se puede subir, falla antes de tocar ningún registro: una parada no debe enlazar un archivo
+ * que no existe.
+ */
+async function subirMedios(db: Almacen, storeUrl: string): Promise<typeof registros> {
+  // Las fotos de piezas sin permiso del museo no salen del repositorio: el almacén es público.
+  const sinPermiso = new Set(pieces.flatMap((p) => p.images.filter((i) => i.permission !== "granted").map((i) => i.src)));
+  const videoBase = config.videos360?.base ?? "/media/360/";
+  const problemas: string[] = [];
+  const plan: { src: string; file: string; bucket: MediaBucket; key: string; contentType: string; bytes: number }[] = [];
+  for (const src of [...bundledMediaPaths(registros.map((r) => r.data))].sort()) {
+    if (sinPermiso.has(src)) continue;
+    const target = mediaTarget(src, videoBase);
+    if (!target) continue; // medios que van con la app (iconos, imágenes de demostración)
+    const file = archivoLocal(src);
+    if (!file) {
+      problemas.push(`${src}: no está en la carpeta de origen.`);
+      continue;
+    }
+    const bytes = fs.statSync(file).size;
+    if (target.maxBytes && bytes > target.maxBytes) {
+      problemas.push(`${src}: pesa ${(bytes / 1048576).toFixed(1)} MB y el almacén «${target.bucket}» admite ${target.maxBytes / 1048576} MB; redúcelo.`);
+      continue;
+    }
+    plan.push({ src, file, bucket: target.bucket, key: target.key, contentType: target.contentType, bytes });
+  }
+  const claves = new Map<string, string>();
+  for (const m of plan) {
+    const id = `${m.bucket}/${m.key}`;
+    if (claves.has(id)) problemas.push(`${m.src} y ${claves.get(id)} quedarían con el mismo nombre en el almacén (${id}); renombra uno.`);
+    claves.set(id, m.src);
+  }
+  if (problemas.length) throw new Error(`Medios que no se pueden subir (no se ha subido nada):\n- ${problemas.join("\n- ")}`);
+
+  // Lo que ya hay en cada carpeta del almacén, con su tamaño.
+  const subido = new Map<string, number>();
+  for (const carpeta of new Set(plan.map((m) => `${m.bucket}/${path.posix.dirname(m.key)}`))) {
+    const [bucket, ...resto] = carpeta.split("/");
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await db.storage.from(bucket).list(resto.join("/"), { limit: 1000, offset });
+      if (error) throw new Error(`No se pudo leer el almacén «${bucket}»: ${error.message}. ¿Están aplicadas las migraciones (supabase/instalar-todo.sql)?`);
+      for (const o of data ?? []) subido.set(`${carpeta}/${o.name}`, o.metadata?.size ?? -1);
+      if ((data ?? []).length < 1000) break;
+    }
+  }
+
+  let nuevos = 0;
+  let reemplazados = 0;
+  let iguales = 0;
+  const urls = new Map<string, string>();
+  for (const m of plan) {
+    const id = `${m.bucket}/${m.key}`;
+    const antes = subido.get(id);
+    if (antes === m.bytes) iguales++;
+    else {
+      const bucket = db.storage.from(m.bucket);
+      if (antes !== undefined) {
+        const quitar = await bucket.remove([m.key]);
+        if (quitar.error) throw new Error(`No se pudo reemplazar ${id}: ${quitar.error.message}`);
+      }
+      const { error } = await bucket.upload(m.key, fs.readFileSync(m.file), { contentType: m.contentType, upsert: false });
+      if (error) {
+        throw new Error(
+          `No se pudo subir ${m.src} (${(m.bytes / 1048576).toFixed(1)} MB) a «${m.bucket}»: ${error.message}. ` +
+            "Lo ya subido se conserva: al repetir la orden no se vuelve a subir. No se ha tocado ningún registro.",
+        );
+      }
+      if (antes === undefined) nuevos++;
+      else reemplazados++;
+    }
+    urls.set(m.src, publicMediaUrl(storeUrl, m));
+  }
+  const total = plan.reduce((n, m) => n + m.bytes, 0);
+  console.log(
+    `Almacén: ${nuevos} medios subidos, ${reemplazados} reemplazados, ${iguales} ya estaban (${(total / 1048576).toFixed(0)} MB en total).` +
+      (sinPermiso.size ? ` ${sinPermiso.size} fotos de piezas sin permiso del museo no se han subido.` : ""),
+  );
+  return registros.map((r) => ({ ...r, data: replaceMediaPaths(r.data, urls) }));
 }
 
 /* ---------- Subida al gestor ---------- */
@@ -1114,11 +1351,12 @@ async function subir() {
   const db = createClient(url, key, { auth: { persistSession: false } });
   const login = await db.auth.signInWithPassword({ email, password });
   if (login.error) throw new Error(`No se pudo iniciar sesión: ${login.error.message}`);
+  const paraSubir = flag("subir-medios") ? await subirMedios(db, url) : registros;
   const existing = await db.from("content_records").select("kind,id");
   if (existing.error) throw new Error(`No se pudieron leer los registros: ${existing.error.message}`);
   const taken = new Set((existing.data ?? []).map((r: { kind: string; id: string }) => `${r.kind}:${r.id}`));
-  const nuevos = registros.filter((r) => !taken.has(`${r.kind}:${r.id}`));
-  const repetidos = registros.filter((r) => taken.has(`${r.kind}:${r.id}`));
+  const nuevos = paraSubir.filter((r) => !taken.has(`${r.kind}:${r.id}`));
+  const repetidos = paraSubir.filter((r) => taken.has(`${r.kind}:${r.id}`));
   if (nuevos.length) {
     const { error } = await db.from("content_records").insert(nuevos);
     if (error) throw new Error(`No se pudieron crear los registros: ${error.message}`);

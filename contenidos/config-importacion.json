@@ -103,12 +103,13 @@
       "tipo": "ruta",
       "id": "route-territorio-guarrazar",
       "nombre": "El territorio de Guarrazar",
-      "tema": "Agua, plomo, molinos y caminos alrededor del santuario",
-      "resumen": "Nueve paradas por el territorio de Guarrazar, en Guadamur y sus alrededores: el agua del manantial, el valle del plomo, las minas, los molinos, el camino de Mérida y los castillos.",
+      "tema": "Agua, plomo y caminos alrededor del santuario",
+      "resumen": "Cuatro paradas por el territorio de Guarrazar, en Guadamur y Polán: el agua del manantial y el valle del plomo, el coto minero, el castillo de Polán y los caminos de Guadamur. Los molinos del Guajaraz, la Torre de Cervatos y las minas de La Trinidad se cuentan por el camino, sin parada.",
       "transporte": "car",
       "limitaciones": [
         "Recorrido en coche; la variante en bici está pendiente de probar.",
-        "Algunas paradas están en fincas privadas y se ven desde el camino."
+        "El coto minero está en un terreno vallado: se ve desde el camino.",
+        "Los molinos del arroyo Guajaraz, la Torre de Cervatos y las minas de La Trinidad no tienen parada: no tienen acceso fácil o están en fincas privadas."
       ],
       "tipo_lugar": "landscape",
       "visigodo": true,
@@ -148,18 +149,6 @@
     "territorio-3": {
       "visigodo": false,
       "revisar": "¿El coto minero se presenta como patrimonio no visigodo?"
-    },
-    "territorio-4": {
-      "visigodo": false,
-      "tipo": "monument"
-    },
-    "territorio-5": {
-      "visigodo": false,
-      "tipo": "monument"
-    },
-    "territorio-7": {
-      "visigodo": false,
-      "revisar": "¿Las minas se presentan como patrimonio no visigodo?"
     },
     "territorio-8": {
       "visigodo": false,
@@ -229,46 +218,58 @@
   "videos360": {
     "_nota": "Vídeos 360° grabados el 26/10/2026 (Drive: carpeta de vídeos 360°). Se preparan con web/scripts/preparar-360.ts y se enlazan a su parada. Un vídeo sin «descripcion» no se importa: la descripción (qué se ve, para quien no puede verlo) la escribe quien conoce la grabación. Ver docs/VIDEO360.md.",
     "base": "/media/360/",
-    "credito": "Grabación 360°: [autoría] para Ruta Visigoda de Toledo Plus.",
+    "credito": "Grabación 360°: Federico García Alva.",
     "paradas": {
-      "guarrazar-3": [
+      "castillo-guadamur": [
         {
-          "original": "yacimiento guarrazar hostel.mp4",
-          "archivo": "guarrazar-hospital",
-          "nombre": "El hospital de peregrinos en 360°",
-          "descripcion": "",
-          "revisar": "¿El archivo «hostel» es el hospital de peregrinos (parada 3)?"
+          "original": "castillo fuera.mp4",
+          "archivo": "castillo-exterior",
+          "nombre": "El castillo desde la explanada",
+          "descripcion": "Vista en 360° desde la explanada de tierra que hay ante el castillo de Guadamur. De frente, la puerta de entrada entre dos cubos, con la torre del homenaje detrás y las almenas en punta de la barrera exterior. Alrededor, un pinar con cipreses y algunas mesas a la sombra.",
+          "orientacion": 15
+        },
+        {
+          "original": "castillo dentro puerta.mp4",
+          "archivo": "castillo-acceso-interior",
+          "nombre": "Dentro del recinto, junto a la puerta",
+          "descripcion": "Vista en 360° desde el interior del recinto, nada más cruzar la puerta. De frente, una gran torre redonda de mampostería; a los lados, el paso de ronda con sus gradas de piedra y las almenas en punta. A la derecha queda el portón por el que se entra, bajo un arco de ladrillo.",
+          "orientacion": 90
+        },
+        {
+          "original": "castillo patio.mp4",
+          "archivo": "castillo-patio",
+          "nombre": "Ante la puerta del castillo",
+          "descripcion": "Vista en 360° desde el espacio que rodea el edificio principal. De frente, la escalinata de piedra que sube a la puerta del castillo, entre dos torres redondas y con una torre más alta a la izquierda. Alrededor corre el muro exterior, con gradas y almenas."
+        },
+        {
+          "original": "castillo arriba.mp4",
+          "archivo": "castillo-zona-alta",
+          "nombre": "Desde lo alto del castillo",
+          "descripcion": "Vista en 360° desde la terraza superior del castillo, con suelo de baldosa de barro y garitas almenadas en las esquinas. Por encima del pretil se ve el caserío de Guadamur y, hasta el horizonte, el campo llano con algún cerro aislado a lo lejos."
+        }
+      ],
+      "guarrazar-2": [
+        {
+          "original": "yacimiento guarrazar.mp4",
+          "archivo": "guarrazar-yacimiento",
+          "nombre": "La excavación de la basílica en 360°",
+          "descripcion": "Vista en 360° desde el borde de la zona de la basílica, en el yacimiento de Guarrazar. De frente, el corte de la excavación, delimitado con cuerda, con restos de muros y suelos al descubierto en la ladera. Alrededor hay bancos para los visitantes, olivos y, al fondo, los campos de cultivo."
         }
       ],
       "concilios-2": [
         {
           "original": "museo concilios.mp4",
           "archivo": "museo-concilios",
-          "nombre": "El Museo de los Concilios en 360°",
-          "descripcion": "",
-          "revisar": "¿En qué parada del museo se grabó? Propuesta: la nave (parada 2)."
-        }
-      ],
-      "castillo-guadamur": [
-        {
-          "original": "castillo patio.mp4",
-          "archivo": "castillo-patio",
-          "nombre": "El patio del castillo",
-          "descripcion": ""
-        },
-        {
-          "original": "castillo dentro puerta.mp4",
-          "archivo": "castillo-puerta",
-          "nombre": "La entrada del castillo",
-          "descripcion": ""
+          "nombre": "La iglesia de San Román en 360°",
+          "descripcion": "Vista en 360° desde el interior de la iglesia de San Román, sede del museo. A un lado, las naves con arcos de herradura sobre columnas y las paredes cubiertas de pinturas murales, con las vitrinas del museo al fondo. Al otro, la capilla mayor, con su cúpula de casetones y el retablo dorado. El techo es de madera."
         }
       ]
     },
     "sinParada": [
       {
         "original": "mezquita de las tornerias 2.mp4",
-        "archivo": "mezquita-tornerias",
-        "nota": "La Mezquita de las Tornerías no es parada de ningún recorrido: decidir si se añade a la ruta urbana (como patrimonio no visigodo) o se deja fuera."
+        "archivo": "tornerias-02",
+        "nota": "La Mezquita de las Tornerías no entra de momento en la ruta (decisión del 6/12/2026)."
       }
     ]
   }

@@ -103,11 +103,15 @@ export default async function CreditosPage() {
                   </summary>
                   <ul className="border-t border-stone px-4 py-3 text-sm">
                     {g.items.map((it) => (
-                      <li key={it.sourceUrl + it.where}>
+                      <li key={`${it.sourceUrl ?? it.alt}${it.where}`}>
                         {it.where}:{" "}
-                        <a href={it.sourceUrl} target="_blank" rel="noopener noreferrer">
-                          {it.alt}
-                        </a>
+                        {it.sourceUrl ? (
+                          <a href={it.sourceUrl} target="_blank" rel="noopener noreferrer">
+                            {it.alt}
+                          </a>
+                        ) : (
+                          it.alt
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -162,6 +166,32 @@ export default async function CreditosPage() {
             {credits.models.map((m) => (
               <li key={m.where + m.name}>
                 <strong>{m.name}</strong> ({m.where}){m.source ? `. Basada en: ${m.source}` : ""}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {credits.podcasts.length > 0 && (
+        <Section id="podcasts" title="Pódcast">
+          <ul>
+            {credits.podcasts.map((p) => (
+              <li key={p.where + p.name}>
+                <strong>{p.name}</strong> ({p.where})
+                {p.credit ? `. ${p.credit}` : <Val>{". [Autoría de la grabación pendiente]"}</Val>}
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {credits.videos.length > 0 && (
+        <Section id="videos" title="Vídeos">
+          <ul>
+            {credits.videos.map((v) => (
+              <li key={v.where + v.name}>
+                <strong>{v.name}</strong> ({v.where})
+                {v.credit ? `. ${v.credit}` : <Val>{". [Autoría de la grabación pendiente]"}</Val>}
               </li>
             ))}
           </ul>
