@@ -38,6 +38,14 @@ describe("collectCredits", () => {
     expect(total).toBe(unique.size);
   });
 
+  it("credits a photo ceded to the project, which has no file page, by author and licence alone", () => {
+    const own: PlaceImage = { ...img("/own.jpg", "Federico García Alva", "Cedida al proyecto"), sourceUrl: undefined };
+    const catalog = withStops([{ id: "s1", siteId: GUARRAZAR.id, order: 1, name: "Basílica", gallery: [own], storyIds: [] }]);
+    const group = collectCredits(catalog).images.find((g) => g.author === "Federico García Alva")!;
+    expect(group.license).toBe("Cedida al proyecto");
+    expect(group.items).toEqual([{ where: `${GUARRAZAR.name} · Basílica`, alt: "Foto /own.jpg" }]);
+  });
+
   it("lists narrations, flags the ones without a credit, and lists models and maps", () => {
     const catalog = withStops([
       {

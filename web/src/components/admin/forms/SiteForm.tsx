@@ -123,7 +123,7 @@ function ImageEditor({ data, set }: Pick<FormProps<"site">, "data" | "set">) {
         alt: image?.alt ?? "",
         author: image?.author ?? "",
         license: image?.license ?? "",
-        sourceUrl: image?.sourceUrl ?? "",
+        ...(image?.sourceUrl ? { sourceUrl: image.sourceUrl } : {}),
         ...(image?.caption ? { caption: image.caption } : {}),
         src: result.src,
         width: result.width,
@@ -170,14 +170,15 @@ function ImageEditor({ data, set }: Pick<FormProps<"site">, "data" | "set">) {
         <div className="grid gap-4 md:grid-cols-2">
           <TextField label="Texto alternativo" value={image.alt} path="image.alt" hint="Qué se ve, para quien no puede ver la foto." onChange={(alt) => setImage({ alt: alt ?? "" })} />
           <TextField label="Autoría" value={image.author} path="image.author" onChange={(author) => setImage({ author: author ?? "" })} />
-          <TextField label="Licencia" value={image.license} path="image.license" placeholder="CC BY-SA 4.0" onChange={(license) => setImage({ license: license ?? "" })} />
+          <TextField label="Licencia" value={image.license} path="image.license" placeholder="CC BY-SA 4.0 · Cedida al proyecto" onChange={(license) => setImage({ license: license ?? "" })} />
           <TextField
             label="Página de origen"
+            optional
             type="url"
             value={image.sourceUrl}
             path="image.sourceUrl"
-            hint="Donde constan la autoría y la licencia (p. ej. Wikimedia Commons)."
-            onChange={(sourceUrl) => setImage({ sourceUrl: sourceUrl ?? "" })}
+            hint="Donde constan la autoría y la licencia (p. ej. Wikimedia Commons). Déjala vacía si la foto es propia o cedida al proyecto."
+            onChange={(sourceUrl) => setImage({ sourceUrl })}
           />
           <TextField
             label="Aviso sobre la foto"

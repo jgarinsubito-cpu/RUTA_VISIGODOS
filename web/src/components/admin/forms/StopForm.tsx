@@ -129,7 +129,7 @@ function GalleryEditor({ gallery, onChange, name }: { gallery: PlaceImage[]; onC
       setMessage(result.message);
       return;
     }
-    onChange([...gallery, { src: result.src, width: result.width, height: result.height, alt: "", author: "", license: "", sourceUrl: "" }]);
+    onChange([...gallery, { src: result.src, width: result.width, height: result.height, alt: "", author: "", license: "" }]);
     setMessage("Imagen añadida. Completa el texto alternativo y los créditos.");
   }
 
@@ -158,7 +158,7 @@ function GalleryEditor({ gallery, onChange, name }: { gallery: PlaceImage[]; onC
               <TextField label="Pie" optional value={img.caption} path={`gallery.${i}.caption`} hint="Obligatorio si es una ilustración o una reconstrucción: dilo." onChange={(caption) => patch(i, { caption })} />
               <TextField label="Autoría" value={img.author} path={`gallery.${i}.author`} onChange={(author) => patch(i, { author: author ?? "" })} />
               <TextField label="Licencia o permiso" value={img.license} path={`gallery.${i}.license`} placeholder="CC BY 4.0 · Cedida por…" onChange={(license) => patch(i, { license: license ?? "" })} />
-              <TextField label="Página de origen o créditos" type="url" value={img.sourceUrl} path={`gallery.${i}.sourceUrl`} onChange={(sourceUrl) => patch(i, { sourceUrl: sourceUrl ?? "" })} />
+              <TextField label="Página de origen" optional type="url" value={img.sourceUrl} path={`gallery.${i}.sourceUrl`} hint="Vacía si la imagen es propia o cedida al proyecto." onChange={(sourceUrl) => patch(i, { sourceUrl })} />
             </div>
           </li>
         ))}

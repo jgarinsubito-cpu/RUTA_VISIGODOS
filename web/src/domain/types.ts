@@ -103,8 +103,11 @@ export interface PlaceImage {
   author: string;
   /** Short licence name, e.g. "CC BY-SA 4.0" or "Dominio público". */
   license: string;
-  /** File page with the full licence and author details. */
-  sourceUrl: string;
+  /**
+   * File page with the full licence and author details. Absent for images made for the project or
+   * ceded to it, which have no public file page: author and licence are then the whole credit.
+   */
+  sourceUrl?: string;
   /** Visible note when the image does not show the place itself (e.g. a 19th-century print). */
   caption?: string;
   /** CSS object-position for crops, e.g. "50% 40%". */
