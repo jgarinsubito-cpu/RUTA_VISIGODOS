@@ -1,6 +1,6 @@
 # Informe de importación
 
-Generado el 2026-12-09 16:36 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
+Generado el 2026-12-09 16:41 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
 
 ## Resultado
 
@@ -11,7 +11,7 @@ Generado el 2026-12-09 16:36 UTC con los textos de `contenidos/ruta.json` y los 
 | Paradas | 35 (35 con audio) |
 | Afirmaciones | 277 (277 con la etiqueta «Pendiente de validación») |
 | Historias | 44 |
-| Imágenes publicables (con créditos) | 81 |
+| Imágenes publicables (con créditos) | 83 |
 | Registros para el gestor (en revisión) | 406 |
 
 **Comprobación con las reglas del gestor:** sin errores; se puede importar.

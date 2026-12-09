@@ -445,7 +445,20 @@
     "stopId": "stop-guarrazar-4",
     "siteId": "site-yacimiento-guarrazar",
     "paradaOrigen": "guarrazar-4",
-    "galeriaCompleta": [],
+    "galeriaCompleta": [
+      {
+        "archivo": "GM01",
+        "src": "/images/ruta/GM01.jpg",
+        "alt": "El manantial de Guarrazar: una charca bordeada de piedras, con el campo y los olivos al fondo.",
+        "conCreditos": true
+      },
+      {
+        "archivo": "GM02",
+        "src": "/images/ruta/GM02.jpg",
+        "alt": "Juan Manuel Rojas señala los restos excavados en la zona del manantial de Guarrazar.",
+        "conCreditos": true
+      }
+    ],
     "figura": null,
     "notaCoordenadas": "39.814213, -4.118831 (toma de campo)"
   },
