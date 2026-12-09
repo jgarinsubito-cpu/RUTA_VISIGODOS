@@ -14,7 +14,7 @@
         "lng": -4.119188,
         "approximate": true
       },
-      "visitMinutes": 36,
+      "visitMinutes": 37,
       "themes": [
         "tesoro",
         "arqueología",
@@ -602,18 +602,18 @@
   },
   {
     "kind": "site",
-    "id": "site-territorio-2",
+    "id": "site-territorio-3",
     "data": {
-      "name": "El valle del plomo",
+      "name": "El coto minero de Guadamur",
       "locality": "Guadamur",
       "kind": "landscape",
-      "visigothic": true,
-      "tagline": "El valle del plomo",
-      "summary": "El subsuelo de Guadamur tiene filones importantes de galena argentífera, un mineral del que se obtienen plomo y plata, y también de grafito. Por eso, a lo largo de la historia se han hecho aquí explotaciones mineras de cierta importancia. El mapa del panel del yacimiento sitúa una de las de galena en el propio Guarrazar, a pocos pasos del santuario. A finales del siglo XIX se registraron en el municipio 16 concesiones para explotar minas de plomo.",
+      "visigothic": false,
+      "tagline": "El coto minero de Guadamur",
+      "summary": "Además de plomo, el subsuelo de Guadamur tiene grafito, una forma del carbono. Al noreste del yacimiento estaba el coto minero de Guadamur, dedicado a su explotación. El panel del yacimiento recoge que a principios del siglo XX se habían registrado 19 concesiones para explotar grafito en el municipio. La construcción en ruinas que se ve en el campo es uno de los testigos de esa actividad. Está en un terreno vallado: se mira desde el camino, entre los árboles.",
       "coordinates": {
-        "lat": 39.8177,
-        "lng": -4.1189,
-        "approximate": true
+        "lat": 39.820778,
+        "lng": -4.107694,
+        "approximate": false
       },
       "visitMinutes": 6,
       "themes": [
@@ -622,51 +622,6 @@
       ],
       "imageTone": "terracotta",
       "category": "El territorio de Guarrazar · parada 2",
-      "id": "site-territorio-2",
-      "slug": "el-valle-del-plomo",
-      "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
-      },
-      "access": {
-        "status": "unknown"
-      },
-      "demo": false,
-      "image": {
-        "src": "/images/ruta/TERRITORIO_MAPA.jpg",
-        "width": 1800,
-        "height": 1014,
-        "alt": "Mapa ilustrado del territorio de Guarrazar, con Guadamur, Argés, Polán, el arroyo Guajaraz y Toledo al fondo",
-        "author": "Súbito Red",
-        "license": "Ilustración del proyecto. Todos los derechos reservados",
-        "caption": "Ilustración interpretativa, elaborada con ayuda de inteligencia artificial. No es una fotografía."
-      }
-    },
-    "position": 13,
-    "status": "review"
-  },
-  {
-    "kind": "site",
-    "id": "site-territorio-3",
-    "data": {
-      "name": "El coto minero de Guadamur",
-      "locality": "Guadamur",
-      "kind": "landscape",
-      "visigothic": false,
-      "tagline": "El coto minero de Guadamur",
-      "summary": "Además de plomo, el subsuelo de Guadamur tiene grafito, una forma del carbono. Al noreste del yacimiento estaba el coto minero de Guadamur, dedicado a su explotación. El panel del yacimiento recoge que a principios del siglo XX se habían registrado 19 concesiones para explotar grafito en el municipio. La construcción en ruinas que se ve en el campo es uno de los testigos de esa actividad.",
-      "coordinates": {
-        "lat": 39.820778,
-        "lng": -4.107694,
-        "approximate": false
-      },
-      "visitMinutes": 5,
-      "themes": [
-        "territorio",
-        "paisaje"
-      ],
-      "imageTone": "terracotta",
-      "category": "El territorio de Guarrazar · parada 3",
       "id": "site-territorio-3",
       "slug": "el-coto-minero-de-guadamur",
       "hours": {
@@ -686,159 +641,7 @@
         "license": "Cedida al proyecto. Todos los derechos reservados"
       }
     },
-    "position": 14,
-    "status": "review"
-  },
-  {
-    "kind": "site",
-    "id": "site-territorio-4",
-    "data": {
-      "name": "Molino de la Casquilla o del Tío Lego",
-      "locality": "Guadamur",
-      "kind": "monument",
-      "visigothic": false,
-      "tagline": "Molino de la Casquilla o del Tío Lego",
-      "summary": "Las ruinas de los molinos de La Casquilla y de Alegre, en las márgenes del arroyo Guajaraz, son importantes testigos de las actividades «industriales» que tuvo esta zona durante la Edad Moderna y parte de la Contemporánea. El de La Casquilla, también llamado del Tío Lego, está en término de Guadamur.",
-      "coordinates": {
-        "lat": 39.8198,
-        "lng": -4.0911,
-        "approximate": true
-      },
-      "visitMinutes": 6,
-      "themes": [
-        "territorio",
-        "paisaje"
-      ],
-      "imageTone": "terracotta",
-      "category": "El territorio de Guarrazar · parada 4",
-      "id": "site-territorio-4",
-      "slug": "molino-de-la-casquilla-o-del-tio-lego",
-      "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
-      },
-      "access": {
-        "status": "unknown"
-      },
-      "demo": false
-    },
-    "position": 15,
-    "status": "review"
-  },
-  {
-    "kind": "site",
-    "id": "site-territorio-5",
-    "data": {
-      "name": "Molino de Alegre",
-      "locality": "Guadamur",
-      "kind": "monument",
-      "visigothic": false,
-      "tagline": "Molino de Alegre",
-      "summary": "Aguas abajo, ya en término de Argés, está el molino de Alegre. Como el de La Casquilla, es uno de los molinos del arroyo Guajaraz que el panel del yacimiento destaca como patrimonio: sus ruinas informan sobre las actividades «industriales» de la zona en la Edad Moderna y parte de la Contemporánea.",
-      "coordinates": {
-        "lat": 39.810127,
-        "lng": -4.093895,
-        "approximate": true
-      },
-      "visitMinutes": 6,
-      "themes": [
-        "territorio",
-        "paisaje"
-      ],
-      "imageTone": "terracotta",
-      "category": "El territorio de Guarrazar · parada 5",
-      "id": "site-territorio-5",
-      "slug": "molino-de-alegre",
-      "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
-      },
-      "access": {
-        "status": "unknown"
-      },
-      "demo": false
-    },
-    "position": 16,
-    "status": "review"
-  },
-  {
-    "kind": "site",
-    "id": "site-territorio-6",
-    "data": {
-      "name": "Torre de Cervatos y el camino de Mérida",
-      "locality": "Guadamur",
-      "kind": "landscape",
-      "visigothic": true,
-      "tagline": "Torre de Cervatos y el camino de Mérida",
-      "summary": "La Torre de Cervatos es una de las tres fortalezas de este territorio, junto con los castillos de Guadamur y de Polán. Que haya tres en tan pocos kilómetros cuadrados muestra un interés por controlar el territorio. Pero, según el panel del yacimiento, ese control se centraba en realidad en las vías de comunicación, que desde la prehistoria han sido fundamentales para la economía.",
-      "coordinates": {
-        "lat": 39.802686,
-        "lng": -4.109995,
-        "approximate": false
-      },
-      "visitMinutes": 6,
-      "themes": [
-        "territorio",
-        "paisaje"
-      ],
-      "imageTone": "terracotta",
-      "category": "El territorio de Guarrazar · parada 6",
-      "id": "site-territorio-6",
-      "slug": "torre-de-cervatos-y-el-camino-de-merida",
-      "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
-      },
-      "access": {
-        "status": "unknown"
-      },
-      "demo": false,
-      "image": {
-        "src": "/images/ruta/DSC01484.jpg",
-        "width": 1800,
-        "height": 1200,
-        "alt": "Torre de Cervatos y el camino de Mérida",
-        "author": "Federico García Alva",
-        "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
-    },
-    "position": 17,
-    "status": "review"
-  },
-  {
-    "kind": "site",
-    "id": "site-territorio-7",
-    "data": {
-      "name": "Minas de La Trinidad",
-      "locality": "Guadamur",
-      "kind": "landscape",
-      "visigothic": false,
-      "tagline": "Minas de La Trinidad",
-      "summary": "Al sur de Guadamur estaban las minas de La Trinidad, otra explotación de galena argentífera, el mineral del que se obtienen plomo y plata. El mapa del panel del yacimiento las incluye entre las explotaciones más importantes de las que hay constancia en el término, desde la Edad Media hasta el siglo XX. De ellas queda a la vista alguno de sus pozos.",
-      "coordinates": {
-        "lat": 39.7934,
-        "lng": -4.1475,
-        "approximate": true
-      },
-      "visitMinutes": 5,
-      "themes": [
-        "territorio",
-        "paisaje"
-      ],
-      "imageTone": "terracotta",
-      "category": "El territorio de Guarrazar · parada 7",
-      "id": "site-territorio-7",
-      "slug": "minas-de-la-trinidad",
-      "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
-      },
-      "access": {
-        "status": "unknown"
-      },
-      "demo": false
-    },
-    "position": 18,
+    "position": 13,
     "status": "review"
   },
   {
@@ -862,7 +665,7 @@
         "paisaje"
       ],
       "imageTone": "terracotta",
-      "category": "El territorio de Guarrazar · parada 8",
+      "category": "El territorio de Guarrazar · parada 3",
       "id": "site-territorio-8",
       "slug": "castillo-de-polan",
       "hours": {
@@ -882,7 +685,7 @@
         "license": "Cedida al proyecto. Todos los derechos reservados"
       }
     },
-    "position": 19,
+    "position": 14,
     "status": "review"
   },
   {
@@ -2645,10 +2448,10 @@
       },
       "routeOnly": true,
       "audio": {
-        "src": "/media/audio/r1.mp3",
-        "durationSeconds": 56,
+        "src": "/media/audio/r1b.mp3",
+        "durationSeconds": 103,
         "label": "Locución",
-        "transcript": "Escucha. Si hay silencio, quizá oigas el agua. Aquí brotan manantiales que nunca se secan, y esa es la primera razón por la que la gente eligió este lugar.\nMira a tu alrededor: dos vaguadas, tierra buena y agua todo el año. No es casualidad que en unas cuarenta hectáreas haya restos de casi todas las épocas, desde la Edad del Cobre hasta la Edad Media. En el siglo VII, sobre uno de estos manantiales se levantó el santuario de las coronas.\nPero el agua siguió trabajando mucho después. El acueducto y el pozo de la Huerta Larga regaban huertas hasta hace unos treinta años. Y la Casa de Higinio fue una huerta familiar hasta la segunda mitad del siglo pasado.\nAgua, caminos y plomo. Con estas tres pistas vamos a entender por qué Guarrazar está justo aquí."
+        "transcript": "Escucha. Si hay silencio, quizá oigas el agua. Aquí brotan manantiales que nunca se secan, y esa es la primera razón por la que la gente eligió este lugar.\nMira a tu alrededor: dos vaguadas, tierra buena y agua todo el año. No es casualidad que en unas cuarenta hectáreas haya restos de casi todas las épocas, desde la Edad del Cobre hasta la Edad Media. En el siglo VII, sobre uno de estos manantiales se levantó el santuario de las coronas.\nPero el agua siguió trabajando mucho después. El acueducto y el pozo de la Huerta Larga regaban huertas hasta hace unos treinta años. Y la Casa de Higinio fue una huerta familiar hasta la segunda mitad del siglo pasado.\nY bajo la tierra, el metal. Bajo estos campos hay filones de galena, una piedra gris y brillante de la que se saca plomo, y también algo de plata. Muy cerca de aquí hubo una explotación.\n¿Y el nombre? Guarrazar podría venir del árabe y significar «valle del plomo». Si fuera así, el nombre recordaría una actividad que dio vida al lugar después de los visigodos, en época andalusí. Es una idea sugerente, pero de momento es una hipótesis. Tampoco hay pruebas de que ese plomo se usara en el santuario.\nLo que sí sabemos es que el plomo siguió atrayendo a la gente. A finales del siglo XIX se registraron en Guadamur dieciséis concesiones para explotar minas de plomo.\nAgua, caminos y plomo. Con estas tres pistas vamos a entender por qué Guarrazar está justo aquí."
       },
       "gallery": [
         {
@@ -2667,40 +2470,6 @@
   },
   {
     "kind": "stop",
-    "id": "stop-territorio-2",
-    "data": {
-      "id": "stop-territorio-2",
-      "siteId": "site-territorio-2",
-      "order": 1,
-      "name": "El valle del plomo",
-      "coordinates": {
-        "lat": 39.8177,
-        "lng": -4.1189,
-        "approximate": true
-      },
-      "audio": {
-        "src": "/media/audio/r2.mp3",
-        "durationSeconds": 45,
-        "label": "Locución",
-        "transcript": "Estás en un valle con metal. Bajo estos campos hay filones de galena, una piedra gris y brillante de la que se saca plomo, y también algo de plata. Muy cerca de aquí hubo una explotación.\n¿Y el nombre? Guarrazar podría venir del árabe y significar «valle del plomo». Si fuera así, el nombre recordaría una actividad que dio vida al lugar después de los visigodos, en época andalusí. Es una idea sugerente, pero de momento es una hipótesis.\nLo que sí sabemos es que el plomo siguió atrayendo a la gente. A finales del siglo XIX se registraron en Guadamur dieciséis concesiones para explotar minas de plomo."
-      },
-      "gallery": [
-        {
-          "src": "/images/ruta/TERRITORIO_MAPA.jpg",
-          "width": 1800,
-          "height": 1014,
-          "alt": "Mapa ilustrado del territorio de Guarrazar, con Guadamur, Argés, Polán, el arroyo Guajaraz y Toledo al fondo",
-          "author": "Súbito Red",
-          "license": "Ilustración del proyecto. Todos los derechos reservados",
-          "caption": "Ilustración interpretativa, elaborada con ayuda de inteligencia artificial. No es una fotografía."
-        }
-      ]
-    },
-    "position": 27,
-    "status": "review"
-  },
-  {
-    "kind": "stop",
     "id": "stop-territorio-3",
     "data": {
       "id": "stop-territorio-3",
@@ -2713,10 +2482,10 @@
         "approximate": false
       },
       "audio": {
-        "src": "/media/audio/r3.mp3",
-        "durationSeconds": 28,
+        "src": "/media/audio/r3b.mp3",
+        "durationSeconds": 47,
         "label": "Locución",
-        "transcript": "Esa ruina alta que ves en el campo es un recuerdo de la última fiebre minera del valle. Aquí no se buscaba plomo, sino grafito, una forma del carbono.\nA principios del siglo XX se registraron en Guadamur diecinueve concesiones para explotarlo.\nNo es una historia visigoda, pero sí una historia del mismo suelo. Los filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de cien años."
+        "transcript": "Busca un claro entre los árboles. Detrás de la valla, en el campo, se ve una ruina alta. No se puede entrar: la miramos desde aquí.\nEs un recuerdo de la última fiebre minera del valle. Aquí no se buscaba plomo, sino grafito, una forma del carbono. A principios del siglo XX se registraron en Guadamur diecinueve concesiones para explotarlo.\nEl plomo se buscó en otros puntos. Al sur del pueblo estaban las minas de La Trinidad, que el panel de Guarrazar cuenta entre las explotaciones más importantes del término.\nNo es una historia visigoda, pero sí una historia del mismo suelo. Los filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de cien años."
       },
       "gallery": [
         {
@@ -2737,112 +2506,7 @@
         }
       ]
     },
-    "position": 28,
-    "status": "review"
-  },
-  {
-    "kind": "stop",
-    "id": "stop-territorio-4",
-    "data": {
-      "id": "stop-territorio-4",
-      "siteId": "site-territorio-4",
-      "order": 1,
-      "name": "Molino de la Casquilla o del Tío Lego",
-      "coordinates": {
-        "lat": 39.8198,
-        "lng": -4.0911,
-        "approximate": true
-      },
-      "audio": {
-        "src": "/media/audio/r4.mp3",
-        "durationSeconds": 36,
-        "label": "Locución",
-        "transcript": "Estamos junto al arroyo Guajaraz. Entre la vegetación quedan las ruinas del molino de La Casquilla, al que en Guadamur también llaman del Tío Lego.\nDurante siglos, el agua de este arroyo movió molinos. Eran la «industria» del campo en la Edad Moderna y buena parte de la Contemporánea.\nY hay un detalle que nos lleva de vuelta a Guarrazar. El yacimiento está justo donde se juntaban dos caminos: el que venía de Toledo y el que venía de este molino. Los caminos de hoy siguen, a veces, los pasos de hace siglos."
-      },
-      "gallery": []
-    },
-    "position": 29,
-    "status": "review"
-  },
-  {
-    "kind": "stop",
-    "id": "stop-territorio-5",
-    "data": {
-      "id": "stop-territorio-5",
-      "siteId": "site-territorio-5",
-      "order": 1,
-      "name": "Molino de Alegre",
-      "coordinates": {
-        "lat": 39.810127,
-        "lng": -4.093895,
-        "approximate": true
-      },
-      "audio": {
-        "src": "/media/audio/r5.mp3",
-        "durationSeconds": 31,
-        "label": "Locución",
-        "transcript": "Seguimos el arroyo Guajaraz. Este es el molino de Alegre, ya en término de Argés.\nDos molinos en poco más de un kilómetro. Durante siglos, aquí se aprovechó cada metro de corriente.\nPiensa en el camino que hemos hecho: el agua de Guarrazar atrajo a los primeros pobladores, sostuvo un santuario en el siglo VII y, mucho después, movió molinos como este. El paisaje cambia de dueños y de usos, pero el agua sigue mandando."
-      },
-      "gallery": []
-    },
-    "position": 30,
-    "status": "review"
-  },
-  {
-    "kind": "stop",
-    "id": "stop-territorio-6",
-    "data": {
-      "id": "stop-territorio-6",
-      "siteId": "site-territorio-6",
-      "order": 1,
-      "name": "Torre de Cervatos y el camino de Mérida",
-      "coordinates": {
-        "lat": 39.802686,
-        "lng": -4.109995,
-        "approximate": false
-      },
-      "audio": {
-        "src": "/media/audio/r6.mp3",
-        "durationSeconds": 39,
-        "label": "Locución",
-        "transcript": "Esa torre es la de Cervatos. Está en una finca privada, así que la miramos desde aquí.\nAhora fíjate en el camino. Por esta zona pasaba la ruta más corta entre Toledo y Mérida, dos de las grandes ciudades de Hispania. Guarrazar queda a poco más de un kilómetro al norte.\nTres fortalezas en pocos kilómetros: Cervatos, Guadamur y Polán. No vigilaban campos, sino caminos. Quien controlaba los caminos controlaba el comercio, los viajeros y las noticias. Y un santuario junto a una gran ruta estaba al alcance de muchos peregrinos."
-      },
-      "gallery": [
-        {
-          "src": "/images/ruta/DSC01484.jpg",
-          "width": 1800,
-          "height": 1200,
-          "alt": "Torre de Cervatos y el camino de Mérida",
-          "author": "Federico García Alva",
-          "license": "Cedida al proyecto. Todos los derechos reservados"
-        }
-      ]
-    },
-    "position": 31,
-    "status": "review"
-  },
-  {
-    "kind": "stop",
-    "id": "stop-territorio-7",
-    "data": {
-      "id": "stop-territorio-7",
-      "siteId": "site-territorio-7",
-      "order": 1,
-      "name": "Minas de La Trinidad",
-      "coordinates": {
-        "lat": 39.7934,
-        "lng": -4.1475,
-        "approximate": true
-      },
-      "audio": {
-        "src": "/media/audio/r7.mp3",
-        "durationSeconds": 29,
-        "label": "Locución",
-        "transcript": "Volvemos al plomo. Estas son las minas de La Trinidad, y lo que ves es uno de sus pozos.\nAquí se sacaba galena, la misma piedra que encontramos junto al yacimiento. El panel de Guarrazar las cuenta entre las explotaciones más importantes del término de Guadamur.\nSi el nombre de Guarrazar significa de verdad «valle del plomo», aquí tienes la prueba de que ese plomo existía y se buscaba. Lo que todavía no sabemos es desde cuándo."
-      },
-      "gallery": []
-    },
-    "position": 32,
+    "position": 27,
     "status": "review"
   },
   {
@@ -2859,10 +2523,10 @@
         "approximate": false
       },
       "audio": {
-        "src": "/media/audio/r8.mp3",
-        "durationSeconds": 32,
+        "src": "/media/audio/r8b.mp3",
+        "durationSeconds": 36,
         "label": "Locución",
-        "transcript": "Este es el castillo de Polán, la tercera fortaleza del recorrido.\nDesde aquí salía un camino hacia el sur, hacia Noez, Cuerva y los Montes de Toledo. Venía del norte, de un lugar llamado Portusa, donde se cruzaba el Tajo en barca.\nCervatos, Polán, Guadamur. Si unes los tres en un mapa, verás que no están puestos al azar: cada uno mira a un camino. Vamos ahora a Guadamur, donde todos esos caminos se cruzan."
+        "transcript": "Este es el castillo de Polán. Con el de Guadamur y la Torre de Cervatos, es una de las tres fortalezas de este territorio.\nDesde aquí salía un camino hacia el sur, hacia Noez, Cuerva y los Montes de Toledo. Venía del norte, de un lugar llamado Portusa, donde se cruzaba el Tajo en barca.\nCervatos, Polán, Guadamur. Si unes los tres en un mapa, verás que no están puestos al azar: cada uno mira a un camino. Vamos ahora a Guadamur, donde todos esos caminos se cruzan."
       },
       "gallery": [
         {
@@ -2891,7 +2555,7 @@
         }
       ]
     },
-    "position": 33,
+    "position": 28,
     "status": "review"
   },
   {
@@ -2917,7 +2581,7 @@
       },
       "gallery": []
     },
-    "position": 34,
+    "position": 29,
     "status": "review"
   },
   {
@@ -8557,7 +8221,7 @@
     "id": "claim-territorio-2-01",
     "data": {
       "id": "claim-territorio-2-01",
-      "siteId": "site-territorio-2",
+      "siteId": "site-yacimiento-guarrazar",
       "text": "El subsuelo de Guadamur tiene filones de galena argentífera, de la que se obtienen plomo y plata, y de grafito.",
       "evidence": "D",
       "source": {
@@ -8579,7 +8243,7 @@
     "id": "claim-territorio-2-02",
     "data": {
       "id": "claim-territorio-2-02",
-      "siteId": "site-territorio-2",
+      "siteId": "site-yacimiento-guarrazar",
       "text": "A finales del siglo XIX se registraron en Guadamur 16 concesiones para explotar minas de plomo.",
       "evidence": "D",
       "source": {
@@ -8600,7 +8264,7 @@
     "id": "claim-territorio-2-03",
     "data": {
       "id": "claim-territorio-2-03",
-      "siteId": "site-territorio-2",
+      "siteId": "site-yacimiento-guarrazar",
       "text": "El nombre de Guarrazar derivaría de un nombre árabe que significa «valle del plomo».",
       "evidence": "H",
       "source": {
@@ -8622,7 +8286,7 @@
     "id": "claim-territorio-2-04",
     "data": {
       "id": "claim-territorio-2-04",
-      "siteId": "site-territorio-2",
+      "siteId": "site-yacimiento-guarrazar",
       "text": "La minería pudo ser la actividad principal de la zona en época andalusí, lo que explicaría la continuidad de la ocupación.",
       "evidence": "H",
       "source": {
@@ -8635,6 +8299,68 @@
       "validation": "pending"
     },
     "position": 211,
+    "status": "review"
+  },
+  {
+    "kind": "claim",
+    "id": "claim-territorio-4-01",
+    "data": {
+      "id": "claim-territorio-4-01",
+      "siteId": "site-yacimiento-guarrazar",
+      "text": "Los molinos de La Casquilla y de Alegre, en el arroyo Guajaraz, son testigos de la actividad «industrial» de la zona en la Edad Moderna y parte de la Contemporánea.",
+      "evidence": "D",
+      "source": {
+        "title": "Panel «El territorio de Guarrazar», yacimiento de Guarrazar (Ayuntamiento de Guadamur / Actividades Arqueológicas)"
+      },
+      "keywords": [
+        "casquilla",
+        "guajaraz",
+        "molinos"
+      ],
+      "validation": "pending"
+    },
+    "position": 212,
+    "status": "review"
+  },
+  {
+    "kind": "claim",
+    "id": "claim-territorio-4-02",
+    "data": {
+      "id": "claim-territorio-4-02",
+      "siteId": "site-yacimiento-guarrazar",
+      "text": "Guarrazar está en la vaguada donde confluyen el camino de Toledo y el del Molino de la Casquilla.",
+      "evidence": "D",
+      "source": {
+        "title": "Rojas, Vicente y Eger (2022), «La basílica de Guarrazar (Guadamur, Toledo) en el contexto de un santuario hispanovisigodo», en Salido y Gómez (eds.), Iglesias tardoantiguas en el centro peninsular, La Ergástula",
+        "page": "217"
+      },
+      "keywords": [
+        "caminos",
+        "casquilla"
+      ],
+      "validation": "pending"
+    },
+    "position": 213,
+    "status": "review"
+  },
+  {
+    "kind": "claim",
+    "id": "claim-territorio-5-01",
+    "data": {
+      "id": "claim-territorio-5-01",
+      "siteId": "site-yacimiento-guarrazar",
+      "text": "El molino de Alegre está en el arroyo Guajaraz, en término de Argés.",
+      "evidence": "D",
+      "source": {
+        "title": "Panel «El territorio de Guarrazar», yacimiento de Guarrazar (Ayuntamiento de Guadamur / Actividades Arqueológicas)"
+      },
+      "keywords": [
+        "arges",
+        "molino de alegre"
+      ],
+      "validation": "pending"
+    },
+    "position": 214,
     "status": "review"
   },
   {
@@ -8657,7 +8383,7 @@
       ],
       "validation": "pending"
     },
-    "position": 212,
+    "position": 215,
     "status": "review"
   },
   {
@@ -8678,69 +8404,28 @@
       ],
       "validation": "pending"
     },
-    "position": 213,
-    "status": "review"
-  },
-  {
-    "kind": "claim",
-    "id": "claim-territorio-4-01",
-    "data": {
-      "id": "claim-territorio-4-01",
-      "siteId": "site-territorio-4",
-      "text": "Los molinos de La Casquilla y de Alegre, en el arroyo Guajaraz, son testigos de la actividad «industrial» de la zona en la Edad Moderna y parte de la Contemporánea.",
-      "evidence": "D",
-      "source": {
-        "title": "Panel «El territorio de Guarrazar», yacimiento de Guarrazar (Ayuntamiento de Guadamur / Actividades Arqueológicas)"
-      },
-      "keywords": [
-        "casquilla",
-        "guajaraz",
-        "molinos"
-      ],
-      "validation": "pending"
-    },
-    "position": 214,
-    "status": "review"
-  },
-  {
-    "kind": "claim",
-    "id": "claim-territorio-4-02",
-    "data": {
-      "id": "claim-territorio-4-02",
-      "siteId": "site-territorio-4",
-      "text": "Guarrazar está en la vaguada donde confluyen el camino de Toledo y el del Molino de la Casquilla.",
-      "evidence": "D",
-      "source": {
-        "title": "Rojas, Vicente y Eger (2022), «La basílica de Guarrazar (Guadamur, Toledo) en el contexto de un santuario hispanovisigodo», en Salido y Gómez (eds.), Iglesias tardoantiguas en el centro peninsular, La Ergástula",
-        "page": "217"
-      },
-      "keywords": [
-        "caminos",
-        "casquilla"
-      ],
-      "validation": "pending"
-    },
-    "position": 215,
-    "status": "review"
-  },
-  {
-    "kind": "claim",
-    "id": "claim-territorio-5-01",
-    "data": {
-      "id": "claim-territorio-5-01",
-      "siteId": "site-territorio-5",
-      "text": "El molino de Alegre está en el arroyo Guajaraz, en término de Argés.",
-      "evidence": "D",
-      "source": {
-        "title": "Panel «El territorio de Guarrazar», yacimiento de Guarrazar (Ayuntamiento de Guadamur / Actividades Arqueológicas)"
-      },
-      "keywords": [
-        "arges",
-        "molino de alegre"
-      ],
-      "validation": "pending"
-    },
     "position": 216,
+    "status": "review"
+  },
+  {
+    "kind": "claim",
+    "id": "claim-territorio-7-01",
+    "data": {
+      "id": "claim-territorio-7-01",
+      "siteId": "site-territorio-3",
+      "text": "Al sur de Guadamur estaban las minas de galena argentífera de La Trinidad, entre las explotaciones más importantes del término.",
+      "evidence": "D",
+      "source": {
+        "title": "Panel «El territorio de Guarrazar», yacimiento de Guarrazar (Ayuntamiento de Guadamur / Actividades Arqueológicas)"
+      },
+      "keywords": [
+        "galena",
+        "la trinidad",
+        "minas"
+      ],
+      "validation": "pending"
+    },
+    "position": 217,
     "status": "review"
   },
   {
@@ -8748,7 +8433,7 @@
     "id": "claim-territorio-6-01",
     "data": {
       "id": "claim-territorio-6-01",
-      "siteId": "site-territorio-6",
+      "siteId": "site-territorio-8",
       "text": "La Torre de Cervatos y los castillos de Guadamur y Polán son las tres fortalezas del territorio; según el panel, controlaban sobre todo las vías de comunicación.",
       "evidence": "D",
       "source": {
@@ -8761,7 +8446,7 @@
       ],
       "validation": "pending"
     },
-    "position": 217,
+    "position": 218,
     "status": "review"
   },
   {
@@ -8769,7 +8454,7 @@
     "id": "claim-territorio-6-02",
     "data": {
       "id": "claim-territorio-6-02",
-      "siteId": "site-territorio-6",
+      "siteId": "site-territorio-8",
       "text": "El camino de Toledo al puerto Marchés se identifica con la calzada romana de Toledo a Mérida.",
       "evidence": "I",
       "attribution": "Panel del yacimiento",
@@ -8783,7 +8468,7 @@
       ],
       "validation": "pending"
     },
-    "position": 218,
+    "position": 219,
     "status": "review"
   },
   {
@@ -8791,7 +8476,7 @@
     "id": "claim-territorio-6-03",
     "data": {
       "id": "claim-territorio-6-03",
-      "siteId": "site-territorio-6",
+      "siteId": "site-territorio-8",
       "text": "El trazado más corto entre Mérida y Toledo pasaba por Cervatos (mapa de Coello, 1889).",
       "evidence": "D",
       "source": {
@@ -8802,27 +8487,6 @@
         "cervatos",
         "coello",
         "merida"
-      ],
-      "validation": "pending"
-    },
-    "position": 219,
-    "status": "review"
-  },
-  {
-    "kind": "claim",
-    "id": "claim-territorio-7-01",
-    "data": {
-      "id": "claim-territorio-7-01",
-      "siteId": "site-territorio-7",
-      "text": "Al sur de Guadamur estaban las minas de galena argentífera de La Trinidad, entre las explotaciones más importantes del término.",
-      "evidence": "D",
-      "source": {
-        "title": "Panel «El territorio de Guarrazar», yacimiento de Guarrazar (Ayuntamiento de Guadamur / Actividades Arqueológicas)"
-      },
-      "keywords": [
-        "galena",
-        "la trinidad",
-        "minas"
       ],
       "validation": "pending"
     },
@@ -10926,18 +10590,24 @@
   },
   {
     "kind": "story",
-    "id": "story-territorio-1",
+    "id": "story-territorio-1-1",
     "data": {
-      "id": "story-territorio-1",
+      "id": "story-territorio-1-1",
       "siteId": "site-yacimiento-guarrazar",
       "stopId": "stop-territorio-1",
-      "title": "El agua de Guarrazar",
-      "body": "Todo empieza en el agua. Guarrazar está en una vaguada con manantiales permanentes, junto a dos vaguadas con buena tierra para el cultivo de huerta. Para los arqueólogos, el agua, la tierra fértil y la cercanía de filones de mineral explican que aquí se concentren tantos restos: en un perímetro de más de 40 hectáreas se han localizado restos desde la Edad del Cobre hasta la Edad Media. El santuario visigodo, con su edificio levantado sobre el manantial, es solo uno de esos momentos.\n\nEl agua siguió siendo útil mucho después. El acueducto y el pozo de la Huerta Larga, en el paraje de Guarrazar, recuerdan que aquí hubo huertas con agua abundante hasta hace apenas tres décadas. La llamada Casa de Higinio, junto al yacimiento, fue una explotación familiar de huerta hasta la segunda mitad del siglo XX. Hoy esas huertas ya no se cultivan.",
+      "title": "El agua de Guarrazar (1/2)",
+      "body": "Todo empieza en el agua. Guarrazar está en una vaguada con manantiales permanentes, junto a dos vaguadas con buena tierra para el cultivo de huerta. Para los arqueólogos, el agua, la tierra fértil y la cercanía de filones de mineral explican que aquí se concentren tantos restos: en un perímetro de más de 40 hectáreas se han localizado restos desde la Edad del Cobre hasta la Edad Media. El santuario visigodo, con su edificio levantado sobre el manantial, es solo uno de esos momentos.\n\nEl agua siguió siendo útil mucho después. El acueducto y el pozo de la Huerta Larga, en el paraje de Guarrazar, recuerdan que aquí hubo huertas con agua abundante hasta hace apenas tres décadas. La llamada Casa de Higinio, junto al yacimiento, fue una explotación familiar de huerta hasta la segunda mitad del siglo XX. Hoy esas huertas ya no se cultivan.\n\nEl agua también movió molinos. Las ruinas de los molinos de La Casquilla y de Alegre, en las márgenes del arroyo Guajaraz, son importantes testigos de las actividades «industriales» que tuvo esta zona durante la Edad Moderna y parte de la Contemporánea. El de La Casquilla, también llamado del Tío Lego, está en término de Guadamur; el de Alegre, aguas abajo, ya en término de Argés. Guarrazar está en la vaguada donde confluyen el camino de Toledo y el camino del Molino de la Casquilla. Los molinos no tienen acceso fácil y este recorrido no llega hasta ellos.",
       "claimIds": [
         "claim-territorio-1-01",
         "claim-territorio-1-02",
         "claim-territorio-1-03",
-        "claim-territorio-1-04"
+        "claim-territorio-1-04",
+        "claim-territorio-2-01",
+        "claim-territorio-2-02",
+        "claim-territorio-2-03",
+        "claim-territorio-2-04",
+        "claim-territorio-4-01",
+        "claim-territorio-4-02"
       ],
       "audience": "general",
       "minutes": 1
@@ -10947,18 +10617,24 @@
   },
   {
     "kind": "story",
-    "id": "story-territorio-2",
+    "id": "story-territorio-1-2",
     "data": {
-      "id": "story-territorio-2",
-      "siteId": "site-territorio-2",
-      "stopId": "stop-territorio-2",
-      "title": "El valle del plomo",
+      "id": "story-territorio-1-2",
+      "siteId": "site-yacimiento-guarrazar",
+      "stopId": "stop-territorio-1",
+      "title": "El agua de Guarrazar (2/2)",
       "body": "El subsuelo de Guadamur tiene filones importantes de galena argentífera, un mineral del que se obtienen plomo y plata, y también de grafito. Por eso, a lo largo de la historia se han hecho aquí explotaciones mineras de cierta importancia. El mapa del panel del yacimiento sitúa una de las de galena en el propio Guarrazar, a pocos pasos del santuario. A finales del siglo XIX se registraron en el municipio 16 concesiones para explotar minas de plomo.\n\nEl nombre del lugar podría guardar esa memoria. Guarrazar derivaría de un nombre árabe que significa «valle del plomo». Si es así, la minería pudo ser la actividad principal de la zona durante la época andalusí, y eso explicaría que el yacimiento siguiera ocupado entonces. Es una hipótesis que todavía no han confirmado las excavaciones. Tampoco hay pruebas de que el plomo de este valle se usara en el santuario visigodo.",
       "claimIds": [
+        "claim-territorio-1-01",
+        "claim-territorio-1-02",
+        "claim-territorio-1-03",
+        "claim-territorio-1-04",
         "claim-territorio-2-01",
         "claim-territorio-2-02",
         "claim-territorio-2-03",
-        "claim-territorio-2-04"
+        "claim-territorio-2-04",
+        "claim-territorio-4-01",
+        "claim-territorio-4-02"
       ],
       "audience": "general",
       "minutes": 1
@@ -10974,90 +10650,16 @@
       "siteId": "site-territorio-3",
       "stopId": "stop-territorio-3",
       "title": "El coto minero de Guadamur",
-      "body": "Además de plomo, el subsuelo de Guadamur tiene grafito, una forma del carbono. Al noreste del yacimiento estaba el coto minero de Guadamur, dedicado a su explotación. El panel del yacimiento recoge que a principios del siglo XX se habían registrado 19 concesiones para explotar grafito en el municipio. La construcción en ruinas que se ve en el campo es uno de los testigos de esa actividad.\n\nEsta parada no habla de los visigodos, sino de la larga vida minera del valle: los mismos filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de un siglo.",
+      "body": "Además de plomo, el subsuelo de Guadamur tiene grafito, una forma del carbono. Al noreste del yacimiento estaba el coto minero de Guadamur, dedicado a su explotación. El panel del yacimiento recoge que a principios del siglo XX se habían registrado 19 concesiones para explotar grafito en el municipio. La construcción en ruinas que se ve en el campo es uno de los testigos de esa actividad. Está en un terreno vallado: se mira desde el camino, entre los árboles.\n\nPara el plomo hubo otras explotaciones. Al sur de Guadamur estaban las minas de La Trinidad, de galena argentífera, el mineral del que se obtienen plomo y plata. El mapa del panel del yacimiento las incluye entre las explotaciones más importantes de las que hay constancia en el término, desde la Edad Media hasta el siglo XX. Están en fincas privadas y este recorrido no llega hasta ellas.\n\nEsta parada no habla de los visigodos, sino de la larga vida minera del valle: los mismos filones que quizá dieron nombre a Guarrazar se siguieron buscando hace poco más de un siglo.",
       "claimIds": [
         "claim-territorio-3-01",
-        "claim-territorio-3-02"
-      ],
-      "audience": "general",
-      "minutes": 1
-    },
-    "position": 37,
-    "status": "review"
-  },
-  {
-    "kind": "story",
-    "id": "story-territorio-4",
-    "data": {
-      "id": "story-territorio-4",
-      "siteId": "site-territorio-4",
-      "stopId": "stop-territorio-4",
-      "title": "Molino de la Casquilla o del Tío Lego",
-      "body": "Las ruinas de los molinos de La Casquilla y de Alegre, en las márgenes del arroyo Guajaraz, son importantes testigos de las actividades «industriales» que tuvo esta zona durante la Edad Moderna y parte de la Contemporánea. El de La Casquilla, también llamado del Tío Lego, está en término de Guadamur.\n\nEste molino tiene además una relación directa con Guarrazar: el yacimiento está en la vaguada donde confluyen el camino de Toledo y el camino del Molino de la Casquilla. El nombre del molino figura también entre los topónimos del municipio que recuerdan antiguas actividades de explotación.",
-      "claimIds": [
-        "claim-territorio-4-01",
-        "claim-territorio-4-02"
-      ],
-      "audience": "general",
-      "minutes": 1
-    },
-    "position": 38,
-    "status": "review"
-  },
-  {
-    "kind": "story",
-    "id": "story-territorio-5",
-    "data": {
-      "id": "story-territorio-5",
-      "siteId": "site-territorio-5",
-      "stopId": "stop-territorio-5",
-      "title": "Molino de Alegre",
-      "body": "Aguas abajo, ya en término de Argés, está el molino de Alegre. Como el de La Casquilla, es uno de los molinos del arroyo Guajaraz que el panel del yacimiento destaca como patrimonio: sus ruinas informan sobre las actividades «industriales» de la zona en la Edad Moderna y parte de la Contemporánea.\n\nLos dos molinos, separados por algo más de un kilómetro, muestran que el agua que hizo posible el santuario siguió organizando la vida del territorio muchos siglos después.",
-      "claimIds": [
-        "claim-territorio-5-01"
-      ],
-      "audience": "general",
-      "minutes": 1
-    },
-    "position": 39,
-    "status": "review"
-  },
-  {
-    "kind": "story",
-    "id": "story-territorio-6",
-    "data": {
-      "id": "story-territorio-6",
-      "siteId": "site-territorio-6",
-      "stopId": "stop-territorio-6",
-      "title": "Torre de Cervatos y el camino de Mérida",
-      "body": "La Torre de Cervatos es una de las tres fortalezas de este territorio, junto con los castillos de Guadamur y de Polán. Que haya tres en tan pocos kilómetros cuadrados muestra un interés por controlar el territorio. Pero, según el panel del yacimiento, ese control se centraba en realidad en las vías de comunicación, que desde la prehistoria han sido fundamentales para la economía.\n\nPor aquí pasaba el camino de Toledo al puerto Marchés, que el panel identifica con la calzada romana de Toledo a Mérida. El mapa de Coello, de 1889, ya mostraba que el trazado más corto entre Mérida y Toledo pasaba por Cervatos, a poco más de un kilómetro al sur de Guarrazar. Los peregrinos y viajeros del siglo VII tenían el santuario muy cerca de una de las grandes rutas del reino.",
-      "claimIds": [
-        "claim-territorio-6-01",
-        "claim-territorio-6-02",
-        "claim-territorio-6-03"
-      ],
-      "audience": "general",
-      "minutes": 1
-    },
-    "position": 40,
-    "status": "review"
-  },
-  {
-    "kind": "story",
-    "id": "story-territorio-7",
-    "data": {
-      "id": "story-territorio-7",
-      "siteId": "site-territorio-7",
-      "stopId": "stop-territorio-7",
-      "title": "Minas de La Trinidad",
-      "body": "Al sur de Guadamur estaban las minas de La Trinidad, otra explotación de galena argentífera, el mineral del que se obtienen plomo y plata. El mapa del panel del yacimiento las incluye entre las explotaciones más importantes de las que hay constancia en el término, desde la Edad Media hasta el siglo XX. De ellas queda a la vista alguno de sus pozos.\n\nCon esta parada se cierra el hilo del plomo: un recurso que quizá dio nombre a Guarrazar y que se siguió explotando, con interrupciones, hasta hace poco más de un siglo.",
-      "claimIds": [
+        "claim-territorio-3-02",
         "claim-territorio-7-01"
       ],
       "audience": "general",
       "minutes": 1
     },
-    "position": 41,
+    "position": 37,
     "status": "review"
   },
   {
@@ -11068,14 +10670,17 @@
       "siteId": "site-territorio-8",
       "stopId": "stop-territorio-8",
       "title": "Castillo de Polán",
-      "body": "El castillo de Polán es la tercera de las fortalezas que el panel del yacimiento relaciona con los caminos del territorio. Junto a Polán pasaba uno de los caminos que salían del paso de Portusa, en el Tajo, hacia Noez, Cuerva, Las Ventas y el puerto del Milagro, ya en los Montes de Toledo.\n\nComo Guadamur y Cervatos, Polán se entiende mejor mirando el mapa de caminos que mirando las murallas. Las tres fortalezas están a pocos kilómetros unas de otras y vigilaban las rutas que cruzaban esta tierra.",
+      "body": "El castillo de Polán es la tercera de las fortalezas que el panel del yacimiento relaciona con los caminos del territorio. Junto a Polán pasaba uno de los caminos que salían del paso de Portusa, en el Tajo, hacia Noez, Cuerva, Las Ventas y el puerto del Milagro, ya en los Montes de Toledo.\n\nComo Guadamur y Cervatos, Polán se entiende mejor mirando el mapa de caminos que mirando las murallas. Las tres fortalezas están a pocos kilómetros unas de otras y vigilaban las rutas que cruzaban esta tierra.\n\nLa Torre de Cervatos está en una finca privada y queda fuera de este recorrido. Por aquí pasaba el camino de Toledo al puerto Marchés, que el panel identifica con la calzada romana de Toledo a Mérida. El mapa de Coello, de 1889, ya mostraba que el trazado más corto entre Mérida y Toledo pasaba por Cervatos, a poco más de un kilómetro al sur de Guarrazar. Los peregrinos y viajeros del siglo VII tenían el santuario muy cerca de una de las grandes rutas del reino.",
       "claimIds": [
+        "claim-territorio-6-01",
+        "claim-territorio-6-02",
+        "claim-territorio-6-03",
         "claim-territorio-8-01"
       ],
       "audience": "general",
       "minutes": 1
     },
-    "position": 42,
+    "position": 38,
     "status": "review"
   },
   {
@@ -11096,7 +10701,7 @@
       "audience": "general",
       "minutes": 1
     },
-    "position": 43,
+    "position": 39,
     "status": "review"
   },
   {
@@ -11146,32 +10751,23 @@
       "id": "route-territorio-guarrazar",
       "slug": "el-territorio-de-guarrazar",
       "name": "El territorio de Guarrazar",
-      "theme": "Agua, plomo, molinos y caminos alrededor del santuario",
-      "summary": "Nueve paradas por el territorio de Guarrazar, en Guadamur y sus alrededores: el agua del manantial, el valle del plomo, las minas, los molinos, el camino de Mérida y los castillos.",
+      "theme": "Agua, plomo y caminos alrededor del santuario",
+      "summary": "Cuatro paradas por el territorio de Guarrazar, en Guadamur y Polán: el agua del manantial y el valle del plomo, el coto minero, el castillo de Polán y los caminos de Guadamur. Los molinos del Guajaraz, la Torre de Cervatos y las minas de La Trinidad se cuentan por el camino, sin parada.",
       "stopIds": [
         "site-yacimiento-guarrazar",
-        "site-territorio-2",
         "site-territorio-3",
-        "site-territorio-4",
-        "site-territorio-5",
-        "site-territorio-6",
-        "site-territorio-7",
         "site-territorio-8",
         "site-castillo-guadamur"
       ],
       "transport": "car",
       "limitations": [
         "Recorrido en coche; la variante en bici está pendiente de probar.",
-        "Algunas paradas están en fincas privadas y se ven desde el camino."
+        "El coto minero está en un terreno vallado: se ve desde el camino.",
+        "Los molinos del arroyo Guajaraz, la Torre de Cervatos y las minas de La Trinidad no tienen parada: no tienen acceso fácil o están en fincas privadas."
       ],
       "tourStopIds": [
         "stop-territorio-1",
-        "stop-territorio-2",
         "stop-territorio-3",
-        "stop-territorio-4",
-        "stop-territorio-5",
-        "stop-territorio-6",
-        "stop-territorio-7",
         "stop-territorio-8",
         "stop-territorio-9"
       ],
@@ -11189,34 +10785,9 @@
             "y": 44
           },
           {
-            "stopId": "stop-territorio-2",
-            "x": 51.56,
-            "y": 31.03
-          },
-          {
             "stopId": "stop-territorio-3",
             "x": 55.62,
             "y": 36.24
-          },
-          {
-            "stopId": "stop-territorio-4",
-            "x": 56.28,
-            "y": 43.04
-          },
-          {
-            "stopId": "stop-territorio-5",
-            "x": 68.9,
-            "y": 51.43
-          },
-          {
-            "stopId": "stop-territorio-6",
-            "x": 41.69,
-            "y": 61.85
-          },
-          {
-            "stopId": "stop-territorio-7",
-            "x": 21.65,
-            "y": 60.15
           },
           {
             "stopId": "stop-territorio-8",

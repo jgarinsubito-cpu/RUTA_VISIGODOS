@@ -103,12 +103,13 @@
       "tipo": "ruta",
       "id": "route-territorio-guarrazar",
       "nombre": "El territorio de Guarrazar",
-      "tema": "Agua, plomo, molinos y caminos alrededor del santuario",
-      "resumen": "Nueve paradas por el territorio de Guarrazar, en Guadamur y sus alrededores: el agua del manantial, el valle del plomo, las minas, los molinos, el camino de Mérida y los castillos.",
+      "tema": "Agua, plomo y caminos alrededor del santuario",
+      "resumen": "Cuatro paradas por el territorio de Guarrazar, en Guadamur y Polán: el agua del manantial y el valle del plomo, el coto minero, el castillo de Polán y los caminos de Guadamur. Los molinos del Guajaraz, la Torre de Cervatos y las minas de La Trinidad se cuentan por el camino, sin parada.",
       "transporte": "car",
       "limitaciones": [
         "Recorrido en coche; la variante en bici está pendiente de probar.",
-        "Algunas paradas están en fincas privadas y se ven desde el camino."
+        "El coto minero está en un terreno vallado: se ve desde el camino.",
+        "Los molinos del arroyo Guajaraz, la Torre de Cervatos y las minas de La Trinidad no tienen parada: no tienen acceso fácil o están en fincas privadas."
       ],
       "tipo_lugar": "landscape",
       "visigodo": true,
@@ -148,18 +149,6 @@
     "territorio-3": {
       "visigodo": false,
       "revisar": "¿El coto minero se presenta como patrimonio no visigodo?"
-    },
-    "territorio-4": {
-      "visigodo": false,
-      "tipo": "monument"
-    },
-    "territorio-5": {
-      "visigodo": false,
-      "tipo": "monument"
-    },
-    "territorio-7": {
-      "visigodo": false,
-      "revisar": "¿Las minas se presentan como patrimonio no visigodo?"
     },
     "territorio-8": {
       "visigodo": false,

@@ -696,21 +696,6 @@
     "notaCoordenadas": "Toma de campo, en el yacimiento"
   },
   {
-    "stopId": "stop-territorio-2",
-    "siteId": "site-territorio-2",
-    "paradaOrigen": "territorio-2",
-    "galeriaCompleta": [
-      {
-        "archivo": "TERRITORIO_MAPA",
-        "src": "/images/ruta/TERRITORIO_MAPA.jpg",
-        "alt": "Mapa ilustrado del territorio de Guarrazar, con Guadamur, Argés, Polán, el arroyo Guajaraz y Toledo al fondo",
-        "conCreditos": true
-      }
-    ],
-    "figura": null,
-    "notaCoordenadas": "Aproximada, estimada sobre el mapa del panel"
-  },
-  {
     "stopId": "stop-territorio-3",
     "siteId": "site-territorio-3",
     "paradaOrigen": "territorio-3",
@@ -730,45 +715,6 @@
     ],
     "figura": null,
     "notaCoordenadas": "39.820778, -4.107694 (toma de campo)"
-  },
-  {
-    "stopId": "stop-territorio-4",
-    "siteId": "site-territorio-4",
-    "paradaOrigen": "territorio-4",
-    "galeriaCompleta": [],
-    "figura": null,
-    "notaCoordenadas": "Aproximada, estimada sobre el mapa del panel"
-  },
-  {
-    "stopId": "stop-territorio-5",
-    "siteId": "site-territorio-5",
-    "paradaOrigen": "territorio-5",
-    "galeriaCompleta": [],
-    "figura": null,
-    "notaCoordenadas": "Google Maps; por verificar en campo"
-  },
-  {
-    "stopId": "stop-territorio-6",
-    "siteId": "site-territorio-6",
-    "paradaOrigen": "territorio-6",
-    "galeriaCompleta": [
-      {
-        "archivo": "DSC01484",
-        "src": "/images/ruta/DSC01484.jpg",
-        "alt": "La Torre de Cervatos entre árboles, al fondo de un camino de tierra y un campo arado",
-        "conCreditos": true
-      }
-    ],
-    "figura": null,
-    "notaCoordenadas": "39.802686, -4.109995 (toma de campo; finca privada, se ve desde el camino)"
-  },
-  {
-    "stopId": "stop-territorio-7",
-    "siteId": "site-territorio-7",
-    "paradaOrigen": "territorio-7",
-    "galeriaCompleta": [],
-    "figura": null,
-    "notaCoordenadas": "Aproximada, estimada sobre el mapa del panel"
   },
   {
     "stopId": "stop-territorio-8",

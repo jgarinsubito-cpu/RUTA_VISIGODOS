@@ -1,18 +1,18 @@
 # Informe de importación
 
-Generado el 2026-12-09 16:41 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
+Generado el 2026-12-09 18:52 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
 
 ## Resultado
 
 | Qué | Cantidad |
 | --- | --- |
 | Rutas | 2 |
-| Lugares | 20 |
-| Paradas | 35 (35 con audio) |
+| Lugares | 15 |
+| Paradas | 30 (30 con audio) |
 | Afirmaciones | 277 (277 con la etiqueta «Pendiente de validación») |
-| Historias | 44 |
-| Imágenes publicables (con créditos) | 83 |
-| Registros para el gestor (en revisión) | 406 |
+| Historias | 40 |
+| Imágenes publicables (con créditos) | 81 |
+| Registros para el gestor (en revisión) | 392 |
 
 **Comprobación con las reglas del gestor:** sin errores; se puede importar.
 
@@ -22,9 +22,9 @@ Generado el 2026-12-09 16:41 UTC con los textos de `contenidos/ruta.json` y los 
 
 ## Advertencias del gestor
 
-- Sin foto: se mostrará un fondo de color. (4: museo-santa-cruz, territorio-4, territorio-5, territorio-7)
+- Sin foto: se mostrará un fondo de color. (1: museo-santa-cruz)
 - «suburbio» también es una palabra que el asistente usa para entender la pregunta («suburbio»). (1: vega-baja)
-- Coordenadas aproximadas: tómalas en campo antes de publicar. (8: covarrubias, casa-munecas, vegabaja-3, vegabaja-5, territorio-2, territorio-4, territorio-5, territorio-7)
+- Coordenadas aproximadas: tómalas en campo antes de publicar. (4: covarrubias, casa-munecas, vegabaja-3, vegabaja-5)
 - La panorámica 360° «Dentro de la basílica» no tiene crédito de autoría. (2: centro-guarrazar, guarrazar-2)
 - Sin coordenadas: la llegada no se detectará sola; el visitante avanzará a mano. (2: guarrazar-5, vegabaja-4)
 - Una foto sin permiso del museo: no se muestran hasta que conste. (4: piece-trientes-ervigio-egica-witiza, piece-placa-el-carpio-de-tajo, piece-sarcofago-orantes, piece-hebilla-fibula-trilaminar)
@@ -51,6 +51,7 @@ El gestor exige que cada historia cite al menos una afirmación validada de su p
 - centro-guarrazar (Centro de Interpretación de Guarrazar): el relato pasa de 1.500 caracteres y se divide en 3 historias.
 - casa-munecas (Casa de Muñecas Salyperla): el relato pasa de 1.500 caracteres y se divide en 2 historias.
 - guarrazar-5 (La necrópolis y el lugar del hallazgo): el relato pasa de 1.500 caracteres y se divide en 2 historias.
+- territorio-1 (El agua de Guarrazar): el relato pasa de 1.500 caracteres y se divide en 2 historias.
 
 ## Imágenes sin créditos completos (no se publican)
 
@@ -82,7 +83,6 @@ Faltan autor o licencia en `creditos-imagenes.csv`, o la URL de origen no empiez
 - concilios-4 (La Iglesia visigoda y su escultura): 6 modelo(s) 3D pendientes de validar por Rojas (sello de certeza y explicación).
 - concilios-5 (La vitrina de la Vega Baja): 7 modelo(s) 3D pendientes de validar por Rojas (sello de certeza y explicación).
 - territorio-3 (El coto minero de Guadamur): ¿El coto minero se presenta como patrimonio no visigodo?
-- territorio-7 (Minas de La Trinidad): ¿Las minas se presentan como patrimonio no visigodo?
 - Hebilla de cinturón y fíbula trilaminar: La cartela no se lee: confirmar datación, procedencia e inventario con el museo antes de publicar.
 - Pilastra de la iglesia de San Salvador (reproducción): Es una reproducción: no se vincula como pieza hallada en El Salvador. El panel no da datación del original.
 - Inscripción rítmica: Fotografiada de nuevo con su cartela el 23/11: confirmar en esas fotos la lectura «Los Hitos». La cartela dice que «conmemoraría» una construcción: no se recoge como dato.
@@ -131,6 +131,7 @@ Faltan autor o licencia en `creditos-imagenes.csv`, o la URL de origen no empiez
 - guarrazar-2: tiene 15 afirmaciones; cada historia cita solo las 10 primeras.
 - guarrazar-5: tiene 11 afirmaciones; cada historia cita solo las 10 primeras.
 - vegabaja-1: tiene 11 afirmaciones; cada historia cita solo las 10 primeras.
+- territorio-1: tiene 11 afirmaciones; cada historia cita solo las 10 primeras.
 - Los textos de portada y del asistente (preguntas de inicio, ejemplos, vocabulario) son provisionales: revísalos en «Portada y asistente».
 
 ## Pendiente del modelo
