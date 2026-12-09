@@ -152,7 +152,7 @@ export const StorySchema = z.object({
 export const StopModelSchema = z.object({
   src: mediaSrc,
   name: text(120),
-  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical"]),
+  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical", "interpretive"]),
   description: text(1200),
   source: text(300).optional(),
   iosSrc: mediaSrc.optional(),
@@ -184,7 +184,7 @@ export const StopPanoramaSchema = z.object({
   src: z.union([imageSrc, mediaSrc]),
   name: text(120),
   description: text(1200),
-  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical"]).optional(),
+  certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical", "interpretive"]).optional(),
   source: text(300).optional(),
   startYaw: z.number().min(-180).max(180).optional(),
   credit: text(200).optional(),

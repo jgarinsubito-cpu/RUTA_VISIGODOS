@@ -312,8 +312,10 @@ export interface RouteLeg {
 /**
  * How much of a 3D model rests on what was found: the seal every reconstruction carries
  * (PLAN: "excavado, restituido o hipótesis"; plus the footprint of a geophysical survey).
+ * "interpretive" is for a museum piece modelled from photographs: only the photographed front
+ * is faithful; relief depth, thickness, back and scale are approximate.
  */
-export type ModelCertainty = "excavated" | "restored" | "hypothesis" | "geophysical";
+export type ModelCertainty = "excavated" | "restored" | "hypothesis" | "geophysical" | "interpretive";
 
 /** A 3D model shown at a stop (glTF/GLB), with what it shows and how sure it is. */
 export interface StopModel {

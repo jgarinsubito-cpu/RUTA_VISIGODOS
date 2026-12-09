@@ -3,7 +3,7 @@
  * The 3D models of a stop: each with its certainty seal and explanation. The viewer
  * (@google/model-viewer, three.js) loads only when the visitor asks for it, so a stop without
  * models, or a visitor who does not open them, never downloads it. Augmented reality is offered
- * where the device supports it.
+ * where the device supports it, except for pieces modelled from photographs ("interpretive").
  */
 import { useState } from "react";
 import type { StopModel } from "@/domain/types";
@@ -19,6 +19,9 @@ const loadViewer = () =>
 
 function Model({ model }: { model: StopModel }) {
   const [state, setState] = useState<"closed" | "loading" | "open" | "failed">("closed");
+  // A piece modelled from photographs is only faithful from the front and has no real scale:
+  // the visitor cannot turn it round, it does not spin by itself and it is not offered in AR.
+  const frontOnly = model.certainty === "interpretive";
 
   async function open() {
     setState("loading");
@@ -43,9 +46,9 @@ function Model({ model }: { model: StopModel }) {
           alt={`Modelo 3D: ${model.name}. ${model.description}`}
           camera-controls
           touch-action="pan-y"
-          {...(prefersReducedMotion() ? {} : { "auto-rotate": true })}
-          ar
-          ar-modes="webxr scene-viewer quick-look"
+          {...(frontOnly
+            ? { "min-camera-orbit": "-75deg 30deg auto", "max-camera-orbit": "75deg 150deg auto" }
+            : { ...(prefersReducedMotion() ? {} : { "auto-rotate": true }), ar: true, "ar-modes": "webxr scene-viewer quick-look" })}
           shadow-intensity="0.6"
           className="block h-72 w-full rounded-xl bg-surface-muted md:h-96"
         />

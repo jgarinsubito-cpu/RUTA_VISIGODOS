@@ -546,6 +546,7 @@ const videosDeParadaUsados = new Set<string>();
 const podcastsUsados = new Set<string>();
 /** El sello de certeza que corresponde al estado escrito en la fuente. */
 function certaintyOf(status: string, cls?: string): ModelCertainty {
+  if (/interpretaci/i.test(status) || cls === "int") return "interpretive";
   if (/excavad/i.test(status)) return "excavated";
   if (/restitu/i.test(status)) return "restored";
   if (/huella|geof/i.test(status) || cls === "geo") return "geophysical";
