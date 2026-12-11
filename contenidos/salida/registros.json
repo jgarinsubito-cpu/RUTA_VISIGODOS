@@ -200,8 +200,8 @@
       "demo": false,
       "image": {
         "src": "/images/ruta/MC01.jpg",
-        "width": 1350,
-        "height": 1800,
+        "width": 1054,
+        "height": 1720,
         "alt": "Réplica de una corona votiva con cabujones y colgantes",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
@@ -2646,8 +2646,8 @@
       "gallery": [
         {
           "src": "/images/ruta/MC01.jpg",
-          "width": 1350,
-          "height": 1800,
+          "width": 1054,
+          "height": 1720,
           "alt": "Réplica de una corona votiva con cabujones y colgantes",
           "author": "Federico García Alva",
           "license": "Cedida al proyecto. Todos los derechos reservados"
@@ -2663,7 +2663,7 @@
         {
           "src": "/images/ruta/MC03.jpg",
           "width": 1350,
-          "height": 1800,
+          "height": 1256,
           "alt": "Tres réplicas de coronas votivas vistas desde abajo",
           "author": "Federico García Alva",
           "license": "Cedida al proyecto. Todos los derechos reservados"
@@ -2671,7 +2671,7 @@
         {
           "src": "/images/ruta/MC04.jpg",
           "width": 1350,
-          "height": 1800,
+          "height": 1600,
           "alt": "Réplica de una corona votiva con remate de cristal y cruz colgante",
           "author": "Federico García Alva",
           "license": "Cedida al proyecto. Todos los derechos reservados"
@@ -2855,8 +2855,8 @@
       "images": [
         {
           "src": "/media/piezas/trientes-vega-baja.jpg",
-          "width": 570,
-          "height": 500,
+          "width": 386,
+          "height": 350,
           "alt": "Seis monedas de oro pequeñas sobre una peana blanca: tres arriba y tres abajo; dos de ellas, más oscuras y una con el borde roto.",
           "credit": "Foto: [autoría] · Museo de Santa Cruz",
           "permission": "pending"
@@ -2929,7 +2929,7 @@
         {
           "src": "/media/piezas/sarcofago-orantes.jpg",
           "width": 768,
-          "height": 1024,
+          "height": 952,
           "alt": "Fragmento de piedra con dos figuras en relieve de pie y con las manos alzadas; una mano se apoya sobre la cabeza de la figura de la izquierda.",
           "credit": "Foto: [autoría] · Museo de Santa Cruz",
           "permission": "pending"
@@ -2997,8 +2997,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-pilastra-san-salvador.jpg",
-          "width": 1200,
-          "height": 1600,
+          "width": 1122,
+          "height": 1552,
           "alt": "Pilastra de piedra alta y estrecha, con escenas de figuras en relieve enmarcadas en recuadros superpuestos, junto a una columna y un muro de ladrillo.",
           "credit": "Foto: Inma Guiu (SNEO) · Museo de los Concilios",
           "permission": "granted"
@@ -3033,8 +3033,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-relieve-san-lucas.jpg",
-          "width": 1535,
-          "height": 1600,
+          "width": 1367,
+          "height": 1438,
           "alt": "Bloque de piedra con un toro alado en relieve sobre fondo rebajado, enmarcado por una moldura.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3068,8 +3068,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-inscripcion-ritmica.jpg",
-          "width": 1600,
-          "height": 1270,
+          "width": 1537,
+          "height": 1220,
           "alt": "Tablero de piedra roto en varios fragmentos, cubierto de líneas de letras latinas grabadas.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3103,8 +3103,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-inscripcion-ti-domini.jpg",
-          "width": 1600,
-          "height": 1138,
+          "width": 1488,
+          "height": 1050,
           "alt": "Fragmento de friso de piedra con las letras TI DOMINI entre dos bandas de círculos enlazados con rosetas.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3141,7 +3141,7 @@
         {
           "src": "/media/piezas/concilios-inscripcion-qui-credit.jpg",
           "width": 1600,
-          "height": 1067,
+          "height": 795,
           "alt": "Bloque de friso de piedra con una línea de letras latinas entre dos cenefas de círculos enlazados.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3176,8 +3176,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-capitel-escalona.jpg",
-          "width": 1600,
-          "height": 1308,
+          "width": 1426,
+          "height": 1074,
           "alt": "Medio capitel de piedra con volutas en las esquinas y un pequeño ciervo grabado en la cara central.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3212,8 +3212,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-placa-nicho.jpg",
-          "width": 1512,
-          "height": 1520,
+          "width": 1320,
+          "height": 1466,
           "alt": "Fragmento de piedra con una venera en abanico tallada sobre una fila de triángulos, sobre una peana negra.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3285,8 +3285,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-imposta.jpg",
-          "width": 1600,
-          "height": 1295,
+          "width": 1510,
+          "height": 797,
           "alt": "Bloque de piedra decorado con una fila de semicírculos imbricados con botón central, sobre una peana oscura.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3320,8 +3320,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-friso-acanto.jpg",
-          "width": 1440,
-          "height": 1520,
+          "width": 1344,
+          "height": 1214,
           "alt": "Bloque de piedra con un tallo vegetal y grandes hojas talladas en relieve en su cara frontal.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3356,7 +3356,7 @@
         {
           "src": "/media/piezas/concilios-friso-octopetalas.jpg",
           "width": 1600,
-          "height": 816,
+          "height": 660,
           "alt": "Bloque alargado de piedra blanca con flores de ocho pétalos talladas en su cara frontal, en una vitrina oscura.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3389,8 +3389,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-friso-cruz-patada.jpg",
-          "width": 1600,
-          "height": 830,
+          "width": 1416,
+          "height": 790,
           "alt": "Bloque de piedra con una cruz dentro de un círculo y flores de cuatro pétalos talladas a ambos lados, junto a un muro de ladrillo.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3424,8 +3424,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-arqueta.jpg",
-          "width": 912,
-          "height": 896,
+          "width": 830,
+          "height": 822,
           "alt": "Placa de hueso tallada: a la izquierda una figura de pie, en el centro un pozo bajo un arco y a la derecha otra figura.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3463,8 +3463,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-llave.jpg",
-          "width": 456,
-          "height": 768,
+          "width": 306,
+          "height": 438,
           "alt": "Llave de bronce con anillo ovalado y vástago corto, sobre fondo blanco.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3498,8 +3498,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-capitel-pencas.jpg",
-          "width": 1008,
-          "height": 1472,
+          "width": 948,
+          "height": 1292,
           "alt": "Capitel de piedra blanca con dos volutas en espiral en la parte alta, sujeto a la pared de una vitrina.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3533,8 +3533,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-columnilla.jpg",
-          "width": 960,
-          "height": 1600,
+          "width": 780,
+          "height": 1270,
           "alt": "Columnilla de piedra gris con un collarino y un capitel con volutas en la parte alta, sujeta a la pared de una vitrina.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3569,7 +3569,7 @@
         {
           "src": "/media/piezas/concilios-basa.jpg",
           "width": 1200,
-          "height": 1600,
+          "height": 1372,
           "alt": "Basa de piedra blanca con un plinto alto de caras planas y molduras octogonales encima.",
           "credit": "Foto: Inma Guiu (SNEO) · Museo de los Concilios",
           "permission": "granted"
@@ -3603,8 +3603,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-fuste.jpg",
-          "width": 816,
-          "height": 1600,
+          "width": 780,
+          "height": 1528,
           "alt": "Fuste de piedra de caras planas, sujeto a la pared de una vitrina oscura.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3637,7 +3637,7 @@
       "images": [
         {
           "src": "/media/piezas/concilios-coronas-guarrazar.jpg",
-          "width": 1600,
+          "width": 1180,
           "height": 1067,
           "alt": "Varias coronas votivas doradas con cruces colgantes, suspendidas de cadenas en una sala oscura.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
@@ -3673,8 +3673,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-placa-tamujas.jpg",
-          "width": 1152,
-          "height": 1600,
+          "width": 1068,
+          "height": 1522,
           "alt": "Placa de mármol con una figura humana de pie bajo una venera, enmarcada por una orla de flores de cuatro pétalos.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3711,8 +3711,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-lapida-imma-frita.jpg",
-          "width": 1440,
-          "height": 1600,
+          "width": 1230,
+          "height": 1438,
           "alt": "Lápida rectangular de piedra con nueve líneas de inscripción en letras mayúsculas.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
@@ -3746,8 +3746,8 @@
       "images": [
         {
           "src": "/media/piezas/concilios-lapida-sagenis.jpg",
-          "width": 1600,
-          "height": 1160,
+          "width": 1444,
+          "height": 1052,
           "alt": "Fragmento de lápida de mármol con cuatro líneas de inscripción y una pequeña cruz debajo.",
           "credit": "Foto: Federico García Alva · Museo de los Concilios",
           "permission": "granted"
