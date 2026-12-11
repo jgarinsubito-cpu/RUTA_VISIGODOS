@@ -81,7 +81,7 @@
       "slug": "vega-baja-de-toledo",
       "hours": {
         "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "note": "El recorrido es por el exterior. En el Cristo de la Vega, la columna visigoda y los nichos están fuera de la ermita, en un pequeño parque en la cabecera de la Vega Baja; también se ven desde el mirador de la Puerta del Cambrón. La ermita no tiene horario de visita publicado."
       },
       "access": {
         "status": "unknown"
@@ -374,8 +374,41 @@
       "id": "site-cuevas-hercules",
       "slug": "cuevas-de-hercules",
       "hours": {
-        "status": "unknown",
-        "note": "Entrada gratuita. Abre de martes a sábado, pero las fuentes no coinciden en las horas: confirma antes de ir con el Consorcio de Toledo (925 284 289)."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "weekly": {
+          "2": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            }
+          ],
+          "3": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            }
+          ],
+          "4": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            }
+          ],
+          "5": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            }
+          ],
+          "6": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            }
+          ]
+        },
+        "note": "Entrada gratuita. Cerrado domingos y lunes. Información: Consorcio de la Ciudad de Toledo, 925 28 42 89 (de lunes a viernes, de 9:00 a 14:00)."
       },
       "access": {
         "status": "unknown"
@@ -389,7 +422,8 @@
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
       },
-      "address": "Callejón de San Ginés, 3, 45002 Toledo"
+      "address": "Callejón de San Ginés, 3, 45002 Toledo",
+      "phone": "+34 925 28 42 89"
     },
     "position": 5,
     "status": "review"
@@ -697,7 +731,7 @@
       "slug": "castillo-de-guadamur",
       "hours": {
         "status": "unknown",
-        "note": "Visitas guiadas: lunes, martes y miércoles, con pases a las 10:00 y a las 11:30 (duración, hora y media). Los fines de semana el castillo acoge bodas y eventos. (Guía del castillo, 2026) Horario y condiciones de visita pendientes de verificar."
+        "note": "Con cita previa en la Oficina de Turismo de Guadamur (925 29 15 60, 683 19 85 03). Visitas guiadas lunes, martes y miércoles, con pases a las 10:00 y a las 11:30 (hora y media); algunos fines de semana, de forma excepcional."
       },
       "access": {
         "status": "unknown"
@@ -710,7 +744,8 @@
         "alt": "Castillo de Guadamur",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
+      },
+      "phone": "+34 925 29 15 60"
     },
     "position": 10,
     "status": "review"
@@ -745,7 +780,7 @@
       "slug": "centro-de-interpretacion-de-guarrazar",
       "hours": {
         "status": "unknown",
-        "note": "Sin horario oficial publicado. Confirma antes de ir en la Oficina de Turismo de Guadamur (925 29 15 60)."
+        "note": "Sin horario oficial publicado. Información: Oficina de Turismo de Guadamur, calle Jorge Manrique, 10 (925 29 15 60, 683 19 85 03, turismo@guadamur.es)."
       },
       "access": {
         "status": "unknown"
@@ -759,7 +794,8 @@
         "author": "Súbito Red",
         "license": "Ilustración del proyecto. Todos los derechos reservados",
         "caption": "Imagen elaborada con ayuda de inteligencia artificial. No es una fotografía."
-      }
+      },
+      "phone": "+34 925 29 15 60"
     },
     "position": 11,
     "status": "review"
@@ -791,7 +827,7 @@
       "slug": "casa-de-munecas-salyperla",
       "hours": {
         "status": "unknown",
-        "note": "Entradas: 4 € en la Oficina de Turismo, junto al castillo (925 29 15 60). Abierto todos los días salvo jueves, de 10:00 a 14:00. Visita guiada por Salyperla de domingo a miércoles; mejor llamar antes. (Blog del museo, 2024) Horario y condiciones de visita pendientes de verificar."
+        "note": "Con cita previa en la Oficina de Turismo de Guadamur (925 29 15 60, 683 19 85 03). Entrada: 4 €. Según el blog del museo (2024), abre todos los días salvo jueves, de 10:00 a 14:00."
       },
       "access": {
         "status": "unknown"
@@ -804,7 +840,8 @@
         "alt": "Casa de Muñecas Salyperla",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
+      },
+      "phone": "+34 925 29 15 60"
     },
     "position": 12,
     "status": "review"
