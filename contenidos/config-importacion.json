@@ -272,5 +272,261 @@
         "nota": "La Mezquita de las Tornerías no entra de momento en la ruta (decisión del 6/12/2026)."
       }
     ]
+  },
+  "visita": {
+    "_nota": "Datos prácticos por lugar (clave: su dirección en la web). Un horario solo sale como verificado si lleva «comprobado» (fecha en que se miró la fuente oficial). El modelo guarda un horario semanal: los cambios de temporada y los festivos van en «nota».",
+    "museo-de-los-concilios-y-de-la-cultura-visigoda": {
+      "semanal": {
+        "2": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "7": [
+          [
+            "09:00",
+            "15:00"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Cerrado los lunes y el 1, 6 y 23 de enero, el 1 de mayo y el 24, 25 y 31 de diciembre. Último acceso, 15 minutos antes del cierre. Entrada temporalmente gratuita (tarifa general: 2 €).",
+      "direccion": "Calle de San Román, s/n, 45002 Toledo",
+      "telefono": "+34 925 22 78 72",
+      "web": "https://cultura.castillalamancha.es/museos/nuestros-museos/museo-de-los-concilios",
+      "fuente": "Portal de Cultura de Castilla-La Mancha, consultado el 11/12/2026"
+    },
+    "museo-de-santa-cruz": {
+      "semanal": {
+        "1": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "2": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "7": [
+          [
+            "09:00",
+            "15:00"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Cerrado el 1, 6 y 23 de enero, el 1 de mayo y el 24, 25 y 31 de diciembre. Último acceso, 15 minutos antes del cierre. Por obras, los cruceros no se visitan; siguen abiertas las salas de exposiciones temporales y el claustro. Entrada temporalmente gratuita (tarifa general: 4 €).",
+      "direccion": "Calle Miguel de Cervantes, 3, 45001 Toledo",
+      "telefono": "+34 925 22 14 02",
+      "web": "https://cultura.castillalamancha.es/museos/nuestros-museos/museo-de-santa-cruz",
+      "fuente": "Portal de Cultura de Castilla-La Mancha, consultado el 11/12/2026"
+    },
+    "el-salvador": {
+      "semanal": {
+        "1": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "2": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "7": [
+          [
+            "11:30",
+            "17:45"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Horario de invierno (del 16 de octubre al 28 de febrero). Del 1 de marzo al 15 de octubre cierra a las 18:45. El 24 y el 31 de diciembre, hasta las 13:00; cerrado el 25 de diciembre y el 1 de enero. La taquilla cierra 15 minutos antes. Entrada: 4 €; incluida en la pulsera turística (14 €).",
+      "direccion": "Plaza del Salvador, s/n, 45002 Toledo",
+      "web": "https://toledomonumental.com/en/monument-el-salvador-church/",
+      "fuente": "Toledo Monumental (gestor de la visita), consultado el 11/12/2026"
+    },
+    "santo-tome": {
+      "semanal": {
+        "1": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "2": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "7": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Horario de invierno (del 16 de octubre al 28 de febrero). Del 1 de marzo al 15 de octubre cierra a las 18:45. Cerrado el 25 de diciembre y el 1 de enero. Entrada: 4 €; incluida en la pulsera turística (14 €).",
+      "direccion": "Plaza del Conde, 4, 45002 Toledo",
+      "web": "https://toledomonumental.com/",
+      "fuente": "Toledo Monumental (listado de monumentos) y Turismo de Castilla-La Mancha, consultado el 11/12/2026"
+    },
+    "yacimiento-de-guarrazar": {
+      "nota": "Solo con visita guiada y reserva previa (635 900 123, reservas@guarrazar.com); el horario se fija al reservar. La visita dura unas 2 horas. Entrada individual: 9 €; se paga en el yacimiento.",
+      "telefono": "+34 635 900 123",
+      "web": "https://guarrazar.com/visitas-al-yacimiento/",
+      "fuente": "guarrazar.com, consultado el 11/12/2026"
+    },
+    "cuevas-de-hercules": {
+      "nota": "Entrada gratuita. Abre de martes a sábado, pero las fuentes no coinciden en las horas: confirma antes de ir con el Consorcio de Toledo (925 284 289).",
+      "direccion": "Callejón de San Ginés, 3, 45002 Toledo",
+      "fuente": "Ficha del Consorcio de la Ciudad de Toledo (dirección y contacto), consultado el 11/12/2026"
+    },
+    "centro-de-interpretacion-de-guarrazar": {
+      "nota": "Sin horario oficial publicado. Confirma antes de ir en la Oficina de Turismo de Guadamur (925 29 15 60).",
+      "fuente": "Sin fuente oficial; el teléfono es el de la Oficina de Turismo que ya figura en la Casa de Muñecas"
+    },
+    "calle-santa-justa": {
+      "siempreAbierto": true,
+      "comprobado": "2026-12-11",
+      "nota": "Se ve desde la calle, a cualquier hora.",
+      "fuente": "Trabajo de campo"
+    },
+    "portada-de-san-clemente": {
+      "siempreAbierto": true,
+      "comprobado": "2026-12-11",
+      "nota": "Se ve desde la calle, a cualquier hora.",
+      "fuente": "Trabajo de campo"
+    },
+    "el-coto-minero-de-guadamur": {
+      "siempreAbierto": true,
+      "comprobado": "2026-12-11",
+      "nota": "Se ve desde el camino, a cualquier hora. El terreno está vallado y no se puede entrar.",
+      "fuente": "Trabajo de campo (comentarios de localizaciones)"
+    }
   }
 }

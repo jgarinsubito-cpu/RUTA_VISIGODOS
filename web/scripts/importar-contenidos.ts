@@ -190,8 +190,25 @@ interface ConfigVideo360 {
   orientacion?: number;
   revisar?: string;
 }
+/** Datos prácticos de un lugar, por su dirección en la web (slug). Cada dato lleva su fuente en «fuente». */
+interface ConfigVisita {
+  /** Horario semanal: clave 1 (lunes) … 7 (domingo); cada día, tramos [apertura, cierre]. Día sin clave = cerrado. */
+  semanal?: Partial<Record<"1" | "2" | "3" | "4" | "5" | "6" | "7", [string, string][]>>;
+  /** Lugar exterior que se ve a cualquier hora (una fachada, un camino). */
+  siempreAbierto?: boolean;
+  /** Fecha (AAAA-MM-DD) en que se comprobó el horario en la fuente oficial. Sin ella, el horario queda «sin verificar». */
+  comprobado?: string;
+  /** Texto que acompaña al horario: cierres, precios, reserva. Máximo 400 caracteres. */
+  nota?: string;
+  direccion?: string;
+  telefono?: string;
+  web?: string;
+  /** De dónde sale el dato; solo para el informe. */
+  fuente?: string;
+}
 interface Config {
   lugares: Record<string, ConfigLugar>;
+  visita?: Record<string, ConfigVisita>;
   videos360?: {
     base: string;
     credito?: string;
@@ -1066,6 +1083,37 @@ const showcase: Showcase = {
   familyPrompt: "Plan con niños por Toledo y Guarrazar",
 };
 avisos.otros.push("Los textos de portada y del asistente (preguntas de inicio, ejemplos, vocabulario) son provisionales: revísalos en «Portada y asistente».");
+
+// Datos prácticos (horario, dirección, web oficial) de «visita» en la configuración.
+for (const [slug, v] of Object.entries(config.visita ?? {})) {
+  if (slug.startsWith("_")) continue;
+  const site = sites.find((x) => x.slug === slug);
+  if (!site) {
+    avisos.otros.push(`visita: no hay ningún lugar con la dirección «${slug}».`);
+    continue;
+  }
+  const conHorario = Boolean(v.semanal && Object.keys(v.semanal).length) || v.siempreAbierto === true;
+  if (conHorario && v.comprobado) {
+    site.hours = {
+      status: "verified",
+      verifiedAt: v.comprobado,
+      ...(v.siempreAbierto ? { alwaysOpen: true } : {}),
+      ...(v.semanal
+        ? {
+            weekly: Object.fromEntries(
+              Object.entries(v.semanal).map(([dia, tramos]) => [Number(dia), (tramos ?? []).map(([open, close]) => ({ open, close }))]),
+            ) as Site["hours"]["weekly"],
+          }
+        : {}),
+      ...(v.nota ? { note: v.nota.slice(0, 400) } : {}),
+    };
+  } else if (v.nota) {
+    site.hours = { status: "unknown", note: v.nota.slice(0, 400) };
+  }
+  if (v.direccion) site.address = v.direccion;
+  if (v.telefono) site.phone = v.telefono;
+  if (v.web) site.officialUrl = v.web;
+}
 
 const catalog: Catalog = { sites, stops, ...(pieces.length ? { pieces } : {}), claims, stories, routes, showcase };
 

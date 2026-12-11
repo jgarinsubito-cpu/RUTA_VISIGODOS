@@ -28,7 +28,7 @@
       "slug": "yacimiento-de-guarrazar",
       "hours": {
         "status": "unknown",
-        "note": "Yacimiento al aire libre. Horario y condiciones de visita pendientes de verificar."
+        "note": "Solo con visita guiada y reserva previa (635 900 123, reservas@guarrazar.com); el horario se fija al reservar. La visita dura unas 2 horas. Entrada individual: 9 €; se paga en el yacimiento."
       },
       "access": {
         "status": "unknown"
@@ -135,7 +135,9 @@
         "author": "Súbito Red",
         "license": "Ilustración del proyecto. Todos los derechos reservados",
         "caption": "Ilustración interpretativa, elaborada con ayuda de inteligencia artificial. No es una fotografía."
-      }
+      },
+      "phone": "+34 635 900 123",
+      "officialUrl": "https://guarrazar.com/visitas-al-yacimiento/"
     },
     {
       "name": "Vega Baja de Toledo",
@@ -276,7 +278,7 @@
       ],
       "imageTone": "umber",
       "category": "Museo",
-      "address": "Calle San Román s/n, 45002 Toledo",
+      "address": "Calle de San Román, s/n, 45002 Toledo",
       "aliases": [
         "museo de los concilios",
         "san roman",
@@ -285,8 +287,67 @@
       "id": "site-museo-concilios",
       "slug": "museo-de-los-concilios-y-de-la-cultura-visigoda",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "weekly": {
+          "2": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            },
+            {
+              "open": "16:00",
+              "close": "18:00"
+            }
+          ],
+          "3": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            },
+            {
+              "open": "16:00",
+              "close": "18:00"
+            }
+          ],
+          "4": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            },
+            {
+              "open": "16:00",
+              "close": "18:00"
+            }
+          ],
+          "5": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            },
+            {
+              "open": "16:00",
+              "close": "18:00"
+            }
+          ],
+          "6": [
+            {
+              "open": "10:00",
+              "close": "14:00"
+            },
+            {
+              "open": "16:00",
+              "close": "18:00"
+            }
+          ],
+          "7": [
+            {
+              "open": "09:00",
+              "close": "15:00"
+            }
+          ]
+        },
+        "note": "Cerrado los lunes y el 1, 6 y 23 de enero, el 1 de mayo y el 24, 25 y 31 de diciembre. Último acceso, 15 minutos antes del cierre. Entrada temporalmente gratuita (tarifa general: 2 €)."
       },
       "access": {
         "status": "unknown"
@@ -370,7 +431,9 @@
         "alt": "Réplica de una corona votiva con cabujones y colgantes",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
+      },
+      "phone": "+34 925 22 78 72",
+      "officialUrl": "https://cultura.castillalamancha.es/museos/nuestros-museos/museo-de-los-concilios"
     },
     {
       "name": "Museo de Santa Cruz",
@@ -392,7 +455,7 @@
       ],
       "imageTone": "umber",
       "category": "Museo",
-      "address": "Calle Miguel de Cervantes, 3, 45002 Toledo",
+      "address": "Calle Miguel de Cervantes, 3, 45001 Toledo",
       "aliases": [
         "museo de santa cruz",
         "hospital de santa cruz"
@@ -400,8 +463,53 @@
       "id": "site-museo-santa-cruz",
       "slug": "museo-de-santa-cruz",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "weekly": {
+          "1": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "2": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "3": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "4": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "5": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "6": [
+            {
+              "open": "10:00",
+              "close": "18:00"
+            }
+          ],
+          "7": [
+            {
+              "open": "09:00",
+              "close": "15:00"
+            }
+          ]
+        },
+        "note": "Cerrado el 1, 6 y 23 de enero, el 1 de mayo y el 24, 25 y 31 de diciembre. Último acceso, 15 minutos antes del cierre. Por obras, los cruceros no se visitan; siguen abiertas las salas de exposiciones temporales y el claustro. Entrada temporalmente gratuita (tarifa general: 4 €)."
       },
       "access": {
         "status": "unknown"
@@ -412,7 +520,9 @@
         "claim-pieza-hebilla-01"
       ],
       "storyIds": [],
-      "demo": false
+      "demo": false,
+      "phone": "+34 925 22 14 02",
+      "officialUrl": "https://cultura.castillalamancha.es/museos/nuestros-museos/museo-de-santa-cruz"
     },
     {
       "name": "Calle Santa Justa",
@@ -437,8 +547,10 @@
       "id": "site-santa-justa",
       "slug": "calle-santa-justa",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "alwaysOpen": true,
+        "note": "Se ve desde la calle, a cualquier hora."
       },
       "access": {
         "status": "unknown"
@@ -487,7 +599,7 @@
       "slug": "cuevas-de-hercules",
       "hours": {
         "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "note": "Entrada gratuita. Abre de martes a sábado, pero las fuentes no coinciden en las horas: confirma antes de ir con el Consorcio de Toledo (925 284 289)."
       },
       "access": {
         "status": "unknown"
@@ -512,7 +624,8 @@
         "alt": "Cuevas de Hércules",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
+      },
+      "address": "Callejón de San Ginés, 3, 45002 Toledo"
     },
     {
       "name": "El Salvador",
@@ -537,8 +650,53 @@
       "id": "site-el-salvador",
       "slug": "el-salvador",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "weekly": {
+          "1": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "2": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "3": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "4": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "5": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "6": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "7": [
+            {
+              "open": "11:30",
+              "close": "17:45"
+            }
+          ]
+        },
+        "note": "Horario de invierno (del 16 de octubre al 28 de febrero). Del 1 de marzo al 15 de octubre cierra a las 18:45. El 24 y el 31 de diciembre, hasta las 13:00; cerrado el 25 de diciembre y el 1 de enero. La taquilla cierra 15 minutos antes. Entrada: 4 €; incluida en la pulsera turística (14 €)."
       },
       "access": {
         "status": "unknown"
@@ -566,7 +724,9 @@
         "alt": "El Salvador",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
+      },
+      "address": "Plaza del Salvador, s/n, 45002 Toledo",
+      "officialUrl": "https://toledomonumental.com/en/monument-el-salvador-church/"
     },
     {
       "name": "Santo Tomé",
@@ -591,8 +751,53 @@
       "id": "site-santo-tome",
       "slug": "santo-tome",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "weekly": {
+          "1": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "2": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "3": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "4": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "5": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "6": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ],
+          "7": [
+            {
+              "open": "10:00",
+              "close": "17:45"
+            }
+          ]
+        },
+        "note": "Horario de invierno (del 16 de octubre al 28 de febrero). Del 1 de marzo al 15 de octubre cierra a las 18:45. Cerrado el 25 de diciembre y el 1 de enero. Entrada: 4 €; incluida en la pulsera turística (14 €)."
       },
       "access": {
         "status": "unknown"
@@ -618,7 +823,9 @@
         "alt": "Santo Tomé",
         "author": "Federico García Alva",
         "license": "Cedida al proyecto. Todos los derechos reservados"
-      }
+      },
+      "address": "Plaza del Conde, 4, 45002 Toledo",
+      "officialUrl": "https://toledomonumental.com/"
     },
     {
       "name": "San Bartolomé",
@@ -691,8 +898,10 @@
       "id": "site-covarrubias",
       "slug": "portada-de-san-clemente",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "alwaysOpen": true,
+        "note": "Se ve desde la calle, a cualquier hora."
       },
       "access": {
         "status": "unknown"
@@ -799,7 +1008,7 @@
       "slug": "centro-de-interpretacion-de-guarrazar",
       "hours": {
         "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "note": "Sin horario oficial publicado. Confirma antes de ir en la Oficina de Turismo de Guadamur (925 29 15 60)."
       },
       "access": {
         "status": "unknown"
@@ -904,8 +1113,10 @@
       "id": "site-territorio-3",
       "slug": "el-coto-minero-de-guadamur",
       "hours": {
-        "status": "unknown",
-        "note": "Horario y condiciones de visita pendientes de verificar."
+        "status": "verified",
+        "verifiedAt": "2026-12-11",
+        "alwaysOpen": true,
+        "note": "Se ve desde el camino, a cualquier hora. El terreno está vallado y no se puede entrar."
       },
       "access": {
         "status": "unknown"

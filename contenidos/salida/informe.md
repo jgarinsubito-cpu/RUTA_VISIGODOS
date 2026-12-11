@@ -1,6 +1,6 @@
 # Informe de importación
 
-Generado el 2026-12-09 18:52 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
+Generado el 2026-12-11 08:03 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
 
 ## Resultado
 

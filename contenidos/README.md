@@ -105,3 +105,6 @@ NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMA
 - Horarios y accesibilidad quedan «sin verificar» hasta que producción los compruebe.
 - Las coordenadas son aproximadas salvo las de «toma de campo». Las paradas sin coordenada usan el centro de su recorrido y salen en el informe.
 
+## Datos de visita (horario, dirección, web oficial)
+
+Van en `visita` de `config-importacion.json`, por la dirección del lugar en la web (por ejemplo `museo-de-santa-cruz`). Un horario solo se importa como verificado si lleva `comprobado` (la fecha en que se miró la fuente oficial) y un horario semanal o `siempreAbierto`. Sin eso, el lugar sigue «Sin verificar» y solo cambia la nota. El horario es semanal: los cambios de temporada y los festivos se escriben en `nota`. Cada entrada anota su `fuente`.
