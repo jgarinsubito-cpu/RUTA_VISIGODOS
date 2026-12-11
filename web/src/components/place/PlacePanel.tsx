@@ -10,6 +10,7 @@ import { useId, ViewTransition, type ReactNode } from "react";
 import type { Site } from "@/domain/types";
 import { claimsForSite, getSite, piecesFromSite, piecesInMuseum, storiesForSite, storiesForStop, visitStopsForSite } from "@/data/content";
 import { PiecesSection } from "@/components/shared/PieceCard";
+import { toLightbox, Zoomable } from "@/components/shared/Lightbox";
 import { proposeAdd } from "@/domain/planner";
 import { formatClock } from "@/domain/time";
 import { actions, getAppState, useAppState } from "@/state/store";
@@ -114,8 +115,8 @@ function PhotoCredit({ site }: { site: Site }) {
   if (!site.image) return <p className="text-xs text-ink-muted">Galería pendiente de fotografías con licencia.</p>;
   const { caption, author, license, sourceUrl } = site.image;
   return (
-    <p className="text-xs text-ink-muted">
-      {caption && <span className="block text-ink">{caption}</span>}
+    <p className="text-2xs text-ink-muted">
+      {caption && <span className="block text-xs text-ink">{caption}</span>}
       Foto:{" "}
       {sourceUrl ? (
         <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2">
@@ -235,9 +236,19 @@ export function PlacePanel({ siteId, onClose, variant }: PlacePanelProps) {
         {isPage ? (
           <ViewTransition name={`place-${site.id}`} share="place-morph" default="none">
             <div>
-              <SiteImage site={site} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 768px, 100vw" />
+              {site.image ? (
+                <Zoomable images={[toLightbox(site.image)]} className="rounded-3xl">
+                  <SiteImage site={site} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 768px, 100vw" />
+                </Zoomable>
+              ) : (
+                <SiteImage site={site} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 768px, 100vw" />
+              )}
             </div>
           </ViewTransition>
+        ) : site.image ? (
+          <Zoomable images={[toLightbox(site.image)]} className="rounded-2xl">
+            <SiteImage site={site} aspect="aspect-[16/10]" priority sizes="(min-width: 768px) 420px, 100vw" />
+          </Zoomable>
         ) : (
           <SiteImage site={site} aspect="aspect-[16/10]" priority sizes="(min-width: 768px) 420px, 100vw" />
         )}

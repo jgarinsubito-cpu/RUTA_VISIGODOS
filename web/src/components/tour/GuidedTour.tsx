@@ -20,6 +20,7 @@ import { formatDuration, KIND_LABEL, TRANSPORT_LABEL } from "@/lib/labels";
 import { useGeolocation, type GeoStatus } from "@/lib/useGeolocation";
 import { useSpeech } from "@/lib/useSpeech";
 import { SiteImage } from "@/components/shared/SiteImage";
+import { toLightbox, Zoomable } from "@/components/shared/Lightbox";
 import { Gallery, Paragraphs } from "@/components/shared/Gallery";
 import { AudioPlayer } from "./AudioPlayer";
 import { OfflinePack, useOnline } from "./OfflinePack";
@@ -341,7 +342,13 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
       </ol>
 
       <figure className="flex flex-col gap-1.5">
-        <SiteImage key={stop.id} site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 672px, 100vw" />
+        {picture ? (
+          <Zoomable key={stop.id} images={[toLightbox(picture)]} className="rounded-3xl">
+            <SiteImage site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 672px, 100vw" />
+          </Zoomable>
+        ) : (
+          <SiteImage key={stop.id} site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 672px, 100vw" />
+        )}
         {picture && (
           <figcaption className="text-2xs text-ink-muted">
             {picture.caption && <span className="text-ink">{picture.caption} </span>}

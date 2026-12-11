@@ -8,6 +8,7 @@ import Link from "next/link";
 import { getSite, publishedClaims } from "@/data/content";
 import type { Piece } from "@/domain/types";
 import { ClaimBody } from "./Claim";
+import { Zoomable } from "./Lightbox";
 
 export function PieceCard({ piece, from, headingLevel = 3 }: { piece: Piece; from: "origin" | "museum" | "stop"; headingLevel?: 3 | 4 }) {
   const Heading = headingLevel === 3 ? "h3" : "h4";
@@ -22,9 +23,11 @@ export function PieceCard({ piece, from, headingLevel = 3 }: { piece: Piece; fro
     <article className="flex flex-col gap-3 rounded-2xl border border-stone bg-surface p-4">
       {images.length > 0 && (
         <div className={`grid gap-2 ${images.length > 1 ? "grid-cols-2" : ""}`}>
-          {images.map((im) => (
+          {images.map((im, i) => (
             <figure key={im.src} className="flex flex-col gap-1">
-              <Image src={im.src} width={im.width} height={im.height} alt={im.alt} sizes="(min-width: 768px) 24rem, 90vw" className="h-auto w-full rounded-xl bg-surface-muted object-cover" />
+              <Zoomable images={images.map((x) => ({ src: x.src, width: x.width, height: x.height, alt: x.alt, credit: x.credit }))} index={i} className="rounded-xl">
+                <Image src={im.src} width={im.width} height={im.height} alt={im.alt} sizes="(min-width: 768px) 24rem, 90vw" className="h-auto w-full rounded-xl bg-surface-muted object-cover" />
+              </Zoomable>
               <figcaption className="text-2xs text-ink-muted">{im.credit}</figcaption>
             </figure>
           ))}
