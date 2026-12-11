@@ -1,6 +1,6 @@
 # Informe de importación
 
-Generado el 2026-12-11 13:41 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
+Generado el 2026-12-11 13:44 UTC con los textos de `contenidos/ruta.json` y los medios de `/tmp/origen`.
 
 ## Resultado
 
@@ -27,7 +27,6 @@ Generado el 2026-12-11 13:41 UTC con los textos de `contenidos/ruta.json` y los 
 - Coordenadas aproximadas: tómalas en campo antes de publicar. (4: covarrubias, casa-munecas, vegabaja-3, vegabaja-5)
 - La panorámica 360° «Dentro de la basílica» no tiene crédito de autoría. (2: centro-guarrazar, guarrazar-2)
 - Sin coordenadas: la llegada no se detectará sola; el visitante avanzará a mano. (2: guarrazar-5, vegabaja-4)
-- Una foto sin permiso del museo: no se muestran hasta que conste. (4: piece-trientes-ervigio-egica-witiza, piece-placa-el-carpio-de-tajo, piece-sarcofago-orantes, piece-hebilla-fibula-trilaminar)
 
 ## Locuciones por regrabar
 
@@ -115,10 +114,7 @@ Faltan autor o licencia en `creditos-imagenes.csv`, o la URL de origen no empiez
 
 ## Piezas de museo
 
-- Trientes de los reyes Ervigio, Égica y Witiza: la foto trientes-vega-baja.jpg no tiene permiso del museo; no se mostrará.
-- Placa decorativa de El Carpio de Tajo: la foto placa-el-carpio-de-tajo.jpg no tiene permiso del museo; no se mostrará.
-- Fragmento de sarcófago con orantes e imposición de manos: la foto sarcofago-orantes.jpg no tiene permiso del museo; no se mostrará.
-- Hebilla de cinturón y fíbula trilaminar: la foto hebilla-y-fibula.jpg no tiene permiso del museo; no se mostrará.
+- Nada.
 
 ## Medios que faltan en el origen
 

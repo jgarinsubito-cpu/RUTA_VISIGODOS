@@ -74,7 +74,7 @@ No se han incluido, por falta de cartela legible o por no ser de época visigoda
 
 ### Fotos
 
-**Santa Cruz.** Son provisionales, sacadas de las enviadas por WhatsApp. Para sustituirlas por las de alta calidad, se guardan con el mismo nombre en `contenidos/piezas/`. La autoría va en el crédito de cada foto.
+**Santa Cruz.** Permiso del museo concedido (11/12/2026): las fotos ya se muestran. Falta el nombre de quien las hizo; mientras tanto el crédito es «Foto cedida al proyecto · Museo de Santa Cruz». Son provisionales, sacadas de las enviadas por WhatsApp. Para sustituirlas por las de alta calidad, se guardan con el mismo nombre en `contenidos/piezas/`. La autoría va en el crédito de cada foto.
 
 **Museo de Santa Cruz.**
 
