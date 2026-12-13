@@ -39,7 +39,7 @@ export interface DataRecipient {
 
 export const LEGAL = {
   /** Date of the texts, shown on every page (update it whenever a text changes). */
-  updated: "2026-12-11",
+  updated: "2026-12-13",
   /** false while the texts are a draft. The pages say so at the top. */
   reviewedByLawyer: false,
   product: "Ruta Visigoda de Toledo",
@@ -170,8 +170,9 @@ export const PROJECT_CREDITS: { heading: string; entries: { name: string; role: 
   {
     heading: "Un proyecto de",
     entries: [
-      { name: "Súbito Red Desarrollos", role: "Desarrollo y operación de la plataforma Destino Plus" },
       { name: "SNEO Mestizaje Projects", role: "Socio estratégico del proyecto «Del tesoro al territorio»" },
+      { name: "Súbito Red Desarrollos", role: "Desarrollo y operación de la plataforma Destino Plus" },
+      { name: "Inma Guiu", role: "Idea original" },
     ],
   },
   {
@@ -187,7 +188,6 @@ export const PROJECT_CREDITS: { heading: string; entries: { name: string; role: 
     entries: [
       { name: "Amador Cuartero", role: "Reconstrucciones 3D de la basílica de Guarrazar" },
       { name: "Federico García Alva", role: "Fotografía [confirmar]" },
-      { name: "Inma [apellidos]", role: "[confirmar función]" },
       { name: "arqueotravel", role: "[confirmar función]" },
     ],
   },
@@ -195,6 +195,14 @@ export const PROJECT_CREDITS: { heading: string; entries: { name: string; role: 
     heading: "Desarrollo de la app",
     entries: [{ name: "Luis Fleitas", role: "Arquitectura y desarrollo de la aplicación [confirmar]" }],
   },
+];
+
+/**
+ * Logos of the organisations of the project, shown on /creditos under the project credits, each as
+ * its owner supplies it (unaltered). The Urbs Regia logo is still to be received (field test 12/12/2026).
+ */
+export const PARTNER_LOGOS: { src: string; width: number; height: number; alt: string }[] = [
+  { src: "/logos/yacimiento-guarrazar.png", width: 468, height: 150, alt: "Logotipo del yacimiento de Guarrazar, «Tierra de reyes»" },
 ];
 
 /** The project credits visitors see: entries with a "[…]" placeholder wait, and an empty group goes. */

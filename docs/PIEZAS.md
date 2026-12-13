@@ -76,7 +76,7 @@ No se han incluido, por falta de cartela legible o por no ser de época visigoda
 
 **Cómo se ven.** La foto de una pieza nunca se recorta: en su tarjeta (`PieceCard`) va entera, centrada sobre piedra y, si es vertical, con 384 px de alto como máximo. Las fotos verticales de lugares y paradas (las coronas del Museo de los Concilios, una pilastra) también se ven enteras en la cabecera de la ficha, en la de la parada y en la galería (`showsWhole` en `components/shared/SiteImage.tsx`). Las horizontales siguen recortándose con su foco, y las tarjetas recortan siempre.
 
-**Santa Cruz.** Permiso del museo concedido (11/12/2026): las fotos ya se muestran. Falta el nombre de quien las hizo; mientras tanto el crédito es «Foto cedida al proyecto · Museo de Santa Cruz». Son provisionales, sacadas de las enviadas por WhatsApp. Para sustituirlas por las de alta calidad, se guardan con el mismo nombre en `contenidos/piezas/`. La autoría va en el crédito de cada foto.
+**Santa Cruz.** Permiso del museo concedido (11/12/2026): las fotos ya se muestran. Son de Inma Guiu (confirmado por el PO el 13/12/2026): el crédito es «Foto: Inma Guiu (SNEO) · Museo de Santa Cruz · Imagen mejorada con IA». Son provisionales, sacadas de las enviadas por WhatsApp. Para sustituirlas por las de alta calidad, se guardan con el mismo nombre en `contenidos/piezas/`. La autoría va en el crédito de cada foto.
 
 El 10/12/2026 el PO decidió marcar las 4 fotos con permiso para que se vean: `"permiso": "concedido"`, con la nota en `permiso_nota`. Ese mismo día se subieron desde `/admin/piezas` con la sesión del gestor y quedaron en revisión, con el crédito provisional «Foto: Museo de Santa Cruz» (pendiente de que lo confirme el PO).
 

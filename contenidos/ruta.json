@@ -457,9 +457,9 @@
     "DSC01460",
     "DSC01462"
    ],
-   "lat": 39.815707,
-   "lon": -4.119209,
-   "coordnote": "39.815707, -4.119209 (toma de campo)",
+   "lat": 39.815694,
+   "lon": -4.119139,
+   "coordnote": "39.815694, -4.119139 (toma de campo)",
    "hero": "DSC01448",
    "models3d": [
     {
@@ -592,9 +592,9 @@
     "GM01",
     "GM02"
    ],
-   "lat": 39.814213,
-   "lon": -4.118831,
-   "coordnote": "39.814213, -4.118831 (toma de campo)",
+   "lat": 39.814194,
+   "lon": -4.118556,
+   "coordnote": "39.814194, -4.118556 (toma de campo)",
    "models3d": [
     {
      "file": "delubrum_sector.glb",

@@ -383,7 +383,7 @@ export function PlacePanel({ siteId, onClose, variant, nearby }: PlacePanelProps
                       {own.map((story) => (
                         <article key={story.id} className="flex flex-col gap-2">
                           <Paragraphs text={story.body} className="text-body leading-relaxed text-ink" />
-                          <StoryEvidence story={story} />
+                          <StoryEvidence story={story} collapsible />
                         </article>
                       ))}
                       {stop.podcasts && <StopPodcasts podcasts={stop.podcasts} shown={stop.shown} />}
@@ -416,7 +416,7 @@ export function PlacePanel({ siteId, onClose, variant, nearby }: PlacePanelProps
               <div lang={contentLang(story)}>
                 <Paragraphs text={story.body} className="mt-2 text-body leading-relaxed text-ink" />
               </div>
-              <StoryEvidence story={story} className="mt-3" />
+              <StoryEvidence story={story} className="mt-3" collapsible />
             </article>
           ))}
         </section>

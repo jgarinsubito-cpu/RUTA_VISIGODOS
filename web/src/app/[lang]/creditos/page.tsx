@@ -1,9 +1,10 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Fragment, type ReactNode } from "react";
 import { FundingMark } from "@/components/legal/SiteFooter";
 import { LegalPage, Section, Val } from "@/components/legal/LegalPage";
 import { currentCatalog } from "@/data/content";
-import { FUNDING, confirmedProjectCredits } from "@/data/legal";
+import { FUNDING, PARTNER_LOGOS, confirmedProjectCredits } from "@/data/legal";
 import { loadPublishedCatalog } from "@/data/published";
 import { collectCredits } from "@/domain/credits";
 import { isLocale, type Locale } from "@/i18n/locales";
@@ -74,6 +75,17 @@ export default async function CreditosPage({ params }: Props) {
           </ul>
         </Section>
       ))}
+      {PARTNER_LOGOS.length > 0 && (
+        <ul className="list-none! flex flex-wrap items-center gap-3 pl-0!">
+          {PARTNER_LOGOS.map((logo) => (
+            <li key={logo.src} className="pl-0!">
+              <span className="inline-block max-w-full rounded-control bg-logo-plate p-3">
+                <Image src={logo.src} width={Math.round((56 * logo.width) / logo.height)} height={56} alt={logo.alt} className="block h-14 w-auto max-w-full" />
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
       </div>
 
       <Section id="financiacion" title={t("credits.funding")}>

@@ -72,13 +72,12 @@ export function ClaimCard({ claim, className = "" }: { claim: ValidatedClaim; cl
 }
 
 /** "En qué se basa": the published claims behind a story, so its narrative is never unsourced. */
-export function StoryEvidence({ story, className = "" }: { story: Story; className?: string }) {
+export function StoryEvidence({ story, className = "", collapsible = false }: { story: Story; className?: string; collapsible?: boolean }) {
   const t = useT("shared");
   const claims = claimsForStory(story);
   if (claims.length === 0) return null;
-  return (
-    <div className={className}>
-      <p className="text-caption font-semibold text-ink-muted">{t("claim.basis")}</p>
+  const list = (
+    <>
       <ul className="mt-1.5 flex flex-col gap-2">
         {claims.map((c) => (
           <li key={c.id} className="flex flex-col gap-1">
@@ -86,6 +85,22 @@ export function StoryEvidence({ story, className = "" }: { story: Story; classNa
           </li>
         ))}
       </ul>
+    </>
+  );
+  // On a place page the evidence folds away so photos, 3D and video are not pushed down (field test 12/12/2026).
+  if (collapsible)
+    return (
+      <details className={className}>
+        <summary className="min-h-11 cursor-pointer content-center text-caption font-semibold text-ink-muted underline-offset-4 hover:underline">
+          {t("claim.basis")}
+        </summary>
+        {list}
+      </details>
+    );
+  return (
+    <div className={className}>
+      <p className="text-caption font-semibold text-ink-muted">{t("claim.basis")}</p>
+      {list}
     </div>
   );
 }
