@@ -682,6 +682,26 @@
    "audiolabel": "Locución",
    "photos": [],
    "coordnote": "Ubicación pendiente de toma en campo",
+   "models3d": [
+    {
+     "file": "pieza_corona_arquillos_guarrazar.glb",
+     "name": "Corona de arquillos calados",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Corona votiva de banda calada con arquillos, colgada de cadenas y con colgantes. Reproduce una de las réplicas que expone el Museo de los Concilios, no un original; no se atribuye a ningún rey. El tipo de banda, las cadenas, la sujeción y el aspecto del dorado proceden de las fotografías; el grosor, el número exacto de motivos, cadenas y colgantes y el interior son aproximados. Es un modelo hecho a partir de fotografías, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías tomadas en el Museo de los Concilios y de la Cultura Visigoda (23/11/2026). Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_corona_rombos_guarrazar.glb",
+     "name": "Corona de banda con rombos y gemas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Corona votiva de banda con rombos y gemas, colgada de cadenas y con colgantes. Reproduce una de las réplicas que expone el Museo de los Concilios, no un original; no se atribuye a ningún rey. El tipo de banda, las cadenas, la sujeción y el aspecto del dorado proceden de las fotografías; el grosor, el número exacto de motivos, cadenas y colgantes y el interior son aproximados. Es un modelo hecho a partir de fotografías, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías tomadas en el Museo de los Concilios y de la Cultura Visigoda (23/11/2026). Pendiente de validación arqueológica"
+    }
+   ],
    "podcasts": [
     {
      "file": "podcast-guarrazar-hallazgo-rojas.mp3",
@@ -816,6 +836,8 @@
    "photos": [
     "VB03",
     "VB04",
+    "VB05",
+    "VB06",
     "DSC01507",
     "DSC01509",
     "DSC01513"
@@ -1175,6 +1197,26 @@
    "lat": 39.8584558,
    "lon": -4.0271249,
    "coordnote": "Museo de los Concilios, C. San Román s/n (Google Maps)",
+   "models3d": [
+    {
+     "file": "pieza_corona_arquillos_guarrazar.glb",
+     "name": "Corona de arquillos calados",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Corona votiva de banda calada con arquillos, colgada de cadenas y con colgantes. Reproduce una de las réplicas que expone el Museo de los Concilios, no un original; no se atribuye a ningún rey. El tipo de banda, las cadenas, la sujeción y el aspecto del dorado proceden de las fotografías; el grosor, el número exacto de motivos, cadenas y colgantes y el interior son aproximados. Es un modelo hecho a partir de fotografías, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías tomadas en el Museo de los Concilios y de la Cultura Visigoda (23/11/2026). Pendiente de validación arqueológica"
+    },
+    {
+     "file": "pieza_corona_rombos_guarrazar.glb",
+     "name": "Corona de banda con rombos y gemas",
+     "status": "Modelo de interpretación",
+     "cls": "int",
+     "text": "Corona votiva de banda con rombos y gemas, colgada de cadenas y con colgantes. Reproduce una de las réplicas que expone el Museo de los Concilios, no un original; no se atribuye a ningún rey. El tipo de banda, las cadenas, la sujeción y el aspecto del dorado proceden de las fotografías; el grosor, el número exacto de motivos, cadenas y colgantes y el interior son aproximados. Es un modelo hecho a partir de fotografías, no un escaneado: no sirve para medir.",
+     "legend": [],
+     "src": "Modelo interpretativo de Súbito Red a partir de fotografías tomadas en el Museo de los Concilios y de la Cultura Visigoda (23/11/2026). Pendiente de validación arqueológica"
+    }
+   ],
    "podcasts": [
     {
      "file": "podcast-coronas-votivas-rojas.mp3",
