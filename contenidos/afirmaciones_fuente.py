@@ -143,7 +143,7 @@ a(p, "I", "Otra interpretación sostiene que el delubrum de Isidoro sería un ba
 a(p, "D", "Según los análisis de 2014, el agua del manantial carece de propiedades mineromedicinales.", "RVE", "225, n. 8", origen="FM-01 §1", claves=["agua", "analisis", "medicinal"])
 a(p, "D", "Algunas fosas se reutilizaron después como tumbas.", "RVE", "225", origen="FM-01 §5.1", claves=["tumbas", "reutilizacion"])
 
-# ---------------------------------------------------------------- Guarrazar · 5 Necrópolis
+# ---------------------------------------------------------------- Guarrazar · 5 Lugar del hallazgo y 7 Necrópolis (ver PARADA_ACTUAL)
 p = "guarrazar-5"
 a(p, "H", "La necrópolis está alineada con el edificio del manantial, sobre un terraplén, y al final de ella hay una pequeña capilla funeraria; el conjunto forma un eje de unos 70 m.", "MAN", "", origen="FM-01 §4 [PISTA]",
   revisar="En FM-01 es una PISTA de la mesa redonda del MAN, pendiente de publicación. La cifra de 70 m no está en la ficha.", claves=["necropolis", "cementerio", "capilla", "eje"])
@@ -492,6 +492,11 @@ def kw(t):
 
 out, rows = [], []
 count = {}
+# El 13/12/2026 la parada 5 de Guarrazar («La necrópolis y el lugar del hallazgo») se partió en dos:
+# guarrazar-5 «El lugar del hallazgo» y guarrazar-7 «La necrópolis». Las afirmaciones de la necrópolis
+# conservan su identificador (la validación y las traducciones van por él) y solo cambian de parada.
+PARADA_ACTUAL = {f"claim-guarrazar-5-{n:02d}": "guarrazar-7" for n in range(1, 6)}
+
 for x in A:
     count[x["parada"]] = count.get(x["parada"], 0) + 1
     cid = f"claim-{x['parada']}-{count[x['parada']]:02d}"
@@ -512,6 +517,8 @@ for x in A:
     assert x["nivel"] in "DIHT"
     assert x["nivel"] != "I" or x["atrib"], cid
     assert len(item["texto"]) <= 800 and len(item["fuente"]["titulo"]) <= 300, cid
+    # Una afirmación puede cambiar de parada sin cambiar de identificador (ver PARADA_ACTUAL).
+    item["parada"] = PARADA_ACTUAL.get(cid, item["parada"])
     out.append(item)
 
 here = os.path.dirname(os.path.abspath(__file__))

@@ -14,7 +14,7 @@
       ],
       "lema": "El santuario donde se ofrecieron las coronas votivas",
       "categoria": "Yacimiento arqueológico",
-      "resumen": "Santuario hispanovisigodo junto a un manantial, en Guadamur, donde apareció en 1858 el Tesoro de Guarrazar. La visita recorre la basílica, el hospital de peregrinos, el edificio del manantial, la necrópolis y el cerro, en seis paradas.",
+      "resumen": "Santuario hispanovisigodo junto a un manantial, en Guadamur, donde apareció en 1858 el Tesoro de Guarrazar. La visita recorre la basílica, el hospital de peregrinos, el edificio del manantial, el lugar del hallazgo, la necrópolis y el cerro, en siete paradas.",
       "info": "Yacimiento al aire libre.",
       "alias": [
         "yacimiento de guarrazar",
@@ -172,7 +172,10 @@
       "radio": 20
     },
     "guarrazar-5": {
-      "radio": 25
+      "radio": 12
+    },
+    "guarrazar-7": {
+      "radio": 20
     },
     "guarrazar-6": {
       "radio": 30

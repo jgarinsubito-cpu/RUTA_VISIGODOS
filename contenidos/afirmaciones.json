@@ -934,7 +934,7 @@
   },
   {
     "id": "claim-guarrazar-5-01",
-    "parada": "guarrazar-5",
+    "parada": "guarrazar-7",
     "texto": "La necrópolis está alineada con el edificio del manantial, sobre un terraplén, y al final de ella hay una pequeña capilla funeraria; el conjunto forma un eje de unos 70 m.",
     "nivel": "H",
     "fuente": {
@@ -952,7 +952,7 @@
   },
   {
     "id": "claim-guarrazar-5-02",
-    "parada": "guarrazar-5",
+    "parada": "guarrazar-7",
     "texto": "El epitafio del presbítero Crispín, fechado en 693, dice que eligió para enterrarse un «locum sacrum».",
     "nivel": "D",
     "fuente": {
@@ -971,7 +971,7 @@
   },
   {
     "id": "claim-guarrazar-5-03",
-    "parada": "guarrazar-5",
+    "parada": "guarrazar-7",
     "texto": "El epitafio de Crispín adapta en parte el de la reina Reciberga, compuesto por Eugenio de Toledo.",
     "nivel": "D",
     "fuente": {
@@ -989,7 +989,7 @@
   },
   {
     "id": "claim-guarrazar-5-04",
-    "parada": "guarrazar-5",
+    "parada": "guarrazar-7",
     "texto": "José Amador de los Ríos excavó en abril de 1859 una capilla funeraria y una necrópolis en las «Huertas de Guarrazar».",
     "nivel": "D",
     "fuente": {
@@ -1007,7 +1007,7 @@
   },
   {
     "id": "claim-guarrazar-5-05",
-    "parada": "guarrazar-5",
+    "parada": "guarrazar-7",
     "texto": "Un dibujo de 1879 muestra la planta de la capilla, que parecía una cruz; en 2025 los arqueólogos la volvieron a localizar.",
     "nivel": "D",
     "fuente": {
