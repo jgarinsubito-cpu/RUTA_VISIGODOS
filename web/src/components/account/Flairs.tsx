@@ -11,6 +11,7 @@ import { perCatalog, showcase, sites } from "@/data/content";
 import { ACCESS_NEED_LABEL, GROUP_LABEL, PACE_LABEL, themeLabel } from "@/lib/labels";
 import { availableThemes } from "@/components/explore/filter";
 import { IconCheck } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 
 /** Themes a visitor can pick: the catalog's themes that some place has. */
 export function interestOptions(): string[] {
@@ -40,17 +41,18 @@ function toggle<T>(list: readonly T[], value: T): T[] {
 function Legend({ title, description }: { title: string; description?: string }) {
   return (
     <legend className="mb-3 flex flex-col gap-1">
-      <span className="text-base font-semibold text-ink">{title}</span>
-      {description && <span className="text-sm text-ink-muted">{description}</span>}
+      <span className="text-body font-semibold text-ink">{title}</span>
+      {description && <span className="text-caption text-ink-muted">{description}</span>}
     </legend>
   );
 }
 
+// max-w-full: with the larger text, a long option wraps inside the line instead of leaving the screen at 320px.
 const chip =
-  "inline-flex min-h-11 cursor-pointer select-none items-center gap-1.5 rounded-full border border-stone bg-surface px-4 text-sm text-ink transition-colors hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:font-semibold has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
+  "chip relative max-w-full cursor-pointer select-none text-body has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
 
 const card =
-  "flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-stone bg-surface p-3 text-sm text-ink transition-colors hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
+  "flex min-h-11 cursor-pointer items-start gap-3 rounded-field border border-field-border bg-surface p-3 text-body text-ink transition-colors hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
 
 interface Option<T extends string> {
   value: T;
@@ -80,7 +82,7 @@ export function ChipGroup<T extends string>({
   return (
     <fieldset>
       <Legend title={legend} description={description} />
-      <div className={layout === "cards" ? "grid gap-2 sm:grid-cols-2" : "flex flex-wrap gap-2"}>
+      <div className={layout === "cards" ? "grid gap-2 md:grid-cols-2" : "flex flex-wrap gap-2"}>
         {options.map((o) => {
           const on = selected.includes(o.value);
           const input = (
@@ -109,7 +111,7 @@ export function ChipGroup<T extends string>({
               </span>
               <span className="flex flex-col gap-0.5">
                 <span className="font-semibold">{o.label}</span>
-                {o.hint && <span className="text-xs text-ink-muted">{o.hint}</span>}
+                {o.hint && <span className="text-caption text-ink-muted">{o.hint}</span>}
               </span>
             </label>
           ) : (
@@ -137,12 +139,13 @@ export function InterestTiles({
   /** False when a heading above already asks the question (onboarding step). */
   visibleLegend?: boolean;
 }) {
+  const t = useT("account");
   return (
     <fieldset>
       {visibleLegend ? (
-        <Legend title="¿Qué te interesa?" description="Elige todos los que quieras. Ordenamos lugares y rutas según esto; nada se oculta." />
+        <Legend title={t("interests.legend")} description={t("interests.description")} />
       ) : (
-        <legend className="sr-only">Intereses</legend>
+        <legend className="sr-only">{t("interests.srLegend")}</legend>
       )}
       <div className="@container">
       <div className="grid grid-cols-2 gap-2 @md:grid-cols-3 @2xl:grid-cols-4">
@@ -152,7 +155,7 @@ export function InterestTiles({
           return (
             <label
               key={theme}
-              className={`group relative flex aspect-[4/3] cursor-pointer overflow-hidden rounded-xl border-2 bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
+              className={`group relative flex aspect-[4/3] cursor-pointer overflow-hidden rounded-card border-2 bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink ${
                 on ? "border-primary" : "border-transparent"
               }`}
             >
@@ -169,7 +172,7 @@ export function InterestTiles({
               )}
               <span aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-scrim via-transparent to-transparent" />
               <span className="relative mt-auto flex w-full items-end justify-between gap-2 p-2.5">
-                <span className="text-sm font-semibold text-on-photo drop-shadow">{themeLabel(theme)}</span>
+                <span className="text-caption font-semibold text-on-photo drop-shadow">{themeLabel(theme)}</span>
                 <span
                   aria-hidden="true"
                   className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 ${
@@ -189,10 +192,11 @@ export function InterestTiles({
 }
 
 export function PaceAndGroup({ value, onChange }: { value: VisitorPreferences; onChange: (next: VisitorPreferences) => void }) {
+  const t = useT("account");
   return (
     <div className="flex flex-col gap-6">
       <ChipGroup<TravelPace>
-        legend="¿Qué ritmo prefieres?"
+        legend={t("pace.legend")}
         layout="cards"
         multiple={false}
         options={(Object.keys(PACE_LABEL) as TravelPace[]).map((p) => ({ value: p, label: PACE_LABEL[p].label, hint: PACE_LABEL[p].hint }))}
@@ -200,7 +204,7 @@ export function PaceAndGroup({ value, onChange }: { value: VisitorPreferences; o
         onToggle={(p) => onChange({ ...value, pace: value.pace === p ? null : p })}
       />
       <ChipGroup<TravelGroup>
-        legend="¿Con quién viajas?"
+        legend={t("group.legend")}
         multiple={false}
         options={(Object.keys(GROUP_LABEL) as TravelGroup[]).map((g) => ({ value: g, label: GROUP_LABEL[g] }))}
         selected={value.group ? [value.group] : []}
@@ -211,10 +215,11 @@ export function PaceAndGroup({ value, onChange }: { value: VisitorPreferences; o
 }
 
 export function AccessNeedsPicker({ value, onChange }: { value: AccessNeed[]; onChange: (next: AccessNeed[]) => void }) {
+  const t = useT("account");
   return (
     <ChipGroup<AccessNeed>
-      legend="¿Algo de accesibilidad que debamos tener en cuenta?"
-      description="La mayoría de accesos aún están sin verificar: te diremos qué no sabemos, nunca que algo es accesible sin comprobarlo."
+      legend={t("access.legend")}
+      description={t("access.description")}
       layout="cards"
       multiple
       options={ACCESS_NEEDS.map((n) => ({ value: n, label: ACCESS_NEED_LABEL[n].label, hint: ACCESS_NEED_LABEL[n].effect }))}

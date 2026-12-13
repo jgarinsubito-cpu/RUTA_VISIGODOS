@@ -4,6 +4,8 @@
  * preview answers from a draft catalog (data/content withCatalog).
  */
 import type { AssistantAnswer, AssistantRequest } from "@/domain/types";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
 import { type ComposeInput, composeLocal } from "./compose-local";
 import { resolveSites, retrieveClaims } from "./retrieval";
 import { classifyIntent } from "./router";
@@ -15,17 +17,21 @@ import { validateAnswer } from "./validate";
  */
 export const KEYWORD_EVIDENCE = 2;
 
-export function prepare(req: AssistantRequest): ComposeInput {
+/**
+ * `t` is the request's language (namespace "assistant"): the server passes getT(req.locale); the
+ * admin preview in the browser uses the page's language.
+ */
+export function prepare(req: AssistantRequest, t: T<"assistant"> = activeT("assistant")): ComposeInput {
   let intent = classifyIntent(req.message);
   const sites = resolveSites(req.message, req.selectedSiteId);
   // "Guarrazar" alone names a place without a question word: treat it as "tell me about it".
   if (intent === "unknown" && sites.mentioned.length > 0) intent = "heritage";
   const retrieval = retrieveClaims(req.message, sites);
   if (intent === "unknown" && retrieval.claims.some((c) => c.keywordScore >= KEYWORD_EVIDENCE)) intent = "heritage";
-  return { req, intent, sites, retrieval };
+  return { req, intent, sites, retrieval, t };
 }
 
 /** Deterministic answer with no network access. */
-export function answerLocally(req: AssistantRequest): AssistantAnswer {
-  return validateAnswer(composeLocal(prepare(req)));
+export function answerLocally(req: AssistantRequest, t: T<"assistant"> = activeT("assistant")): AssistantAnswer {
+  return validateAnswer(composeLocal(prepare(req, t)), t);
 }

@@ -7,29 +7,26 @@
  * conversation keeps the screen.
  */
 import { useId, useRef, useState, type ReactNode, type RefObject } from "react";
-import { showcase, tripAreas } from "@/data/content";
-import type { TransportMode, TripContext, VisitorProfile } from "@/domain/types";
+import { areaLabel, showcase, tripAreas } from "@/data/content";
+import type { AssistantMode, TransportMode, TripContext, VisitorProfile } from "@/domain/types";
+import type { T } from "@/i18n/types";
 import { parseClock } from "@/domain/time";
-import { TRANSPORT_LABEL } from "@/lib/labels";
-import { actions } from "@/state/store";
+import { actions, useAppState } from "@/state/store";
 import { IconChevronDown, IconInfo } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 import { DayPicker, TimeSelect } from "@/components/shared/DateTimeFields";
-import { contextLine, PROFILE_HINT, PROFILE_LABEL, whenLabel, whoLabel } from "./format";
+import { contextLine, PROFILES, whenLabel, whoLabel } from "./format";
 import { usePopover } from "./usePopover";
 
 export type Segment = "where" | "when" | "who" | "transport";
 
-const SEGMENT_LABEL: Record<Segment, string> = {
-  where: "Dónde",
-  when: "Cuándo",
-  who: "Quién",
-  transport: "Transporte",
-};
+const SEGMENTS: readonly Segment[] = ["where", "when", "who", "transport"];
+const TRANSPORTS: readonly TransportMode[] = ["walk", "car"];
 
 const TIME_RE = /^\d{2}:\d{2}$/;
-const fieldLabel = "text-xs font-semibold uppercase tracking-wider text-ink-muted";
+const fieldLabel = "text-caption font-semibold text-ink-muted";
 const optionRow =
-  "flex min-h-11 cursor-pointer items-start gap-3 rounded-xl border border-stone px-3 py-2.5 text-sm text-ink has-[:checked]:border-primary has-[:checked]:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent";
+  "flex min-h-11 cursor-pointer items-start gap-3 rounded-field border border-field-border px-3 py-2.5 text-body text-ink has-[:checked]:border-primary has-[:checked]:bg-surface-muted has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent";
 
 function Options<T extends string>({
   legend,
@@ -59,7 +56,7 @@ function Options<T extends string>({
           />
           <span className="flex flex-col">
             <span className="font-semibold">{o.label}</span>
-            {o.hint && <span className="text-xs text-ink-muted">{o.hint}</span>}
+            {o.hint && <span className="text-caption text-ink-muted">{o.hint}</span>}
           </span>
         </label>
       ))}
@@ -67,15 +64,27 @@ function Options<T extends string>({
   );
 }
 
+const MODES: readonly AssistantMode[] = ["strict", "open"];
+
+function AssistantModeOptions({ name }: { name: string }) {
+  const t = useT("chat");
+  const mode = useAppState((s) => s.assistantMode);
+  const options = MODES.map((m) => ({ value: m, label: t(`mode.${m}`), hint: t(`mode.${m}.hint`) }));
+  return (
+    <Options<AssistantMode> legend={t("mode.legend")} name={name} value={mode} options={options} onChange={(m) => actions.setAssistantMode(m)} />
+  );
+}
+
 function WhenFields({ context }: { context: TripContext }) {
+  const t = useT("chat");
   const id = useId();
   const [start, setStart] = useState(context.startTime);
   const [end, setEnd] = useState(context.endTime);
   const invalid = !TIME_RE.test(start) || !TIME_RE.test(end);
   const error = invalid
-    ? "Indica la hora de inicio y la de fin."
+    ? t("when.missingTimes")
     : parseClock(end) <= parseClock(start)
-      ? "La hora de fin debe ser posterior a la de inicio."
+      ? t("when.endBeforeStart")
       : null;
 
   function commit(nextStart: string, nextEnd: string) {
@@ -86,12 +95,12 @@ function WhenFields({ context }: { context: TripContext }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <DayPicker value={context.date} onChange={(date) => actions.setContext({ date })} legend="Fecha de la visita" />
-      <p className="-mt-2 text-xs text-ink-muted">Sin fecha no se pueden comprobar horarios.</p>
+      <DayPicker value={context.date} onChange={(date) => actions.setContext({ date })} legend={t("when.dateLegend")} />
+      <p className="-mt-2 text-caption text-ink-muted">{t("when.noDateNote")}</p>
       <div className="grid grid-cols-2 gap-2">
         <div className="flex flex-col gap-1">
           <label htmlFor={`${id}-start`} className={fieldLabel}>
-            Desde
+            {t("when.from")}
           </label>
           <TimeSelect
             id={`${id}-start`}
@@ -104,7 +113,7 @@ function WhenFields({ context }: { context: TripContext }) {
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor={`${id}-end`} className={fieldLabel}>
-            Hasta
+            {t("when.to")}
           </label>
           <TimeSelect
             id={`${id}-end`}
@@ -119,9 +128,9 @@ function WhenFields({ context }: { context: TripContext }) {
         </div>
       </div>
       {error && (
-        <p id={`${id}-error`} className="flex items-center gap-1.5 text-sm text-danger">
-          <IconInfo width={16} height={16} className="shrink-0" />
-          {error} Se mantiene {context.startTime}–{context.endTime}.
+        <p id={`${id}-error`} className="flex items-center gap-1.5 text-caption font-semibold text-ink">
+          <IconInfo width={18} height={18} className="shrink-0 text-danger" />
+          {error} {t("when.keeps", { start: context.startTime, end: context.endTime })}
         </p>
       )}
     </div>
@@ -129,15 +138,16 @@ function WhenFields({ context }: { context: TripContext }) {
 }
 
 function SegmentBody({ segment, context }: { segment: Segment; context: TripContext }) {
+  const t = useT("chat");
   const name = useId();
   switch (segment) {
     case "where":
       return (
         <Options
-          legend="Zona de la visita"
+          legend={t("where.legend")}
           name={name}
           value={context.area}
-          options={tripAreas().map((a) => ({ value: a, label: a, hint: showcase().areaHints[a] }))}
+          options={tripAreas().map((a) => ({ value: a, label: areaLabel(a), hint: showcase().areaHints[a] }))}
           onChange={(area) => actions.setContext({ area })}
         />
       );
@@ -147,40 +157,41 @@ function SegmentBody({ segment, context }: { segment: Segment; context: TripCont
       return (
         <div className="flex flex-col gap-3">
           <Options<VisitorProfile>
-            legend="Cómo quieres que te explique"
+            legend={t("who.legend")}
             name={name}
             value={context.profile}
-            options={(Object.keys(PROFILE_LABEL) as VisitorProfile[]).map((p) => ({
+            options={PROFILES.map((p) => ({
               value: p,
-              label: PROFILE_LABEL[p],
-              hint: PROFILE_HINT[p],
+              label: t(`profile.${p}`),
+              hint: t(`profile.${p}.hint`),
             }))}
             onChange={(profile) => actions.setContext({ profile })}
           />
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink">
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-body text-ink">
             <input
               type="checkbox"
               checked={context.stepFreeRequired}
               onChange={(e) => actions.setContext({ stepFreeRequired: e.target.checked })}
               className="h-5 w-5 shrink-0 accent-primary"
             />
-            Necesito acceso sin escalones
+            {t("who.stepFree")}
           </label>
-          <p className="text-xs text-ink-muted">
-            La accesibilidad de la mayoría de lugares aún está sin verificar; te lo indicaremos en cada parada.
+          <p className="text-caption text-ink-muted">
+            {t("who.accessNote")}
           </p>
+          <AssistantModeOptions name={`${name}-mode`} />
         </div>
       );
     default:
       return (
         <Options<TransportMode>
-          legend="Cómo te desplazas"
+          legend={t("transport.legend")}
           name={name}
           value={context.transport}
-          options={(Object.keys(TRANSPORT_LABEL) as TransportMode[]).map((t) => ({
-            value: t,
-            label: TRANSPORT_LABEL[t],
-            hint: showcase().transportHints[t],
+          options={TRANSPORTS.map((mode) => ({
+            value: mode,
+            label: t(`transport.${mode}`),
+            hint: showcase().transportHints[mode],
           }))}
           onChange={(transport) => actions.setContext({ transport })}
         />
@@ -188,16 +199,16 @@ function SegmentBody({ segment, context }: { segment: Segment; context: TripCont
   }
 }
 
-function segmentValue(segment: Segment, ctx: TripContext): string {
+function segmentValue(segment: Segment, ctx: TripContext, t: T<"chat">): string {
   switch (segment) {
     case "where":
-      return ctx.area;
+      return areaLabel(ctx.area);
     case "when":
-      return whenLabel(ctx);
+      return whenLabel(ctx, t);
     case "who":
-      return whoLabel(ctx);
+      return whoLabel(ctx, t);
     default:
-      return TRANSPORT_LABEL[ctx.transport];
+      return t(`transport.${ctx.transport}`);
   }
 }
 
@@ -214,6 +225,7 @@ function Popover({
   onClose: () => void;
   id: string;
 }): ReactNode {
+  const t = useT("chat");
   const ref = useRef<HTMLDivElement>(null);
   usePopover(true, ref, triggerRef, onClose);
   return (
@@ -221,23 +233,23 @@ function Popover({
       ref={ref}
       id={id}
       role="dialog"
-      aria-label={SEGMENT_LABEL[segment]}
+      aria-label={t(`segment.${segment}`)}
       tabIndex={-1}
-      className="absolute inset-x-0 top-full z-30 mt-2 flex max-h-[min(70dvh,34rem)] flex-col gap-4 overflow-y-auto rounded-2xl border border-stone bg-surface p-4 shadow-lg sm:left-1/2 sm:right-auto sm:w-[22rem] sm:-translate-x-1/2"
+      className="absolute inset-x-0 top-full z-30 mt-2 flex max-h-[min(70dvh,34rem)] flex-col gap-4 overflow-y-auto rounded-card border border-stone bg-surface p-4 shadow-overlay md:left-1/2 md:right-auto md:w-[22rem] md:-translate-x-1/2"
     >
-      <h2 className="font-display text-lg text-ink">{SEGMENT_LABEL[segment]}</h2>
+      <h2 className="font-display text-title text-ink">{t(`segment.${segment}`)}</h2>
       <SegmentBody segment={segment} context={context} />
       <div className="flex items-center justify-between gap-3 border-t border-stone pt-3">
-        <p className="text-xs text-ink-muted">Se guarda en este dispositivo.</p>
+        <p className="text-caption text-ink-muted">{t("popover.saved")}</p>
         <button
           type="button"
           onClick={() => {
             onClose();
             triggerRef.current?.focus();
           }}
-          className="min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+          className="btn btn-primary"
         >
-          Listo
+          {t("popover.done")}
         </button>
       </div>
     </div>
@@ -255,13 +267,14 @@ export function ContextPill({
   onOpenChange: (segment: Segment | null) => void;
   className?: string;
 }) {
+  const t = useT("chat");
   const baseId = useId();
   const where = useRef<HTMLButtonElement>(null);
   const when = useRef<HTMLButtonElement>(null);
   const who = useRef<HTMLButtonElement>(null);
   const transport = useRef<HTMLButtonElement>(null);
   const refs: Record<Segment, RefObject<HTMLButtonElement | null>> = { where, when, who, transport };
-  const segments = Object.keys(SEGMENT_LABEL) as Segment[];
+  const segments = SEGMENTS;
   const [expanded, setExpanded] = useState(false);
   // An open segment always needs its trigger on screen (the popover is anchored below it).
   const showSegments = expanded || open !== null;
@@ -277,15 +290,15 @@ export function ContextPill({
           if (showSegments) onOpenChange(null);
           setExpanded(!showSegments);
         }}
-        className={`flex min-h-11 w-full items-center gap-2 rounded-full border border-stone bg-surface px-4 text-left sm:hidden ${
+        className={`flex min-h-11 w-full items-center gap-2 rounded-control border-[1.5px] border-field-border bg-surface px-4 text-left md:hidden ${
           showSegments ? "mb-2" : ""
         }`}
       >
-        <span className="min-w-0 flex-1 truncate text-sm text-ink">
-          <span className="sr-only">Preferencias de tu visita: </span>
-          {contextLine(context)}
+        <span className="min-w-0 flex-1 truncate text-body text-ink">
+          <span className="sr-only">{t("pill.sr")}</span>
+          {contextLine(context, t)}
         </span>
-        <span className="shrink-0 text-xs font-semibold text-ink-muted">{showSegments ? "Ocultar" : "Cambiar"}</span>
+        <span className="shrink-0 text-caption font-semibold text-ink-muted">{t(showSegments ? "pill.hide" : "pill.change")}</span>
         <IconChevronDown
           width={16}
           height={16}
@@ -296,11 +309,11 @@ export function ContextPill({
       <div
         id={gridId}
         role="group"
-        aria-label="Preferencias de tu visita"
-        className={`${showSegments ? "grid" : "hidden"} grid-cols-2 gap-px overflow-hidden rounded-2xl border border-stone bg-stone sm:flex sm:gap-0 sm:overflow-x-auto sm:rounded-full sm:bg-surface [scrollbar-width:none]`}
+        aria-label={t("pill.label")}
+        className={`${showSegments ? "grid" : "hidden"} grid-cols-2 gap-px overflow-hidden rounded-card border-[1.5px] border-field-border bg-stone md:flex md:gap-0 md:overflow-x-auto md:rounded-control md:bg-surface [scrollbar-width:none]`}
       >
         {segments.map((segment, i) => {
-          const value = segmentValue(segment, context);
+          const value = segmentValue(segment, context, t);
           const expanded = open === segment;
           return (
             <button
@@ -309,16 +322,16 @@ export function ContextPill({
               type="button"
               aria-expanded={expanded}
               aria-controls={expanded ? `${baseId}-${segment}` : undefined}
-              aria-label={`${SEGMENT_LABEL[segment]}: ${value}. Cambiar`}
+              aria-label={t("segment.aria", { segment: t(`segment.${segment}`), value })}
               onClick={() => onOpenChange(expanded ? null : segment)}
-              className={`flex min-h-11 min-w-0 flex-col justify-center px-4 py-1 text-left leading-tight focus-visible:outline-offset-[-2px] sm:shrink-0 ${
-                i > 0 ? "sm:border-l sm:border-stone" : ""
-              } ${i === 0 ? "sm:rounded-l-full" : ""} ${i === segments.length - 1 ? "sm:rounded-r-full" : ""} ${
+              className={`flex min-h-11 min-w-0 flex-col justify-center px-4 py-1 text-left leading-tight focus-visible:outline-offset-[-2px] md:shrink-0 ${
+                i > 0 ? "md:border-l md:border-stone" : ""
+              } ${i === 0 ? "md:rounded-l-control" : ""} ${i === segments.length - 1 ? "md:rounded-r-control" : ""} ${
                 expanded ? "bg-surface-muted" : "bg-surface hover:bg-surface-muted"
               }`}
             >
-              <span className="text-2xs font-semibold uppercase tracking-wider text-ink-muted">{SEGMENT_LABEL[segment]}</span>
-              <span className="truncate text-sm font-medium text-ink sm:overflow-visible sm:whitespace-nowrap">{value}</span>
+              <span className="text-caption font-semibold text-ink-muted">{t(`segment.${segment}`)}</span>
+              <span className="truncate text-body font-medium text-ink md:overflow-visible md:whitespace-nowrap">{value}</span>
             </button>
           );
         })}

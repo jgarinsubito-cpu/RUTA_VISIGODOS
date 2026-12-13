@@ -2,6 +2,7 @@
  * Core domain model for Ruta Visigoda (see ../../../PLAN.md, "Core data and editorial workflow").
  * UI components consume these types; business rules live in src/domain, never in components.
  */
+import type { Locale } from "@/i18n/locales";
 
 /** A town the route covers, one of the catalog's `Showcase.localities` (content, not code). */
 export type Locality = string;
@@ -35,7 +36,36 @@ export interface SourceRef {
   url?: string;
 }
 
-export interface ValidatedClaim {
+/**
+ * Translations of a record's text (domain/content-i18n.ts): per language, the translated fields,
+ * whether a machine made them, and the fingerprint of the Spanish text they were made from.
+ */
+export interface TranslationEntry {
+  /** Translatable field (dotted path for nested ones) → translated text. */
+  fields: Record<string, string | string[]>;
+  /** Machine translation: shown with a visible note; the Spanish original stays the reference. */
+  machine?: boolean;
+  /** sourceFingerprint() of the Spanish fields when translated; a mismatch means it is stale. */
+  source: string;
+}
+export type Translations = Partial<Record<"ca" | "eu" | "gl" | "en" | "fr" | "pt" | "de" | "it", TranslationEntry>>;
+
+/** Set on a record localized for a visitor: which language its text is shown in. */
+export interface ContentLanguage {
+  lang: "es" | "ca" | "eu" | "gl" | "en" | "fr" | "pt" | "de" | "it";
+  /** No usable translation: the Spanish original is shown ("Sin traducir"). */
+  fallback: boolean;
+  machine: boolean;
+}
+
+/** Fields every translatable record has. */
+interface Translatable {
+  translations?: Translations;
+  /** Present only on localized records (never stored). */
+  shown?: ContentLanguage;
+}
+
+export interface ValidatedClaim extends Translatable {
   id: ClaimId;
   siteId: SiteId;
   text: string;
@@ -47,9 +77,14 @@ export interface ValidatedClaim {
   version: number;
   /** Search keywords (lowercase, unaccented) used by retrieval. */
   keywords: string[];
+  /**
+   * "pending": shown to visitors before the scientific adviser has validated it, always with the
+   * label «Pendiente de validación». Absent once validated.
+   */
+  validation?: "pending";
 }
 
-export interface Story {
+export interface Story extends Translatable {
   id: StoryId;
   siteId: SiteId;
   /** The stop of its place this story is told at (guided tour); absent = the place as a whole. */
@@ -90,7 +125,7 @@ export interface AccessInfo {
 
 export type SiteKind = "museum" | "archaeological" | "monument" | "landscape" | "service";
 
-/** Photo placeholder tone: a design token (--tone-*), never a hard-coded colour. */
+/** Photo placeholder tone, kept in the data; the placeholder now shows piedra with the rosette (docs/identidad-visual.md). */
 export type PlaceTone = "ochre" | "moss" | "terracotta" | "umber" | "stone" | "slate";
 
 /** Licensed photograph of a place, with the attribution its licence requires. */
@@ -103,15 +138,18 @@ export interface PlaceImage {
   author: string;
   /** Short licence name, e.g. "CC BY-SA 4.0" or "Dominio público". */
   license: string;
-  /** File page with the full licence and author details. */
-  sourceUrl: string;
+  /**
+   * File page with the full licence and author details. Absent for images made for the project or
+   * ceded to it, which have no public file page: author and licence are then the whole credit.
+   */
+  sourceUrl?: string;
   /** Visible note when the image does not show the place itself (e.g. a 19th-century print). */
   caption?: string;
   /** CSS object-position for crops, e.g. "50% 40%". */
   focus?: string;
 }
 
-export interface Site {
+export interface Site extends Translatable {
   id: SiteId;
   slug: string;
   name: string;
@@ -181,7 +219,7 @@ export interface PieceImage {
  * definición funcional asks for ("esta pieza viene de…"). What the label says is transcribed as
  * it is; what can be claimed about it goes in claims, with their evidence level and source.
  */
-export interface Piece {
+export interface Piece extends Translatable {
   id: PieceId;
   slug: string;
   name: string;
@@ -238,7 +276,7 @@ export interface ServiceContact {
   email?: string;
 }
 
-export interface Service {
+export interface Service extends Translatable {
   id: ServiceId;
   slug: string;
   name: string;
@@ -271,7 +309,7 @@ export interface Service {
   demo: boolean;
 }
 
-export interface Route {
+export interface Route extends Translatable {
   id: RouteId;
   slug: string;
   name: string;
@@ -296,6 +334,11 @@ export interface Route {
    * driving: nothing to look at.
    */
   legs?: RouteLeg[];
+  /**
+   * Hidden from visitors and the assistant without deleting anything: the route, its pages and its
+   * car mode go; its places stay as places. Set and cleared in /admin («Ocultar en la web»).
+   */
+  hidden?: boolean;
   demo: boolean;
 }
 
@@ -309,8 +352,10 @@ export interface RouteLeg {
 /**
  * How much of a 3D model rests on what was found: the seal every reconstruction carries
  * (PLAN: "excavado, restituido o hipótesis"; plus the footprint of a geophysical survey).
+ * "interpretive" is for a museum piece modelled from photographs: only the photographed front
+ * is faithful; relief depth, thickness, back and scale are approximate.
  */
-export type ModelCertainty = "excavated" | "restored" | "hypothesis" | "geophysical";
+export type ModelCertainty = "excavated" | "restored" | "hypothesis" | "geophysical" | "interpretive";
 
 /** A 3D model shown at a stop (glTF/GLB), with what it shows and how sure it is. */
 export interface StopModel {
@@ -324,6 +369,26 @@ export interface StopModel {
   source?: string;
   /** USDZ version for augmented reality on iPhone. */
   iosSrc?: string;
+}
+
+/**
+ * An ordinary video shown at a stop: an interview, a piece explained in front of its showcase,
+ * footage of the dig. Streamed, never part of an offline download (too large).
+ */
+export interface StopVideo {
+  /** MP4 (H.264 + AAC) under /media or a public URL in the content media store or a video host. */
+  src: string;
+  /** Still frame shown before playing (an image path or URL). */
+  poster?: string;
+  name: string;
+  /** What it shows and who speaks, in words: required, for visitors who cannot see it. */
+  description: string;
+  durationSeconds: number;
+  /** Subtitles (WebVTT) in Spanish, shown by the player. */
+  captions?: string;
+  /** Full text of what is said, shown on demand: for deaf visitors and noisy places. */
+  transcript?: string;
+  credit?: string;
 }
 
 /**
@@ -362,6 +427,12 @@ export interface StopPanorama {
   source?: string;
   /** Where the camera looks first, in degrees from the image's centre (positive: to the right). */
   startYaw?: number;
+  /**
+   * True compass bearing (0–359, clockwise from north) of the image's centre, taken on site. With
+   * it, «Mover con el móvil» lines the view up with the real place: what is to the west in the
+   * image shows when the phone points west. Without it, the view only follows the phone's turns.
+   */
+  centreBearing?: number;
   credit?: string;
 }
 
@@ -392,11 +463,32 @@ export interface StopAudio {
 }
 
 /**
+ * A podcast heard at a stop: a longer piece than the narration, usually an interview. A stop can
+ * have several. Light enough for an offline download.
+ */
+export interface StopPodcast {
+  /** MP3 under /media (bundled) or a public URL in the content media store. */
+  src: string;
+  name: string;
+  /** Who speaks and about what, in a line or two. */
+  description?: string;
+  durationSeconds: number;
+  /** Full text of the recording, shown on demand: required, for deaf visitors and noisy places. */
+  transcript: string;
+  credit?: string;
+  /**
+   * A photo of who speaks, where they are speaking (a still from the recording, usually). Its
+   * `alt` says who and where, for visitors who cannot see it.
+   */
+  image?: { src: string; alt: string };
+}
+
+/**
  * A point inside a place where the guided tour stops (the brief's "punto de interés"): a dig area,
  * a room, a viewpoint. The planner works with places; the tour, the audio and the stop-by-stop
  * stories work with stops.
  */
-export interface Stop {
+export interface Stop extends Translatable {
   id: StopId;
   siteId: SiteId;
   /** Order inside its place, from 1. */
@@ -412,10 +504,14 @@ export interface Stop {
   /** Told only on routes that pass through the place, not in the place's own guided visit. */
   routeOnly?: boolean;
   audio?: StopAudio;
+  /** Podcasts to hear at the stop (interviews, longer pieces), in display order. */
+  podcasts?: StopPodcast[];
   /** Licensed images with credits, in display order. */
   gallery: PlaceImage[];
   /** 3D models, each with its certainty seal. */
   models?: StopModel[];
+  /** Ordinary videos: interviews, pieces explained, footage of the place. */
+  videos?: StopVideo[];
   /** 360° videos recorded at the stop. */
   videos360?: StopVideo360[];
   /** 360° still images: photographs or rendered reconstructions. */
@@ -599,7 +695,7 @@ export interface PlaceGroupCopy {
  * Curated entry points and the route's own vocabulary: which towns and themes exist, which place
  * and words lead the home page, and which questions get people started.
  */
-export interface Showcase {
+export interface Showcase extends Translatable {
   /** Towns the route covers, in display order. Every place names one of them. */
   localities: Locality[];
   /** The whole area, offered as the "everywhere" trip choice, e.g. "Toledo y Guadamur". */
@@ -698,6 +794,8 @@ export interface AssistantRequest {
   preferences?: VisitorPreferences;
   /** "strict" (default): history only from published claims. "open": see ASSISTANT_MODES. */
   mode?: AssistantMode;
+  /** The visitor's language: the answer is written in it (Spanish when absent). */
+  locale?: Locale;
 }
 
 /**

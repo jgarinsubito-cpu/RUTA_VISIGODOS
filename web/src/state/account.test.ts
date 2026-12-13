@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { AuthError } from "@supabase/supabase-js";
-import { authMessage, NO_ACCESSIBILITY, profileFromRow } from "./account";
+import { authMessage, NO_ACCESSIBILITY, profileFromRow, textSizeFor } from "./account";
 
 describe("account", () => {
   it("never reads accessibility answers back without recorded consent", () => {
@@ -13,6 +13,12 @@ describe("account", () => {
     expect(withConsent.interests).toEqual(["tesoro"]);
     expect(withConsent.pace).toBe("relaxed");
     expect(withConsent.visitorProfile).toBe("family");
+  });
+
+  it("maps the account's larger-text answer onto this device's two steps", () => {
+    expect(textSizeFor(true, "normal")).toBe("large");
+    expect(textSizeFor(true, "larger")).toBe("larger");
+    expect(textSizeFor(false, "larger")).toBe("normal");
   });
 
   it("explains auth errors in Spanish and falls back to a generic message", () => {

@@ -46,7 +46,7 @@ El asistente funciona sin claves con respuestas locales deterministas. Para usar
 | Ruta | Contenido |
 | --- | --- |
 | `/` | Explorar: búsqueda, temas, rutas y lugares |
-| `/asistente` | Chat con barra de contexto Dónde · Cuándo · Quién · Transporte y ficha del lugar al lado |
+| `/tu-guia` | «Tu guía» (el asistente con IA; `/asistente` redirige aquí con sus parámetros): chat con barra de contexto Dónde · Cuándo · Quién · Transporte y ficha del lugar al lado |
 | `/mi-viaje` | Itinerario validado, reordenar/quitar, deshacer, mapa |
 | `/mapa` | Mapa con filtros y lista sincronizada |
 | `/rutas`, `/rutas/[slug]` | Rutas curadas y «Adaptar esta ruta» |

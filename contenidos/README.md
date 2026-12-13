@@ -11,8 +11,6 @@ Esta carpeta lleva los contenidos definitivos (recorridos, paradas, relatos, loc
 | `afirmaciones.json` | Se genera con `afirmaciones_fuente.py`; lo actualiza `aplicar_validacion.py` | Afirmaciones de cada parada con nivel D/I/H/T, fuente y estado (`borrador`, `validada`, `pendiente-fuente`). Solo las validadas entran en el gestor. Sin ellas, el relato no entra como historia (el gestor exige que cada historia cite al menos una). |
 | `afirmaciones_fuente.py` | Contenidos | Borrador de las afirmaciones, casadas con las fichas maestras (FM-01, FM-02, FM-03) y las fichas de la Ruta 1. |
 | `tabla_validacion.py`, `aplicar_validacion.py` | Contenidos | Generan la tabla de validación en Excel para Rojas / Urbs Regia y aplican sus decisiones a `afirmaciones.json`. |
-| `3d/` | Contenidos | Modelos 3D que viven en el repositorio: las reconstrucciones de la basílica, el hospital de peregrinos y el edificio del manantial de Guarrazar, comprimidas con meshopt, y las seis maquetas esquemáticas del 4/11 (conjunto, planta y restitución del hospital, sector e hipótesis del manantial, huella del Área 5), sin comprimir. El importador los busca aquí antes que en `3d/` de `--origen`. |
-| `360/` | Contenidos | Panorámicas 360° (imagen fija, 2:1) que viven en el repositorio, como el interior de la basílica de Guarrazar. Se declaran en `panoramas360` de cada parada de `ruta.json`. |
 | `salida/` | El script | `catalogo.json` (versión completa), `registros.json` (filas para el gestor), `extensiones.json` (audio, galería y 3D, para la futura entidad Parada), `informe.md` y la plantilla de créditos. |
 
 Formato de `afirmaciones.json`:
@@ -41,7 +39,9 @@ python3 tabla_validacion.py <carpeta del prototipo> Validacion.xlsx   # tabla pa
 python3 aplicar_validacion.py Validacion.xlsx --validador "J. M. Rojas"
 ```
 
-Después se vuelve a ejecutar el importador. Para ver cómo quedaría todo con los borradores, `--incluir-borradores` (nunca junto con `--subir`).
+Después se vuelve a ejecutar el importador.
+
+Para enseñar la plataforma completa antes de que termine la validación, `--pendientes-de-validacion` importa también las afirmaciones no validadas, marcadas: con `NEXT_PUBLIC_SHOW_PENDING_VALIDATION=1` la app las muestra con la etiqueta «Pendiente de validación» en la ficha, en el recorrido y en las fuentes del asistente; sin esa variable (lo normal desde el 11/12/2026, por decisión del PO) la marca queda en los datos pero no se ve. Admite `--subir`. Al validarlas y volver a importar con `--actualizar`, la etiqueta desaparece. Para ver cómo quedaría todo con los borradores, `--incluir-borradores` (nunca junto con `--subir`).
 
 ## Dónde se editan los textos
 
@@ -75,6 +75,22 @@ NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMA
 
 `--subir` solo crea los registros que no existen. Con `--actualizar` también reemplaza los existentes, que vuelven a revisión. Si el informe tiene errores, no se sube nada.
 
+### Medios en producción: `--subir-medios`
+
+En producción los medios no van con la app (`web/public` está fuera de git): se suben al almacén del gestor. Añade `--subir-medios` a la orden de subida:
+
+```bash
+NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMAIL=… GESTOR_PASSWORD=… \
+  npx tsx scripts/importar-contenidos.ts --origen <carpeta> --subir --subir-medios
+```
+
+- Sube lo que enlazan los registros: fotos y mapas ilustrados (`place-images`), locuciones (`stop-audio`), modelos 3D (`stop-models`) y, con `--videos360`, los vídeos 360° que van con la app (`stop-videos`). Los registros entran con la dirección pública de cada medio en vez de `/media/…` e `/images/…`.
+- Se puede repetir: lo que ya está subido con el mismo tamaño no se vuelve a subir, y lo que ha cambiado (una locución regrabada con el mismo nombre) se reemplaza.
+- Si los registros ya se subieron sin medios, añade `--actualizar` para que tomen las direcciones nuevas; vuelven a revisión.
+- Las fotos de piezas sin permiso del museo no se suben: el almacén es público. Cuando el permiso conste como «concedido» en `piezas.json`, se suben en la siguiente pasada.
+- Si un medio falta o pesa más de lo que admite su almacén (5 MB las fotos, 30 MB los audios, 50 MB los modelos), no se sube nada y la orden dice cuál.
+- Los vídeos 360° necesitan la migración `20261202120000_stop_videos.sql` y, por su tamaño, un plan de pago de Supabase (docs/VIDEO360.md).
+
 ## Cómo se convierte cada cosa
 
 - Un recorrido de tipo **visita** (Guarrazar, Vega Baja, Concilios) es **un lugar con varias paradas** (`lugares` en la configuración); en la app tiene su visita guiada. Concilios es «interior»: se avanza a mano.
@@ -83,7 +99,7 @@ NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMA
 - El primer párrafo del relato es la descripción del lugar. El relato completo entra como historia de la parada cuando tiene afirmaciones validadas; si pasa de 1.500 caracteres, se divide en varias historias.
 - El tiempo de visita suma las locuciones de sus paradas.
 - Los modelos 3D, las figuras y el mapa ilustrado quedan en `extensiones.json` hasta que el modelo los admita.
-- `--copiar-medios` copia fotos y audios a `web/public` (unos 60 MB, fuera de git). En producción se suben al almacén del gestor.
+- `--copiar-medios` copia fotos y audios a `web/public` (unos 60 MB, fuera de git), para trabajar en local. En producción se suben al almacén del gestor con `--subir-medios`.
 - Horarios y accesibilidad quedan «sin verificar» hasta que producción los compruebe.
 - Las coordenadas son aproximadas salvo las de «toma de campo». Las paradas sin coordenada usan el centro de su recorrido y salen en el informe.
 

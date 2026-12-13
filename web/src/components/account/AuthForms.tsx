@@ -5,36 +5,24 @@
  * reset, and the "new password" form reached from a reset link. Fields are labelled, errors are
  * tied to their field and announced.
  */
-import Link from "next/link";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
+import { useT } from "@/components/shell/I18nProvider";
 import { accountActions, useAccount, type Result } from "@/state/account";
 
 const field =
-  "min-h-11 w-full rounded-xl border border-stone bg-surface px-3 text-base text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none aria-[invalid=true]:border-danger";
-const label = "text-sm font-semibold text-ink";
-const primary = "btn-primary inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 text-sm font-semibold disabled:opacity-60";
+  "field focus:border-ink aria-[invalid=true]:border-danger";
+const label = "text-body font-semibold text-ink";
+const primary = "btn btn-primary w-full";
 const secondary =
-  "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full border border-stone bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-muted disabled:opacity-60";
+  "btn btn-secondary w-full";
 
-/** Countries most visitors come from; anything else is "Otro país". */
-const COUNTRIES: [string, string][] = [
-  ["ES", "España"],
-  ["PT", "Portugal"],
-  ["FR", "Francia"],
-  ["IT", "Italia"],
-  ["DE", "Alemania"],
-  ["GB", "Reino Unido"],
-  ["US", "Estados Unidos"],
-  ["MX", "México"],
-  ["AR", "Argentina"],
-  ["CO", "Colombia"],
-  ["CL", "Chile"],
-  ["ZZ", "Otro país"],
-];
+/** Countries most visitors come from; anything else is "ZZ" (another country). Names: account "country.<code>". */
+const COUNTRIES = ["ES", "PT", "FR", "IT", "DE", "GB", "US", "MX", "AR", "CO", "CL", "ZZ"] as const;
 
 function Feedback({ result }: { result: Result | null }) {
   return (
-    <p aria-live="polite" className={`min-h-5 text-sm ${result && !result.ok ? "text-danger" : "text-ink-muted"}`}>
+    <p aria-live="polite" className={`min-h-5 text-caption ${result && !result.ok ? "text-danger" : "text-ink-muted"}`}>
       {result?.message ?? ""}
     </p>
   );
@@ -48,11 +36,11 @@ function Field({ id, label: text, error, hint, children }: { id: string; label: 
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-xs text-danger">
+        <p id={`${id}-error`} className="text-caption text-danger">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${id}-hint`} className="text-xs text-ink-muted">
+        <p id={`${id}-hint`} className="text-caption text-ink-muted">
           {hint}
         </p>
       ) : null}
@@ -75,6 +63,7 @@ function PasswordInput({
   invalid?: boolean;
   describedBy?: string;
 }) {
+  const t = useT("account");
   const [shown, setShown] = useState(false);
   return (
     <div className="relative">
@@ -92,10 +81,10 @@ function PasswordInput({
         type="button"
         onClick={() => setShown((s) => !s)}
         aria-pressed={shown}
-        className="absolute right-1 top-1/2 min-h-11 -translate-y-1/2 rounded-full px-3 text-xs font-semibold text-ink-muted hover:text-ink"
+        className="absolute right-1 top-1/2 min-h-11 -translate-y-1/2 rounded-control px-3 text-2xs font-semibold text-ink-muted hover:text-ink"
       >
-        {shown ? "Ocultar" : "Mostrar"}
-        <span className="sr-only"> contraseña</span>
+        {shown ? t("password.hide") : t("password.show")}
+        <span className="sr-only">{t("password.srSuffix")}</span>
       </button>
     </div>
   );
@@ -111,9 +100,10 @@ function strength(p: string): number {
   return Math.min(score, 3);
 }
 
-const STRENGTH_TEXT = ["Al menos 8 caracteres", "Aceptable", "Buena", "Muy buena"];
+const STRENGTH_TEXT = ["strength.0", "strength.1", "strength.2", "strength.3"] as const;
 
 function StrengthMeter({ password }: { password: string }) {
+  const t = useT("account");
   const level = strength(password);
   return (
     <span className="flex items-center gap-2">
@@ -122,7 +112,7 @@ function StrengthMeter({ password }: { password: string }) {
           <span key={i} className={`h-1.5 w-8 rounded-full ${level >= i ? "bg-ink" : "bg-stone"}`} />
         ))}
       </span>
-      <span>Seguridad: {STRENGTH_TEXT[level]}</span>
+      <span>{t("strength.label", { level: t(STRENGTH_TEXT[level]) })}</span>
     </span>
   );
 }
@@ -140,6 +130,7 @@ function GoogleMark() {
 
 /** Hidden until Google sign-in is switched on in the Supabase project. */
 export function GoogleButton({ autoFocus = false }: { autoFocus?: boolean }) {
+  const t = useT("account");
   const enabled = useAccount((s) => s.googleEnabled);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
@@ -162,7 +153,7 @@ export function GoogleButton({ autoFocus = false }: { autoFocus?: boolean }) {
         className={secondary}
       >
         <GoogleMark />
-        {busy ? "Abriendo Google…" : "Continuar con Google"}
+        {busy ? t("google.opening") : t("google.continue")}
       </button>
       {result && <Feedback result={result} />}
     </div>
@@ -172,6 +163,7 @@ export function GoogleButton({ autoFocus = false }: { autoFocus?: boolean }) {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function SignInForm({ onForgot, onDone }: { onForgot: () => void; onDone?: () => void }) {
+  const t = useT("account");
   const id = useId();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -182,7 +174,7 @@ function SignInForm({ onForgot, onDone }: { onForgot: () => void; onDone?: () =>
     e.preventDefault();
     if (busy) return;
     if (!EMAIL_RE.test(email.trim()) || !password) {
-      setResult({ ok: false, message: "Escribe tu correo y tu contraseña." });
+      setResult({ ok: false, message: t("signin.missing") });
       return;
     }
     setBusy(true);
@@ -194,17 +186,17 @@ function SignInForm({ onForgot, onDone }: { onForgot: () => void; onDone?: () =>
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <Field id={`${id}-email`} label="Correo electrónico">
+      <Field id={`${id}-email`} label={t("field.email")}>
         <input id={`${id}-email`} type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
       </Field>
-      <Field id={`${id}-password`} label="Contraseña">
+      <Field id={`${id}-password`} label={t("field.password")}>
         <PasswordInput id={`${id}-password`} value={password} onChange={setPassword} autoComplete="current-password" />
       </Field>
-      <button type="button" onClick={onForgot} className="-mt-2 min-h-11 self-start text-sm text-ink-muted underline-offset-4 hover:text-ink hover:underline">
-        He olvidado la contraseña
+      <button type="button" onClick={onForgot} className="-mt-2 min-h-11 self-start text-caption text-ink-muted underline-offset-4 hover:text-ink hover:underline">
+        {t("signin.forgot")}
       </button>
       <button type="submit" disabled={busy} className={primary}>
-        {busy ? "Entrando…" : "Entrar"}
+        {busy ? t("signin.busy") : t("signin.submit")}
       </button>
       <Feedback result={result} />
     </form>
@@ -212,6 +204,7 @@ function SignInForm({ onForgot, onDone }: { onForgot: () => void; onDone?: () =>
 }
 
 function SignUpForm({ onDone }: { onDone?: () => void }) {
+  const t = useT("account");
   const id = useId();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -224,19 +217,21 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
   const [result, setResult] = useState<Result | null>(null);
 
   const errors = {
-    name: name.trim().length < 2 ? "Escribe tu nombre." : undefined,
-    email: !EMAIL_RE.test(email.trim()) ? "Escribe un correo válido." : undefined,
-    password: password.length < 8 ? "Usa al menos 8 caracteres." : undefined,
-    repeat: repeat !== password ? "Las contraseñas no coinciden." : undefined,
-    privacy: !privacy ? "Necesitamos que aceptes la información de privacidad." : undefined,
+    name: name.trim().length < 2 ? t("signup.errorName") : undefined,
+    email: !EMAIL_RE.test(email.trim()) ? t("signup.errorEmail") : undefined,
+    password: password.length < 8 ? t("signup.errorPassword") : undefined,
+    repeat: repeat !== password ? t("signup.errorRepeat") : undefined,
+    privacy: !privacy ? t("signup.errorPrivacy") : undefined,
   };
   const show = (e: string | undefined) => (tried ? e : undefined);
+  // One sentence with the link inside, so other languages can place it where they need it.
+  const [privacyBefore = "", privacyAfter = ""] = t("signup.privacyAccept").split("{link}");
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setTried(true);
     if (busy || Object.values(errors).some(Boolean)) {
-      setResult({ ok: false, message: "Revisa los campos marcados." });
+      setResult({ ok: false, message: t("signup.reviewFields") });
       return;
     }
     setBusy(true);
@@ -252,7 +247,7 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-      <Field id={`${id}-name`} label="Nombre" error={show(errors.name)}>
+      <Field id={`${id}-name`} label={t("field.name")} error={show(errors.name)}>
         <input
           id={`${id}-name`}
           autoComplete="name"
@@ -263,7 +258,7 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
           className={field}
         />
       </Field>
-      <Field id={`${id}-email`} label="Correo electrónico" error={show(errors.email)} hint="Te enviaremos un enlace para confirmarlo.">
+      <Field id={`${id}-email`} label={t("field.email")} error={show(errors.email)} hint={t("field.emailHint")}>
         <input
           id={`${id}-email`}
           type="email"
@@ -276,8 +271,8 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
           className={field}
         />
       </Field>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field id={`${id}-password`} label="Contraseña" error={show(errors.password)} hint={<StrengthMeter password={password} />}>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Field id={`${id}-password`} label={t("field.password")} error={show(errors.password)} hint={<StrengthMeter password={password} />}>
           <PasswordInput
             id={`${id}-password`}
             value={password}
@@ -287,7 +282,7 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
             describedBy={show(errors.password) ? `${id}-password-error` : `${id}-password-hint`}
           />
         </Field>
-        <Field id={`${id}-repeat`} label="Repite la contraseña" error={show(errors.repeat)}>
+        <Field id={`${id}-repeat`} label={t("field.repeat")} error={show(errors.repeat)}>
           <PasswordInput
             id={`${id}-repeat`}
             value={repeat}
@@ -298,18 +293,18 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
           />
         </Field>
       </div>
-      <Field id={`${id}-country`} label="País de residencia (opcional)">
+      <Field id={`${id}-country`} label={t("field.country")}>
         <select id={`${id}-country`} value={country} onChange={(e) => setCountry(e.target.value)} className={field}>
-          <option value="">Prefiero no decirlo</option>
-          {COUNTRIES.map(([code, nameEs]) => (
+          <option value="">{t("country.none")}</option>
+          {COUNTRIES.map((code) => (
             <option key={code} value={code}>
-              {nameEs}
+              {t(`country.${code}`)}
             </option>
           ))}
         </select>
       </Field>
       <div className="flex flex-col gap-1">
-        <label className="flex min-h-11 cursor-pointer items-start gap-3 text-sm text-ink">
+        <label className="flex min-h-11 cursor-pointer items-start gap-3 text-body text-ink">
           <input
             type="checkbox"
             checked={privacy}
@@ -319,22 +314,22 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
             className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
           />
           <span>
-            He leído la{" "}
+            {privacyBefore}
             <Link href="/privacidad" target="_blank" className="font-semibold underline underline-offset-4">
-              información de privacidad
-              <span className="sr-only"> (abre en otra pestaña)</span>
-            </Link>{" "}
-            y acepto crear la cuenta.
+              {t("signup.privacyLink")}
+              <span className="sr-only">{t("signup.newTab")}</span>
+            </Link>
+            {privacyAfter}
           </span>
         </label>
         {show(errors.privacy) && (
-          <p id={`${id}-privacy-error`} className="text-xs text-danger">
+          <p id={`${id}-privacy-error`} className="text-caption text-danger">
             {errors.privacy}
           </p>
         )}
       </div>
       <button type="submit" disabled={busy} className={primary}>
-        {busy ? "Creando cuenta…" : "Crear cuenta"}
+        {busy ? t("signup.busy") : t("signup.submit")}
       </button>
       <Feedback result={result} />
     </form>
@@ -342,6 +337,7 @@ function SignUpForm({ onDone }: { onDone?: () => void }) {
 }
 
 function ResetForm({ onBack }: { onBack: () => void }) {
+  const t = useT("account");
   const id = useId();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -353,7 +349,7 @@ function ResetForm({ onBack }: { onBack: () => void }) {
       onSubmit={async (e) => {
         e.preventDefault();
         if (!EMAIL_RE.test(email.trim())) {
-          setResult({ ok: false, message: "Escribe un correo válido." });
+          setResult({ ok: false, message: t("signup.errorEmail") });
           return;
         }
         setBusy(true);
@@ -361,22 +357,23 @@ function ResetForm({ onBack }: { onBack: () => void }) {
         setBusy(false);
       }}
     >
-      <p className="text-sm text-ink-muted">Te enviaremos un enlace para elegir una contraseña nueva.</p>
-      <Field id={`${id}-email`} label="Correo electrónico">
+      <p className="text-caption text-ink-muted">{t("reset.intro")}</p>
+      <Field id={`${id}-email`} label={t("field.email")}>
         <input id={`${id}-email`} type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} className={field} />
       </Field>
       <button type="submit" disabled={busy} className={primary}>
-        {busy ? "Enviando…" : "Enviar enlace"}
+        {busy ? t("reset.busy") : t("reset.submit")}
       </button>
       <Feedback result={result} />
-      <button type="button" onClick={onBack} className="min-h-11 self-start text-sm font-semibold text-ink underline-offset-4 hover:underline">
-        Volver a entrar
+      <button type="button" onClick={onBack} className="min-h-11 self-start text-body font-semibold text-ink underline-offset-4 hover:underline">
+        {t("reset.back")}
       </button>
     </form>
   );
 }
 
 export function NewPasswordForm() {
+  const t = useT("account");
   const id = useId();
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -388,7 +385,7 @@ export function NewPasswordForm() {
       onSubmit={async (e) => {
         e.preventDefault();
         if (password.length < 8) {
-          setResult({ ok: false, message: "La contraseña debe tener al menos 8 caracteres." });
+          setResult({ ok: false, message: t("newPassword.tooShort") });
           return;
         }
         setBusy(true);
@@ -396,12 +393,12 @@ export function NewPasswordForm() {
         setBusy(false);
       }}
     >
-      <h2 className="font-display text-xl text-ink">Elige una contraseña nueva</h2>
-      <Field id={`${id}-new`} label="Contraseña nueva" hint={<StrengthMeter password={password} />}>
+      <h2 className="font-display text-title text-ink">{t("newPassword.title")}</h2>
+      <Field id={`${id}-new`} label={t("field.newPassword")} hint={<StrengthMeter password={password} />}>
         <PasswordInput id={`${id}-new`} value={password} onChange={setPassword} autoComplete="new-password" describedBy={`${id}-new-hint`} />
       </Field>
       <button type="submit" disabled={busy} className={primary}>
-        {busy ? "Guardando…" : "Guardar contraseña"}
+        {busy ? t("newPassword.busy") : t("newPassword.submit")}
       </button>
       <Feedback result={result} />
     </form>
@@ -412,6 +409,7 @@ type Mode = "signin" | "signup" | "reset";
 
 /** Switch between signing in and creating an account; Google above both when enabled. */
 export function AuthPanel({ initialMode = "signup", onDone, autoFocus = false }: { initialMode?: "signin" | "signup"; onDone?: () => void; autoFocus?: boolean }) {
+  const t = useT("account");
   const google = useAccount((s) => s.googleEnabled);
   const [mode, setMode] = useState<Mode>(initialMode);
   const tabId = useId();
@@ -421,8 +419,8 @@ export function AuthPanel({ initialMode = "signup", onDone, autoFocus = false }:
       aria-pressed={mode === m}
       aria-controls={`${tabId}-panel`}
       onClick={() => setMode(m)}
-      className={`min-h-11 flex-1 rounded-full text-sm transition-colors ${
-        mode === m ? "bg-surface font-semibold text-ink shadow-[0_1px_3px_var(--shadow)]" : "text-ink-muted hover:text-ink"
+      className={`min-h-11 flex-1 rounded-control text-caption transition-colors ${
+        mode === m ? "bg-primary font-semibold text-on-primary" : "text-ink-muted hover:text-ink"
       }`}
     >
       {text}
@@ -432,16 +430,18 @@ export function AuthPanel({ initialMode = "signup", onDone, autoFocus = false }:
   return (
     <div className="flex flex-col gap-5">
       {mode !== "reset" && (
-        <div role="group" aria-label="Entrar o crear cuenta" className="flex rounded-full bg-surface-muted p-1">
-          {tab("signin", "Entrar")}
-          {tab("signup", "Crear cuenta")}
+        <div role="group" aria-label={t("panel.modes")} className="flex rounded-control bg-surface-muted p-1">
+          {tab("signin", t("panel.signin"))}
+          {tab("signup", t("panel.signup"))}
         </div>
       )}
       {mode !== "reset" && google && (
         <>
           <GoogleButton autoFocus={autoFocus} />
-          <p className="flex items-center gap-3 text-xs text-ink-muted" aria-hidden="true">
-            <span className="h-px flex-1 bg-stone" />o con tu correo<span className="h-px flex-1 bg-stone" />
+          <p className="flex items-center gap-3 text-caption text-ink-muted" aria-hidden="true">
+            <span className="h-px flex-1 bg-stone" />
+            {t("panel.orEmail")}
+            <span className="h-px flex-1 bg-stone" />
           </p>
         </>
       )}

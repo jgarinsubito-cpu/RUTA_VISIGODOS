@@ -1,16 +1,19 @@
 "use client";
 /**
  * The 360° panoramas of a stop: still images (equirectangular, 2:1), such as the rendered interior
- * of a reconstruction. Each one is a card with its name, its certainty seal when it is a
- * reconstruction, a description and its credit; the viewer (three.js) and the image load only when
- * the visitor opens it. Inside, the visitor looks around by dragging, with the arrow keys, or by
- * moving the phone (opt-in: iPhone asks for permission).
+ * of a reconstruction. Each one has its name, its certainty seal when it is a reconstruction, a
+ * description and its credit; the viewer (three.js) and the image load only when the visitor opens
+ * it, in the frame the cover already holds. Inside, the visitor looks around by dragging, with the
+ * arrow keys, with the buttons under the picture, or by moving the phone (opt-in: iPhone asks for
+ * permission).
  *
  * Unlike 360° videos, panoramas are light enough to be part of an offline download.
  */
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { StopPanorama } from "@/domain/types";
+import { useT } from "@/components/shell/I18nProvider";
 import { CertaintyBadge, CertaintyLegend } from "@/components/shared/CertaintyBadge";
+import { CONTROL, FullscreenButton, turnLook, useFullscreen, VIEW_FRAME, VIEW_WRAP, ViewControls, zoomLook } from "./ViewerControls";
 
 type OrientationEventCtor = typeof DeviceOrientationEvent & { requestPermission?: () => Promise<"granted" | "denied"> };
 
@@ -22,14 +25,23 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /** The viewer itself: a sphere textured with the image, seen from inside. */
 function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => void }) {
+  const t = useT("tour");
   const box = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const fullscreen = useFullscreen(wrap);
   const look = useRef({ lon: panorama.startYaw ?? 0, lat: 0, fov: 75 });
+  /** Asks for one new frame. A still image is drawn only when the view changes: no loop, the phone rests. */
+  const redraw = useRef(() => {});
   const gyro = useRef<{ alpha0: number; lon0: number } | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [gyroOn, setGyroOn] = useState(false);
   const gyroAvailable = useSyncExternalStore(noSubscribe, hasGyro, () => false);
-  const canFullscreen = useSyncExternalStore(noSubscribe, () => Boolean(document.fullscreenEnabled), () => false);
   const src = panorama.src;
+
+  // "Ver en 360°" goes away when the viewer opens: keyboard focus moves into the viewer, not to the page.
+  useEffect(() => {
+    box.current?.focus();
+  }, []);
 
   useEffect(() => {
     const el = box.current;
@@ -46,7 +58,15 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
         if (disposed) return texture.dispose();
         texture.colorSpace = THREE.SRGBColorSpace;
 
-        const renderer = new THREE.WebGLRenderer({ antialias: false });
+        const newRenderer = () => {
+          try {
+            return new THREE.WebGLRenderer({ antialias: false });
+          } catch (error) {
+            texture.dispose(); // no WebGL: nothing else was created
+            throw error;
+          }
+        };
+        const renderer = newRenderer();
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         el.prepend(renderer.domElement);
         renderer.domElement.setAttribute("aria-hidden", "true");
@@ -60,18 +80,8 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
         scene.add(new THREE.Mesh(geometry, material));
         const target = new THREE.Vector3();
 
-        const resize = () => {
-          const { clientWidth: w, clientHeight: h } = el;
-          renderer.setSize(w, h, false);
-          camera.aspect = w / Math.max(1, h);
-          camera.updateProjectionMatrix();
-        };
-        const observer = new ResizeObserver(resize);
-        observer.observe(el);
-        resize();
-
-        const render = () => {
-          frame = requestAnimationFrame(render);
+        const draw = () => {
+          frame = 0;
           const { lon, lat, fov } = look.current;
           if (camera.fov !== fov) {
             camera.fov = fov;
@@ -84,16 +94,32 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
           camera.lookAt(target);
           renderer.render(scene, camera);
         };
-        render();
+        redraw.current = () => {
+          if (!frame) frame = requestAnimationFrame(draw);
+        };
+
+        const resize = () => {
+          const { clientWidth: w, clientHeight: h } = el;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / Math.max(1, h);
+          camera.updateProjectionMatrix();
+          redraw.current();
+        };
+        const observer = new ResizeObserver(resize);
+        observer.observe(el);
+        resize();
         setStatus("ready");
 
         cleanup = () => {
+          redraw.current = () => {};
           cancelAnimationFrame(frame);
           observer.disconnect();
           texture.dispose();
           material.dispose();
           geometry.dispose();
           renderer.dispose();
+          // Give the WebGL context back now: browsers keep only a few, and each opening makes one.
+          renderer.forceContextLoss();
           renderer.domElement.remove();
         };
       })
@@ -132,6 +158,7 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
       pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (pinch && pointers.size === 2) {
         look.current.fov = clamp((pinch.fov * pinch.distance) / Math.max(1, spread()), 40, 95);
+        redraw.current();
         return;
       }
       if (!drag) return;
@@ -139,6 +166,7 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
       look.current.lon = drag.lon - (e.clientX - drag.x) * k;
       look.current.lat = clamp(drag.lat + (e.clientY - drag.y) * k, -85, 85);
       if (gyro.current) gyro.current.lon0 = look.current.lon;
+      redraw.current();
     };
     const up = (e: PointerEvent) => {
       pointers.delete(e.pointerId);
@@ -148,6 +176,7 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
     const wheel = (e: WheelEvent) => {
       e.preventDefault();
       look.current.fov = clamp(look.current.fov + e.deltaY * 0.05, 40, 95);
+      redraw.current();
     };
     el.addEventListener("pointerdown", down);
     el.addEventListener("pointermove", move);
@@ -166,21 +195,42 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
   // Moving the phone: turning it turns the view; tilting it looks up and down.
   useEffect(() => {
     if (!gyroOn) return;
+    // With the image's bearing known (centreBearing), the first compass reading lines the view up
+    // with the real place; from then on the view follows the phone's turns as before. iOS gives the
+    // heading as webkitCompassHeading; Android in the alpha of deviceorientationabsolute.
+    const bearing = panorama.centreBearing;
+    let aligned = bearing === undefined;
+    let lastAlpha: number | null = null;
+    const align = (heading: number) => {
+      if (aligned || bearing === undefined || lastAlpha === null || !Number.isFinite(heading)) return;
+      aligned = true;
+      gyro.current = { alpha0: lastAlpha, lon0: heading - bearing };
+    };
+    const onAbsolute = (e: DeviceOrientationEvent) => {
+      if (e.absolute && e.alpha !== null) align(360 - e.alpha);
+    };
     const onOrient = (e: DeviceOrientationEvent) => {
       if (e.alpha === null || e.beta === null) return;
+      lastAlpha = e.alpha;
+      const compass = (e as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
+      if (typeof compass === "number") align(compass);
+      else if (e.absolute) align(360 - e.alpha);
       gyro.current ??= { alpha0: e.alpha, lon0: look.current.lon };
       let turn = gyro.current.alpha0 - e.alpha;
       if (turn > 180) turn -= 360;
       if (turn < -180) turn += 360;
       look.current.lon = gyro.current.lon0 + turn;
       look.current.lat = clamp(e.beta - 90, -85, 85);
+      redraw.current();
     };
     window.addEventListener("deviceorientation", onOrient);
+    window.addEventListener("deviceorientationabsolute", onAbsolute as EventListener);
     return () => {
       window.removeEventListener("deviceorientation", onOrient);
+      window.removeEventListener("deviceorientationabsolute", onAbsolute as EventListener);
       gyro.current = null;
     };
-  }, [gyroOn]);
+  }, [gyroOn, panorama.centreBearing]);
 
   async function toggleGyro() {
     if (gyroOn) return setGyroOn(false);
@@ -205,67 +255,69 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
     else if (e.key === "Escape" && !document.fullscreenElement) onClose();
     else return;
     e.preventDefault();
+    redraw.current();
   }
 
-  const btn = "relative grid h-11 min-w-11 place-items-center rounded-full bg-surface/90 text-ink shadow-sm hover:bg-surface";
+  /** A button press: change the view, keep moving the phone in step, draw once. */
+  function act(change: () => void) {
+    const lon = look.current.lon;
+    change();
+    if (gyro.current) gyro.current.lon0 += look.current.lon - lon;
+    redraw.current();
+  }
 
   return (
     <div className="flex flex-col gap-2">
+      <div ref={wrap} className={VIEW_WRAP}>
       <div
         ref={box}
         tabIndex={0}
         role="application"
-        aria-roledescription="visor 360°"
-        aria-label={`Panorámica 360°: ${panorama.name}. Arrastra o usa las flechas para mirar alrededor, + y − para acercar.`}
+        aria-roledescription={t("video.roledescription")}
+        aria-label={t("panorama.label", { name: panorama.name })}
         onKeyDown={onKey}
-        className="relative h-72 w-full cursor-grab overflow-hidden rounded-xl bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:cursor-grabbing md:h-[28rem] [&:fullscreen]:h-full [&:fullscreen]:rounded-none"
+        className={`${VIEW_FRAME} cursor-grab bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:cursor-grabbing`}
       >
         {status !== "ready" && (
-          <p role="status" className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-surface">
-            {status === "loading" ? "Cargando la panorámica…" : "No se pudo cargar la panorámica. Comprueba la conexión."}
+          <p role="status" className="absolute inset-0 grid place-items-center p-4 text-center text-caption text-surface">
+            {status === "loading" ? t("panorama.loading") : t("panorama.failed")}
           </p>
         )}
-        <div className="absolute inset-x-2 bottom-2 flex gap-2">
-          {gyroAvailable && (
-            <button type="button" onClick={toggleGyro} className={`${btn} w-auto px-3 text-sm font-semibold`} aria-pressed={gyroOn}>
-              {gyroOn ? "Mover con el dedo" : "Mover con el móvil"}
-            </button>
-          )}
-          {canFullscreen && (
-            <button
-              type="button"
-              onClick={() => (document.fullscreenElement ? document.exitFullscreen() : box.current?.requestFullscreen())}
-              className={`${btn} ml-auto`}
-              aria-label="Pantalla completa"
-              title="Pantalla completa"
-            >
-              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
-                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-              </svg>
-            </button>
-          )}
-        </div>
+      </div>
+      <ViewControls
+        onTurn={(dir) => act(() => turnLook(look.current, dir))}
+        onZoom={(dir) => act(() => zoomLook(look.current, dir))}
+        onReset={() => act(() => (look.current = { lon: panorama.startYaw ?? 0, lat: 0, fov: 75 }))}
+      >
+        {gyroAvailable && (
+          <button type="button" onClick={toggleGyro} className={CONTROL} aria-pressed={gyroOn}>
+            {gyroOn ? t("video.gyroOff") : t("video.gyroOn")}
+          </button>
+        )}
+        <FullscreenButton fullscreen={fullscreen} />
+      </ViewControls>
       </div>
       <button
         type="button"
         onClick={onClose}
-        className="inline-flex min-h-11 items-center self-start rounded-full border border-stone px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+        className="btn btn-secondary self-start"
       >
-        Cerrar la panorámica
+        {t("panorama.close")}
       </button>
     </div>
   );
 }
 
 function Panorama({ panorama }: { panorama: StopPanorama }) {
+  const t = useT("tour");
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <li className="flex flex-col gap-2 rounded-2xl border border-stone bg-surface p-3">
+    <li className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         {panorama.certainty && <CertaintyBadge certainty={panorama.certainty} />}
-        <h3 className="text-sm font-semibold text-ink">{panorama.name}</h3>
-        <span className="text-xs text-ink-muted">Panorámica 360°</span>
+        <h3 className="text-body font-semibold text-ink">{panorama.name}</h3>
+        <span className="text-caption text-ink-muted">{t("panorama.badge")}</span>
       </div>
       {open ? (
         <Viewer
@@ -276,28 +328,26 @@ function Panorama({ panorama }: { panorama: StopPanorama }) {
           }}
         />
       ) : (
-        <button
-          ref={toggle}
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center self-start rounded-full border border-stone px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
-        >
-          Ver en 360°
-        </button>
+        <div className={`${VIEW_FRAME} grid place-items-center bg-surface-muted`}>
+          <button ref={toggle} type="button" onClick={() => setOpen(true)} className="btn btn-secondary bg-surface">
+            {t("video.open")}
+          </button>
+        </div>
       )}
-      <p className="text-sm leading-relaxed text-ink">{panorama.description}</p>
-      {panorama.source && <p className="text-xs text-ink-muted">Base: {panorama.source}</p>}
-      {panorama.credit && <p className="text-xs text-ink-muted">{panorama.credit}</p>}
+      <p className="text-body leading-relaxed text-ink">{panorama.description}</p>
+      {panorama.source && <p className="text-caption text-ink-muted">{t("models.source", { source: panorama.source })}</p>}
+      {panorama.credit && <p className="text-caption text-ink-muted">{panorama.credit}</p>}
     </li>
   );
 }
 
 export function StopPanoramas({ panoramas }: { panoramas: readonly StopPanorama[] }) {
+  const t = useT("tour");
   if (panoramas.length === 0) return null;
   return (
-    <section aria-label="Panorámicas 360°" className="flex flex-col gap-2">
-      <h3 className="font-display text-lg text-ink">Panorámicas 360°</h3>
-      <ul className="flex flex-col gap-3">
+    <section aria-label={t("panorama.heading")} className="flex flex-col gap-2">
+      <h3 className="font-display text-title text-ink">{t("panorama.heading")}</h3>
+      <ul className="flex flex-col gap-8">
         {panoramas.map((p) => (
           <Panorama key={p.src} panorama={p} />
         ))}

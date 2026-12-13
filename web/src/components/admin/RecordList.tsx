@@ -1,5 +1,8 @@
 "use client";
-/** List of one kind of record: search, status filter, order (places and routes) and "new". */
+/**
+ * List of one kind of record: search, status filter (visible choices with counts), place filter,
+ * order (places and routes) and "new"; empty states say what the kind is and what to do.
+ */
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { AnyRecord, RecordStatus } from "@/domain/editorial/records";
@@ -10,7 +13,7 @@ import { IconChevronDown, IconPlus } from "@/components/shell/icons";
 import { adminActions, useAdmin, type ActionResult } from "@/state/admin";
 import { liveData } from "@/domain/editorial/records";
 import { KIND_INFO, STATUS_LABEL, editPath, formatDate, recordTitle } from "./model";
-import { ResultMessage, StatusBadge, btnPrimary, inputClass } from "./ui";
+import { StatusBadge, btnPrimary, btnSecondary, inputClass } from "./ui";
 
 type ListKind = Exclude<RecordKind, "showcase">;
 
@@ -57,6 +60,19 @@ function detail(record: AnyRecord, siteName: (id: string) => string): string {
   }
 }
 
+/** What each kind is, for an empty list. */
+const KIND_HELP: Record<ListKind, string> = {
+  site: "Los lugares son lo que el visitante encuentra en el mapa, en las rutas y en el asistente.",
+  stop: "Las paradas son los puntos donde se detiene la visita guiada dentro de un lugar: un área, una sala, un mirador.",
+  claim: "Las fichas son las afirmaciones, cada una con su nivel de evidencia y su fuente. El asistente solo cuenta lo que dicen.",
+  story: "Los relatos cuentan un lugar a partir de sus fichas.",
+  route: "Las rutas encadenan lugares en un recorrido, a pie o en coche.",
+  piece: "Las piezas de museo enlazan un objeto con el lugar de donde viene. Sus fotos se muestran solo con permiso del museo.",
+  service: "Los servicios son las empresas adheridas a la red: dónde comer, dormir o alquilar un coche.",
+};
+
+const STATUS_ORDER: RecordStatus[] = ["draft", "review", "published", "retired"];
+
 export function RecordList({ kind }: { kind: ListKind }) {
   const all = useAdmin((s) => s.records);
   const live = useAdmin((s) => s.live);
@@ -76,83 +92,114 @@ export function RecordList({ kind }: { kind: ListKind }) {
     () => all.filter((r) => r.kind === kind).sort((a, b) => a.position - b.position || a.id.localeCompare(b.id)),
     [all, kind],
   );
-  const shown = records.filter((r) => {
+  const byPlace = records.filter((r) => place === "all" || (r.data as { siteId?: string }).siteId === place);
+  const shown = byPlace.filter((r) => {
     if (status !== "all" && r.status !== status) return false;
-    if (place !== "all" && (r.data as { siteId?: string }).siteId !== place) return false;
     const q = fold(query.trim());
     return !q || fold(`${recordTitle(r)} ${r.id}`).includes(q);
   });
   const filtered = shown.length !== records.length;
+  const countOf = (s: RecordStatus) => byPlace.filter((r) => r.status === s).length;
 
   async function move(record: AnyRecord, direction: -1 | 1) {
     setResult(await adminActions.move(record, direction));
   }
 
+  const clear = () => {
+    setQuery("");
+    setStatus("all");
+    setPlace("all");
+  };
+
   return (
     <div className="flex flex-col gap-5">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
-          <h1 className="font-display text-3xl text-ink md:text-4xl">
-            {info.many} <span className="font-sans text-base text-ink-muted">· {records.length}</span>
+          <h1 className="font-display text-heading text-ink md:text-heading-lg">
+            {info.many} <span className="font-sans text-body text-ink-muted">· {records.length}</span>
           </h1>
-          {ordered && <p className="text-sm text-ink-muted">El orden de la lista es el de la web; los cambios de orden se aplican al publicar.</p>}
+          <p className="max-w-measure text-caption text-ink-muted">
+            {KIND_HELP[kind]}
+            {ordered && " El orden de la lista es el de la web; los cambios de orden se aplican al publicar."}
+          </p>
         </div>
         <Link href={`${info.path}/nuevo`} className={btnPrimary}>
-          <IconPlus width={16} />
+          <IconPlus width={20} />
           {info.newLabel}
         </Link>
       </header>
 
-      <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem] md:grid-cols-[minmax(0,1fr)_12rem_14rem]">
-        <label className="flex flex-col gap-1 text-sm font-semibold text-ink">
-          Buscar
-          <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} className={inputClass} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-semibold text-ink">
-          Estado
-          <select value={status} onChange={(e) => setStatus(e.target.value as RecordStatus | "all")} className={inputClass}>
-            <option value="all">Todos</option>
-            {(Object.keys(STATUS_LABEL) as RecordStatus[]).map((s) => (
-              <option key={s} value={s}>
-                {STATUS_LABEL[s]}
-              </option>
-            ))}
-          </select>
-        </label>
-        {(kind === "claim" || kind === "story" || kind === "stop") && (
-          <label className="flex flex-col gap-1 text-sm font-semibold text-ink">
-            Lugar
-            <select value={place} onChange={(e) => setPlace(e.target.value)} className={inputClass}>
-              <option value="all">Todos los lugares</option>
-              {sites.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {recordTitle(s)}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
+      {records.length > 0 && (
+        <div className="flex flex-col gap-3">
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_16rem]">
+            <label className="flex flex-col gap-1.5 text-caption font-semibold text-ink">
+              Buscar
+              <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Nombre o identificador" className={inputClass} />
+            </label>
+            {(kind === "claim" || kind === "story" || kind === "stop") && (
+              <label className="flex flex-col gap-1.5 text-caption font-semibold text-ink">
+                Lugar
+                <select value={place} onChange={(e) => setPlace(e.target.value)} className={inputClass}>
+                  <option value="all">Todos los lugares</option>
+                  {sites.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {recordTitle(s)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </div>
+          {/* Status as visible choices with their counts: what is waiting is seen at a glance. */}
+          <div role="group" aria-label="Estado" className="flex flex-wrap gap-2">
+            <button type="button" aria-pressed={status === "all"} onClick={() => setStatus("all")} className="chip">
+              Todos <span className="tabular-nums">{byPlace.length}</span>
+            </button>
+            {STATUS_ORDER.map((s) => {
+              const n = countOf(s);
+              if (n === 0 && s === "retired") return null;
+              return (
+                <button key={s} type="button" aria-pressed={status === s} onClick={() => setStatus(s)} className="chip">
+                  {STATUS_LABEL[s]} <span className="tabular-nums">{n}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* One live line: how many rows the filters leave and the result of reordering; no room taken while empty. */}
+      <div aria-live="polite" className="-mt-5">
+        <p className="sr-only">{filtered ? `${shown.length} de ${records.length}` : ""}</p>
+        {result?.message && <p className={`pt-5 text-caption ${result.ok ? "text-ink-muted" : "font-medium text-danger"}`}>{result.message}</p>}
       </div>
 
-      <p aria-live="polite" className="sr-only">
-        {filtered ? `${shown.length} de ${records.length}` : ""}
-      </p>
-      <ResultMessage result={result} />
-
-      {shown.length === 0 ? (
-        <p className="rounded-2xl border border-stone bg-surface p-6 text-center text-sm text-ink-muted">
-          {records.length === 0 ? `Aún no hay ${info.many.toLowerCase()}.` : "Nada coincide con la búsqueda."}
-        </p>
+      {records.length === 0 ? (
+        <div className="flex flex-col items-start gap-3 rounded-card border border-dashed border-field-border bg-surface p-6">
+          <p className="font-display text-title text-ink">Aún no hay {info.many.toLowerCase()}.</p>
+          <p className="max-w-measure text-caption text-ink-muted">Crea el primero: se guarda como borrador y nada llega a la web hasta que se publica.</p>
+          <Link href={`${info.path}/nuevo`} className={btnPrimary}>
+            <IconPlus width={20} />
+            {info.newLabel}
+          </Link>
+        </div>
+      ) : shown.length === 0 ? (
+        <div className="flex flex-col items-start gap-3 rounded-card border border-dashed border-field-border bg-surface p-6">
+          <p className="text-body text-ink">Nada coincide con la búsqueda.</p>
+          <button type="button" onClick={clear} className={btnSecondary}>
+            Borrar filtros
+          </button>
+        </div>
       ) : (
-        <ul className="flex flex-col divide-y divide-stone rounded-2xl border border-stone bg-surface">
+        <ul className="relative flex flex-col divide-y divide-stone rounded-card border border-stone bg-surface">
           {shown.map((record, i) => {
             const onWeb = liveData(live?.catalog ?? null, record.kind, record.id) !== undefined;
             return (
-              <li key={record.id} className="flex items-center gap-2 px-3 py-2 md:px-4">
-                <Link href={editPath(record)} className="flex min-h-11 min-w-0 flex-1 flex-col justify-center gap-0.5 py-1">
-                  <span className="truncate text-sm font-semibold text-ink">{recordTitle(record)}</span>
-                  <span className="truncate text-xs text-ink-muted">{detail(record, siteName)}</span>
-                  <span className="flex flex-wrap items-center gap-x-2 text-xs text-ink-muted">
+              <li key={record.id} className="flex items-center gap-2 pr-2">
+                <Link href={editPath(record)} className="flex min-h-target min-w-0 flex-1 flex-col justify-center gap-1 rounded-card px-4 py-3 hover:bg-surface-muted">
+                  <span className="text-body font-semibold text-ink">{recordTitle(record)}</span>
+                  <span className="text-caption text-ink-muted">{detail(record, siteName)}</span>
+                  <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs text-ink-muted">
                     <StatusBadge status={record.status} retire={record.retire} live={onWeb} />
                     <span>{formatDate(record.updatedAt)}</span>
                   </span>
@@ -164,18 +211,18 @@ export function RecordList({ kind }: { kind: ListKind }) {
                       disabled={i === 0}
                       onClick={() => void move(record, -1)}
                       aria-label={`Subir ${recordTitle(record)}`}
-                      className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted hover:text-ink disabled:opacity-30"
+                      className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted hover:text-ink disabled:opacity-30"
                     >
-                      <IconChevronDown width={18} className="rotate-180" />
+                      <IconChevronDown width={20} className="rotate-180" />
                     </button>
                     <button
                       type="button"
                       disabled={i === shown.length - 1}
                       onClick={() => void move(record, 1)}
                       aria-label={`Bajar ${recordTitle(record)}`}
-                      className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted hover:text-ink disabled:opacity-30"
+                      className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted hover:text-ink disabled:opacity-30"
                     >
-                      <IconChevronDown width={18} />
+                      <IconChevronDown width={20} />
                     </button>
                   </span>
                 )}

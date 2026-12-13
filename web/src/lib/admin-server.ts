@@ -11,9 +11,10 @@ import type { AnyRecord, StatusUpdate } from "@/domain/editorial/records";
 import { parseCatalog } from "@/domain/editorial/schema";
 import type { Catalog } from "@/domain/types";
 import { RECORD_COLUMNS, recordFromRow, storeMessage, type RecordRow, type StaffRole } from "./content-store";
+import { SUPABASE_PUBLIC_KEY, SUPABASE_URL } from "./supabase-env";
 
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const URL = SUPABASE_URL;
+const KEY = SUPABASE_PUBLIC_KEY;
 
 export function json(status: number, body: Record<string, unknown>): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });

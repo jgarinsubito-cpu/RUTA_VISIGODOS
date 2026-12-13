@@ -41,8 +41,9 @@ A **stop** is a point inside a place where the guided tour stops: a dig area, a 
 - **Solo en rutas**: the stop is told on routes that pass through the place, but not in the place's own visit (for example, the first stop of the territory route, at the Guarrazar dig).
 - A story can be told at a stop (*Parada* in the story form). A route can choose which stops its guided tour tells, in order (*Recorrido guiado* in the route form); otherwise it tells every stop of each place.
 - Checks: stops point to published places; two stops of a place cannot share an order; a transcript must be complete; route tour stops must belong to the route's places. Warnings for stops without coordinates, with approximate coordinates or without audio.
-- **3D models** (GLB or glTF, optional USDZ for AR on iPhone) carry a certainty seal — *Excavado*, *Restituido*, *Hipótesis* or *Huella geofísica* — and a required explanation of what was found and what is proposed. Visitors open the viewer on demand (it is not downloaded otherwise) and can use AR where the device supports it.
+- **3D models** (GLB or glTF, optional USDZ for AR on iPhone) carry a certainty seal — *Excavado*, *Restituido*, *Hipótesis*, *Huella geofísica* or *Modelo de interpretación* (a museum piece modelled from photographs) — and a required explanation of what was found and what is proposed. Visitors open the viewer on demand (it is not downloaded otherwise) and can use AR where the device supports it.
 - Audio goes to the public `stop-audio` bucket (MP3, M4A, AAC or OGG, up to 30 MB); models to `stop-models` (up to 50 MB; keep them under 10 MB for phones); images to `place-images`.
+- The importer uploads the route's media to the same buckets in bulk with `--subir --subir-medios` (contenidos/README.md); 360° videos go to `stop-videos` (`web/supabase/migrations/20261202120000_stop_videos.sql`).
 
 A route can have an **illustrated map** (not to scale): an image with alt text, caption and credit, and the position of each tour stop as a percentage of its width and height. It is shown on the route page and the guided tour, where its pins jump to the stop. Pins must belong to stops of the route's tour.
 
@@ -69,14 +70,23 @@ Apply `web/supabase/migrations/20261105120000_stops.sql` after the content admin
 1. A validator opens `/admin`, signs in, and chooses **Importar el catálogo de demostración**: the bundled demo catalog becomes records in review. (Unpublished demo claims in `web/src/data/editorial.ts` are not imported; recreate them as drafts if needed.)
 2. **Publicar** → check → **Publicar N cambios**. The web now serves version 1 from the store.
 
+## The panel
+
+- **Navigation.** On a laptop, a sidebar lists the sections in groups: *Contenido*, *Portada y asistente*, *Red de servicios*, *Publicación*. *Publicar* shows how many records are in review. On a phone, the button **Secciones** opens the same list, and a line under the bar says where you are.
+- **Resumen** shows the version on the web and your work: what is pending review, what came back with a note and the drafts not yet sent.
+- **Lists** have a search, a place filter (claims, stories, stops) and status chips with counts (*Todos*, *Borrador*, *En revisión*, *Publicado*, and *Retirado* when there is any). An empty list offers to create the first record.
+- **Editor.** The card *Estado* shows where the record is (*Borrador → En revisión → Publicado*). *Para publicar* says whether it meets the publication rules and lists what blocks it first; warnings are folded when there are more than three. Return-with-note, retire and delete sit under *Más acciones*. On a phone these cards come first and the save bar stays at the bottom of the screen; on a wide screen they sit in a column beside the form.
+- **Forms** are split into folding parts that say what they hold ("3 imágenes", "Sin locución"). A part with a field to fix opens by itself and stays open until it is fixed. Each image says what credits it still lacks; a new upload is scrolled into view with its first field ready.
+
 ## Day to day
 
-- **Edit** a place, claim, story or route, or *Portada y asistente*. **Guardar borrador** keeps working; **Enviar a revisión** hands it to a validator. The panel *Reglas de publicación* shows what would block it.
+- **Edit** a place, claim, story or route, or *Portada y asistente*. **Guardar borrador** keeps working; **Enviar a revisión** hands it to a validator. The card *Para publicar* shows what would block it.
 - **Probar el asistente** asks the deterministic assistant against the published version or against every working copy, showing which places it recognised, which claims it cited and which follow-ups it offers. Use it after changing aliases, keywords, claims or prompts.
-- **Publicar** (validators) lists what is in review with what changes, the result of the checks and the version history with **Restaurar**.
+- **Publicar** (validators) goes in three numbered steps: what is in review (untick what should wait), the check of how the web would look, and the publish button with its confirmation. The version history with **Restaurar** is folded below.
 - **Retire** a published record with *Proponer retirada*; it leaves the web when a validator publishes that request. Fix what depends on it first (routes, stories), or publishing will be blocked. Records that were never published can simply be deleted.
 - **Claims:** correct typos or the source in place (the published version number goes up). If what a claim states changes, create a new claim and retire the old one.
 - **Order** of places and routes (arrows in the lists) is the order on the web, applied at the next publication.
+- **Hide a route** without deleting it: in the route's form, tick **Ocultar en la web** and publish. The route, its guided tour and its car mode leave the web (their addresses answer «no encontrado») and the assistant stops proposing it; its places stay as places. Untick and publish to bring it back. The checker warns while a route is hidden. A re-import with `--actualizar` replaces the route record and clears the tick.
 
 ## Limits (not done yet)
 

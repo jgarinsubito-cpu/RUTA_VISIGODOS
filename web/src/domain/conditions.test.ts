@@ -115,7 +115,7 @@ describe("DGT incidents (DATEX II)", () => {
       </d2:payload>`;
     const parsed = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", parseTagValue: false }).parse(xml);
     expect(parseDatexIncidents(parsed)).toEqual([
-      { id: "R1", label: "Obras", road: "CM-401", lat: 39.81, lng: -4.14, start: "2026-11-10T08:00:00+01:00", end: "2026-11-20T18:00:00+01:00", comment: undefined },
+      { id: "R1", kind: "works", label: "Obras", road: "CM-401", lat: 39.81, lng: -4.14, start: "2026-11-10T08:00:00+01:00", end: "2026-11-20T18:00:00+01:00", comment: undefined },
     ]);
   });
 });

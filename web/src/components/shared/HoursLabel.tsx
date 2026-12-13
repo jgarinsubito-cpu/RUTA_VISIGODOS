@@ -1,7 +1,12 @@
-/** Renders OpeningInfo honestly: example hours are labelled, unknown hours read "Sin verificar". */
+/**
+ * Renders OpeningInfo honestly: example hours are labelled, unknown hours read "Sin verificar".
+ * The status words are ink (AAA, read outdoors); the state colour goes to the icon.
+ */
+"use client";
 import type { OpeningInfo } from "@/domain/types";
 import { describeHours } from "@/lib/hours";
 import { IconClock, IconInfo } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 
 const TONE = {
   verified: "text-ok",
@@ -21,24 +26,26 @@ export function HoursLabel({
   variant?: "inline" | "full";
   className?: string;
 }) {
-  const d = describeHours(hours, date);
+  const shared = useT("shared");
+  const common = useT("common");
+  const d = describeHours(hours, date, { shared, common });
   const Icon = d.tone === "verified" ? IconClock : IconInfo;
 
   if (variant === "inline") {
     return (
-      <span className={`inline-flex flex-wrap items-center gap-x-1.5 text-sm ${className}`}>
-        <Icon width={16} height={16} className={TONE[d.tone]} />
-        <span className={`font-medium ${TONE[d.tone]}`}>{d.statusLabel}</span>
+      <span className={`inline-flex flex-wrap items-center gap-x-1.5 text-caption ${className}`}>
+        <Icon width={16} height={16} className={`shrink-0 ${TONE[d.tone]}`} />
+        <span className="font-medium text-ink">{d.statusLabel}</span>
         {d.day && d.tone !== "unknown" && <span className="text-ink-muted">· {d.day.text}</span>}
       </span>
     );
   }
 
   return (
-    <div className={`text-sm ${className}`}>
+    <div className={`text-caption ${className}`}>
       <p className="flex items-center gap-1.5">
-        <Icon width={16} height={16} className={TONE[d.tone]} />
-        <span className={`font-medium ${TONE[d.tone]}`}>{d.statusLabel}</span>
+        <Icon width={16} height={16} className={`shrink-0 ${TONE[d.tone]}`} />
+        <span className="font-medium text-ink">{d.statusLabel}</span>
       </p>
       {d.day && (
         <p className="mt-1">
@@ -55,7 +62,7 @@ export function HoursLabel({
           ))}
         </dl>
       )}
-      {d.note && <p className="mt-2 text-xs text-ink-muted">{d.note}</p>}
+      {d.note && <p className="mt-2 text-caption text-ink-muted">{d.note}</p>}
     </div>
   );
 }

@@ -4,9 +4,9 @@ La app se puede instalar en el móvil (manifiesto en `web/src/app/manifest.ts`, 
 
 ## Cómo funciona
 
-- **Service worker** (`web/public/sw.js`, sin dependencias), registrado solo en producción (`components/shell/ServiceWorker.tsx`):
+- **Service worker** (`web/public/sw.js`, sin dependencias), registrado solo en producción (`components/shell/ServiceWorker.tsx`). En desarrollo, un script en `<head>` (`lib/sw-reset.ts`) da de baja el que haya dejado una build de producción en la misma dirección (mismo puerto), vacía su caché de páginas y recarga una vez: seguía respondiendo al servidor de desarrollo con páginas y código guardados, y el navegador ejecutaba código más viejo que el que renderizaba el servidor (errores de hidratación, «Versión demo» o el modo de color de una versión anterior).
   - páginas: primero la red (4 s como máximo), después la copia guardada, después `/sin-conexion`;
-  - recursos de la build (`/_next/static`): primero la caché;
+  - recursos de la build (`/_next/static`): primero la caché, pero solo los que llegan como `immutable` (los de una build de producción, cuyo nombre cambia con el contenido); el servidor de desarrollo reutiliza los nombres, así que lo suyo se pide siempre a la red;
   - audio e imágenes (`/media`, `/images`, almacén del gestor): primero la caché; el audio se sirve por fragmentos (respuestas 206) para poder avanzar y retroceder sin conexión;
   - `/_next/image`: sin conexión, sirve el original descargado;
   - nunca guarda `/api` (asistente, gestor) ni `/admin`.

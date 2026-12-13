@@ -3,10 +3,14 @@
  * The local composer always runs; a model (Claude, else DeepSeek) is tried only when configured and
  * never blocks an answer.
  */
-import type { AssistantAnswer, AssistantRequest } from "@/domain/types";
+import { getPublishedClaim, getSite, inLocale } from "@/data/content";
+import type { AssistantAnswer, AssistantRequest, Site } from "@/domain/types";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
+import { getT } from "@/i18n/messages";
+import type { T } from "@/i18n/types";
 import { answerWithAnthropic, anthropicEnabled } from "./anthropic";
 import { answerWithDeepSeek, deepseekEnabled } from "./deepseek";
-import { composeLocal } from "./compose-local";
+import { composeLocal, type ComposeInput } from "./compose-local";
 import { prepare } from "./local";
 import { validateAnswer } from "./validate";
 
@@ -18,11 +22,33 @@ export interface AnswerOptions {
    * keeps the deterministic local answer.
    */
   allowModel?: () => boolean;
+  /** Wording for locally composed text; defaults to the catalog of `req.locale` (Spanish when absent). */
+  t?: T<"assistant">;
+}
+
+/**
+ * `input` with the retrieved claims and the places read in `locale`. Evidence is found on the Spanish
+ * originals (aliases, keywords); what the visitor reads comes from the same records in their language.
+ */
+function inVisitorLanguage(input: ComposeInput): ComposeInput {
+  const localSite = (s: Site) => getSite(s.id) ?? s;
+  return {
+    ...input,
+    sites: { ...input.sites, mentioned: input.sites.mentioned.map(localSite), all: input.sites.all.map(localSite) },
+    retrieval: { ...input.retrieval, claims: input.retrieval.claims.map((c) => ({ ...c, claim: getPublishedClaim(c.claim.id) ?? c.claim })) },
+  };
+}
+
+/** The deterministic answer, written in the visitor's language with the content of that language. */
+function composeInLanguage(input: ComposeInput, locale: Locale, t: AnswerOptions["t"] & object): AssistantAnswer {
+  return inLocale(locale, () => validateAnswer(composeLocal(locale === DEFAULT_LOCALE ? input : inVisitorLanguage(input)), t));
 }
 
 export async function answerQuestion(req: AssistantRequest, options: AnswerOptions = {}): Promise<AssistantAnswer> {
-  const input = prepare(req);
-  const local = validateAnswer(composeLocal(input));
+  const locale = req.locale ?? DEFAULT_LOCALE;
+  const t = options.t ?? getT(locale, "assistant");
+  const input = prepare(req, t);
+  const local = composeInLanguage(input, locale, t);
   // Strict mode: nothing for the model to add when there is no evidence to ground the historical
   // part of a heritage or mixed question; the local composer says honestly that it is not in the
   // sources. Open mode lets the model answer from general knowledge, labelled as unverified.
@@ -39,4 +65,4 @@ export async function answerQuestion(req: AssistantRequest, options: AnswerOptio
 export { classifyIntent, isPlanRequest } from "./router";
 export { resolveSites, retrieveClaims } from "./retrieval";
 export { validateAnswer, placeTokens } from "./validate";
-export { phraseClaim } from "./compose-local";
+export { abstainLead, phraseClaim } from "./compose-local";

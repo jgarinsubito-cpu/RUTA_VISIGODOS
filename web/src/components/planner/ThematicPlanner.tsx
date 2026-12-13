@@ -5,7 +5,8 @@
  * proposed to the trip for review (nothing changes until they accept). Where to eat, sleep and
  * rent a car is then chosen day by day in Mi viaje.
  */
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useT } from "@/components/shell/I18nProvider";
 import { useId, useState } from "react";
 import { getSite, localities, showcase } from "@/data/content";
 import { composeThematicPlan, type ThematicRequest } from "@/domain/thematic";
@@ -13,23 +14,19 @@ import { addDays, MAX_DAYS } from "@/domain/planner";
 import { parseClock } from "@/domain/time";
 import type { TransportMode, TravelPace, TripContext, VisitorProfile } from "@/domain/types";
 import { formatShortDate } from "@/lib/hours";
-import { TRANSPORT_LABEL } from "@/lib/labels";
 import { useAppState } from "@/state/store";
 import { requestPlan } from "@/components/tripview/proposals";
 import { DayPicker, TimeSelect } from "@/components/shared/DateTimeFields";
 import { NonVisigothicBadge } from "@/components/shared/DemoBadge";
 import { IconInfo, IconRoute } from "@/components/shell/icons";
 
-const PACE_LABEL: Record<TravelPace, { label: string; hint: string }> = {
-  relaxed: { label: "Tranquilo", hint: "Unas 5 horas de visitas al día" },
-  balanced: { label: "Equilibrado", hint: "Unas 7 horas al día" },
-  full: { label: "Intenso", hint: "Todo el horario" },
-};
-const PROFILE_LABEL: Record<VisitorProfile, string> = { general: "General", family: "En familia", expert: "Experto" };
+const PACES: readonly TravelPace[] = ["relaxed", "balanced", "full"];
+const PROFILES: readonly VisitorProfile[] = ["general", "family", "expert"];
+const TRANSPORTS: readonly TransportMode[] = ["walk", "car"];
 
-const legend = "mb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted";
+const legend = "mb-1 text-caption font-semibold text-ink-muted";
 const chip =
-  "relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-stone px-4 text-sm text-ink hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:font-semibold has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
+  "chip relative cursor-pointer text-body has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
 
 function capitalize(t: string) {
   return t.charAt(0).toUpperCase() + t.slice(1);
@@ -53,6 +50,8 @@ function Radios<T extends string | number>({ name, value, options, onChange, lab
 
 export function ThematicPlanner() {
   const id = useId();
+  const t = useT("planner");
+  const plannerT = { domain: useT("domain"), warnings: useT("warnings"), common: useT("common") };
   const stored = useAppState((s) => s.context);
   const preferences = useAppState((s) => s.preferences);
   const pending = useAppState((s) => s.pendingProposal !== null);
@@ -68,46 +67,43 @@ export function ThematicPlanner() {
   const [context, setContext] = useState<TripContext>({ ...stored, startTime: stored.startTime || "09:30", endTime: stored.endTime || "19:00" });
   const [proposed, setProposed] = useState(false);
   const patch = (p: Partial<TripContext>) => setContext((c) => ({ ...c, ...p }));
-  const timeError = parseClock(context.endTime) <= parseClock(context.startTime) ? "La hora de fin debe ser posterior a la de inicio." : null;
+  const timeError = parseClock(context.endTime) <= parseClock(context.startTime) ? t("timeError") : null;
 
   const request: ThematicRequest = { themes: chosenThemes, days, start, includeOther, pace, context: { ...context, area: start || context.area } };
   // A few dozen places: composing on every change is instant.
-  const plan = timeError ? null : composeThematicPlan(request);
+  const plan = timeError ? null : composeThematicPlan(request, { t: plannerT });
 
   function propose() {
     if (!plan || plan.entries.length === 0) return;
-    const notes = plan.leftovers.length
-      ? [`No caben en ${days === 1 ? "el día" : `los ${days} días`}: ${plan.leftovers.map((l) => getSite(l.siteId)?.name ?? l.siteId).join(", ")}. Prueba con más días o un ritmo más intenso.`]
-      : [];
+    const places = plan.leftovers.map((l) => getSite(l.siteId)?.name ?? l.siteId).join(", ");
+    const notes = plan.leftovers.length ? [t.plural("leftoversNote", days, { places })] : [];
     if (requestPlan(plan.entries, plan.context, notes)) setProposed(true);
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 md:px-8 md:py-8">
+    <div className="mx-auto flex w-full max-w-wide flex-col gap-8 px-4 py-5 md:px-8 md:py-8">
       <header className="flex flex-col gap-2">
-        <p className="text-2xs font-semibold uppercase tracking-wider text-accent">Planificador</p>
-        <h1 className="font-display text-3xl leading-tight text-ink md:text-4xl">Organiza tu recorrido</h1>
-        <p className="max-w-2xl text-lead leading-relaxed text-ink-muted">
-          Elige lo que te interesa y cuánto tiempo tienes. Ordenamos los lugares para que la historia se entienda y los trayectos sean cortos. Después, en Mi viaje, eliges dónde comer, dormir y alquilar un coche.
-        </p>
-        <p className="text-sm text-ink-muted">
-          ¿Prefieres un recorrido ya hecho?{" "}
+        <p className="eyebrow">{t("eyebrow")}</p>
+        <h1 className="font-display text-heading leading-tight text-ink md:text-heading-lg">{t("title")}</h1>
+        <p className="max-w-measure text-lead text-ink-muted">{t("intro")}</p>
+        <p className="text-caption text-ink-muted">
+          {t("readyMade")}{" "}
           <Link href="/rutas" className="font-semibold text-ink underline underline-offset-4">
-            Ver rutas propuestas
+            {t("seeRoutes")}
           </Link>
         </p>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <form
-          className="flex min-w-0 flex-col gap-5 rounded-2xl border border-stone bg-surface p-4 md:p-5"
+          className="flex min-w-0 flex-col gap-5 rounded-card border border-stone bg-surface p-4 md:p-5"
           onSubmit={(e) => {
             e.preventDefault();
             propose();
           }}
         >
           <fieldset className="flex flex-col">
-            <legend className={legend}>¿Qué te interesa?</legend>
+            <legend className={legend}>{t("themes")}</legend>
             <div className="flex flex-wrap gap-2">
               {themes.map((t) => (
                 <label key={t} className={chip}>
@@ -121,38 +117,38 @@ export function ThematicPlanner() {
                 </label>
               ))}
             </div>
-            <p className="mt-1 text-xs text-ink-muted">Sin elegir ninguno, entran todos los lugares visigodos.</p>
+            <p className="mt-1 text-caption text-ink-muted">{t("themesHint")}</p>
           </fieldset>
 
           <Radios
             name={`${id}-days`}
-            label="¿Cuántos días?"
+            label={t("days")}
             value={days}
             onChange={setDays}
-            options={Array.from({ length: MAX_DAYS }, (_, i) => ({ value: i + 1, label: i === 0 ? "1 día" : `${i + 1} días` }))}
+            options={Array.from({ length: MAX_DAYS }, (_, i) => ({ value: i + 1, label: t.plural("dayCount", i + 1) }))}
           />
 
-          <DayPicker value={context.date} onChange={(date) => patch({ date })} legend="Primer día" />
-          <p className="-mt-3 text-xs text-ink-muted">Con fecha comprobamos qué abre cada día.</p>
+          <DayPicker value={context.date} onChange={(date) => patch({ date })} legend={t("firstDay")} />
+          <p className="-mt-3 text-caption text-ink-muted">{t("dateHint")}</p>
 
-          <div className="grid gap-4 sm:grid-cols-[auto_auto_1fr] sm:items-end">
+          <div className="grid gap-4 md:grid-cols-[auto_auto_1fr] md:items-end">
             <div className="flex flex-col gap-1">
               <label htmlFor={`${id}-start`} className={legend}>
-                Desde
+                {t("from")}
               </label>
               <TimeSelect id={`${id}-start`} value={context.startTime} onChange={(startTime) => patch({ startTime })} />
             </div>
             <div className="flex flex-col gap-1">
               <label htmlFor={`${id}-end`} className={legend}>
-                Hasta
+                {t("to")}
               </label>
               <TimeSelect id={`${id}-end`} value={context.endTime} onChange={(endTime) => patch({ endTime })} invalid={Boolean(timeError)} describedBy={timeError ? `${id}-time-error` : undefined} />
             </div>
             <div className="flex flex-col gap-1">
               <label htmlFor={`${id}-town`} className={legend}>
-                Empiezas en
+                {t("startTown")}
               </label>
-              <select id={`${id}-town`} value={start} onChange={(e) => setStart(e.target.value)} className="min-h-11 rounded-xl border border-stone bg-surface px-3 text-sm text-ink">
+              <select id={`${id}-town`} value={start} onChange={(e) => setStart(e.target.value)} className="field max-w-xs">
                 {towns.map((t) => (
                   <option key={t} value={t}>
                     {t}
@@ -162,58 +158,60 @@ export function ThematicPlanner() {
             </div>
           </div>
           {timeError && (
-            <p id={`${id}-time-error`} className="-mt-3 text-sm text-danger">
+            <p id={`${id}-time-error`} className="-mt-3 text-caption text-danger">
               {timeError}
             </p>
           )}
 
           <Radios
             name={`${id}-transport`}
-            label="¿Cómo te mueves?"
+            label={t("transport")}
             value={context.transport}
             onChange={(transport: TransportMode) => patch({ transport })}
-            options={(Object.keys(TRANSPORT_LABEL) as TransportMode[]).map((m) => ({ value: m, label: TRANSPORT_LABEL[m] }))}
+            options={TRANSPORTS.map((m) => ({ value: m, label: t(`transport.${m}`) }))}
           />
           <fieldset className="flex flex-col">
-            <legend className={legend}>Ritmo</legend>
-            <div className="flex flex-wrap gap-2">
-              {(Object.keys(PACE_LABEL) as TravelPace[]).map((p) => (
-                <label key={p} className={chip} title={PACE_LABEL[p].hint}>
+            <legend className={legend}>{t("pace")}</legend>
+            {/* Each pace says what it means on screen (a phone has no hover for a title). */}
+            <div className="grid gap-2 md:grid-cols-3">
+              {PACES.map((p) => (
+                <label key={p} className={`${chip} h-auto flex-col items-start justify-center gap-0 rounded-card py-2 text-left`}>
                   <input type="radio" name={`${id}-pace`} checked={pace === p} onChange={() => setPace(p)} className="sr-only" />
-                  {PACE_LABEL[p].label}
-                  <span className="sr-only">: {PACE_LABEL[p].hint}</span>
+                  {t(`pace.${p}`)}
+                  <span className="sr-only">: </span>
+                  <span className="text-caption font-normal">{t(`pace.${p}.hint`)}</span>
                 </label>
               ))}
             </div>
-            <p className="mt-1 text-xs text-ink-muted">{PACE_LABEL[pace].hint}, sin contar la comida.</p>
+            <p className="mt-1 text-caption text-ink-muted">{t("paceNote", { hint: t(`pace.${pace}.hint`) })}</p>
           </fieldset>
           <Radios
             name={`${id}-profile`}
-            label="Viajas"
+            label={t("profile")}
             value={context.profile}
             onChange={(profile: VisitorProfile) => patch({ profile })}
-            options={(Object.keys(PROFILE_LABEL) as VisitorProfile[]).map((p) => ({ value: p, label: PROFILE_LABEL[p] }))}
+            options={PROFILES.map((p) => ({ value: p, label: t(`profile.${p}`) }))}
           />
 
           <div className="flex flex-col gap-1">
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-body text-ink">
               <input type="checkbox" checked={includeOther} onChange={(e) => setIncludeOther(e.target.checked)} className="h-5 w-5 accent-primary" />
-              Incluir patrimonio no visigodo de los mismos temas
+              {t("includeOther")}
             </label>
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+            <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-body text-ink">
               <input type="checkbox" checked={context.stepFreeRequired} onChange={(e) => patch({ stepFreeRequired: e.target.checked })} className="h-5 w-5 accent-primary" />
-              Necesito acceso sin escalones
+              {t("stepFree")}
             </label>
           </div>
         </form>
 
         <section aria-labelledby={`${id}-preview`} aria-live="polite" className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-6 lg:self-start">
-          <div className="flex flex-col gap-4 rounded-2xl border border-stone bg-surface p-4 md:p-5">
-            <h2 id={`${id}-preview`} className="font-display text-2xl text-ink">
-              Tu recorrido
+          <div className="flex flex-col gap-4 rounded-card border border-stone bg-surface p-4 md:p-5">
+            <h2 id={`${id}-preview`} className="font-display text-title text-ink">
+              {t("preview")}
             </h2>
             {!plan || plan.entries.length === 0 ? (
-              <p className="text-sm text-ink-muted">{plan && plan.matched === 0 ? "Ningún lugar coincide con esos temas. Prueba con otros o incluye el patrimonio no visigodo." : "Ajusta las opciones para ver el recorrido."}</p>
+              <p className="text-caption text-ink-muted">{plan && plan.matched === 0 ? t("noMatch") : t("adjust")}</p>
             ) : (
               <>
                 <ol className="flex flex-col gap-4">
@@ -221,20 +219,20 @@ export function ThematicPlanner() {
                     const list = plan.entries.filter((e) => e.day === d);
                     return (
                       <li key={d} className="flex flex-col gap-1.5">
-                        <h3 className="text-sm font-semibold text-ink">
-                          Día {d + 1}
+                        <h3 className="text-body font-semibold text-ink">
+                          {t("day", { day: d + 1 })}
                           {context.date && <span className="ml-1.5 font-normal text-ink-muted">{formatShortDate(addDays(context.date, d))}</span>}
                         </h3>
                         {list.length === 0 ? (
-                          <p className="text-sm text-ink-muted">Libre: no quedan lugares que encajen.</p>
+                          <p className="text-caption text-ink-muted">{t("freeDay")}</p>
                         ) : (
                           <ol className="flex flex-col gap-1">
                             {list.map((e) => {
                               const site = getSite(e.siteId);
                               return (
-                                <li key={e.siteId} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-ink">
+                                <li key={e.siteId} className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body text-ink">
                                   <span className="font-medium">{site?.name ?? e.siteId}</span>
-                                  <span className="text-xs text-ink-muted">{site?.locality}</span>
+                                  <span className="text-caption text-ink-muted">{site?.locality}</span>
                                   {site && !site.visigothic && <NonVisigothicBadge />}
                                 </li>
                               );
@@ -245,31 +243,29 @@ export function ThematicPlanner() {
                     );
                   })}
                 </ol>
-                <p className="text-xs text-ink-muted">Cada día lleva una hora para comer entre las 13:00 y las 15:00. Verás las horas exactas al revisar.</p>
+                <p className="text-caption text-ink-muted">{t("lunchNote")}</p>
                 {plan.leftovers.length > 0 && (
-                  <div className="flex gap-2 rounded-xl border border-warn/40 bg-warn-soft p-3 text-sm text-ink">
+                  <div className="flex gap-2 rounded-card border border-warn/40 bg-warn-soft p-3 text-body text-ink">
                     <IconInfo width={18} height={18} className="mt-0.5 shrink-0 text-warn" />
-                    <p>
-                      No caben: {plan.leftovers.map((l) => getSite(l.siteId)?.name ?? l.siteId).join(", ")}. Prueba con más días o un ritmo más intenso.
-                    </p>
+                    <p>{t("leftovers", { places: plan.leftovers.map((l) => getSite(l.siteId)?.name ?? l.siteId).join(", ") })}</p>
                   </div>
                 )}
                 <button
                   type="button"
                   onClick={propose}
                   disabled={pending}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+                  className="btn btn-primary"
                 >
                   <IconRoute width={18} height={18} />
-                  Revisar y añadir a mi viaje
+                  {t("propose")}
                 </button>
-                {tripStops > 0 && <p className="text-xs text-ink-muted">Sustituirá las paradas que tienes ahora en tu viaje; lo verás antes de aceptar.</p>}
+                {tripStops > 0 && <p className="text-caption text-ink-muted">{t("replaces")}</p>}
               </>
             )}
           </div>
           {proposed && tripStops > 0 && !pending && (
-            <Link href="/mi-viaje" className="inline-flex min-h-11 items-center justify-center rounded-full border border-stone bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-muted">
-              Ir a Mi viaje y elegir dónde comer y dormir
+            <Link href="/mi-viaje" className="btn btn-secondary">
+              {t("goToTrip")}
             </Link>
           )}
         </section>

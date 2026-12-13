@@ -4,7 +4,7 @@ Cuando el visitante tiene un viaje con fecha, el asistente se adelanta: avisa de
 
 ## Qué ve el visitante
 
-- **Mi viaje, «Avisos del asistente».** Muestra cada aviso con el tipo, el día, a qué paradas afecta, la fuente y la hora de la consulta. Si un orden distinto deja los lugares al aire libre en las horas más secas, aparece «Ver el cambio propuesto». El cambio pasa por la revisión de siempre: nada cambia hasta que el visitante lo acepta.
+- **Mi viaje, «Tiempo y tráfico»** (aparece cuando el viaje tiene fecha). Muestra cada aviso con el tipo, el día, a qué paradas afecta, la fuente y la hora de la consulta. Si un orden distinto deja los lugares al aire libre en las horas más secas, aparece «Ver el cambio propuesto». El cambio pasa por la revisión de siempre: nada cambia hasta que el visitante lo acepta.
 - **Aviso al abrir la app.** Cada aviso importante se muestra una vez por dispositivo, en cualquier pantalla, con un enlace a Mi viaje. No aparece en Mi viaje, en los recorridos guiados, en el modo coche ni mientras haya un aviso de cercanía.
 - **Sin fecha no hay avisos.** El apartado pide poner una. Si el viaje empieza dentro de más de una semana, dice desde qué día habrá previsión: AEMET da 7 días.
 

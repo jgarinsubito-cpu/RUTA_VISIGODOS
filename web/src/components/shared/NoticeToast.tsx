@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { actions, getAppState, useAppState, type AppState } from "@/state/store";
 import { IconClose } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 
 const DISMISS_MS = 5000;
 const UNDO_DISMISS_MS = 8000;
@@ -15,18 +16,19 @@ type Notice = NonNullable<AppState["notice"]>;
 
 /** Keyed by notice id: the pause state belongs to one notice and never leaks into the next. */
 function ToastBody({ notice }: { notice: Notice }) {
+  const t = useT("shared");
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     if (paused) return;
     const id = notice.id;
-    const t = window.setTimeout(
+    const timer = window.setTimeout(
       () => {
         if (getAppState().notice?.id === id) actions.clearNotice();
       },
       notice.undoable ? UNDO_DISMISS_MS : DISMISS_MS,
     );
-    return () => window.clearTimeout(t);
+    return () => window.clearTimeout(timer);
   }, [notice, paused]);
 
   return (
@@ -35,7 +37,7 @@ function ToastBody({ notice }: { notice: Notice }) {
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-xl bg-ink py-1.5 pl-4 pr-1.5 text-sm text-ivory shadow-lg"
+      className="pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-card bg-ink py-1.5 pl-4 pr-1.5 text-caption text-ivory shadow-overlay"
     >
       <p className="flex-1 py-2">{notice.text}</p>
       {notice.undoable && (
@@ -45,9 +47,9 @@ function ToastBody({ notice }: { notice: Notice }) {
             setPaused(false);
             actions.undo();
           }}
-          className="min-h-11 rounded-lg px-3 font-semibold text-accent-soft underline-offset-2 hover:underline"
+          className="min-h-11 rounded-card px-3 font-semibold text-accent-soft underline-offset-2 hover:underline"
         >
-          Deshacer
+          {t("notice.undo")}
         </button>
       )}
       <button
@@ -56,8 +58,8 @@ function ToastBody({ notice }: { notice: Notice }) {
           setPaused(false);
           actions.clearNotice();
         }}
-        aria-label="Cerrar aviso"
-        className="grid h-11 w-11 place-items-center rounded-lg text-ivory/80 hover:text-ivory"
+        aria-label={t("notice.close")}
+        className="grid h-11 w-11 place-items-center rounded-card text-ivory/80 hover:text-ivory"
       >
         <IconClose width={18} height={18} />
       </button>

@@ -14,7 +14,7 @@
       ],
       "lema": "El santuario donde se ofrecieron las coronas votivas",
       "categoria": "Yacimiento arqueológico",
-      "resumen": "Santuario hispanovisigodo junto a un manantial, en Guadamur, donde apareció en 1858 el Tesoro de Guarrazar. La visita recorre la basílica, el hospital de peregrinos, el edificio del manantial, la necrópolis y el cerro, en seis paradas.",
+      "resumen": "Santuario hispanovisigodo junto a un manantial, en Guadamur, donde apareció en 1858 el Tesoro de Guarrazar. La visita recorre la basílica, el hospital de peregrinos, el edificio del manantial, el lugar del hallazgo, la necrópolis y el cerro, en siete paradas.",
       "info": "Yacimiento al aire libre.",
       "alias": [
         "yacimiento de guarrazar",
@@ -103,12 +103,13 @@
       "tipo": "ruta",
       "id": "route-territorio-guarrazar",
       "nombre": "El territorio de Guarrazar",
-      "tema": "Agua, plomo, molinos y caminos alrededor del santuario",
-      "resumen": "Nueve paradas por el territorio de Guarrazar, en Guadamur y sus alrededores: el agua del manantial, el valle del plomo, las minas, los molinos, el camino de Mérida y los castillos.",
+      "tema": "Agua, plomo y caminos alrededor del santuario",
+      "resumen": "Cuatro paradas por el territorio de Guarrazar, en Guadamur y Polán: el agua del manantial y el valle del plomo, el coto minero, el castillo de Polán y los caminos de Guadamur. Los molinos del Guajaraz, la Torre de Cervatos y las minas de La Trinidad se cuentan por el camino, sin parada.",
       "transporte": "car",
       "limitaciones": [
         "Recorrido en coche; la variante en bici está pendiente de probar.",
-        "Algunas paradas están en fincas privadas y se ven desde el camino."
+        "El coto minero está en un terreno vallado: se ve desde el camino.",
+        "Los molinos del arroyo Guajaraz, la Torre de Cervatos y las minas de La Trinidad no tienen parada: no tienen acceso fácil o están en fincas privadas."
       ],
       "tipo_lugar": "landscape",
       "visigodo": true,
@@ -149,18 +150,6 @@
       "visigodo": false,
       "revisar": "¿El coto minero se presenta como patrimonio no visigodo?"
     },
-    "territorio-4": {
-      "visigodo": false,
-      "tipo": "monument"
-    },
-    "territorio-5": {
-      "visigodo": false,
-      "tipo": "monument"
-    },
-    "territorio-7": {
-      "visigodo": false,
-      "revisar": "¿Las minas se presentan como patrimonio no visigodo?"
-    },
     "territorio-8": {
       "visigodo": false,
       "tipo": "monument",
@@ -183,7 +172,10 @@
       "radio": 20
     },
     "guarrazar-5": {
-      "radio": 25
+      "radio": 12
+    },
+    "guarrazar-7": {
+      "radio": 20
     },
     "guarrazar-6": {
       "radio": 30
@@ -229,47 +221,364 @@
   "videos360": {
     "_nota": "Vídeos 360° grabados el 26/10/2026 (Drive: carpeta de vídeos 360°). Se preparan con web/scripts/preparar-360.ts y se enlazan a su parada. Un vídeo sin «descripcion» no se importa: la descripción (qué se ve, para quien no puede verlo) la escribe quien conoce la grabación. Ver docs/VIDEO360.md.",
     "base": "/media/360/",
-    "credito": "Grabación 360°: [autoría] para Ruta Visigoda de Toledo Plus.",
+    "credito": "Grabación 360°: Federico García Alva.",
     "paradas": {
-      "guarrazar-3": [
+      "castillo-guadamur": [
         {
-          "original": "yacimiento guarrazar hostel.mp4",
-          "archivo": "guarrazar-hospital",
-          "nombre": "El hospital de peregrinos en 360°",
-          "descripcion": "",
-          "revisar": "¿El archivo «hostel» es el hospital de peregrinos (parada 3)?"
+          "original": "castillo fuera.mp4",
+          "archivo": "castillo-exterior",
+          "nombre": "El castillo desde la explanada",
+          "descripcion": "Vista en 360° desde la explanada de tierra que hay ante el castillo de Guadamur. De frente, la puerta de entrada entre dos cubos, con la torre del homenaje detrás y las almenas en punta de la barrera exterior. Alrededor, un pinar con cipreses y algunas mesas a la sombra.",
+          "orientacion": 15
+        },
+        {
+          "original": "castillo dentro puerta.mp4",
+          "archivo": "castillo-acceso-interior",
+          "nombre": "Dentro del recinto, junto a la puerta",
+          "descripcion": "Vista en 360° desde el interior del recinto, nada más cruzar la puerta. De frente, una gran torre redonda de mampostería; a los lados, el paso de ronda con sus gradas de piedra y las almenas en punta. A la derecha queda el portón por el que se entra, bajo un arco de ladrillo.",
+          "orientacion": 90
+        },
+        {
+          "original": "castillo patio.mp4",
+          "archivo": "castillo-patio",
+          "nombre": "Ante la puerta del castillo",
+          "descripcion": "Vista en 360° desde el espacio que rodea el edificio principal. De frente, la escalinata de piedra que sube a la puerta del castillo, entre dos torres redondas y con una torre más alta a la izquierda. Alrededor corre el muro exterior, con gradas y almenas."
+        },
+        {
+          "original": "castillo arriba.mp4",
+          "archivo": "castillo-zona-alta",
+          "nombre": "Desde lo alto del castillo",
+          "descripcion": "Vista en 360° desde la terraza superior del castillo, con suelo de baldosa de barro y garitas almenadas en las esquinas. Por encima del pretil se ve el caserío de Guadamur y, hasta el horizonte, el campo llano con algún cerro aislado a lo lejos."
+        }
+      ],
+      "guarrazar-2": [
+        {
+          "original": "yacimiento guarrazar.mp4",
+          "archivo": "guarrazar-yacimiento",
+          "nombre": "La excavación de la basílica en 360°",
+          "descripcion": "Vista en 360° desde el borde de la zona de la basílica, en el yacimiento de Guarrazar. De frente, el corte de la excavación, delimitado con cuerda, con restos de muros y suelos al descubierto en la ladera. Alrededor hay bancos para los visitantes, olivos y, al fondo, los campos de cultivo."
         }
       ],
       "concilios-2": [
         {
           "original": "museo concilios.mp4",
           "archivo": "museo-concilios",
-          "nombre": "El Museo de los Concilios en 360°",
-          "descripcion": "",
-          "revisar": "¿En qué parada del museo se grabó? Propuesta: la nave (parada 2)."
-        }
-      ],
-      "castillo-guadamur": [
-        {
-          "original": "castillo patio.mp4",
-          "archivo": "castillo-patio",
-          "nombre": "El patio del castillo",
-          "descripcion": ""
-        },
-        {
-          "original": "castillo dentro puerta.mp4",
-          "archivo": "castillo-puerta",
-          "nombre": "La entrada del castillo",
-          "descripcion": ""
+          "nombre": "La iglesia de San Román en 360°",
+          "descripcion": "Vista en 360° desde el interior de la iglesia de San Román, sede del museo. A un lado, las naves con arcos de herradura sobre columnas y las paredes cubiertas de pinturas murales, con las vitrinas del museo al fondo. Al otro, la capilla mayor, con su cúpula de casetones y el retablo dorado. El techo es de madera."
         }
       ]
     },
     "sinParada": [
       {
         "original": "mezquita de las tornerias 2.mp4",
-        "archivo": "mezquita-tornerias",
-        "nota": "La Mezquita de las Tornerías no es parada de ningún recorrido: decidir si se añade a la ruta urbana (como patrimonio no visigodo) o se deja fuera."
+        "archivo": "tornerias-02",
+        "nota": "La Mezquita de las Tornerías no entra de momento en la ruta (decisión del 6/12/2026)."
       }
     ]
+  },
+  "visita": {
+    "_nota": "Datos prácticos por lugar (clave: su dirección en la web). Un horario solo sale como verificado si lleva «comprobado» (fecha en que se miró la fuente oficial). El modelo guarda un horario semanal: los cambios de temporada y los festivos van en «nota».",
+    "museo-de-los-concilios-y-de-la-cultura-visigoda": {
+      "semanal": {
+        "2": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "14:00"
+          ],
+          [
+            "16:00",
+            "18:00"
+          ]
+        ],
+        "7": [
+          [
+            "09:00",
+            "15:00"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Cerrado los lunes y el 1, 6 y 23 de enero, el 1 de mayo y el 24, 25 y 31 de diciembre. Último acceso, 15 minutos antes del cierre. Entrada temporalmente gratuita (tarifa general: 2 €).",
+      "direccion": "Calle de San Román, s/n, 45002 Toledo",
+      "telefono": "+34 925 22 78 72",
+      "web": "https://cultura.castillalamancha.es/museos/nuestros-museos/museo-de-los-concilios",
+      "fuente": "Portal de Cultura de Castilla-La Mancha, consultado el 11/12/2026"
+    },
+    "museo-de-santa-cruz": {
+      "semanal": {
+        "1": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "2": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "18:00"
+          ]
+        ],
+        "7": [
+          [
+            "09:00",
+            "15:00"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Cerrado el 1, 6 y 23 de enero, el 1 de mayo y el 24, 25 y 31 de diciembre. Último acceso, 15 minutos antes del cierre. Por obras, los cruceros no se visitan; siguen abiertas las salas de exposiciones temporales y el claustro. Entrada temporalmente gratuita (tarifa general: 4 €).",
+      "direccion": "Calle Miguel de Cervantes, 3, 45001 Toledo",
+      "telefono": "+34 925 22 14 02",
+      "web": "https://cultura.castillalamancha.es/museos/nuestros-museos/museo-de-santa-cruz",
+      "fuente": "Portal de Cultura de Castilla-La Mancha, consultado el 11/12/2026"
+    },
+    "el-salvador": {
+      "semanal": {
+        "1": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "2": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "7": [
+          [
+            "11:30",
+            "17:45"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Horario de invierno (del 16 de octubre al 28 de febrero). Del 1 de marzo al 15 de octubre cierra a las 18:45. El 24 y el 31 de diciembre, hasta las 13:00; cerrado el 25 de diciembre y el 1 de enero. La taquilla cierra 15 minutos antes. Entrada: 4 €; incluida en la pulsera turística (14 €).",
+      "direccion": "Plaza del Salvador, s/n, 45002 Toledo",
+      "web": "https://toledomonumental.com/en/monument-el-salvador-church/",
+      "fuente": "Toledo Monumental (gestor de la visita), consultado el 11/12/2026"
+    },
+    "santo-tome": {
+      "semanal": {
+        "1": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "2": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ],
+        "7": [
+          [
+            "10:00",
+            "17:45"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Horario de invierno (del 16 de octubre al 28 de febrero). Del 1 de marzo al 15 de octubre cierra a las 18:45. Cerrado el 25 de diciembre y el 1 de enero. Entrada: 4 €; incluida en la pulsera turística (14 €).",
+      "direccion": "Plaza del Conde, 4, 45002 Toledo",
+      "web": "https://toledomonumental.com/",
+      "fuente": "Toledo Monumental (listado de monumentos) y Turismo de Castilla-La Mancha, consultado el 11/12/2026"
+    },
+    "yacimiento-de-guarrazar": {
+      "nota": "Solo con visita guiada y reserva previa (635 900 123, reservas@guarrazar.com); el horario se fija al reservar. La visita dura unas 2 horas. Entrada individual: 9 €; se paga en el yacimiento.",
+      "telefono": "+34 635 900 123",
+      "web": "https://guarrazar.com/visitas-al-yacimiento/",
+      "fuente": "guarrazar.com, consultado el 11/12/2026"
+    },
+    "cuevas-de-hercules": {
+      "semanal": {
+        "2": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ],
+        "3": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ],
+        "4": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ],
+        "5": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ],
+        "6": [
+          [
+            "10:00",
+            "14:00"
+          ]
+        ]
+      },
+      "comprobado": "2026-12-11",
+      "nota": "Entrada gratuita. Cerrado domingos y lunes. Información: Consorcio de la Ciudad de Toledo, 925 28 42 89 (de lunes a viernes, de 9:00 a 14:00).",
+      "direccion": "Callejón de San Ginés, 3, 45002 Toledo",
+      "telefono": "+34 925 28 42 89",
+      "fuente": "documento «Datos para confirmar» de Garin, 11/12/2026; dirección, de la ficha del Consorcio"
+    },
+    "centro-de-interpretacion-de-guarrazar": {
+      "nota": "Sin horario oficial publicado. Información: Oficina de Turismo de Guadamur, calle Jorge Manrique, 10 (925 29 15 60, 683 19 85 03, turismo@guadamur.es).",
+      "telefono": "+34 925 29 15 60",
+      "fuente": "documento «Datos para confirmar» de Garin, 11/12/2026"
+    },
+    "calle-santa-justa": {
+      "siempreAbierto": true,
+      "comprobado": "2026-12-11",
+      "nota": "Se ve desde la calle, a cualquier hora.",
+      "fuente": "Trabajo de campo"
+    },
+    "portada-de-san-clemente": {
+      "siempreAbierto": true,
+      "comprobado": "2026-12-11",
+      "nota": "Se ve desde la calle, a cualquier hora.",
+      "fuente": "Trabajo de campo"
+    },
+    "el-coto-minero-de-guadamur": {
+      "siempreAbierto": true,
+      "comprobado": "2026-12-11",
+      "nota": "Se ve desde el camino, a cualquier hora. El terreno está vallado y no se puede entrar.",
+      "fuente": "Trabajo de campo (comentarios de localizaciones)"
+    },
+    "castillo-de-guadamur": {
+      "nota": "Con cita previa en la Oficina de Turismo de Guadamur (925 29 15 60, 683 19 85 03). Visitas guiadas lunes, martes y miércoles, con pases a las 10:00 y a las 11:30 (hora y media); algunos fines de semana, de forma excepcional.",
+      "telefono": "+34 925 29 15 60",
+      "fuente": "documento «Datos para confirmar» de Garin, 11/12/2026; pases, de la guía del castillo (2026)"
+    },
+    "casa-de-munecas-salyperla": {
+      "nota": "Con cita previa en la Oficina de Turismo de Guadamur (925 29 15 60, 683 19 85 03). Entrada: 4 €. Según el blog del museo (2024), abre todos los días salvo jueves, de 10:00 a 14:00.",
+      "telefono": "+34 925 29 15 60",
+      "fuente": "documento «Datos para confirmar» de Garin, 11/12/2026; precio y días, del blog del museo (2024)"
+    },
+    "vega-baja-de-toledo": {
+      "nota": "El recorrido es por el exterior. En el Cristo de la Vega, la columna visigoda y los nichos están fuera de la ermita, en un pequeño parque en la cabecera de la Vega Baja; también se ven desde el mirador de la Puerta del Cambrón. La ermita no tiene horario de visita publicado.",
+      "fuente": "documento «Datos para confirmar» de Garin, 11/12/2026"
+    }
   }
 }

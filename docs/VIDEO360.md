@@ -57,7 +57,7 @@ Los cinco vídeos preparados ocuparán varios cientos de MB. Hay tres opciones:
 
 - **Con la app**, en `/media/360/`. Es lo más sencillo si el alojamiento sirve archivos grandes con peticiones parciales (Range), que todos los habituales admiten.
 - **En un almacenamiento de objetos con CDN**, como Cloudflare R2, Bunny o S3 con CloudFront. Es lo recomendable para producción: se paga por tráfico y no carga el servidor de la app. Necesita CORS abierto para el dominio de la app, porque el visor lee el vídeo como textura.
-- **Supabase Storage**: solo con plan de pago, porque el plan gratuito limita cada archivo a 50 MB.
+- **Supabase Storage**: solo con plan de pago, porque el plan gratuito limita cada archivo a 50 MB. Con `base` en `/media/360/`, `importar-contenidos.ts --videos360 <carpeta preparada> --subir --subir-medios` los sube al almacén `stop-videos` (migración `20261202120000_stop_videos.sql`) y enlaza cada parada con su dirección pública. La subida es de una sola vez por archivo: si se corta con los más grandes, mejor un almacenamiento con CDN.
 
 ## Estado (05/11/2026)
 
@@ -80,6 +80,16 @@ Una parada también puede llevar panorámicas 360°: imágenes fijas equirrectan
 - Si la panorámica es una reconstrucción, lleva el mismo sello de certeza que los modelos 3D (excavado, restituido, hipótesis, huella) y en qué se basa. Una fotografía del lugar no lleva sello.
 - El gestor exige una descripción de al menos 40 caracteres y avisa si falta el crédito.
 - Pesan poco (la del interior de la basílica de Guarrazar, 1,7 MB): **sí entran en la descarga sin conexión**.
-- Tamaño recomendado: 4096 × 2048 px, en WebP o JPEG.
+- Tamaño recomendado: 4096 × 2048 px, en WebP o JPEG, y **5 MB como máximo** (el límite del almacén `place-images`).
 
-Código: `web/src/components/tour/StopPanoramas.tsx` (three.js). El tipo es `StopPanorama` en `domain/types.ts`. En `contenidos/ruta.json` se declaran en `panoramas360` de la parada (`file`, `name`, `text`; `status` si es una reconstrucción; `src`, `credit` y `startYaw` opcionales) y el archivo va en `contenidos/360/`. `--copiar-medios` lo copia a `web/public/media/360`.
+Código: `web/src/components/tour/StopPanoramas.tsx` (three.js). El tipo es `StopPanorama` en `domain/types.ts`.
+
+**Importación.** En `contenidos/ruta.json` se declaran en `panoramas360` de la parada (`file`, `name`, `text`; `status` si es una reconstrucción; `src`, `credit` y `startYaw` opcionales). El archivo **no va en git**: va en la carpeta de medios que se pasa con `--origen`, en `<--origen>/panoramas/`. El importador:
+
+- genera `src` `/media/panoramas/<archivo>`. No usa `/media/360/`, que es de los vídeos 360°: ahí una imagen no tiene almacén;
+- con `--copiar-medios`, la copia a `web/public/media/panoramas/` (solo para probar en local: `web/public/media/` no va en git);
+- con `--subir --subir-medios`, la sube al almacén `place-images`, en la carpeta `panoramas/`, y la parada enlaza su dirección pública.
+
+Si falta el archivo, la panorámica no se importa y el informe la lista en «Medios que faltan en el origen» como `panoramas/<archivo>`.
+
+También se pueden añadir o corregir a mano en `/admin`, en la ficha de la parada, sección «Panorámicas 360°», escribiendo la dirección de la imagen.

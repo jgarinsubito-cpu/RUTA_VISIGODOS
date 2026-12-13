@@ -5,23 +5,26 @@
  * reschedule, which the visitor reviews before anything in the trip changes.
  */
 import { useId, useState } from "react";
-import type { TransportMode, TripContext } from "@/domain/types";
+import { areaLabel } from "@/data/content";
+import type { TripContext } from "@/domain/types";
 import { parseClock } from "@/domain/time";
 import { formatShortDate } from "@/lib/hours";
-import { TRANSPORT_LABEL } from "@/lib/labels";
+import type { T } from "@/i18n/types";
+import { useT } from "@/components/shell/I18nProvider";
+import { TRANSPORT_MODES } from "@/components/trip/tripText";
 import { actions } from "@/state/store";
 import { IconInfo } from "@/components/shell/icons";
 import { DayPicker, TimeSelect } from "@/components/shared/DateTimeFields";
 import { requestContextChange, sameContext } from "./proposals";
 
-export function contextSummary(ctx: TripContext): string {
+export function contextSummary(ctx: TripContext, t: T<"trip">): string {
   return [
-    ctx.area,
-    ctx.date ? formatShortDate(ctx.date) : "Sin fecha",
-    (ctx.days ?? 1) > 1 ? `${ctx.days} días` : null,
+    areaLabel(ctx.area),
+    ctx.date ? formatShortDate(ctx.date) : t("form.noDate"),
+    (ctx.days ?? 1) > 1 ? t.plural("days", ctx.days ?? 1) : null,
     `${ctx.startTime}–${ctx.endTime}`,
-    TRANSPORT_LABEL[ctx.transport],
-    ctx.stepFreeRequired ? "Sin escalones" : null,
+    t(`transport.${ctx.transport}`),
+    ctx.stepFreeRequired ? t("form.stepFree") : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -44,13 +47,13 @@ export function focusTripDate() {
   });
 }
 
-function validate(d: TripContext): string | null {
-  if (!TIME_RE.test(d.startTime) || !TIME_RE.test(d.endTime)) return "Indica la hora de inicio y la de fin.";
-  if (parseClock(d.endTime) <= parseClock(d.startTime)) return "La hora de fin debe ser posterior a la de inicio.";
+function validate(d: TripContext, t: T<"trip">): string | null {
+  if (!TIME_RE.test(d.startTime) || !TIME_RE.test(d.endTime)) return t("form.errorTimes");
+  if (parseClock(d.endTime) <= parseClock(d.startTime)) return t("form.errorOrder");
   return null;
 }
 
-const label = "text-xs font-semibold uppercase tracking-wider text-ink-muted";
+const label = "text-caption font-semibold text-ink-muted";
 
 export interface TripContextFormProps {
   /** Constraints the current trip was scheduled with. */
@@ -65,9 +68,10 @@ export interface TripContextFormProps {
 export function TripContextForm({ tripContext, storedContext, hasStops, pending }: TripContextFormProps) {
   const [draft, setDraft] = useState<TripContext>(storedContext);
   const id = useId();
+  const t = useT("trip");
   const diverged = !sameContext(storedContext, tripContext);
   const changed = !sameContext(draft, tripContext);
-  const error = validate(draft);
+  const error = validate(draft, t);
 
   function patch(p: Partial<TripContext>) {
     setDraft((d) => ({ ...d, ...p }));
@@ -77,16 +81,16 @@ export function TripContextForm({ tripContext, storedContext, hasStops, pending 
     <details
       id={FORM_ID}
       open={diverged || undefined}
-      className="group rounded-2xl border border-stone bg-surface [&_summary::-webkit-details-marker]:hidden"
+      className="group rounded-card border border-stone bg-surface [&_summary::-webkit-details-marker]:hidden"
     >
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-card px-4 py-2.5">
         <span className="min-w-0">
-          <span className="block text-xs font-semibold uppercase tracking-wider text-ink-muted">{(tripContext.days ?? 1) > 1 ? "Tu viaje" : "Tu día"}</span>
-          <span className="block text-sm font-medium text-ink">{contextSummary(tripContext)}</span>
+          <span className="block text-caption font-semibold text-ink-muted">{(tripContext.days ?? 1) > 1 ? t("form.trip") : t("form.day")}</span>
+          <span className="block text-body font-medium text-ink">{contextSummary(tripContext, t)}</span>
         </span>
-        <span className="shrink-0 rounded-full border border-stone px-3 py-1 text-sm font-semibold text-primary">
-          <span className="group-open:hidden">Ajustar</span>
-          <span className="hidden group-open:inline">Ocultar</span>
+        <span className="shrink-0 rounded-control border-[1.5px] border-field-border px-3 py-1 text-caption font-semibold text-ink">
+          <span className="group-open:hidden">{t("form.adjust")}</span>
+          <span className="hidden group-open:inline">{t("form.hide")}</span>
         </span>
       </summary>
 
@@ -98,54 +102,54 @@ export function TripContextForm({ tripContext, storedContext, hasStops, pending 
         }}
       >
         {diverged && (
-          <div role="status" className="flex gap-2 rounded-xl border border-warn/40 bg-warn-soft p-3 text-sm text-ink">
+          <div role="status" className="flex gap-2 rounded-card border border-warn/40 bg-warn-soft p-3 text-body text-ink">
             <IconInfo width={18} height={18} className="mt-0.5 shrink-0 text-warn" />
             <div className="flex flex-col gap-2">
-              <p>Estos ajustes aún no se aplican a tu viaje: el cambio no se aceptó.</p>
+              <p>{t("form.diverged")}</p>
               <button
                 type="button"
                 onClick={() => actions.setContext(tripContext)}
-                className="min-h-11 self-start rounded-full border border-stone bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+                className="btn btn-secondary self-start"
               >
-                Volver a los ajustes del viaje
+                {t("form.restore")}
               </button>
             </div>
           </div>
         )}
 
         <DayPicker value={draft.date} onChange={(date) => patch({ date })} focusId={DATE_ID} />
-        <p className="-mt-2 text-xs text-ink-muted">Con fecha comprobamos los horarios de cada parada. Si el viaje dura varios días, es la fecha del primero.</p>
+        <p className="-mt-2 text-caption text-ink-muted">{t("form.dateHint")}</p>
 
         <fieldset className="flex flex-col gap-1">
-          <legend className={`${label} mb-1`}>Días</legend>
+          <legend className={`${label} mb-1`}>{t("form.days")}</legend>
           <div className="flex flex-wrap gap-2">
             {[1, 2, 3, 4].map((n) => (
               <label
                 key={n}
-                className="inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full border border-stone px-4 text-sm text-ink hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:font-semibold has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+                className="chip relative min-w-12 cursor-pointer text-body has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
               >
                 <input type="radio" name={`${id}-days`} value={n} checked={(draft.days ?? 1) === n} onChange={() => patch({ days: n })} className="sr-only" />
-                {n === 1 ? "1 día" : `${n} días`}
+                {t.plural("days", n)}
               </label>
             ))}
           </div>
         </fieldset>
 
-        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+        <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-body text-ink">
           <input type="checkbox" checked={Boolean(draft.lunchBreak)} onChange={(e) => patch({ lunchBreak: e.target.checked || undefined })} className="h-5 w-5 accent-primary" />
-          Reservar una hora para comer (entre las 13:00 y las 15:00)
+          {t("form.lunch")}
         </label>
 
-        <div className="grid grid-cols-2 gap-3 sm:max-w-md">
+        <div className="grid grid-cols-2 gap-3 md:max-w-md">
           <div className="flex flex-col gap-1">
             <label htmlFor={`${id}-start`} className={label}>
-              Desde
+              {t("form.from")}
             </label>
             <TimeSelect id={`${id}-start`} value={draft.startTime} onChange={(startTime) => patch({ startTime })} />
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor={`${id}-end`} className={label}>
-              Hasta
+              {t("form.to")}
             </label>
             <TimeSelect
               id={`${id}-end`}
@@ -157,14 +161,14 @@ export function TripContextForm({ tripContext, storedContext, hasStops, pending 
           </div>
         </div>
 
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <fieldset className="flex flex-col gap-1">
-            <legend className={`${label} mb-1`}>Transporte</legend>
+            <legend className={`${label} mb-1`}>{t("form.transport")}</legend>
             <div className="flex flex-wrap gap-2">
-              {(Object.keys(TRANSPORT_LABEL) as TransportMode[]).map((mode) => (
+              {TRANSPORT_MODES.map((mode) => (
                 <label
                   key={mode}
-                  className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-stone px-4 text-sm text-ink hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:font-semibold has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+                  className="chip relative cursor-pointer text-body has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
                 >
                   <input
                     type="radio"
@@ -174,52 +178,50 @@ export function TripContextForm({ tripContext, storedContext, hasStops, pending 
                     onChange={() => patch({ transport: mode })}
                     className="sr-only"
                   />
-                  {TRANSPORT_LABEL[mode]}
+                  {t(`transport.${mode}`)}
                 </label>
               ))}
             </div>
           </fieldset>
 
-          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+          <label className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-body text-ink">
             <input
               type="checkbox"
               checked={draft.stepFreeRequired}
               onChange={(e) => patch({ stepFreeRequired: e.target.checked })}
               className="h-5 w-5 accent-primary"
             />
-            Necesito acceso sin escalones
+            {t("stepFree")}
           </label>
         </div>
 
         {error && (
-          <p id={`${id}-error`} className="flex items-center gap-1.5 text-sm text-danger">
+          <p id={`${id}-error`} className="flex items-center gap-1.5 text-caption text-danger">
             <IconInfo width={16} height={16} className="shrink-0" />
             {error}
           </p>
         )}
 
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-ink-muted">
-            {hasStops
-              ? "Al aplicar, revisarás cómo cambian las horas antes de aceptar."
-              : "Se usarán al añadir lugares a tu viaje."}
+        <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+          <p className="text-caption text-ink-muted">
+            {hasStops ? t("form.applyHintStops") : t("form.applyHintEmpty")}
           </p>
           <div className="flex flex-wrap gap-2">
             {changed && (
               <button
                 type="button"
                 onClick={() => setDraft(tripContext)}
-                className="min-h-11 rounded-full border border-stone px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+                className="btn btn-secondary"
               >
-                Descartar
+                {t("form.discard")}
               </button>
             )}
             <button
               type="submit"
               disabled={!changed || !!error || pending}
-              className="min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+              className="btn btn-primary"
             >
-              {hasStops ? "Aplicar y revisar" : "Aplicar"}
+              {hasStops ? t("form.applyReview") : t("form.apply")}
             </button>
           </div>
         </div>

@@ -6,11 +6,14 @@
  *   rv-packs-v1         tours the visitor downloaded (kept across versions until removed)
  *
  * Pages: network first (short timeout), then the cached copy, then /sin-conexion.
- * Build assets (/_next/static): cache first. Media (/media, /images): cache first, with partial
- * (Range) responses built from the cached file so audio can seek offline. /_next/image falls
- * back to the cached original. The assistant and the admin (/api) are never cached.
+ * Build assets (/_next/static): cache first, but only those served `immutable` (a production
+ * build, whose file names change with their content). The dev server reuses a file name for new
+ * code: a copy kept from it would run old client code against new server HTML (hydration errors).
+ * Media (/media, /images): cache first, with partial (Range) responses built from the cached file
+ * so audio can seek offline. /_next/image falls back to the cached original. The assistant and the
+ * admin (/api) are never cached.
  */
-const VERSION = "2026-11-05";
+const VERSION = "2026-12-11";
 const SHELL = `rv-shell-${VERSION}`;
 const OFFLINE_URL = "/sin-conexion";
 const PRECACHE = ["/", OFFLINE_URL, "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
@@ -19,6 +22,11 @@ const NAV_TIMEOUT_MS = 4000;
 /** Build assets a page or a stylesheet refers to. */
 function assetUrls(text) {
   return [...new Set((text.match(/\/_next\/static\/[^"'\s)\\]+/g) ?? []).map((u) => u.replace(/&amp;/g, "&")))];
+}
+
+/** A build asset that can never change under its name (production); see the header. */
+function immutable(response) {
+  return /\bimmutable\b/.test(response.headers.get("Cache-Control") ?? "");
 }
 
 async function cacheWithAssets(cache, url) {
@@ -31,13 +39,13 @@ async function cacheWithAssets(cache, url) {
     assets.map(async (a) => {
       if (await cache.match(a)) return;
       const r = await fetch(a);
-      if (!r.ok) return;
+      if (!r.ok || !immutable(r)) return;
       await cache.put(a, r.clone());
       if (a.endsWith(".css")) {
         for (const nested of assetUrls(await r.text())) {
           if (!(await cache.match(nested))) {
             const n = await fetch(nested);
-            if (n.ok) await cache.put(nested, n);
+            if (n.ok && immutable(n)) await cache.put(nested, n);
           }
         }
       }
@@ -127,6 +135,15 @@ async function cacheFirst(request, store) {
   return res;
 }
 
+/** /_next/static: cache first for production assets only; anything else always from the network. */
+async function buildAsset(request) {
+  const cached = await fromCaches(request);
+  if (cached && immutable(cached)) return cached;
+  const res = await fetch(request);
+  if (res.ok && immutable(res)) (await caches.open(SHELL)).put(request.url, res.clone());
+  return res;
+}
+
 async function media(request) {
   const cached = await fromCaches(request);
   const range = request.headers.get("Range");
@@ -163,7 +180,7 @@ self.addEventListener("fetch", (event) => {
   if (request.mode === "navigate") {
     event.respondWith(navigate(request));
   } else if (sameOrigin && url.pathname.startsWith("/_next/static/")) {
-    event.respondWith(cacheFirst(request, true));
+    event.respondWith(buildAsset(request));
   } else if (sameOrigin && url.pathname === "/_next/image") {
     event.respondWith(optimizedImage(request));
   } else if ((sameOrigin && (url.pathname.startsWith("/media/") || url.pathname.startsWith("/images/"))) || url.pathname.includes("/storage/v1/object/public/")) {

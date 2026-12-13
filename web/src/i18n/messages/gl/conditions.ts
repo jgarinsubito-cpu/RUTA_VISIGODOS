@@ -1,0 +1,73 @@
+/** Namespace "conditions" in Galician. Mirrors es/conditions.ts key for key. */
+import type { NamespaceMessages } from "@/i18n/types";
+
+const messages: NamespaceMessages<"conditions"> = {
+  "incident.accident": "Accidente",
+  "incident.works": "Obras",
+  "incident.restriction": "Restrición de circulación",
+  "incident.congestion": "Retencións",
+  "incident.road": "Estado da estrada",
+  "incident.obstacle": "Obstáculo na vía",
+  "incident.other": "Incidencia",
+
+  "names.others": "{count} lugares máis",
+  between: "entre as {from} e as {to}",
+
+  "rain.title": "Posible chuvia en {where} ({value} %)",
+  "rain.detail": "Probabilidade de chuvia do {value} % {when}, mentres visitas ao aire libre {names}.",
+  "storm.title": "Posibles treboadas en {where} ({value} %)",
+  "storm.detail": "Probabilidade de treboada do {value} % {when}. No campo e en lugares altos, busca refuxio se oes tronos. Afecta a {names}.",
+  "heat.title": "Calor en {where}: ata {value} °C",
+  "heat.detail": "As horas centrais do día en {names} serán calorosas. Leva auga e gorra, e deixa a sombra ou os museos para a tarde.",
+  "frost.title": "Xeada a primeira hora en {where} ({value} °C)",
+  "frost.detail": "Mínima de {value} °C. Coidado co chan xeado en {names}.",
+  "wind.title": "Refachos de vento en {where} ({value} km/h)",
+  "wind.detail": "Refachos de ata {value} km/h. En {names}, afástate de muros en ruína e de árbores.",
+  "source.aemet": "Fonte: AEMET",
+  "source.aemetIssued": "Fonte: AEMET, previsión das {time}",
+
+  "traffic.onRoad": "{label} na {road}",
+  "traffic.near": "preto de {names}",
+  "traffic.onTheWay": "no camiño entre dúas paradas da túa viaxe",
+  "traffic.detail": "{title}, {where}.",
+  "traffic.until": "Previsto ata o {date}.",
+  "traffic.dateTime": "{day}/{month} ás {time}",
+  "source.dgt": "Fonte: DGT",
+  "source.dgtAt": "Fonte: DGT, consultado ás {time}",
+
+  "why.outdoorFirst": "Os lugares ao aire libre pasan antes, e os museos quedan para as horas con máis probabilidade de chuvia.",
+  "why.indoorFirst": "Os museos pasan antes, e os lugares ao aire libre quedan para as horas máis secas.",
+  "why.swapDays": "Intercámbianse os días {a} e {b}, para facer o campo o día máis seco.",
+  "why.note": "Para evitar a chuvia (previsión de AEMET): {why}",
+
+  "kind.rain": "Chuvia",
+  "kind.storm": "Treboada",
+  "kind.heat": "Calor",
+  "kind.frost": "Xeada",
+  "kind.wind": "Vento",
+  "kind.traffic": "Tráfico",
+  "severity.warning": "Aviso",
+  "severity.info": "Para ter en conta",
+  dayDate: "Día {day}, {date}",
+  title: "Tempo e tráfico",
+  tooEarly: "A previsión do tempo chega unha semana antes. Volve mirar a partir do {date}.",
+  loading: "Consultando o tempo e o tráfico…",
+  error: "Non puiden consultar o tempo nin o tráfico. Tentareino de novo nuns minutos.",
+  "unavailable.both": "Agora non podo consultar o tempo nin o tráfico.",
+  "none.traffic": "Sen avisos de tráfico para a túa viaxe.",
+  "none.weather": "Sen avisos de tempo para a túa viaxe.",
+  "none.all": "Sen avisos para a túa viaxe: nin chuvia nin incidencias de tráfico previstas preto das túas paradas.",
+  "unavailable.weather": "Agora non podo consultar o tempo.",
+  "unavailable.traffic": "Agora non podo consultar o tráfico.",
+  "proposal.offer": "Podo reordenar a túa viaxe para que os lugares ao aire libre queden nas horas máis secas.",
+  "proposal.see": "Ver o cambio proposto",
+  disclaimer: "Previsións, non certezas: revísaas antes de saír. Para o tráfico en tempo real, usa a túa app de mapas.",
+
+  "alert.region": "Aviso da túa guía sobre a túa viaxe",
+  "alert.from": "A túa guía · aviso para a túa viaxe",
+  "alert.close": "Pechar aviso",
+  "alert.seeChange": "Ver o cambio que propoño",
+  "alert.seeTrip": "Ver en A miña viaxe",
+};
+
+export default messages;

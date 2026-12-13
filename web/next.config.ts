@@ -8,6 +8,14 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  async redirects() {
+    // The assistant's page moved to /tu-guia («Tu guía»); old links and bookmarks keep working.
+    // Next passes the query (?site=, ?q=) through to the destination.
+    return [
+      { source: "/asistente", destination: "/tu-guia", permanent: true },
+      { source: "/:lang(ca|eu|gl|en|fr|pt|de|it)/asistente", destination: "/:lang/tu-guia", permanent: true },
+    ];
+  },
   async headers() {
     // The service worker must always be fetched fresh, or visitors keep an old version.
     return [

@@ -188,3 +188,15 @@ export const IconUser = (p: IconProps) => (
     <path d="M4 21a8 8 0 0 1 16 0" />
   </Base>
 );
+export const IconMenu = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M4 7h16M4 12h16M4 17h16" />
+  </Base>
+);
+/** No network: a signal fan with a slash. */
+export const IconOffline = (p: IconProps) => (
+  <Base {...p}>
+    <path d="M2.5 8.8a14 14 0 0 1 5-2.9M11 5.2a14 14 0 0 1 10.5 3.6M5.5 12.3a9 9 0 0 1 4-2M14.8 10.6a9 9 0 0 1 3.7 1.7M8.8 15.7a4.5 4.5 0 0 1 6.4 0" />
+    <path d="M12 19.5h.01M3 3l18 18" />
+  </Base>
+);

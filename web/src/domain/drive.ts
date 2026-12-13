@@ -11,8 +11,10 @@
  * Automatic playback happens only after the visitor pressed «Empezar» (PLAN.md: no audio by itself).
  */
 import { distanceMeters, type GeoFix } from "./geo";
-import type { RouteLeg, StopAudio } from "./types";
+import type { ContentLanguage, RouteLeg, StopAudio } from "./types";
 import type { TourStop } from "./tour";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
 
 /** In town by car: the car park or the street nearby. */
 export const DRIVE_URBAN_RADIUS_M = 200;
@@ -32,17 +34,28 @@ export interface DriveItem {
   stopIndex: number;
   title: string;
   audio: StopAudio;
+  /** Language its transcript is shown in (the stop's, or the route's for a stretch). */
+  shown?: ContentLanguage;
 }
 
-/** The programme: for each stop, the stretch that leads to it (if any) and then its narration. */
-export function driveItems(stops: readonly TourStop[], legs: readonly RouteLeg[] = []): DriveItem[] {
+/**
+ * The programme: for each stop, the stretch that leads to it (if any) and then its narration.
+ * Rendering code passes its translator (useT("tour")); a stretch's title is visitor text.
+ */
+export function driveItems(
+  stops: readonly TourStop[],
+  legs: readonly RouteLeg[] = [],
+  t: T<"tour"> = activeT("tour"),
+  /** Language the route's text (its stretches' transcripts) is shown in. */
+  legsShown?: ContentLanguage,
+): DriveItem[] {
   const legTo = new Map(legs.map((l) => [l.toStopId, l.audio]));
-  return stops.flatMap((t, i) => {
+  return stops.flatMap((stop, i) => {
     const items: DriveItem[] = [];
-    const leg = legTo.get(t.id);
-    if (leg) items.push({ id: `leg:${t.id}`, kind: "leg", stopIndex: i, title: `De camino a ${t.name}`, audio: leg });
-    const audio = t.stop?.audio;
-    if (audio) items.push({ id: `stop:${t.id}`, kind: "stop", stopIndex: i, title: t.name, audio });
+    const leg = legTo.get(stop.id);
+    if (leg) items.push({ id: `leg:${stop.id}`, kind: "leg", stopIndex: i, title: t("drive.legTitle", { name: stop.name }), audio: leg, shown: legsShown });
+    const audio = stop.stop?.audio;
+    if (audio) items.push({ id: `stop:${stop.id}`, kind: "stop", stopIndex: i, title: stop.name, audio, shown: stop.stop?.shown });
     return items;
   });
 }

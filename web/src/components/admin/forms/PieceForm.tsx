@@ -4,20 +4,19 @@
  * transcribed as it is, the claims that speak about it and its photos. A photo is shown on the web
  * only once the museum's permission is marked as granted.
  */
-import { useId, useState } from "react";
+import { useState } from "react";
 import { slugify } from "@/domain/editorial/records";
 import type { PieceImage } from "@/domain/types";
 import { adminActions } from "@/state/admin";
 import { IconClose } from "@/components/shell/icons";
-import { CheckField, Section, SelectField, TextField, btnSecondary } from "../ui";
+import { CheckField, FileButton, Section, SelectField, TextField } from "../ui";
 import type { FormProps } from "./shared";
 
-const iconButton = "grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30";
+const iconButton = "grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30";
 
 function ImagesEditor({ images, onChange }: { images: PieceImage[]; onChange: (v: PieceImage[]) => void }) {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileId = useId();
   const patch = (i: number, p: Partial<PieceImage>) => onChange(images.map((im, j) => (j === i ? { ...im, ...p } : im)));
 
   async function upload(file: File) {
@@ -34,11 +33,11 @@ function ImagesEditor({ images, onChange }: { images: PieceImage[]; onChange: (v
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {images.map((im, i) => (
-          <li key={`${im.src}-${i}`} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+          <li key={`${im.src}-${i}`} className="flex flex-col gap-3 rounded-card border border-stone p-3">
             <div className="flex items-start gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- admin preview of any uploaded file */}
-              <img src={im.src} alt="" className="h-24 w-24 shrink-0 rounded-lg object-cover" />
-              <p className="min-w-0 flex-1 text-xs text-ink-muted">{im.permission === "granted" ? "Se muestra en la web." : "No se muestra hasta que conste el permiso del museo."}</p>
+              <img src={im.src} alt="" className="h-24 w-24 shrink-0 rounded-card object-cover" />
+              <p className="min-w-0 flex-1 text-2xs text-ink-muted">{im.permission === "granted" ? "Se muestra en la web." : "No se muestra hasta que conste el permiso del museo."}</p>
               <button type="button" onClick={() => onChange(images.filter((_, j) => j !== i))} aria-label={`Quitar foto ${i + 1}`} className={iconButton}>
                 <IconClose width={18} />
               </button>
@@ -55,22 +54,9 @@ function ImagesEditor({ images, onChange }: { images: PieceImage[]; onChange: (v
         ))}
       </ol>
       <div className="flex flex-wrap items-center gap-3">
-        <label htmlFor={fileId} className={`${btnSecondary} cursor-pointer ${busy ? "pointer-events-none opacity-50" : ""}`}>
-          Subir una foto
-        </label>
-        <input
-          id={fileId}
-          type="file"
-          accept="image/jpeg,image/png,image/webp"
-          className="sr-only"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) void upload(f);
-            e.target.value = "";
-          }}
-        />
+        <FileButton label="Subir una foto" accept="image/jpeg,image/png,image/webp" disabled={busy} onFile={(file) => void upload(file)} />
         {message && (
-          <p role="status" className="text-sm text-ink-muted">
+          <p role="status" className="text-caption text-ink-muted">
             {message}
           </p>
         )}
@@ -88,7 +74,7 @@ export function PieceForm({ data, set, catalog, isNew, locked }: FormProps<"piec
 
   return (
     <>
-      <Section title="Pieza">
+      <Section paths={["date", "description", "inventory", "labelText", "material", "name", "owner", "slug"]} title="Pieza">
         <TextField
           label="Nombre (como en la cartela)"
           value={data.name}
@@ -125,7 +111,7 @@ export function PieceForm({ data, set, catalog, isNew, locked }: FormProps<"piec
         <CheckField label="Ejemplo (no es una pieza real)" checked={data.demo} onChange={(demo) => set({ demo })} />
       </Section>
 
-      <Section title="Dónde está" description="El museo donde se expone hoy.">
+      <Section paths={["museum"]} title="Dónde está" description="El museo donde se expone hoy.">
         <div className="grid gap-4 md:grid-cols-2">
           <TextField label="Museo" value={data.museum.name} path="museum.name" onChange={(name) => set({ museum: { ...data.museum, name: name ?? "" } })} />
           <SelectField
@@ -139,7 +125,7 @@ export function PieceForm({ data, set, catalog, isNew, locked }: FormProps<"piec
         </div>
       </Section>
 
-      <Section title="De dónde viene" description="El lugar de la ruta donde se halló: allí la app dice «se encontró aquí; hoy está en…».">
+      <Section paths={["originSiteId", "originStopId", "provenance"]} title="De dónde viene" description="El lugar de la ruta donde se halló: allí la app dice «se encontró aquí; hoy está en…».">
         <TextField label="Procedencia (como en la cartela)" value={data.provenance} path="provenance" onChange={(provenance) => set({ provenance: provenance ?? "" })} />
         <div className="grid gap-4 md:grid-cols-2">
           <SelectField
@@ -161,11 +147,11 @@ export function PieceForm({ data, set, catalog, isNew, locked }: FormProps<"piec
         </div>
       </Section>
 
-      <Section title="Afirmaciones" description="Las del lugar de origen o del museo que hablan de esta pieza. Solo las publicadas llegan a la web y al asistente.">
+      <Section paths={["claimIds"]} title="Afirmaciones" description="Las del lugar de origen o del museo que hablan de esta pieza. Solo las publicadas llegan a la web y al asistente.">
         {claimsOf.length === 0 ? (
-          <p className="text-sm text-ink-muted">Elige primero el lugar de origen o el museo.</p>
+          <p className="text-caption text-ink-muted">Elige primero el lugar de origen o el museo.</p>
         ) : (
-          <div className="flex max-h-72 flex-col overflow-y-auto rounded-xl border border-stone p-2">
+          <div className="flex max-h-72 flex-col overflow-y-auto rounded-card border border-stone p-2">
             {claimsOf.map((c) => (
               <CheckField
                 key={c.id}
@@ -178,7 +164,7 @@ export function PieceForm({ data, set, catalog, isNew, locked }: FormProps<"piec
         )}
       </Section>
 
-      <Section title="Fotos">
+      <Section paths={["images"]} title="Fotos">
         <ImagesEditor images={data.images} onChange={(images) => set({ images })} />
       </Section>
     </>

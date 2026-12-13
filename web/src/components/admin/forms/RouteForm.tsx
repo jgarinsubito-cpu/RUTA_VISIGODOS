@@ -1,6 +1,6 @@
 "use client";
 /** Route form: texts, transport, ordered stops (with the planner's duration) and assistant words. */
-import { useId, useState } from "react";
+import { useState } from "react";
 import { adminActions } from "@/state/admin";
 import { IllustratedRouteMap } from "@/components/tour/IllustratedRouteMap";
 import { slugify } from "@/domain/editorial/records";
@@ -9,7 +9,7 @@ import type { IllustratedMap, Route, RouteLeg, TransportMode } from "@/domain/ty
 import { AudioEditor } from "./StopForm";
 import { TRANSPORT_LABEL, formatDuration } from "@/lib/labels";
 import { IconChevronDown, IconClose } from "@/components/shell/icons";
-import { CheckField, Field, LinesField, NumberField, Section, SelectField, TextField, btnSecondary, inputClass } from "../ui";
+import { CheckField, FileButton, Field, LinesField, NumberField, Section, SelectField, TextField, btnSecondary, inputClass } from "../ui";
 import type { FormProps } from "./shared";
 
 /**
@@ -39,7 +39,7 @@ function LegsEditor({ data, set, catalog }: Pick<FormProps<"route">, "data" | "s
     next.sort((a, b) => (order.get(a.toStopId) ?? 0) - (order.get(b.toStopId) ?? 0));
     set({ legs: next.length ? next : undefined });
   };
-  if (tour.length === 0) return <p className="text-sm text-ink-muted">Añade primero las paradas de la ruta.</p>;
+  if (tour.length === 0) return <p className="text-caption text-ink-muted">Añade primero las paradas de la ruta.</p>;
   return (
     <ol className="flex flex-col gap-3">
       {tour.map((t, i) => {
@@ -47,12 +47,12 @@ function LegsEditor({ data, set, catalog }: Pick<FormProps<"route">, "data" | "s
         const leg = index === -1 ? undefined : legs[index];
         return (
           <li key={t.id}>
-            <details open={Boolean(leg)} className="rounded-xl border border-stone">
-              <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-3 text-sm font-semibold text-ink">
+            <details open={Boolean(leg)} className="rounded-card border border-stone">
+              <summary className="flex min-h-target cursor-pointer items-center justify-between gap-3 px-3 text-caption font-semibold text-ink">
                 <span>
                   {i === 0 ? "Antes de empezar" : "De camino"} a {i + 1}. {t.name}
                 </span>
-                <span className="text-xs font-normal text-ink-muted">{leg ? "Con audio" : "Sin audio"}</span>
+                <span className="text-2xs font-normal text-ink-muted">{leg ? "Con audio" : "Sin audio"}</span>
               </summary>
               <div className="px-3 pb-3">
                 <AudioEditor audio={leg?.audio} path={`legs.${index === -1 ? legs.length : index}.audio`} defaultLabel="Tramo en audio" onChange={(audio) => setLeg(t.id, audio)} />
@@ -80,7 +80,7 @@ function TourStopsEditor({ data, set, catalog }: Pick<FormProps<"route">, "data"
   if (!chosen) {
     return (
       <div className="flex flex-col gap-3">
-        <p className="text-sm text-ink-muted">
+        <p className="text-caption text-ink-muted">
           Ahora el recorrido pasa por todas las paradas de cada lugar, en su orden
           {candidates.length > 0 ? ` (${candidates.length} paradas)` : ""}. Elige paradas si la ruta solo debe contar algunas.
         </p>
@@ -96,19 +96,19 @@ function TourStopsEditor({ data, set, catalog }: Pick<FormProps<"route">, "data"
         {chosen.map((id, i) => {
           const stop = stopById.get(id);
           return (
-            <li key={`${id}-${i}`} className="flex items-center gap-2 rounded-xl border border-stone px-3 py-1.5">
-              <span className="w-6 shrink-0 text-sm font-semibold tabular-nums text-ink-muted">{i + 1}</span>
-              <span className="min-w-0 flex-1 text-sm text-ink">
+            <li key={`${id}-${i}`} className="flex items-center gap-2 rounded-card border border-stone px-3 py-1.5">
+              <span className="w-6 shrink-0 text-caption font-semibold tabular-nums text-ink-muted">{i + 1}</span>
+              <span className="min-w-0 flex-1 text-caption text-ink">
                 {stop ? stop.name : <span className="text-danger">{id} (no está entre las paradas)</span>}
-                {stop && <span className="block text-xs text-ink-muted">{siteName.get(stop.siteId)}</span>}
+                {stop && <span className="block text-2xs text-ink-muted">{siteName.get(stop.siteId)}</span>}
               </span>
-              <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Subir parada ${i + 1} del recorrido`} className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30">
+              <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Subir parada ${i + 1} del recorrido`} className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30">
                 <IconChevronDown width={18} className="rotate-180" />
               </button>
-              <button type="button" disabled={i === chosen.length - 1} onClick={() => move(i, 1)} aria-label={`Bajar parada ${i + 1} del recorrido`} className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30">
+              <button type="button" disabled={i === chosen.length - 1} onClick={() => move(i, 1)} aria-label={`Bajar parada ${i + 1} del recorrido`} className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30">
                 <IconChevronDown width={18} />
               </button>
-              <button type="button" onClick={() => set({ tourStopIds: chosen.filter((_, j) => j !== i) })} aria-label={`Quitar parada ${i + 1} del recorrido`} className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted">
+              <button type="button" onClick={() => set({ tourStopIds: chosen.filter((_, j) => j !== i) })} aria-label={`Quitar parada ${i + 1} del recorrido`} className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted">
                 <IconClose width={18} />
               </button>
             </li>
@@ -144,7 +144,7 @@ function TourStopsEditor({ data, set, catalog }: Pick<FormProps<"route">, "data"
           Añadir
         </button>
       </div>
-      <button type="button" onClick={() => set({ tourStopIds: undefined })} className="self-start text-sm font-semibold text-ink-muted underline underline-offset-4 hover:text-ink">
+      <button type="button" onClick={() => set({ tourStopIds: undefined })} className="btn btn-tertiary self-start">
         Volver a todas las paradas de cada lugar
       </button>
     </div>
@@ -154,7 +154,6 @@ function TourStopsEditor({ data, set, catalog }: Pick<FormProps<"route">, "data"
 function MapEditor({ data, set, catalog }: Pick<FormProps<"route">, "data" | "set" | "catalog">) {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileId = useId();
   const map = data.illustratedMap;
   const allStops = catalog.stops ?? [];
   const tourIds = data.tourStopIds ?? data.stopIds.flatMap((siteId) => allStops.filter((s) => s.siteId === siteId).sort((a, b) => a.order - b.order).map((s) => s.id));
@@ -197,22 +196,14 @@ function MapEditor({ data, set, catalog }: Pick<FormProps<"route">, "data" | "se
         <IllustratedRouteMap map={map} stopNumbers={new Map(tourIds.map((id, i) => [id, i + 1]))} stopNames={stopName} />
       )}
       <div className="flex flex-col gap-1">
-        <label htmlFor={fileId} className="text-sm font-semibold text-ink">
-          {map ? "Cambiar la imagen del mapa" : "Subir un mapa ilustrado"}
-        </label>
-        <input
-          id={fileId}
-          type="file"
+        <FileButton
+          label={map ? "Cambiar la imagen del mapa" : "Subir un mapa ilustrado"}
           accept="image/jpeg,image/png,image/webp"
           disabled={busy}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void upload(file);
-            e.target.value = "";
-          }}
-          className="min-h-11 w-full min-w-0 text-sm text-ink file:mr-3 file:min-h-11 file:rounded-full file:border file:border-stone file:bg-surface file:px-4 file:text-sm file:font-semibold file:text-ink"
+          hint="JPG, PNG o WebP. Una ilustración sin escala del recorrido."
+          onFile={(file) => void upload(file)}
         />
-        <p aria-live="polite" className="min-h-5 text-sm text-ink-muted">
+        <p aria-live="polite" className="min-h-5 text-caption text-ink-muted">
           {message ?? ""}
         </p>
       </div>
@@ -222,10 +213,10 @@ function MapEditor({ data, set, catalog }: Pick<FormProps<"route">, "data" | "se
           <TextField label="Pie" value={map.caption} path="illustratedMap.caption" hint="Di que es una ilustración sin escala." onChange={(caption) => patch({ caption: caption ?? "" })} />
           <TextField label="Crédito" value={map.credit} path="illustratedMap.credit" onChange={(credit) => patch({ credit: credit ?? "" })} />
           <fieldset className="flex flex-col gap-2">
-            <legend className="text-sm font-semibold text-ink">Posición de cada parada (% del ancho y del alto)</legend>
+            <legend className="text-caption font-semibold text-ink">Posición de cada parada (% del ancho y del alto)</legend>
             {tourIds.map((id, i) => (
               <div key={id} className="grid grid-cols-[minmax(0,1fr)_6rem_6rem] items-end gap-2">
-                <span className="pb-3 text-sm text-ink">
+                <span className="pb-3 text-caption text-ink">
                   {i + 1}. {stopName.get(id) ?? id}
                 </span>
                 <NumberField label="X" step="0.1" value={pinFor(id)?.x} path="illustratedMap.pins" onChange={(x) => setPin(id, { x })} />
@@ -257,7 +248,7 @@ export function RouteForm({ data, set, catalog, isNew, locked }: FormProps<"rout
 
   return (
     <>
-      <Section title="Ruta">
+      <Section paths={["name", "slug", "summary", "theme", "transport"]} title="Ruta">
         <div className="grid gap-4 md:grid-cols-2">
           <TextField
             label="Nombre"
@@ -287,9 +278,15 @@ export function RouteForm({ data, set, catalog, isNew, locked }: FormProps<"rout
           onChange={(transport) => set({ transport })}
         />
         <CheckField label="Contenido de demostración" checked={data.demo} onChange={(demo) => set({ demo })} hint="Se muestra con la etiqueta «Demo»." />
+        <CheckField
+          label="Ocultar en la web"
+          checked={data.hidden === true}
+          onChange={(hidden) => set({ hidden: hidden || undefined })}
+          hint="Al publicar, la ruta, su recorrido y su modo coche dejan de verse y el asistente no la propone; sus lugares siguen visibles. No se borra nada: desmárcala y publica para que vuelva."
+        />
       </Section>
 
-      <Section
+      <Section paths={["stopIds"]}
         title="Paradas"
         description={
           minutes !== null
@@ -301,18 +298,18 @@ export function RouteForm({ data, set, catalog, isNew, locked }: FormProps<"rout
           {stops.map((id, i) => {
             const site = siteById.get(id);
             return (
-              <li key={`${id}-${i}`} className="flex items-center gap-2 rounded-xl border border-stone px-3 py-1.5">
-                <span className="w-6 shrink-0 text-sm font-semibold tabular-nums text-ink-muted">{i + 1}</span>
-                <span className="min-w-0 flex-1 text-sm text-ink">
+              <li key={`${id}-${i}`} className="flex items-center gap-2 rounded-card border border-stone px-3 py-1.5">
+                <span className="w-6 shrink-0 text-caption font-semibold tabular-nums text-ink-muted">{i + 1}</span>
+                <span className="min-w-0 flex-1 text-caption text-ink">
                   {site ? site.name : <span className="text-danger">{id} (no está entre los lugares)</span>}
-                  {site && <span className="block text-xs text-ink-muted">{site.locality}</span>}
+                  {site && <span className="block text-2xs text-ink-muted">{site.locality}</span>}
                 </span>
                 <button
                   type="button"
                   disabled={i === 0}
                   onClick={() => moveStop(i, -1)}
                   aria-label={`Subir parada ${i + 1}`}
-                  className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30"
+                  className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30"
                 >
                   <IconChevronDown width={18} className="rotate-180" />
                 </button>
@@ -321,7 +318,7 @@ export function RouteForm({ data, set, catalog, isNew, locked }: FormProps<"rout
                   disabled={i === stops.length - 1}
                   onClick={() => moveStop(i, 1)}
                   aria-label={`Bajar parada ${i + 1}`}
-                  className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30"
+                  className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30"
                 >
                   <IconChevronDown width={18} />
                 </button>
@@ -329,7 +326,7 @@ export function RouteForm({ data, set, catalog, isNew, locked }: FormProps<"rout
                   type="button"
                   onClick={() => set({ stopIds: stops.filter((_, j) => j !== i) })}
                   aria-label={`Quitar parada ${i + 1}`}
-                  className="grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted"
+                  className="grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted"
                 >
                   <IconClose width={18} />
                 </button>
@@ -368,22 +365,22 @@ export function RouteForm({ data, set, catalog, isNew, locked }: FormProps<"rout
         </div>
       </Section>
 
-      <Section title="Recorrido guiado" description="Las paradas que cuenta el recorrido guiado de la ruta, en orden.">
+      <Section paths={["tourStopIds"]} title="Recorrido guiado" description="Las paradas que cuenta el recorrido guiado de la ruta, en orden.">
         <TourStopsEditor data={data} set={set} catalog={catalog} />
       </Section>
 
-      <Section
+      <Section paths={["legs"]}
         title="Modo coche: tramos en audio"
         description="Audios para escuchar de camino a cada parada, en el modo coche. Escríbelos para oír sin mirar: nada de «mira a tu izquierda». El relato de cada parada suena al llegar."
       >
         <LegsEditor data={data} set={set} catalog={catalog} />
       </Section>
 
-      <Section title="Mapa ilustrado" description="Un mapa dibujado del recorrido, sin escala, con sus paradas numeradas.">
+      <Section paths={["illustratedMap"]} title="Mapa ilustrado" description="Un mapa dibujado del recorrido, sin escala, con sus paradas numeradas.">
         <MapEditor data={data} set={set} catalog={catalog} />
       </Section>
 
-      <Section title="Asistente y avisos">
+      <Section paths={["keywords", "limitations"]} title="Asistente y avisos">
         <LinesField
           label="Palabras clave"
           optional

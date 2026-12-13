@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { demoCatalog } from "@/data/content";
 import { addDays, applyProposal, emptyTrip, LUNCH_FROM, planOf, proposeMoveToDay, proposePlan, proposeService, reschedule, schedule, schedulePlan, type PlannerOptions } from "./planner";
 import { composeThematicPlan, orderForThemes, type ThematicRequest } from "./thematic";
-import { openAt, rankServices, RANKING_CRITERIA, suggestForTrip } from "./services";
+import { openAt, rankServices, rankingCriteria, suggestForTrip } from "./services";
 import { estimateTravelProvider } from "./travel";
 import type { Service, Site, Trip, TripContext } from "./types";
 
@@ -216,7 +216,7 @@ describe("services in the trip", () => {
     ];
     const ranked = rankServices(list, base).map((r) => r.service.id);
     expect(ranked).toEqual(["linked", "near-open", "far-sponsored"]);
-    expect(RANKING_CRITERIA.join(" ")).toContain("no cambia este orden");
+    expect(rankingCriteria().join(" ")).toContain("no cambia este orden");
   });
 
   it("knows when a service is open only from checked hours", () => {

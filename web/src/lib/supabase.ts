@@ -8,10 +8,11 @@
  * says accounts are not available.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { SUPABASE_PUBLIC_KEY, SUPABASE_URL } from "./supabase-env";
 
 // Literal references: Next.js inlines NEXT_PUBLIC_ variables only when written out in full.
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const URL = SUPABASE_URL;
+const KEY = SUPABASE_PUBLIC_KEY;
 
 let client: SupabaseClient | null | undefined;
 

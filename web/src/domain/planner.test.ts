@@ -15,17 +15,20 @@ import {
   reschedule,
   routeMinutes,
   schedule,
-  WARN_ACCESS,
-  WARN_EXAMPLE_HOURS,
-  WARN_NO_DATE,
-  WARN_TRAVEL_ESTIMATE,
-  WARN_UNKNOWN_HOURS,
   type PlannerOptions,
   type PlannerProposal,
 } from "./planner";
 import { estimateTravelMinutes } from "./travel";
 import type { Site, Trip, TripContext, TripStop } from "./types";
-import { describeWarning, groupWarnings } from "./warnings";
+import { describeWarning, groupWarnings, travelEstimateNote } from "./warnings";
+import es from "@/i18n/messages/es";
+
+// Spanish text from the catalog (the reference language).
+const WARN_ACCESS = es.warnings.access;
+const WARN_EXAMPLE_HOURS = es.warnings.exampleHours;
+const WARN_NO_DATE = es.warnings.noDate;
+const WARN_TRAVEL_ESTIMATE = travelEstimateNote();
+const WARN_UNKNOWN_HOURS = es.warnings.unknownHours;
 
 /** What the visitor reads for a stop's warnings. */
 const texts = (stop: TripStop) => stop.warnings.map((w) => describeWarning(w, getSite(stop.siteId)?.name ?? stop.siteId));

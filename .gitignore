@@ -14,3 +14,4 @@ __pycache__/
 
 # Claude Code local-only settings
 .claude/settings.local.json
+contenidos/traducciones/trabajo/

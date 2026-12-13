@@ -12,7 +12,8 @@ import { applyProposal, emptyTrip } from "@/domain/planner";
 import { formatClock } from "@/domain/time";
 import { DEFAULT_NEARBY, pruneNotified, type NearbyAlert, type NearbySettings } from "@/domain/nearby";
 import type { GeoStatus } from "@/lib/useGeolocation";
-import { showcase, validArea } from "@/data/content";
+import { perCatalog, regionArea, validArea } from "@/data/content";
+import { activeT } from "@/i18n/runtime";
 import {
   boundConversations,
   LEGACY_STORAGE_KEY,
@@ -62,7 +63,7 @@ export interface AppState {
 /** A new visitor's trip settings: the whole region of the current catalog, today unset, 10:00–18:00. */
 export function defaultContext(): TripContext {
   return {
-    area: showcase().regionName,
+    area: regionArea(),
     date: null,
     startTime: "10:00",
     endTime: "18:00",
@@ -184,7 +185,7 @@ function persist() {
       saveFailureShown = true;
       state = {
         ...state,
-        notice: { id: newId("n"), text: "No se pudo guardar en este dispositivo: los cambios se perderán al cerrar.", undoable: false },
+        notice: { id: newId("n"), text: activeT("shell")("notice.saveFailed"), undoable: false },
       };
     }
   }
@@ -202,7 +203,13 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener);
 }
 
-const serverSnapshot = initialState();
+/**
+ * What the server renders and the browser hydrates with: a new visitor's state for the current
+ * catalog version, computed on first read. Not at module load: this module can load before
+ * CatalogProvider installs the published version (in the browser it always does), and the trip
+ * area is the version's region, so the server and the browser named different regions (#418).
+ */
+const serverSnapshot = perCatalog(initialState);
 
 export function useAppState<T>(selector: (s: AppState) => T): T {
   return useSyncExternalStore(
@@ -211,7 +218,7 @@ export function useAppState<T>(selector: (s: AppState) => T): T {
       hydrate();
       return selector(state);
     },
-    () => selector(serverSnapshot),
+    () => selector(serverSnapshot()),
   );
 }
 
@@ -228,13 +235,14 @@ export function newId(prefix: string): string {
 
 /** Feedback specific to the change: "Añadido a tu viaje · 11:30", "Quitado de tu viaje"… */
 function acceptedText(proposal: ItineraryProposal, trip: Trip): string {
+  const t = activeT("shell");
   const routeChange = proposal.routeId !== undefined;
   if (!routeChange && proposal.added.length === 1 && proposal.removed.length === 0) {
     const stop = trip.stops.find((st) => st.siteId === proposal.added[0]);
-    if (stop) return `Añadido a tu viaje · ${formatClock(stop.visitStart ?? stop.arrival)}`;
+    if (stop) return t("notice.addedToTrip", { time: formatClock(stop.visitStart ?? stop.arrival) });
   }
-  if (!routeChange && proposal.removed.length === 1 && proposal.added.length === 0) return "Quitado de tu viaje";
-  return "Viaje actualizado";
+  if (!routeChange && proposal.removed.length === 1 && proposal.added.length === 0) return t("notice.removedFromTrip");
+  return t("notice.tripUpdated");
 }
 
 export const actions = {
@@ -248,7 +256,7 @@ export const actions = {
       return {
         ...s,
         savedSiteIds: saved ? s.savedSiteIds.filter((id) => id !== siteId) : [...s.savedSiteIds, siteId],
-        notice: { id: newId("n"), text: saved ? "Quitado de Guardados" : "Guardado en este dispositivo", undoable: false },
+        notice: { id: newId("n"), text: saved ? activeT("shell")("notice.unsaved") : activeT("shell")("notice.saved"), undoable: false },
       };
     });
   },
@@ -300,7 +308,7 @@ export const actions = {
       setState((s) => ({
         ...s,
         pendingProposal: null,
-        notice: { id: newId("n"), text: "Tu viaje cambió mientras revisabas. Vuelve a intentarlo.", undoable: false },
+        notice: { id: newId("n"), text: activeT("shell")("notice.tripChanged"), undoable: false },
       }));
       return { ok: false, error: result.error };
     }
@@ -324,7 +332,7 @@ export const actions = {
             trip: { ...s.previousTrip, revision: s.trip.revision + 1 },
             context: sameContext(s.context, s.trip.context) ? s.previousTrip.context : s.context,
             previousTrip: null,
-            notice: { id: newId("n"), text: "Cambio deshecho", undoable: false },
+            notice: { id: newId("n"), text: activeT("shell")("notice.undone"), undoable: false },
           }
         : s,
     );
@@ -342,7 +350,7 @@ export const actions = {
     const id = newId("chat");
     setState((s) => ({
       ...s,
-      conversations: boundConversations([{ id, title: "Nuevo chat", messages: [], updatedAt: new Date().toISOString() }, ...s.conversations]),
+      conversations: boundConversations([{ id, title: activeT("shell")("newChat"), messages: [], updatedAt: new Date().toISOString() }, ...s.conversations]),
       activeConversationId: id,
     }));
     return id;
@@ -448,6 +456,15 @@ export const actions = {
     }));
   },
 
+  /** Forget that these places were announced (the visitor left them): coming back announces them again. */
+  forgetNearbyAnnounced(ids: readonly SiteId[]) {
+    if (ids.length === 0) return;
+    setState((s) => ({
+      ...s,
+      nearby: { ...s.nearby, notified: Object.fromEntries(Object.entries(s.nearby.notified).filter(([id]) => !ids.includes(id))) },
+    }));
+  },
+
   dismissNearbyAlert() {
     setState((s) => (s.nearbyAlert ? { ...s, nearbyAlert: null } : s));
   },
@@ -458,7 +475,7 @@ export const actions = {
       ...s,
       nearby: { ...s.nearby, muted: s.nearby.muted.includes(siteId) ? s.nearby.muted : [...s.nearby.muted, siteId] },
       nearbyAlert: s.nearbyAlert?.siteId === siteId ? null : s.nearbyAlert,
-      notice: { id: newId("n"), text: `No volveremos a avisarte de ${placeName}`, undoable: false },
+      notice: { id: newId("n"), text: activeT("shell")("notice.nearbyMuted", { place: placeName }), undoable: false },
     }));
   },
 

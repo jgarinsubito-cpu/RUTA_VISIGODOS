@@ -6,6 +6,7 @@
  * page is visible. One request is shared by every component that uses the hook.
  */
 import { useEffect, useState } from "react";
+import { useT } from "@/components/shell/I18nProvider";
 import { getSite, stopsForSite } from "@/data/content";
 import { isOutdoor, proposeForWeather, tripAdvisories, type Advisory, type ConditionsResponse } from "@/domain/conditions";
 import type { Site } from "@/domain/types";
@@ -68,6 +69,8 @@ function load(query: string, force = false): Promise<ConditionsResponse> {
 }
 
 export function useTripConditions(trip: Trip): ConditionsState {
+  const t = useT("conditions");
+  const planner = { domain: useT("domain"), warnings: useT("warnings"), common: useT("common") };
   const plan = conditionsQuery(trip, localToday());
   const query = "query" in plan ? plan.query : null;
   const [result, setResult] = useState<{ query: string; data: ConditionsResponse | null; failed: boolean } | null>(null);
@@ -93,7 +96,8 @@ export function useTripConditions(trip: Trip): ConditionsState {
   if (!("query" in plan)) return plan;
   if (!result || result.query !== query) return { status: "loading" };
   if (result.failed || !result.data) return { status: "error" };
-  const advisories = tripAdvisories(trip, getSite, result.data, isIndoorSite);
-  const proposal = advisories.some((a) => a.kind === "rain" || a.kind === "storm") ? proposeForWeather(trip, getSite, result.data.weather, isIndoorSite) : null;
+  const advisories = tripAdvisories(trip, getSite, result.data, isIndoorSite, t);
+  const rainy = advisories.some((a) => a.kind === "rain" || a.kind === "storm");
+  const proposal = rainy ? proposeForWeather(trip, getSite, result.data.weather, isIndoorSite, { conditions: t, planner }) : null;
   return { status: "ready", data: result.data, advisories, proposal };
 }

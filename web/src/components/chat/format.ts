@@ -1,8 +1,10 @@
 /** Pure helpers for the assistant workspace (text parsing, context labels, request building). */
 import type { AssistantAnswer, AssistantMode, AssistantRequest, ChatMessage, SiteId, TripContext, VisitorProfile, VisitorPreferences } from "@/domain/types";
-import { getPublishedClaim } from "@/data/content";
+import { areaLabel, getPublishedClaim } from "@/data/content";
+import { DEFAULT_LOCALE, INTL_TAG, type Locale } from "@/i18n/locales";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
 import { formatShortDate } from "@/lib/hours";
-import { TRANSPORT_LABEL } from "@/lib/labels";
 
 export type TextPart = { type: "text"; value: string } | { type: "place"; siteId: SiteId };
 
@@ -57,6 +59,7 @@ export function plainText(text: string, nameOf: (id: SiteId) => string | undefin
   return text.replace(TOKEN_RE, (_, id: string) => nameOf(id) ?? "");
 }
 
+/** Spanish labels, for screens outside the chat that are not translated yet (account, admin). */
 export const PROFILE_LABEL: Record<VisitorProfile, string> = {
   general: "General",
   family: "En familia",
@@ -69,17 +72,30 @@ export const PROFILE_HINT: Record<VisitorProfile, string> = {
   expert: "Más detalle, matices y fuentes.",
 };
 
-export function whenLabel(ctx: TripContext): string {
-  return ctx.date ? `${formatShortDate(ctx.date)} · ${ctx.startTime}–${ctx.endTime}` : "Sin fecha";
+export const PROFILES: readonly VisitorProfile[] = ["general", "family", "expert"];
+
+/** "2026-10-03" -> "03/10/2026" in Spanish, the locale's own short date elsewhere. */
+function shortDate(value: string, locale: Locale): string {
+  if (locale === DEFAULT_LOCALE) return formatShortDate(value);
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  if (!m) return value;
+  const date = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  return new Intl.DateTimeFormat(INTL_TAG[locale], { day: "2-digit", month: "2-digit", year: "numeric", timeZone: "UTC" }).format(date);
 }
 
-export function whoLabel(ctx: TripContext): string {
-  return ctx.stepFreeRequired ? `${PROFILE_LABEL[ctx.profile]} · Sin escalones` : PROFILE_LABEL[ctx.profile];
+/** Rendering code passes its `useT("chat")`; the default is the page's active language. */
+export function whenLabel(ctx: TripContext, t: T<"chat"> = activeT("chat")): string {
+  return ctx.date ? `${shortDate(ctx.date, t.locale)} · ${ctx.startTime}–${ctx.endTime}` : t("noDate");
+}
+
+export function whoLabel(ctx: TripContext, t: T<"chat"> = activeT("chat")): string {
+  const profile = t(`profile.${ctx.profile}`);
+  return ctx.stepFreeRequired ? t("who.withStepFree", { profile }) : profile;
 }
 
 /** "Toledo y Guadamur · Sin fecha · General · A pie". */
-export function contextLine(ctx: TripContext): string {
-  return [ctx.area, whenLabel(ctx), whoLabel(ctx), TRANSPORT_LABEL[ctx.transport]].join(" · ");
+export function contextLine(ctx: TripContext, t: T<"chat"> = activeT("chat")): string {
+  return [areaLabel(ctx.area), whenLabel(ctx, t), whoLabel(ctx, t), t(`transport.${ctx.transport}`)].join(" · ");
 }
 
 export function sameContext(a: TripContext, b: TripContext): boolean {
@@ -108,6 +124,7 @@ export function buildRequest(
   tripSiteIds: SiteId[],
   preferences?: VisitorPreferences,
   mode: AssistantMode = "strict",
+  locale: Locale = DEFAULT_LOCALE,
 ): AssistantRequest {
   const hasPreferences =
     preferences && (preferences.interests.length > 0 || preferences.pace || preferences.group || preferences.accessNeeds.length > 0);
@@ -123,6 +140,7 @@ export function buildRequest(
     tripSiteIds,
     ...(hasPreferences ? { preferences } : {}),
     mode,
+    locale,
   };
 }
 

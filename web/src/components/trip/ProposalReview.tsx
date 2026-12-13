@@ -5,35 +5,41 @@
  */
 import { useId, useRef } from "react";
 import type { ItineraryProposal, SiteId, StopWarning, TripBreak, TripContext, TripService, TripStop } from "@/domain/types";
-import { getService, getSite } from "@/data/content";
+import { areaLabel, getService, getSite } from "@/data/content";
 import { describeSharedWarning, groupWarnings, warningKey } from "@/domain/warnings";
-import { TRANSPORT_LABEL } from "@/lib/labels";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
+import { useT } from "@/components/shell/I18nProvider";
 import { actions, useAppState } from "@/state/store";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { IconClose, IconInfo } from "@/components/shell/icons";
 import { TripTimeline, type StopMark, type TripTimelineProps, type WarningMark } from "./TripTimeline";
 
-const SLOT_LABEL: Record<TripService["slot"], string> = { lunch: "comida", overnight: "alojamiento", car: "coche", activity: "actividad" };
+interface ServiceChange {
+  label: string;
+  text: string;
+}
 
 /** Services chosen or removed by the proposal, in words. */
-function serviceChanges(before: readonly TripService[], after: readonly TripService[] | undefined, multi: boolean): string[] {
+function serviceChanges(t: T<"trip">, before: readonly TripService[], after: readonly TripService[] | undefined, multi: boolean): ServiceChange[] {
   if (!after) return [];
   const key = (s: TripService) => `${s.day}|${s.slot}|${s.serviceId}`;
   const was = new Set(before.map(key));
   const now = new Set(after.map(key));
   const text = (s: TripService) => {
-    const name = getService(s.serviceId)?.name ?? s.serviceId;
-    const when = multi ? (s.slot === "overnight" ? `, noche del día ${s.day + 1}` : `, día ${s.day + 1}`) : "";
-    return `${name} (${SLOT_LABEL[s.slot]}${when})`;
+    const params = { name: getService(s.serviceId)?.name ?? s.serviceId, slot: t(`slot.${s.slot}`), day: s.day + 1 };
+    if (!multi) return t("review.service", params);
+    return t(s.slot === "overnight" ? "review.serviceNight" : "review.serviceDay", params);
   };
   return [
-    ...after.filter((s) => !was.has(key(s))).map((s) => `Se elige: ${text(s)}`),
-    ...before.filter((s) => !now.has(key(s))).map((s) => `Se quita: ${text(s)}`),
+    ...after.filter((s) => !was.has(key(s))).map((s) => ({ label: t("review.serviceChosen"), text: text(s) })),
+    ...before.filter((s) => !now.has(key(s))).map((s) => ({ label: t("review.serviceRemoved"), text: text(s) })),
   ];
 }
 
 /** The timeline split by day when the trip has more than one. */
 function DayTimelines({ stops, breaks = [], days, ...rest }: Omit<TripTimelineProps, "stops" | "breaks"> & { stops: TripStop[]; breaks?: readonly TripBreak[]; days: number }) {
+  const t = useT("trip");
   if (days <= 1) return <TripTimeline stops={stops} breaks={breaks} {...rest} />;
   return (
     <div className="flex flex-col gap-3">
@@ -42,7 +48,7 @@ function DayTimelines({ stops, breaks = [], days, ...rest }: Omit<TripTimelinePr
         if (dayStops.length === 0) return null;
         return (
           <div key={d} className="flex flex-col gap-1">
-            <p className="text-xs font-semibold text-ink">Día {d + 1}</p>
+            <p className="text-caption font-semibold text-ink">{t("day", { day: d + 1 })}</p>
             <TripTimeline {...rest} stops={dayStops} breaks={breaks.filter((b) => b.day === d)} startNumber={stops.indexOf(dayStops[0]) + 1} />
           </div>
         );
@@ -91,27 +97,21 @@ function sameStops(p: ItineraryProposal): boolean {
   );
 }
 
-const PROFILE_LABEL: Record<TripContext["profile"], string> = {
-  general: "General",
-  family: "En familia",
-  expert: "Experto",
-};
-
 /** Human-readable settings that the proposal changes (date, times, transport…). */
-function contextChanges(before: TripContext, after: TripContext): string[] {
+function contextChanges(t: T<"trip">, before: TripContext, after: TripContext): string[] {
   const out: string[] = [];
-  if (before.date !== after.date) out.push(`Fecha: ${after.date ?? "sin fecha"}`);
+  if (before.date !== after.date) out.push(t("change.date", { date: after.date ?? t("change.noDate") }));
   if (before.startTime !== after.startTime || before.endTime !== after.endTime) {
-    out.push(`Horario: ${after.startTime}–${after.endTime}`);
+    out.push(t("change.hours", { start: after.startTime, end: after.endTime }));
   }
-  if (before.transport !== after.transport) out.push(`Transporte: ${TRANSPORT_LABEL[after.transport].toLowerCase()}`);
+  if (before.transport !== after.transport) out.push(t("change.transport", { transport: t(`transport.${after.transport}`).toLocaleLowerCase(t.locale) }));
   if (before.stepFreeRequired !== after.stepFreeRequired) {
-    out.push(after.stepFreeRequired ? "Necesito acceso sin escalones" : "Sin requisito de acceso sin escalones");
+    out.push(after.stepFreeRequired ? t("stepFree") : t("change.stepFreeOff"));
   }
-  if (before.profile !== after.profile) out.push(`Perfil: ${PROFILE_LABEL[after.profile] ?? after.profile}`);
-  if (before.area !== after.area) out.push(`Zona: ${after.area}`);
-  if ((before.days ?? 1) !== (after.days ?? 1)) out.push(`Días: ${after.days ?? 1}`);
-  if (Boolean(before.lunchBreak) !== Boolean(after.lunchBreak)) out.push(after.lunchBreak ? "Con hora para comer" : "Sin hora para comer");
+  if (before.profile !== after.profile) out.push(t("change.profile", { profile: t(`profile.${after.profile}`) }));
+  if (before.area !== after.area) out.push(t("change.area", { area: areaLabel(after.area) }));
+  if ((before.days ?? 1) !== (after.days ?? 1)) out.push(t("change.days", { days: after.days ?? 1 }));
+  if (Boolean(before.lunchBreak) !== Boolean(after.lunchBreak)) out.push(after.lunchBreak ? t("change.lunchOn") : t("change.lunchOff"));
   return out;
 }
 
@@ -120,11 +120,13 @@ function accept() {
     actions.acceptProposal();
   } catch {
     actions.dismissProposal();
-    actions.notify("No se pudo aplicar el cambio. Tu viaje sigue igual.");
+    actions.notify(activeT("trip")("review.failed"));
   }
 }
 
 export function ProposalReview() {
+  const t = useT("trip");
+  const warningT = { warnings: useT("warnings"), common: useT("common") };
   const proposal = useAppState((s) => s.pendingProposal);
   const tripContext = useAppState((s) => s.trip.context);
   const tripServices = useAppState((s) => s.trip.services);
@@ -144,14 +146,14 @@ export function ProposalReview() {
   const wMarks = warningMarks(proposal);
   const unchangedStops = sameStops(proposal);
   const nextContext = proposal.context;
-  const settingChanges = contextChanges(tripContext, nextContext);
+  const settingChanges = contextChanges(t, tripContext, nextContext);
   // Trip-wide warnings are listed once under "Ten en cuenta" instead of on every stop.
   const beforeGroups = groupWarnings(proposal.before);
   const afterGroups = groupWarnings(proposal.after);
-  const notes = [...proposal.warnings, ...afterGroups.shared.map(describeSharedWarning)];
+  const notes = [...proposal.warnings, ...afterGroups.shared.map((w) => describeSharedWarning(w, warningT))];
   const daysBefore = tripContext.days ?? 1;
   const daysAfter = nextContext.days ?? 1;
-  const servicesChanged = serviceChanges(tripServices ?? [], proposal.services, daysAfter > 1);
+  const servicesChanged = serviceChanges(t, tripServices ?? [], proposal.services, daysAfter > 1);
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
@@ -163,71 +165,69 @@ export function ProposalReview() {
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-surface shadow-xl md:max-w-2xl md:rounded-2xl"
+        className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-sheet bg-surface shadow-overlay md:max-w-2xl md:rounded-card"
       >
         <div aria-hidden="true" className="mx-auto mt-2 h-1 w-10 rounded-full bg-stone md:hidden" />
         <header className="flex items-start gap-3 border-b border-stone px-5 pb-3 pt-3 md:pt-5">
           <div className="min-w-0 flex-1">
-            <h2 id={titleId} tabIndex={-1} data-autofocus={proposal.ok ? "" : undefined} className="rounded-sm font-display text-xl text-ink">
-              Revisar cambio en tu viaje
+            <h2 id={titleId} tabIndex={-1} data-autofocus={proposal.ok ? "" : undefined} className="rounded-sm font-display text-title text-ink">
+              {t("review.title")}
             </h2>
-            <p id={descId} className="mt-1 text-sm text-ink-muted">
-              {proposal.ok
-                ? "Nada cambia hasta que aceptes. Revisa el antes y el después."
-                : "Este cambio no se puede aplicar tal como está."}
+            <p id={descId} className="mt-1 text-caption text-ink-muted">
+              {proposal.ok ? t("review.ok") : t("review.notOk")}
             </p>
           </div>
           <button
             type="button"
             onClick={() => actions.dismissProposal()}
-            aria-label="Cerrar sin cambiar el viaje"
+            aria-label={t("review.close")}
             className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-surface-muted"
           >
             <IconClose />
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div className="relative min-h-0 flex-1 overflow-y-auto px-5 py-4">
           {!proposal.ok ? (
-            <div className="flex gap-3 rounded-xl border border-warn/40 bg-warn-soft p-4 text-sm text-ink">
+            <div className="flex gap-3 rounded-card border border-warn/40 bg-warn-soft p-4 text-body text-ink">
               <IconInfo className="mt-0.5 shrink-0 text-warn" />
               <div>
                 {single && <p className="font-semibold">{getSite(single)?.name ?? single}</p>}
-                <p>{proposal.reason ?? "No es posible encajar este cambio en el tiempo disponible."}</p>
+                <p>{proposal.reason ?? t("review.noFit")}</p>
                 {canSaveForLater && (
-                  <p className="mt-2 text-ink-muted">Puedes guardarlo para más tarde y probar con otro horario.</p>
+                  <p className="mt-2 text-ink-muted">{t("review.saveHint")}</p>
                 )}
               </div>
             </div>
           ) : (
             <div className="flex flex-col gap-5">
               {(proposal.added.length > 0 || proposal.removed.length > 0 || settingChanges.length > 0 || servicesChanged.length > 0) && (
-                <ul className="flex flex-col gap-1 text-sm">
+                <ul className="flex flex-col gap-1 text-caption">
                   {settingChanges.length > 0 && (
                     <li>
-                      <span className="font-semibold">Ajustes del día:</span> {settingChanges.join(" · ")}
+                      <span className="font-semibold">{t("review.settings")}</span> {settingChanges.join(" · ")}
                     </li>
                   )}
                   {proposal.added.length > 0 && (
                     <li>
-                      <span className="font-semibold">Se añade:</span> {siteNames(proposal.added)}
+                      <span className="font-semibold">{t("review.added")}</span> {siteNames(proposal.added)}
                     </li>
                   )}
                   {proposal.removed.length > 0 && (
                     <li>
-                      <span className="font-semibold">Se quita:</span> {siteNames(proposal.removed)}
+                      <span className="font-semibold">{t("review.removed")}</span> {siteNames(proposal.removed)}
                     </li>
                   )}
-                  {servicesChanged.map((line) => (
-                    <li key={line}>
-                      <span className="font-semibold">{line.slice(0, line.indexOf(":") + 1)}</span>
-                      {line.slice(line.indexOf(":") + 1)}
+                  {servicesChanged.map((change) => (
+                    <li key={`${change.label} ${change.text}`}>
+                      <span className="font-semibold">{change.label}</span> {change.text}
                     </li>
                   ))}
                   {unchangedStops && proposal.before.length > 0 && servicesChanged.length === 0 && (
                     <li>
-                      <span className="font-semibold">Paradas:</span> sin cambios de orden ni de hora. Cambian solo los avisos
-                      marcados como <span className="font-semibold text-warn">Nuevo</span>.
+                      <span className="font-semibold">{t("review.stops")}</span>
+                      {t("review.stopsSame")}
+                      <span className="rounded-control bg-warn-soft px-1.5 font-semibold text-ink">{t("review.stopsSameNew")}</span>.
                     </li>
                   )}
                 </ul>
@@ -235,11 +235,11 @@ export function ProposalReview() {
 
               <div className="grid gap-5 md:grid-cols-2">
                 <section aria-labelledby={`${titleId}-before`}>
-                  <h3 id={`${titleId}-before`} className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                    Antes
+                  <h3 id={`${titleId}-before`} className="mb-2 text-caption font-semibold text-ink-muted">
+                    {t("review.before")}
                   </h3>
                   {proposal.before.length === 0 ? (
-                    <p className="rounded-xl border border-dashed border-stone p-4 text-sm text-ink-muted">Tu viaje está vacío.</p>
+                    <p className="rounded-card border border-dashed border-stone p-4 text-caption text-ink-muted">{t("review.beforeEmpty")}</p>
                   ) : (
                     <DayTimelines
                       days={daysBefore}
@@ -250,17 +250,17 @@ export function ProposalReview() {
                       warningMark={wMarks.before}
                       hiddenCodes={beforeGroups.hiddenCodes}
                       compact
-                      aria-label="Viaje antes del cambio"
+                      aria-label={t("review.beforeLabel")}
                     />
                   )}
                 </section>
                 <section aria-labelledby={`${titleId}-after`}>
-                  <h3 id={`${titleId}-after`} className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink">
-                    Después
+                  <h3 id={`${titleId}-after`} className="mb-2 text-caption font-semibold text-ink">
+                    {t("review.after")}
                   </h3>
                   {proposal.after.length === 0 ? (
-                    <p className="rounded-xl border border-dashed border-stone p-4 text-sm text-ink-muted">
-                      El viaje quedará vacío.
+                    <p className="rounded-card border border-dashed border-stone p-4 text-caption text-ink-muted">
+                      {t("review.afterEmpty")}
                     </p>
                   ) : (
                     <DayTimelines
@@ -272,19 +272,19 @@ export function ProposalReview() {
                       warningMark={wMarks.after}
                       hiddenCodes={afterGroups.hiddenCodes}
                       compact
-                      aria-label="Viaje después del cambio"
+                      aria-label={t("review.afterLabel")}
                     />
                   )}
                 </section>
               </div>
 
               {notes.length > 0 && (
-                <section aria-labelledby={`${titleId}-warn`} className="rounded-xl border border-warn/40 bg-warn-soft p-4">
-                  <h3 id={`${titleId}-warn`} className="flex items-center gap-1.5 text-sm font-semibold text-warn">
+                <section aria-labelledby={`${titleId}-warn`} className="rounded-card border border-warn/40 bg-warn-soft p-4">
+                  <h3 id={`${titleId}-warn`} className="flex items-center gap-1.5 text-caption font-semibold text-ink [&_svg]:text-warn">
                     <IconInfo width={16} height={16} />
-                    Ten en cuenta
+                    {t("review.notes")}
                   </h3>
-                  <ul className="mt-1.5 list-disc pl-5 text-sm text-ink">
+                  <ul className="mt-1.5 list-disc pl-5 text-body text-ink">
                     {notes.map((w) => (
                       <li key={w}>{w}</li>
                     ))}
@@ -295,22 +295,22 @@ export function ProposalReview() {
           )}
         </div>
 
-        <footer className="flex flex-col-reverse gap-2 border-t border-stone px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 sm:flex-row sm:justify-end md:pb-4">
+        <footer className="flex flex-col-reverse gap-2 border-t border-stone px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 md:flex-row md:justify-end md:pb-4">
           {proposal.ok ? (
             <>
               <button
                 type="button"
                 onClick={() => actions.dismissProposal()}
-                className="min-h-11 rounded-full border border-stone px-5 text-sm font-semibold text-ink hover:bg-surface-muted"
+                className="btn btn-secondary"
               >
-                Cancelar
+                {t("review.cancel")}
               </button>
               <button
                 type="button"
                 onClick={accept}
-                className="btn-primary min-h-11 rounded-full px-5 text-sm font-semibold"
+                className="btn btn-primary"
               >
-                Aceptar cambio
+                {t("review.accept")}
               </button>
             </>
           ) : (
@@ -322,18 +322,18 @@ export function ProposalReview() {
                     actions.toggleSaved(single);
                     actions.dismissProposal();
                   }}
-                  className="min-h-11 rounded-full border border-stone px-5 text-sm font-semibold text-ink hover:bg-surface-muted"
+                  className="btn btn-secondary"
                 >
-                  Guardar para más tarde
+                  {t("review.saveLater")}
                 </button>
               )}
               <button
                 type="button"
                 data-autofocus
                 onClick={() => actions.dismissProposal()}
-                className="min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover"
+                className="btn btn-primary"
               >
-                Entendido
+                {t("review.understood")}
               </button>
             </>
           )}

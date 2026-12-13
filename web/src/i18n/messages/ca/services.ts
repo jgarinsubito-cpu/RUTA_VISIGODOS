@@ -1,0 +1,126 @@
+/** Namespace "services" in Catalan. Mirrors es/services.ts key for key. */
+import type { NamespaceMessages } from "@/i18n/types";
+
+const messages: NamespaceMessages<"services"> = {
+  "meta.title": "Serveis",
+  "meta.description": "On menjar, dormir, llogar un cotxe, visites guiades i altres serveis a la ruta visigoda de Toledo.",
+
+  // Public ranking criteria (Reglamento (UE) 2019/1150), in order.
+  "ranking.1": "Primer, els serveis vinculats a un lloc del teu recorregut d'aquell dia (la visita guiada del jaciment, el restaurant que hi ha al costat).",
+  "ranking.2":
+    "Després, els que segons el seu horari comprovat obren a l'hora que els necessites. Els que no tenen horari comprovat van darrere i els tancats no hi apareixen.",
+  "ranking.3": "Si viatges en família o necessites accés sense graons, primer els que ho compleixen.",
+  "ranking.4": "Finalment, la distància fins on seràs en aquell moment.",
+  "ranking.5": "Patrocinar o estar adherit a la xarxa no canvia aquest ordre. El contingut patrocinat es retola com a tal.",
+
+  // Why a service appears (ranking reasons).
+  "reason.linked": "Vinculat a {sites}",
+  "reason.open": "Obert a aquella hora segons el seu horari comprovat",
+  "reason.family": "Adequat per a famílies",
+  "reason.stepFree": "Accés sense graons comprovat",
+  "reason.meters": "A {m} m",
+  "reason.km": "A uns {km} km",
+
+  // Where the visitor will be when a slot comes.
+  "where.near": "a prop de {site}",
+  "where.after": "després de {site}",
+  "where.overnight": "per començar el dia {day} a {town}",
+  "where.car": "per al recorregut, a prop de {town}",
+  "when.lunch": "Cap a les {time}, {where}.",
+  "when.other": "{where}.",
+
+  // Service card.
+  "card.example": "Exemple",
+  "card.exampleTitle": "Servei d'exemple: no és una empresa real",
+  "card.exampleSr": ": no és una empresa real",
+  "card.sponsored": "Patrocinat",
+  "card.sponsoredTitle": "Visibilitat pagada: no canvia l'ordre",
+  "card.exampleBadge": "Exemple: no és una empresa real",
+  "card.sponsoredBadge": "Patrocinat · Visibilitat pagada: no canvia l'ordre",
+  "card.checked.demo": "Exemple per provar el planificador: no és una empresa real.",
+  "card.checked.never": "Dades sense comprovar amb l'empresa: confirma-les abans d'anar-hi.",
+  "card.checked.stale": "Dades comprovades el {date}, fa més de 90 dies: poden haver canviat.",
+  "card.checked.ok": "Dades comprovades amb l'empresa el {date}.",
+  "card.price.1": "Preu econòmic",
+  "card.price.2": "Preu mitjà",
+  "card.price.3": "Preu alt",
+  "card.price.4": "Preu molt alt",
+  "card.reasons": "Per què apareix aquí",
+  "card.price": "Preu",
+  "card.hours": "Horari",
+  "card.booking": "Reserva",
+  "card.bookable": "Admet reserva prèvia, amb la mateixa empresa",
+  "card.notBookable": "Sense reserva",
+  "card.address": "Adreça",
+  "card.book": "Reserva",
+  "card.bookSr": " al web de {name} (s'obre en una altra pestanya)",
+  "card.call": "Truca",
+  "card.callSr": " a {name}",
+  "card.web": "Web",
+  "card.webSr": " de {name} (s'obre en una altra pestanya)",
+  "card.email": "Correu",
+  "card.emailSr": " a {name}",
+
+  // /servicios directory.
+  "directory.eyebrow": "Serveis",
+  "directory.title": "Menjar, dormir i moure's per la ruta",
+  "directory.intro": "Empreses de la xarxa a Toledo i el seu territori. Per afegir-les al teu viatge en el moment adequat, organitza el teu recorregut i tria-les dia a dia a",
+  "directory.introLink": "El meu viatge",
+  "directory.examples":
+    "Els serveis marcats com a «Exemple» serveixen per provar el planificador: no són empreses reals. Se substituiran per les empreses que s'adhereixin a la xarxa.",
+  "directory.empty": "Encara no hi ha empreses adherides a la xarxa.",
+  "directory.googleOnly": "Restaurants, allotjaments, aparcaments i farmàcies a prop de cada lloc de la ruta, segons Google Maps.",
+  "directory.googleNote": "Els resultats de {link} no segueixen aquests criteris: l'ordre el posa Google.",
+  "directory.type": "Tipus",
+  "directory.allTypes": "Tots",
+  "directory.town": "Localitat",
+  "directory.allTowns": "Totes",
+  "directory.none": "No hi ha serveis d'aquest tipus en aquesta localitat.",
+  "directory.rankingTitle": "Com ordenem els serveis",
+  "directory.rankingIntro":
+    "Aquests criteris valen per a les empreses de la xarxa. Quan el planificador et proposa on menjar, dormir o quina visita guiada fer, els segueix, en aquest ordre:",
+  "directory.neverSponsored":
+    "Els continguts sobre el patrimoni (relats, fitxes, àudios i respostes de la teva guia) mai no es patrocinen. Les dades de cada empresa porten la data en què es van comprovar amb ella; l'app no reserva ni cobra: reserves directament amb cada empresa.",
+  "directory.join": "Tens una empresa a la ruta i vols aparèixer-hi? Qualsevol empresa que compleixi les condicions s'hi pot adherir: escriu a",
+
+  // Services in Mi viaje.
+  "trip.title": "Serveis per al teu viatge",
+  "trip.intro": "On menjar, dormir, llogar un cotxe i quines visites guiades hi ha a les teves parades. L'app no reserva ni cobra: reserves amb cada empresa.",
+  "trip.howWeOrder": "Com ordenem els serveis",
+  "trip.yourDay": "El teu dia",
+  "trip.day": "Dia {day}",
+  "slot.lunch": "On menjar",
+  "slot.overnight": "On dormir",
+  "slot.car": "Lloguer de cotxe",
+  "slot.label": "{slot}, dia {day}",
+  "choose.lunch": "Menja aquí",
+  "choose.overnight": "Dorm aquí",
+  "choose.car": "Tria aquest cotxe",
+  "choose.activity": "Afegeix al dia",
+  "trip.removeFromTrip": "Treu del viatge",
+  "trip.removeFromDay": "Treu del dia",
+  "trip.otherOptions": "Mostra altres opcions ({count})",
+  "trip.noneHere": "Encara no hi ha empreses de la xarxa per a això a la zona.",
+  "trip.activitiesLabel": "Visites guiades i experiències, dia {day}",
+  "trip.activitiesTitle": "Visites guiades i experiències a les teves parades",
+  "trip.nearby": "A prop de les teves parades: aparcament, cafeteries, turisme ({count})",
+  "nearby.cat.comer": "Menjar",
+  "nearby.cat.dormir": "Dormir",
+  "nearby.cat.aparcar": "Aparcar",
+  "nearby.cat.farmacia": "Farmàcia",
+  "nearby.link.comer": "Restaurants",
+  "nearby.link.dormir": "Allotjament",
+  "nearby.link.aparcar": "Aparcaments",
+  "nearby.link.farmacia": "Farmàcies",
+  "nearby.query.comer": "restaurants",
+  "nearby.query.dormir": "allotjament",
+  "nearby.query.aparcar": "aparcament",
+  "nearby.query.farmacia": "farmàcia",
+  "nearby.search": "{category} a prop de {name}, {town}",
+  "nearbyFinder.title": "Serveis propers, segons Google Maps",
+  "nearbyFinder.introNetwork":
+    "Restaurants, allotjaments, aparcaments i farmàcies a prop de cada lloc de la ruta. No són empreses de la xarxa: els mostra Google Maps, que també decideix l'ordre, del més proper al més llunyà. «Com ordenem els serveis» només val per a les empreses de la xarxa.",
+  "nearbyFinder.intro": "Tria un lloc de la ruta i què cercar. Google Maps mostra els resultats i en decideix l'ordre, del més proper al més llunyà.",
+};
+
+export default messages;

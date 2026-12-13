@@ -3,32 +3,32 @@
  * One assistant turn: text with inline place chips, a carousel of mentioned places, the sources
  * drawer, an explicit (never automatic) trip suggestion and follow-up prompts.
  */
-import Link from "next/link";
 import type { AssistantAnswer, Citation, SiteId } from "@/domain/types";
 import { getPublishedClaim, getRoute, getSite } from "@/data/content";
 import { proposeAdd, proposeFromRoute, routeMinutes } from "@/domain/planner";
 import { formatClock } from "@/domain/time";
-import { formatDuration, TRANSPORT_LABEL } from "@/lib/labels";
+import { formatDuration } from "@/lib/labels";
+import { Link } from "@/i18n/navigation";
 import { actions, getAppState, useAppState } from "@/state/store";
 import { IconInfo, IconPlus, IconRoute, IconTrip } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 import { DemoBadge } from "@/components/shared/DemoBadge";
 import { Carousel } from "@/components/shared/Carousel";
 import { ClaimBody } from "@/components/shared/Claim";
 import { SiteCard } from "@/components/shared/SiteCard";
 import { mergePlaceNames, paragraphs, parseInline } from "./format";
 
-const FAILED = "No se pudo calcular el cambio en tu viaje. Inténtalo de nuevo.";
-
-function proposeSafely(make: () => ReturnType<typeof proposeAdd>) {
+function proposeSafely(make: () => ReturnType<typeof proposeAdd>, failed: string) {
   if (getAppState().pendingProposal) return;
   try {
     actions.propose(make());
   } catch {
-    actions.notify(FAILED);
+    actions.notify(failed);
   }
 }
 
 function PlaceChip({ siteId, selected }: { siteId: SiteId; selected: boolean }) {
+  const t = useT("chat");
   const site = getSite(siteId);
   if (!site) return null;
   return (
@@ -41,7 +41,7 @@ function PlaceChip({ siteId, selected }: { siteId: SiteId; selected: boolean }) 
       }`}
     >
       {site.name}
-      <span className="sr-only"> (ver ficha del lugar)</span>
+      <span className="sr-only"> {t("message.placeChipSr")}</span>
     </button>
   );
 }
@@ -69,24 +69,24 @@ function AnswerText({ text, selectedSiteId }: { text: string; selectedSiteId: Si
  * its current evidence level and source, and say when a source was withdrawn.
  */
 function Sources({ citations }: { citations: Citation[] }) {
+  const t = useT("chat");
   if (citations.length === 0) return null;
   const live = citations.map((c) => getPublishedClaim(c.claimId)).filter((c) => c !== undefined);
   const withdrawn = citations.length - live.length;
   return (
     <>
       {withdrawn > 0 && (
-        <p className="flex items-start gap-1.5 rounded-lg border border-dashed border-warn/50 bg-warn-soft px-3 py-2 text-xs text-ink">
-          <IconInfo width={14} height={14} className="mt-0.5 shrink-0 text-warn" />
-          Fuente retirada: {withdrawn === 1 ? "una fuente" : `${withdrawn} fuentes`} de esta respuesta ya no{" "}
-          {withdrawn === 1 ? "está publicada" : "están publicadas"}. Parte del texto puede no estar vigente.
+        <p className="notice notice-warn">
+          <IconInfo width={18} height={18} className="mt-0.5 shrink-0 text-warn" />
+          {t.plural("sources.withdrawn", withdrawn)}
         </p>
       )}
       {live.length > 0 && (
-        <details className="group rounded-xl border border-stone bg-surface [&_summary::-webkit-details-marker]:hidden">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-xl px-4 text-sm font-semibold text-ink">
+        <details className="group rounded-card border border-stone bg-surface [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 rounded-card px-4 text-body font-semibold text-ink">
             <span>
-              Fuentes ({live.length})
-              <span className="ml-2 font-normal text-ink-muted">con nivel de evidencia</span>
+              {t("sources.title", { count: live.length })}
+              <span className="ml-2 font-normal text-ink-muted">{t("sources.evidence")}</span>
             </span>
             <span aria-hidden="true" className="inline-block text-ink-muted group-open:rotate-180 motion-safe:transition-transform">
               ▾
@@ -94,7 +94,7 @@ function Sources({ citations }: { citations: Citation[] }) {
           </summary>
           <ol className="flex flex-col gap-2 border-t border-stone px-4 py-3">
             {live.map((claim) => (
-              <li key={claim.id} className="flex flex-col gap-1 rounded-lg bg-surface-muted p-3">
+              <li key={claim.id} className="flex flex-col gap-1 border-b border-stone pb-3 last:border-b-0 last:pb-0">
                 <ClaimBody claim={claim} />
               </li>
             ))}
@@ -106,12 +106,13 @@ function Sources({ citations }: { citations: Citation[] }) {
 }
 
 function SuggestedAction({ action }: { action: NonNullable<AssistantAnswer["suggestedAction"]> }) {
+  const t = useT("chat");
   const stops = useAppState((s) => s.trip.stops);
   const sourceRouteId = useAppState((s) => s.trip.sourceRouteId);
   const pending = useAppState((s) => s.pendingProposal !== null);
-  const box = "flex flex-col gap-2 rounded-xl border border-stone bg-surface p-3 sm:flex-row sm:items-center sm:justify-between";
+  const box = "flex flex-col gap-2 rounded-card border border-stone bg-surface p-3 md:flex-row md:items-center md:justify-between";
   const primary =
-    "inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60";
+    "btn btn-primary";
 
   if (action.type === "add-stop") {
     const site = getSite(action.siteId);
@@ -120,27 +121,27 @@ function SuggestedAction({ action }: { action: NonNullable<AssistantAnswer["sugg
     if (stop) {
       return (
         <div className={box}>
-          <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-ok">
-            <IconTrip width={18} height={18} />
-            {site.name} ya está en tu viaje · {formatClock(stop.visitStart ?? stop.arrival)}
+          <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
+            <IconTrip width={18} height={18} className="shrink-0 text-ok" />
+            {t("action.inTrip", { site: site.name, time: formatClock(stop.visitStart ?? stop.arrival) })}
           </p>
-          <Link href="/mi-viaje" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline">
-            Ver en Mi viaje
+          <Link href="/mi-viaje" className="btn btn-tertiary self-start">
+            {t("action.viewTrip")}
           </Link>
         </div>
       );
     }
     return (
       <div className={box}>
-        <p className="text-sm text-ink-muted">Revisarás las horas antes de que cambie nada.</p>
+        <p className="text-caption text-ink-muted">{t("action.review")}</p>
         <button
           type="button"
           disabled={pending}
-          onClick={() => proposeSafely(() => proposeAdd(getAppState().trip, site.id))}
+          onClick={() => proposeSafely(() => proposeAdd(getAppState().trip, site.id), t("recalcFailed"))}
           className={primary}
         >
           <IconPlus width={18} height={18} />
-          Añadir {site.name} a mi viaje
+          {t("action.add", { site: site.name })}
         </button>
       </div>
     );
@@ -155,12 +156,12 @@ function SuggestedAction({ action }: { action: NonNullable<AssistantAnswer["sugg
   if (followsRoute) {
     return (
       <div className={box}>
-        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-ok">
-          <IconTrip width={18} height={18} className="shrink-0" />
-          Tu viaje ya sigue la ruta «{route.name}»
+        <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
+          <IconTrip width={18} height={18} className="shrink-0 text-ok" />
+          {t("action.followsRoute", { route: route.name })}
         </p>
-        <Link href="/mi-viaje" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-2 hover:underline">
-          Ver en Mi viaje
+        <Link href="/mi-viaje" className="btn btn-tertiary self-start">
+          {t("action.viewTrip")}
         </Link>
       </div>
     );
@@ -168,24 +169,26 @@ function SuggestedAction({ action }: { action: NonNullable<AssistantAnswer["sugg
   return (
     <div className={box}>
       <div className="flex min-w-0 flex-col gap-1">
-        <p className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink">
+        <p className="inline-flex items-center gap-1.5 text-body font-semibold text-ink">
           <IconRoute width={18} height={18} className="shrink-0 text-accent" />
-          Ruta «{route.name}»
+          {t("action.route", { route: route.name })}
         </p>
-        <p className="text-xs text-ink-muted">
-          {route.stopIds.length} paradas · unas {formatDuration(routeMinutes(route))} · {TRANSPORT_LABEL[route.transport]}
-          {stops.length > 0 ? " · sustituye las paradas actuales" : ""}
+        <p className="text-caption text-ink-muted">
+          {t.plural(stops.length > 0 ? "action.routeSummaryReplaces" : "action.routeSummary", route.stopIds.length, {
+            duration: formatDuration(routeMinutes(route)),
+            transport: t(`transport.${route.transport}`),
+          })}
         </p>
         {route.demo && <DemoBadge className="self-start" />}
       </div>
       <button
         type="button"
         disabled={pending}
-        onClick={() => proposeSafely(() => proposeFromRoute(getAppState().trip, route))}
+        onClick={() => proposeSafely(() => proposeFromRoute(getAppState().trip, route), t("recalcFailed"))}
         className={primary}
       >
         <IconTrip width={18} height={18} />
-        Proponer esta ruta en mi viaje
+        {t("action.proposeRoute")}
       </button>
     </div>
   );
@@ -204,6 +207,7 @@ export function AssistantMessage({
   sending: boolean;
   onPrompt: (text: string) => void;
 }) {
+  const t = useT("chat");
   const selectedSiteId = useAppState((s) => s.selectedSiteId);
   const sites = (answer?.placeIds ?? []).filter((id, i, all) => all.indexOf(id) === i).map(getSite).filter((s) => s !== undefined);
 
@@ -211,17 +215,17 @@ export function AssistantMessage({
     <div className="flex gap-3">
       <span
         aria-hidden="true"
-        className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary font-display text-xs text-on-primary"
+        className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-2xs font-bold text-on-primary"
       >
         RV
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
-        <p className="sr-only">El asistente dice:</p>
+        <p className="sr-only">{t("message.saysSr")}</p>
         {answer?.abstained ? (
-          <div className="flex flex-col gap-2 rounded-xl border border-dashed border-warn/50 bg-warn-soft p-4">
-            <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-warn">
-              <IconInfo width={16} height={16} />
-              No consta en las fuentes
+          <div className="notice notice-warn flex-col gap-2 p-4 text-body">
+            <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
+              <IconInfo width={18} height={18} className="shrink-0 text-warn" />
+              {t("message.notInSources")}
             </p>
             <AnswerText text={text} selectedSiteId={selectedSiteId} />
           </div>
@@ -229,15 +233,14 @@ export function AssistantMessage({
           <AnswerText text={text} selectedSiteId={selectedSiteId} />
         )}
         {answer?.generalKnowledge && !answer.abstained && (
-          <p className="inline-flex items-start gap-1.5 rounded-lg border border-dashed border-warn/50 bg-warn-soft px-3 py-2 text-xs text-ink">
-            <IconInfo width={16} height={16} className="mt-px shrink-0 text-warn" aria-hidden="true" />
-            Incluye contexto general del modo abierto, no verificado en las fuentes de la ruta. Solo lo citado abajo
-            procede de fichas aprobadas.
+          <p className="notice notice-warn">
+            <IconInfo width={18} height={18} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+            {t("message.generalKnowledge")}
           </p>
         )}
 
         {sites.length > 0 && (
-          <Carousel label="Lugares mencionados">
+          <Carousel label={t("message.places")}>
             {sites.map((site) => (
               <li key={site.id} className="shrink-0 snap-start">
                 <SiteCard
@@ -257,7 +260,7 @@ export function AssistantMessage({
 
         {latest && answer && answer.suggestedPrompts.length > 0 && (
           <div>
-            <h3 className="sr-only">Preguntas sugeridas</h3>
+            <h3 className="sr-only">{t("suggestedPrompts")}</h3>
             <ul className="flex flex-wrap gap-2">
               {answer.suggestedPrompts.map((p) => (
                 <li key={p}>
@@ -265,7 +268,7 @@ export function AssistantMessage({
                     type="button"
                     disabled={sending}
                     onClick={() => onPrompt(p)}
-                    className="min-h-11 rounded-full border border-stone bg-surface px-4 text-left text-sm text-ink hover:border-ink/40 hover:bg-surface-muted disabled:opacity-60"
+                    className="chip h-auto py-2 text-left text-body font-normal disabled:opacity-60"
                   >
                     {p}
                   </button>

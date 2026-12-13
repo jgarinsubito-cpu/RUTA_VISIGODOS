@@ -9,14 +9,19 @@
  * Restraint rules, so the alerts help rather than nag:
  * - only places of the route (never services: an alert is not an advert);
  * - the visitor chooses which: Visigothic places, other heritage, or both; and can mute a place;
- * - one alert at a time, at least MIN_GAP_MS apart, and the same place not again for REPEAT_MS;
+ * - one alert at a time, at least MIN_GAP_MS apart; the same place not again while the visitor
+ *   stays around it, and again whenever they come back after leaving;
  * - a fix less precise than the zone itself cannot say the visitor is in it, so it is ignored.
  */
 import type { Site, SiteId } from "./types";
 import { distanceMeters, type GeoFix } from "./geo";
 
-/** In town (museums, monuments): about two or three blocks. */
-export const URBAN_RADIUS_M = 250;
+/**
+ * In town (museums, monuments): the place itself, not the neighbourhood. It was 250 m until the
+ * field test of 12/12/2026: in Toledo's old town places stand so close that one alert named
+ * another place than the one the visitor was at.
+ */
+export const URBAN_RADIUS_M = 80;
 /** In the countryside (sites, landscapes): far enough to decide on the turning. */
 export const RURAL_RADIUS_M = 1500;
 /** Approximate coordinates get a wider zone, as the guided tour does. */
@@ -25,7 +30,10 @@ export const APPROXIMATE_EXTRA_M = 100;
 export const LEAVE_FACTOR = 1.5;
 /** Minimum time between two alerts, so walking through a dense old town is not a stream of them. */
 export const MIN_GAP_MS = 90_000;
-/** The same place is not announced again within this time. */
+/**
+ * The same place is not announced again within this time while the visitor stays around it. Once
+ * they have clearly left (leftPlaces), the record is dropped and coming back announces it again.
+ */
 export const REPEAT_MS = 6 * 60 * 60 * 1000;
 
 export interface NearbySettings {
@@ -113,6 +121,14 @@ export function nextNearbyAlert(
 export function stillNear(site: Pick<Site, "kind" | "coordinates">, fix: GeoFix): boolean {
   if (fix.accuracy > nearbyRadius(site)) return true; // A poor fix cannot say they left.
   return distanceMeters(fix, site.coordinates) <= nearbyRadius(site) * LEAVE_FACTOR;
+}
+
+/**
+ * Announced places the visitor has clearly left with this fix: their records are dropped, so the
+ * place is announced again on the way back (PO's decision, 13/12/2026).
+ */
+export function leftPlaces(notified: Record<SiteId, string>, sites: readonly Site[], fix: GeoFix): SiteId[] {
+  return sites.filter((site) => site.id in notified && !stillNear(site, fix)).map((site) => site.id);
 }
 
 /** Drop announcement records older than REPEAT_MS (they no longer hold anything back). */

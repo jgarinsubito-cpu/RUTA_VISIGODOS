@@ -11,6 +11,7 @@ import {
   nearbyRadius,
   nextNearbyAlert,
   pruneNotified,
+  leftPlaces,
   stillNear,
   type NearbySettings,
 } from "./nearby";
@@ -90,10 +91,19 @@ describe("keeping and clearing", () => {
   const a = place("a");
 
   it("keeps the alert near the edge and drops it once the visitor has clearly left", () => {
-    expect(stillNear(a, north(a, URBAN_RADIUS_M + 50))).toBe(true);
+    expect(stillNear(a, north(a, URBAN_RADIUS_M + 30))).toBe(true);
     expect(stillNear(a, north(a, URBAN_RADIUS_M * 2))).toBe(false);
     // A poor fix cannot tell that they left.
     expect(stillNear(a, north(a, URBAN_RADIUS_M * 2, 999))).toBe(true);
+  });
+
+  it("lists announced places the visitor has left, so coming back announces them again", () => {
+    const b = place("b");
+    const notified = { a: new Date(NOW).toISOString() };
+    expect(leftPlaces(notified, [a, b], north(a, 20))).toEqual([]);
+    expect(leftPlaces(notified, [a, b], north(a, URBAN_RADIUS_M * 2))).toEqual(["a"]);
+    // A poor fix cannot tell that they left.
+    expect(leftPlaces(notified, [a, b], north(a, URBAN_RADIUS_M * 2, 999))).toEqual([]);
   });
 
   it("forgets announcements once they no longer hold anything back", () => {

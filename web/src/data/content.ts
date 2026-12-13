@@ -12,9 +12,17 @@
 import type { Catalog, Piece, PieceId, Route, RouteId, Service, ServiceId, Showcase, Site, SiteId, Stop, StopId, Story, StoryId, TripArea, ValidatedClaim } from "@/domain/types";
 import type { TourStop } from "@/domain/tour";
 import { tourStopsOf } from "@/domain/tour";
+import { localizeCatalog } from "@/domain/content-i18n";
+import type { Locale } from "@/i18n/locales";
+import { DEFAULT_LOCALE } from "@/i18n/locales";
 import { DEMO_CATALOG } from "./catalog";
 
 interface Installed {
+  /** The published version as stored: Spanish originals with their translations. */
+  base: Catalog;
+  /** Language the accessors read in. */
+  locale: Locale;
+  /** `base` localized for `locale` (domain/content-i18n): what every accessor reads. */
   catalog: Catalog;
   /** Published snapshot number; null for the bundled demo catalog or a preview. */
   version: number | null;
@@ -24,6 +32,8 @@ interface Installed {
   stopById: Map<StopId, Stop>;
   /** Each place's stops, in order. */
   stopsBySite: Map<SiteId, Stop[]>;
+  /** The routes visitors see: a route marked `hidden` is left out everywhere (pages, assistant, planner). */
+  routes: readonly Route[];
   routeById: Map<RouteId, Route>;
   routeBySlug: Map<string, Route>;
   claimById: Map<string, ValidatedClaim>;
@@ -31,14 +41,18 @@ interface Installed {
   tripAreas: readonly TripArea[];
 }
 
-function install(catalog: Catalog, version: number | null): Installed {
+function install(base: Catalog, version: number | null, locale: Locale): Installed {
+  const catalog = localizeCatalog(base, locale);
   // The catalog should already hold published claims only; the filter guards against one that does not.
   const claims = catalog.claims.filter((c) => c.status === "published");
   const stops = catalog.stops ?? [];
   const stopsBySite = new Map<SiteId, Stop[]>();
   for (const stop of stops) stopsBySite.set(stop.siteId, [...(stopsBySite.get(stop.siteId) ?? []), stop]);
   for (const list of stopsBySite.values()) list.sort((a, b) => a.order - b.order);
+  const routes = catalog.routes.filter((r) => !r.hidden);
   return {
+    base,
+    locale,
     catalog,
     version,
     claims,
@@ -46,23 +60,31 @@ function install(catalog: Catalog, version: number | null): Installed {
     siteBySlug: new Map(catalog.sites.map((s) => [s.slug, s])),
     stopById: new Map(stops.map((s) => [s.id, s])),
     stopsBySite,
-    routeById: new Map(catalog.routes.map((r) => [r.id, r])),
-    routeBySlug: new Map(catalog.routes.map((r) => [r.slug, r])),
+    routes,
+    routeById: new Map(routes.map((r) => [r.id, r])),
+    routeBySlug: new Map(routes.map((r) => [r.slug, r])),
     claimById: new Map(claims.map((c) => [c.id, c])),
     storyById: new Map(catalog.stories.map((s) => [s.id, s])),
-    tripAreas: [...catalog.showcase.localities, catalog.showcase.regionName],
+    // Areas are keyed by their Spanish names in every language (stored on the device, sent to the assistant).
+    tripAreas: [...base.showcase.localities, base.showcase.regionName],
   };
 }
 
-let current: Installed = install(DEMO_CATALOG, null);
+let current: Installed = install(DEMO_CATALOG, null, DEFAULT_LOCALE);
 
 /** The bundled demo catalog: used until a published version is installed, and as the fallback. */
 export function demoCatalog(): Catalog {
   return DEMO_CATALOG;
 }
 
+/** The current version as stored (Spanish originals with their translations), e.g. to hand to the browser. */
 export function currentCatalog(): Catalog {
-  return current.catalog;
+  return current.base;
+}
+
+/** Language the content accessors currently read in. */
+export function contentLocale(): Locale {
+  return current.locale;
 }
 
 /** Published snapshot number of the current catalog; null for the bundled demo. */
@@ -70,10 +92,27 @@ export function catalogVersion(): number | null {
   return current.version;
 }
 
-/** Make `catalog` the current version. Installing the version that is already current does nothing. */
-export function setCatalog(catalog: Catalog, version: number | null): void {
-  if (catalog === current.catalog || (version !== null && version === current.version)) return;
-  current = install(catalog, version);
+/**
+ * Make `catalog` the current version, read in `locale`. Installing what is already current does
+ * nothing. The browser shows one language, so it installs once; on the server, page code that needs
+ * another language than the one installed uses inLocale.
+ */
+export function setCatalog(catalog: Catalog, version: number | null, locale: Locale = current.locale): void {
+  if ((catalog === current.base || (version !== null && version === current.version)) && locale === current.locale) return;
+  // Another language gets the catalog it was handed: it may carry only that language's translations.
+  current = install(catalog, version, locale);
+}
+
+/** Run `fn` reading the current version in `locale`, then restore. `fn` must be synchronous. */
+export function inLocale<T>(locale: Locale, fn: () => T): T {
+  if (locale === current.locale) return fn();
+  const previous = current;
+  current = install(previous.base, previous.version, locale);
+  try {
+    return fn();
+  } finally {
+    current = previous;
+  }
 }
 
 /**
@@ -82,12 +121,22 @@ export function setCatalog(catalog: Catalog, version: number | null): void {
  */
 export function withCatalog<T>(catalog: Catalog, fn: () => T): T {
   const previous = current;
-  current = catalog === previous.catalog ? previous : install(catalog, null);
+  current = catalog === previous.base ? previous : install(catalog, null, previous.locale);
   try {
     return fn();
   } finally {
     current = previous;
   }
+}
+
+/**
+ * True while the app shows demo fixtures (product rule 1): the bundled demo catalog, which is also
+ * the fallback when the content store cannot be read, or a version with a place or route flagged
+ * `demo`. The page-wide demo seals depend on it; real content does not show them. The prototype
+ * notice «Versión demo» does not: it follows NEXT_PUBLIC_DEMO_NOTICE (lib/demo-notice.ts).
+ */
+export function showsDemoContent(): boolean {
+  return current.catalog.sites.some((s) => s.demo) || current.catalog.routes.some((r) => r.demo);
 }
 
 /** A value derived from the current catalog (an index, a keyword list), computed once per version. */
@@ -108,7 +157,7 @@ export function sites(): readonly Site[] {
   return current.catalog.sites;
 }
 export function routes(): readonly Route[] {
-  return current.catalog.routes;
+  return current.routes;
 }
 export function showcase(): Showcase {
   return current.catalog.showcase;
@@ -126,7 +175,15 @@ export function tripAreas(): readonly TripArea[] {
 }
 /** `area` when it is a choice of the current catalog, otherwise the whole region. */
 export function validArea(area: string): TripArea {
-  return current.tripAreas.includes(area) ? area : current.catalog.showcase.regionName;
+  return current.tripAreas.includes(area) ? area : current.base.showcase.regionName;
+}
+/** The whole region as a trip area (its Spanish name, whatever the language shown). */
+export function regionArea(): TripArea {
+  return current.base.showcase.regionName;
+}
+/** How `area` is shown in the current language: the region's translated name; towns as they are. */
+export function areaLabel(area: TripArea): string {
+  return area === current.base.showcase.regionName ? current.catalog.showcase.regionName : area;
 }
 
 export function getSite(id: SiteId): Site | undefined {

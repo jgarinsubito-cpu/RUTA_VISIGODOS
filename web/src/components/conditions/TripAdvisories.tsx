@@ -1,6 +1,6 @@
 "use client";
 /**
- * "Avisos del asistente" in Mi viaje: rain, storms, heat, frost, gusts and traffic incidents for the
+ * "Tiempo y tráfico" in Mi viaje (shown once the trip has a date): rain, storms, heat, frost, gusts and traffic incidents for the
  * trip's places and days, each with its source and time. When a different order keeps the outdoor
  * places drier, the assistant offers it as a proposal to review (never applied by itself).
  */
@@ -10,35 +10,33 @@ import type { Advisory } from "@/domain/conditions";
 import type { Trip } from "@/domain/types";
 import { actions, useAppState } from "@/state/store";
 import { IconInfo } from "@/components/shell/icons";
-
-const KIND_LABEL: Record<Advisory["kind"], string> = {
-  rain: "Lluvia",
-  storm: "Tormenta",
-  heat: "Calor",
-  frost: "Helada",
-  wind: "Viento",
-  traffic: "Tráfico",
-};
+import { useT } from "@/components/shell/I18nProvider";
 
 export function AdvisoryItem({ advisory, multiDay }: { advisory: Advisory; multiDay: boolean }) {
+  const t = useT("conditions");
   const warning = advisory.severity === "warning";
+  const date = formatShortDate(advisory.date);
   return (
-    <li className={`flex flex-col gap-1 rounded-xl border p-3 ${warning ? "border-warn/40 bg-warn-soft" : "border-stone bg-surface"}`}>
-      <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-muted">
-        <span className={warning ? "text-warn" : ""}>{warning ? "Aviso" : "A tener en cuenta"}</span>
+    <li className={`notice ${warning ? "notice-warn" : ""} flex-col gap-1 text-body`}>
+      <p className="flex flex-wrap items-center gap-2 text-caption font-semibold text-ink-muted">
+        <span className="inline-flex items-center gap-1 text-ink">
+          {warning && <IconInfo width={16} height={16} className="shrink-0 text-warn" aria-hidden="true" />}
+          {warning ? t("severity.warning") : t("severity.info")}
+        </span>
         <span aria-hidden="true">·</span>
-        <span>{KIND_LABEL[advisory.kind]}</span>
+        <span>{t(`kind.${advisory.kind}`)}</span>
         <span aria-hidden="true">·</span>
-        <span>{multiDay ? `Día ${advisory.day + 1}, ` : ""}{formatShortDate(advisory.date)}</span>
+        <span>{multiDay ? t("dayDate", { day: advisory.day + 1, date }) : date}</span>
       </p>
       <p className="font-semibold text-ink">{advisory.title}</p>
-      <p className="text-sm text-ink">{advisory.detail}</p>
-      <p className="text-xs text-ink-muted">{advisory.source}</p>
+      <p className="text-body text-ink">{advisory.detail}</p>
+      <p className="text-caption text-ink-muted">{advisory.source}</p>
     </li>
   );
 }
 
 export function TripAdvisories({ trip }: { trip: Trip }) {
+  const t = useT("conditions");
   const state = useTripConditions(trip);
   const pending = useAppState((s) => s.pendingProposal !== null);
   const multiDay = (trip.context.days ?? 1) > 1;
@@ -47,34 +45,29 @@ export function TripAdvisories({ trip }: { trip: Trip }) {
   switch (state.status) {
     case "no-trip":
     case "past":
-      return null;
+    // Without a date the itinerary already asks for one ("Elegir fecha"); no second prompt here.
     case "no-date":
-      body = <p className="text-sm text-ink-muted">Pon una fecha a tu viaje y te avisaré si se espera lluvia, calor o incidencias de tráfico cerca de tus paradas.</p>;
-      break;
+      return null;
     case "too-early":
-      body = <p className="text-sm text-ink-muted">La previsión del tiempo llega una semana antes. Vuelve a mirar desde el {formatShortDate(state.from)}.</p>;
+      body = <p className="text-caption text-ink-muted">{t("tooEarly", { date: formatShortDate(state.from) })}</p>;
       break;
     case "loading":
-      body = <p className="text-sm text-ink-muted">Consultando el tiempo y el tráfico…</p>;
+      body = <p className="text-caption text-ink-muted">{t("loading")}</p>;
       break;
     case "error":
-      body = <p className="text-sm text-ink-muted">No he podido consultar el tiempo ni el tráfico. Lo intentaré de nuevo en unos minutos.</p>;
+      body = <p className="text-caption text-ink-muted">{t("error")}</p>;
       break;
     case "ready": {
       const { data, advisories, proposal } = state;
-      const gaps = [
-        data.weatherStatus !== "ok" && "el tiempo",
-        data.trafficStatus !== "ok" && "el tráfico",
-      ].filter(Boolean);
+      const weatherDown = data.weatherStatus !== "ok";
+      const trafficDown = data.trafficStatus !== "ok";
+      const gaps = Number(weatherDown) + Number(trafficDown);
+      const noneText = gaps === 2 ? t("unavailable.both") : weatherDown ? t("none.traffic") : trafficDown ? t("none.weather") : t("none.all");
       body = (
         <div className="flex flex-col gap-3">
           {advisories.length === 0 ? (
-            <p className="text-sm text-ink">
-              {gaps.length === 2
-                ? "Ahora no puedo consultar el tiempo ni el tráfico."
-                : gaps.length === 1
-                  ? `Sin avisos de ${gaps[0] === "el tiempo" ? "tráfico" : "tiempo"} para tu viaje.`
-                  : "Sin avisos para tu viaje: ni lluvia ni incidencias de tráfico previstas cerca de tus paradas."}
+            <p className="text-body text-ink">
+              {noneText}
             </p>
           ) : (
             <ul className="flex flex-col gap-2">
@@ -84,22 +77,22 @@ export function TripAdvisories({ trip }: { trip: Trip }) {
             </ul>
           )}
           {proposal && (
-            <div className="flex flex-col gap-2 rounded-xl border border-stone bg-surface p-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-ink">Puedo reordenar tu viaje para que los lugares al aire libre queden en las horas más secas.</p>
+            <div className="flex flex-col gap-2 rounded-card border border-stone bg-surface p-3 md:flex-row md:items-center md:justify-between">
+              <p className="text-body text-ink">{t("proposal.offer")}</p>
               <button
                 type="button"
                 disabled={pending}
                 onClick={() => actions.propose(proposal)}
-                className="min-h-11 shrink-0 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+                className="btn btn-primary shrink-0"
               >
-                Ver el cambio propuesto
+                {t("proposal.see")}
               </button>
             </div>
           )}
-          {gaps.length === 1 && advisories.length > 0 && <p className="text-xs text-ink-muted">Ahora no puedo consultar {gaps[0]}.</p>}
-          <p className="flex items-start gap-1.5 text-xs text-ink-muted">
-            <IconInfo width={14} height={14} className="mt-px shrink-0" />
-            Previsiones, no certezas: revísalas antes de salir. Para el tráfico en tiempo real, usa tu app de mapas.
+          {gaps === 1 && advisories.length > 0 && <p className="text-caption text-ink-muted">{weatherDown ? t("unavailable.weather") : t("unavailable.traffic")}</p>}
+          <p className="flex items-start gap-1.5 text-caption text-ink-muted">
+            <IconInfo width={16} height={16} className="mt-0.5 shrink-0" />
+            {t("disclaimer")}
           </p>
         </div>
       );
@@ -108,9 +101,9 @@ export function TripAdvisories({ trip }: { trip: Trip }) {
   }
 
   return (
-    <section aria-labelledby="trip-advisories" className="flex flex-col gap-3">
-      <h2 id="trip-advisories" className="font-display text-2xl text-ink">
-        Avisos del asistente
+    <section aria-labelledby="trip-advisories" className="flex flex-col gap-2 rounded-card border border-stone bg-surface p-4">
+      <h2 id="trip-advisories" className="text-body font-semibold text-ink">
+        {t("title")}
       </h2>
       {body}
     </section>

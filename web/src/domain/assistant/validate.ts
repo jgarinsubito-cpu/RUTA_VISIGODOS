@@ -6,9 +6,35 @@
  */
 import { getPublishedClaim, getRoute, getSite, showcase } from "@/data/content";
 import type { AssistantAnswer, Citation, Site, SiteId } from "@/domain/types";
-import { ABSTAIN_LEAD, citationFor } from "./compose-local";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
+import { SHOW_PENDING_VALIDATION } from "@/lib/pending-validation";
+import { referenceMessages } from "@/i18n/messages";
+import { citationFor } from "./compose-local";
 import { resolveSites } from "./retrieval";
 import { normalize, unique } from "./text";
+
+/** Added when an answer cites a claim pending validation and its text does not say so (only while the seal is shown). */
+/** The Spanish wording of the note (the reference catalog), for tests and the Spanish check. */
+export const PENDING_NOTE = referenceMessages().assistant["pending.note"];
+const PENDING_WORDING = /\bpendientes? de validacion\b/;
+
+/** True when a cited claim is still pending validation by the scientific adviser (product rule 2). */
+export function citesPendingClaim(citations: readonly Citation[]): boolean {
+  return citations.some((c) => getPublishedClaim(c.claimId)?.validation === "pending");
+}
+
+/**
+ * True when a sentence presents something as validated ("está validado", "lo han validado") without
+ * a qualifier that says it is not. Used to discard model text that cites a pending claim.
+ */
+export function statesValidation(text: string): boolean {
+  return text
+    .replace(TOKEN, " ")
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map(normalize)
+    .some((s) => /\b(validad[oa]s?|validaron)\b/.test(s) && !/\b(pendientes?|sin|no|aun|todavia)\b/.test(s));
+}
 
 const TOKEN = /\[\[([^\]\s]+)\]\]/g;
 
@@ -28,7 +54,9 @@ function stripUnknownTokens(text: string): string {
     .trim();
 }
 
-export function validateAnswer(answer: AssistantAnswer): AssistantAnswer {
+/** `t`: the request's language, for the abstention that replaces an uncited historical answer. */
+export function validateAnswer(answer: AssistantAnswer, t: T<"assistant"> = activeT("assistant")): AssistantAnswer {
+  const lead = t("abstain.lead");
   const seen = new Set<string>();
   const citations: Citation[] = [];
   for (const c of answer.citations) {
@@ -47,15 +75,16 @@ export function validateAnswer(answer: AssistantAnswer): AssistantAnswer {
     (answer.intent === "heritage" || (answer.intent === "mixed" && answer.provider !== "local"));
   if (needsCitation && citations.length === 0 && !abstained) {
     const example = showcase().assistantExamples.find((e) => getSite(e.siteId));
-    text = example
-      ? `${ABSTAIN_LEAD}\n\nPuedes preguntarme por los lugares de la ruta, por ejemplo ${example.topic} ([[${example.siteId}]]).`
-      : ABSTAIN_LEAD;
+    text = example ? t("abstain.askExample", { lead, topic: example.topic, place: `[[${example.siteId}]]` }) : lead;
     abstained = true;
   }
   if (!text) {
-    text = ABSTAIN_LEAD;
+    text = lead;
     abstained = true;
   }
+  // A pending claim never reads as validated: the text itself says so, not only the folded sources.
+  // With the seal hidden (NEXT_PUBLIC_SHOW_PENDING_VALIDATION) there is nothing in the sources to point to.
+  if (SHOW_PENDING_VALIDATION && citesPendingClaim(citations) && !PENDING_WORDING.test(normalize(text))) text = `${text}\n\n${PENDING_NOTE}`;
 
   let suggestedAction = answer.suggestedAction;
   if (suggestedAction?.type === "add-stop" && !getSite(suggestedAction.siteId)) suggestedAction = undefined;
@@ -78,10 +107,53 @@ export function validateAnswer(answer: AssistantAnswer): AssistantAnswer {
   };
 }
 
-/** Wording that states opening hours or access as fact (normalized text). */
-const HOURS_WORDING = /\b(abre|abren|abierto|abierta|abiertos|abiertas|cierra|cierran|cerrado|cerrada)\b|\b\d{1,2} \d{2}\b/;
-const ACCESS_WORDING = /\b(accesible|accesibles|sin escalones|silla de ruedas|adaptado|adaptada)\b/;
-const QUALIFIER = /\b(de ejemplo|no verificad[oa]s?|sin verificar|consulta)\b/;
+/**
+ * Wording that states opening hours or access as fact, and qualifiers saying the data is an
+ * example or unverified (normalized text). Spanish first, then the app's other languages, so a
+ * model answering in English or Basque is held to the same rule.
+ */
+const HOURS_WORDING = new RegExp(
+  [
+    /\b(abre|abren|abierto|abierta|abiertos|abiertas|cierra|cierran|cerrado|cerrada)\b|\b\d{1,2} \d{2}\b/,
+    /\b(open|opens|opened|closed|closes)\b/,
+    /\b(ouvert|ouverte|ouverts|ouvertes|ouvre|ouvrent|ferme|fermee|fermes|fermees|ferment)\b/,
+    /\b(aberto|aberta|abertos|abertas|abrem|fechado|fechada|fechados|fechadas|fecham|pechado|pechada|pechan)\b/,
+    /\b(aperto|aperta|aperti|aperte|apre|aprono|chiuso|chiusa|chiusi|chiuse|chiude|chiudono)\b/,
+    /\b(geoffnet|offen|offnet|geschlossen|schlie\w*)\b/,
+    /\b(obert|oberta|oberts|obertes|obre|obren|tancat|tancada|tancats|tancades|tanca|tanquen)\b/,
+    /\b(irekita|irekitzen|zabalik|itxita|ixten)\b/,
+  ]
+    .map((r) => r.source)
+    .join("|"),
+);
+const ACCESS_WORDING = new RegExp(
+  [
+    /\b(accesible|accesibles|sin escalones|silla de ruedas|adaptado|adaptada)\b/,
+    /\b(accessible|accessibles|step free|wheelchair\w*|barrier free|adapted)\b/,
+    /\b(sans marches|fauteuil roulant|adapte|adaptee)\b/,
+    /\b(acessivel|acessiveis|sem degraus|cadeira de rodas|sen chanzos)\b/,
+    /\b(accessibile|accessibili|senza gradini|sedia a rotelle|adattato|adattata)\b/,
+    /\b(barrierefrei\w*|rollstuhl\w*|stufenlos|zuganglich\w*)\b/,
+    /\b(sense graons|cadira de rodes|adaptat)\b/,
+    /\b(irisgarri\w*|eskailerarik gabe|gurpil aulki\w*|egokitu\w*)\b/,
+  ]
+    .map((r) => r.source)
+    .join("|"),
+);
+const QUALIFIER = new RegExp(
+  [
+    /\b(de ejemplo|no verificad[oa]s?|sin verificar|consulta)\b/,
+    /\b(example|not verified|unverified|check)\b/,
+    /\b(exemple|non verifie\w*|a verifier|consult\w*)\b/,
+    /\b(exemplo|nao verificad\w*|non verificad\w*|por verificar|sen verificar)\b/,
+    /\b(esempio|non verificat\w*|da verificare)\b/,
+    /\b(beispiel\w*|nicht verifiziert|nicht gepruft|unverifiziert|ungepruft|prufen)\b/,
+    /\b(no verificat\w*|sense verificar)\b/,
+    /\b(adibide\w*|egiaztatu\w*)\b/,
+  ]
+    .map((r) => r.source)
+    .join("|"),
+);
 
 /** "09:00" -> also "9:00", so the visitor's own times match however the text writes them. */
 function clockVariants(times: string[]): RegExp | null {

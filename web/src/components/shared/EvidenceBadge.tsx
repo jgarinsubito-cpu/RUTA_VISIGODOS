@@ -1,21 +1,28 @@
+"use client";
 /**
- * Evidence level badge (D/I/H/T). Each level has a text label, a letter and a distinct glyph shape,
- * so the status never depends on color alone.
+ * Evidence level badge (D/I/H/T). Each level shows its word (Documentado, Interpretación…) and a
+ * distinct glyph shape, so the status never depends on color alone.
  */
 import type { EvidenceLevel } from "@/domain/types";
+import { useT } from "@/components/shell/I18nProvider";
+import common from "@/i18n/messages/es/common";
 
+const LEVELS: EvidenceLevel[] = ["D", "I", "H", "T"];
+
+/** Spanish labels, for the Spanish-only content admin. Visitor screens use EvidenceBadge. */
 export const EVIDENCE_LABEL: Record<EvidenceLevel, string> = {
-  D: "Documentado",
-  I: "Interpretación",
-  H: "Hipótesis",
-  T: "Tradición",
+  D: common["evidence.D"],
+  I: common["evidence.I"],
+  H: common["evidence.H"],
+  T: common["evidence.T"],
 };
 
+/** Spanish descriptions, for the content admin. */
 export const EVIDENCE_DESCRIPTION: Record<EvidenceLevel, string> = {
-  D: "Respaldado por fuentes documentales o arqueológicas.",
-  I: "Lectura de especialistas; se indica de quién es la interpretación.",
-  H: "Propuesta plausible todavía no confirmada.",
-  T: "Relato transmitido por la tradición, sin respaldo documental.",
+  D: common["evidence.D.description"],
+  I: common["evidence.I.description"],
+  H: common["evidence.H.description"],
+  T: common["evidence.T.description"],
 };
 
 /** Monochrome on purpose: the glyph shape, letter and label carry the level, not colour. */
@@ -76,35 +83,36 @@ export function EvidenceBadge({
   attribution?: string;
   className?: string;
 }) {
+  const t = useT("common");
   return (
     <span className={`inline-flex max-w-full flex-wrap items-center gap-x-1.5 gap-y-0.5 ${className}`}>
       <span
-        className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2 py-0.5 text-caption font-semibold ${TONE[level]}`}
+        className={`inline-flex shrink-0 items-center gap-1 rounded-control border px-2 py-0.5 text-caption font-semibold ${TONE[level]}`}
       >
         <Glyph level={level} />
-        <span aria-hidden="true">{level}</span>
         <span>
-          <span className="sr-only">Nivel de evidencia: </span>
-          {EVIDENCE_LABEL[level]}
+          <span className="sr-only">{t("evidence.label")} </span>
+          {t(`evidence.${level}`)}
         </span>
       </span>
-      {attribution && <span className="text-caption text-ink-muted">según {attribution}</span>}
+      {attribution && <span className="text-caption text-ink-muted">{t("evidence.attribution", { name: attribution })}</span>}
     </span>
   );
 }
 
 /** Collapsible legend explaining the four levels. */
 export function EvidenceLegend({ className = "" }: { className?: string }) {
+  const t = useT("common");
   return (
-    <details className={`rounded-xl border border-stone px-4 text-sm ${className}`}>
-      <summary className="flex min-h-11 cursor-pointer items-center font-medium">¿Qué significan las etiquetas?</summary>
+    <details className={`rounded-card border border-stone px-4 text-caption ${className}`}>
+      <summary className="flex min-h-11 cursor-pointer items-center font-medium">{t("evidence.legend")}</summary>
       <dl className="grid gap-2 pb-3">
-        {(Object.keys(EVIDENCE_LABEL) as EvidenceLevel[]).map((lvl) => (
+        {LEVELS.map((lvl) => (
           <div key={lvl} className="flex flex-wrap items-start gap-2">
             <dt>
               <EvidenceBadge level={lvl} />
             </dt>
-            <dd className="text-ink-muted">{EVIDENCE_DESCRIPTION[lvl]}</dd>
+            <dd className="text-ink-muted">{t(`evidence.${lvl}.description`)}</dd>
           </div>
         ))}
       </dl>

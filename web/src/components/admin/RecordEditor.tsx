@@ -2,7 +2,8 @@
 /**
  * Edit one record: its form, what the catalog rules say about it (checked against every working
  * copy as you type), and the workflow — save a draft, send to review, withdraw, return with a note
- * (validators), propose retirement, delete a never-published draft.
+ * (validators), propose retirement, delete a never-published draft. The record's place in the review
+ * circuit and what it still needs to be published stay in view while editing.
  */
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,10 +13,10 @@ import { SHOWCASE_ID, liveData, newRecordId, sameData, type AnyRecord } from "@/
 import type { FieldError, RecordDataByKind, RecordKind } from "@/domain/editorial/schema";
 import { validateCatalog } from "@/domain/editorial/validate";
 import type { Catalog } from "@/domain/types";
-import { IconChevronLeft } from "@/components/shell/icons";
+import { IconChevronDown, IconChevronLeft } from "@/components/shell/icons";
 import { adminActions, normalizeMatchWords, useAdmin, type ActionResult } from "@/state/admin";
 import { KIND_INFO, editPath, fieldLabel, formatDate, previewCatalog, recordTitle } from "./model";
-import { ErrorsProvider, IssueList, ResultMessage, StatusBadge, btnDanger, btnPrimary, btnSecondary, inputClass } from "./ui";
+import { ErrorsProvider, IssueList, StatusBadge, StatusSteps, btnDanger, btnPrimary, btnSecondary, inputClass } from "./ui";
 import { ClaimForm } from "./forms/ClaimForm";
 import { RouteForm } from "./forms/RouteForm";
 import { StopForm } from "./forms/StopForm";
@@ -146,8 +147,8 @@ export function RecordEditor({ kind, id, prefillSiteId }: { kind: RecordKind; id
   if (!existing && !isNew) {
     return (
       <div className="flex flex-col gap-3">
-        <h1 className="font-display text-3xl text-ink">No existe</h1>
-        <p className="text-sm text-ink-muted">No hay {info.one.toLowerCase()} con el identificador «{recordId}».</p>
+        <h1 className="font-display text-heading text-ink">No existe</h1>
+        <p className="text-caption text-ink-muted">No hay {info.one.toLowerCase()} con el identificador «{recordId}».</p>
         <Link href={info.path} className={`${btnSecondary} self-start`}>
           Volver a {info.many.toLowerCase()}
         </Link>
@@ -277,20 +278,23 @@ function EditorBody({
   const formProps = { data, set, catalog, records, isNew, locked, recordId: recordId || "nuevo" };
   const title = isNew ? (kind === "showcase" ? info.one : info.newLabel) : recordTitle({ kind, data });
   const updatedBy = existing?.updatedBy ? team[existing.updatedBy] : null;
+  const blocking = issues.filter((i) => i.severity === "error").length;
+  const warnings = issues.length - blocking;
+  const canMore = existing !== null && (role === "validator" || kind !== "showcase");
 
   return (
-    <div className="flex flex-col gap-5">
-      <header className="flex flex-col gap-2">
+    // Room at the bottom for the save bar, fixed below 1280px.
+    <div className="flex flex-col gap-5 pb-32 xl:pb-0">
+      <header className="flex flex-col gap-1.5">
         {kind !== "showcase" && (
-          <Link href={info.path} className="inline-flex min-h-11 items-center gap-1 self-start text-sm font-semibold text-ink-muted hover:text-ink">
-            <IconChevronLeft width={16} />
+          <Link href={info.path} className="back-link">
+            <IconChevronLeft width={20} />
             {info.many}
           </Link>
         )}
-        <p className="text-2xs font-semibold uppercase tracking-wider text-accent">{info.one}</p>
-        <h1 className="font-display text-3xl leading-tight text-ink md:text-4xl">{title}</h1>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-muted">
-          {existing ? <StatusBadge status={existing.status} retire={existing.retire} live={onWeb !== undefined} /> : <span>Sin guardar</span>}
+        <p className="eyebrow">{info.one}</p>
+        <h1 className="font-display text-heading leading-tight text-ink md:text-heading-lg">{title}</h1>
+        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-caption text-ink-muted">
           <span>{onWeb !== undefined ? "Está en la web" : "No está en la web"}</span>
           {existing && (
             <span>
@@ -298,22 +302,169 @@ function EditorBody({
               {updatedBy ? ` · ${updatedBy}` : ""}
             </span>
           )}
-          {recordId && <span className="font-mono text-xs">{recordId}</span>}
-        </div>
+          {recordId && <span className="font-mono text-2xs">{recordId}</span>}
+        </p>
       </header>
 
       {existing?.status === "draft" && existing.reviewNote && (
-        <p className="rounded-xl border border-warn/40 bg-warn-soft p-3 text-sm text-ink">
-          <span className="font-semibold">Nota de revisión:</span> {existing.reviewNote}
+        <p className="notice notice-warn">
+          <span>
+            <span className="font-semibold">Nota de revisión:</span> {existing.reviewNote}
+          </span>
         </p>
       )}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="flex min-w-0 flex-col gap-5">
+      <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_22rem] xl:gap-6">
+        {/* Status, what publishing needs and the actions: first on a phone, a column that stays in view on a computer. */}
+        <aside aria-label="Estado y publicación" className="flex min-w-0 flex-col gap-4 xl:sticky xl:top-6 xl:col-start-2 xl:row-start-1">
+          <section aria-labelledby="estado-titulo" className="flex flex-col gap-3 rounded-card border border-stone bg-surface p-4">
+            <h2 id="estado-titulo" className="text-caption font-semibold text-ink">
+              Estado
+            </h2>
+            <StatusSteps status={existing?.status ?? null} retire={existing?.retire} onWeb={onWeb !== undefined} />
+            {existing && onWeb !== undefined && existing.status !== "published" && <StatusBadge status={existing.status} retire={existing.retire} live />}
+
+            {/* The save bar: fixed at the bottom of the screen below 1280px, part of this card above. */}
+            <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone bg-surface px-gutter pb-[calc(0.5rem+env(safe-area-inset-bottom))] pt-2 lg:left-64 xl:static xl:z-auto xl:border-0 xl:bg-transparent xl:p-0">
+              <div className="mx-auto flex max-w-wide flex-col gap-2">
+                <p aria-live="polite" className={`flex flex-wrap items-center gap-x-2 gap-y-0.5 text-2xs xl:text-caption ${result && !result.ok ? "font-medium text-danger" : "text-ink-muted"}`}>
+                  <span className="xl:hidden">{existing ? <StatusBadge status={existing.status} retire={existing.retire} /> : "Sin guardar"}</span>
+                  {/* A save's result until the next change; an error stays until it is fixed. */}
+                  <span>{result?.message && (!result.ok || !dirty) ? result.message : dirty ? "Tienes cambios sin guardar." : "Sin cambios pendientes."}</span>
+                </p>
+                <div className="grid grid-cols-2 gap-2 xl:grid-cols-1">
+                  <button type="button" disabled={busy} onClick={() => void save(false)} className={`${btnSecondary} px-3 max-xl:text-caption`}>
+                    Guardar borrador
+                  </button>
+                  <button type="button" disabled={busy} onClick={() => void save(true)} className={`${btnPrimary} px-3 max-xl:text-caption xl:order-first`}>
+                    Enviar a revisión
+                  </button>
+                </div>
+              </div>
+            </div>
+            <p className="hidden text-caption text-ink-muted xl:block">Nada llega a la web hasta que se publica.</p>
+
+            {differsFromWeb && onWeb !== undefined && (
+              <button type="button" disabled={busy} onClick={() => onReplace(onWeb as Data)} className={btnSecondary}>
+                Recuperar la versión publicada
+              </button>
+            )}
+            {existing?.status === "review" && !dirty && (
+              <button type="button" disabled={busy} onClick={() => void run(() => adminActions.setStatus(existing, "draft"))} className={btnSecondary}>
+                {existing.retire ? "Cancelar la retirada" : "Retirar de la revisión"}
+              </button>
+            )}
+          </section>
+
+          <section aria-labelledby="publicar-titulo" aria-live="polite" className="flex flex-col gap-3 rounded-card border border-stone bg-surface p-4">
+            <h2 id="publicar-titulo" className="text-caption font-semibold text-ink">
+              Para publicar
+            </h2>
+            {!recordId ? (
+              <p className="text-caption text-ink-muted">Escribe el contenido para comprobarlo.</p>
+            ) : blocking > 0 ? (
+              <p className="text-caption font-semibold text-danger">
+                <span aria-hidden="true">✕ </span>
+                {blocking === 1 ? "Falta resolver 1 cosa antes de publicar." : `Faltan resolver ${blocking} cosas antes de publicar.`}
+              </p>
+            ) : (
+              <p className="text-caption font-semibold text-ok">
+                <span aria-hidden="true">✓ </span>
+                Cumple las reglas de publicación{warnings > 0 ? "; revisa los avisos." : "."}
+              </p>
+            )}
+            <IssueList issues={issues} />
+          </section>
+
+          {canMore && (
+            <details className="group rounded-card border border-stone bg-surface">
+              <summary className="flex min-h-target cursor-pointer list-none items-center justify-between gap-2 rounded-card px-4 text-caption font-semibold text-ink hover:bg-surface-muted [&::-webkit-details-marker]:hidden">
+                Más acciones
+                <IconChevronDown width={20} className="shrink-0 text-ink-muted transition-transform group-open:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <div className="flex flex-col gap-3 border-t border-stone p-4">
+                {role === "validator" && existing.status === "review" && (
+                  confirm === "return" ? (
+                    <div className="flex flex-col gap-2">
+                      <label className="flex flex-col gap-1.5 text-caption font-semibold text-ink">
+                        Nota para quien lo editó
+                        <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} className={`${inputClass} py-3`} />
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        <button type="button" disabled={busy || !note.trim()} onClick={() => void run(() => adminActions.setStatus(existing, "draft", note.trim()))} className={btnPrimary}>
+                          Devolver a borrador
+                        </button>
+                        <button type="button" onClick={() => setConfirm(null)} className={btnSecondary}>
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => setConfirm("return")} className={btnSecondary}>
+                      Devolver con una nota
+                    </button>
+                  )
+                )}
+                {kind !== "showcase" && onWeb !== undefined && !(existing.status === "review" && existing.retire) && (
+                  confirm === "retire" ? (
+                    <div className="flex flex-col gap-2 rounded-card border border-danger/50 p-3">
+                      <p className="text-caption text-ink">
+                        ¿Pedir que se retire de la web? Quien valida decidirá al publicar. Lo que dependa de él (rutas, relatos) tendrá que cambiar antes.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <button type="button" disabled={busy} onClick={() => void run(() => adminActions.proposeRetire(existing))} className={btnDanger}>
+                          Sí, proponer retirada
+                        </button>
+                        <button type="button" onClick={() => setConfirm(null)} className={btnSecondary}>
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => setConfirm("retire")} className={btnDanger}>
+                      Proponer retirada de la web
+                    </button>
+                  )
+                )}
+                {kind !== "showcase" && !existing.firstPublishedAt && (
+                  confirm === "remove" ? (
+                    <div className="flex flex-col gap-2 rounded-card border border-danger/50 p-3">
+                      <p className="text-caption text-ink">¿Eliminar este borrador? Nunca se ha publicado. No se puede deshacer.</p>
+                      <div className="flex flex-wrap gap-2">
+                        <button
+                          type="button"
+                          disabled={busy}
+                          onClick={async () => {
+                            const res = await run(() => adminActions.remove(existing));
+                            if (res.ok) router.push(info.path);
+                          }}
+                          className={btnDanger}
+                        >
+                          Sí, eliminar
+                        </button>
+                        <button type="button" onClick={() => setConfirm(null)} className={btnSecondary}>
+                          Cancelar
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => setConfirm("remove")} className={btnDanger}>
+                      Eliminar borrador
+                    </button>
+                  )
+                )}
+              </div>
+            </details>
+          )}
+        </aside>
+
+        <div className="flex min-w-0 flex-col gap-4 xl:col-start-1 xl:row-start-1">
           <div ref={summaryRef} tabIndex={-1} className="focus:outline-none">
             {errors.length > 0 && (
-              <div className="flex flex-col gap-1 rounded-xl border border-danger/40 p-3 text-sm">
-                <p className="font-semibold text-danger">Hay {errors.length === 1 ? "un campo" : `${errors.length} campos`} por revisar:</p>
+              <div className="flex flex-col gap-1 rounded-card border border-danger/50 bg-surface p-4 text-caption">
+                <p className="font-semibold text-danger">
+                  {errors.length === 1 ? "Hay un campo por revisar" : `Hay ${errors.length} campos por revisar`}. Están marcados en el formulario:
+                </p>
                 <ul className="list-disc pl-5 text-ink">
                   {errors.slice(0, 12).map((e, i) => (
                     <li key={`${e.path}-${i}`}>
@@ -340,120 +491,6 @@ function EditorBody({
             {kind === "showcase" && <ShowcaseForm {...(formProps as FormProps<"showcase">)} />}
           </ErrorsProvider>
         </div>
-
-        <aside className="flex flex-col gap-4 lg:sticky lg:top-6" aria-label="Guardar y revisión">
-          <section className="flex flex-col gap-3 rounded-2xl border border-stone bg-surface p-4">
-            <h2 className="text-sm font-semibold text-ink">Guardar</h2>
-            <p className="text-xs text-ink-muted">
-              {dirty ? "Tienes cambios sin guardar." : "Sin cambios pendientes."} Nada llega a la web hasta que se publica.
-            </p>
-            <button type="button" disabled={busy} onClick={() => void save(true)} className={btnPrimary}>
-              Enviar a revisión
-            </button>
-            <button type="button" disabled={busy} onClick={() => void save(false)} className={btnSecondary}>
-              Guardar borrador
-            </button>
-            {differsFromWeb && onWeb !== undefined && (
-              <button type="button" disabled={busy} onClick={() => onReplace(onWeb as Data)} className={btnSecondary}>
-                Recuperar la versión publicada
-              </button>
-            )}
-            {existing?.status === "review" && !dirty && (
-              <button type="button" disabled={busy} onClick={() => void run(() => adminActions.setStatus(existing, "draft"))} className={btnSecondary}>
-                {existing.retire ? "Cancelar la retirada" : "Retirar de la revisión"}
-              </button>
-            )}
-            {existing?.status === "draft" && !dirty && (
-              <p className="text-xs text-ink-muted">Al enviarlo, quien valida lo verá en «Publicar».</p>
-            )}
-            <ResultMessage result={result} />
-          </section>
-
-          {existing && (role === "validator" || kind !== "showcase") && (
-            <section className="flex flex-col gap-3 rounded-2xl border border-stone bg-surface p-4">
-              <h2 className="text-sm font-semibold text-ink">Más acciones</h2>
-              {role === "validator" && existing.status === "review" && (
-                confirm === "return" ? (
-                  <div className="flex flex-col gap-2">
-                    <label className="flex flex-col gap-1 text-sm font-semibold text-ink">
-                      Nota para quien lo editó
-                      <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1000} className={`${inputClass} py-2`} />
-                    </label>
-                    <div className="flex flex-wrap gap-2">
-                      <button type="button" disabled={busy || !note.trim()} onClick={() => void run(() => adminActions.setStatus(existing, "draft", note.trim()))} className={btnPrimary}>
-                        Devolver a borrador
-                      </button>
-                      <button type="button" onClick={() => setConfirm(null)} className={btnSecondary}>
-                        Cancelar
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" onClick={() => setConfirm("return")} className={btnSecondary}>
-                    Devolver con una nota
-                  </button>
-                )
-              )}
-              {kind !== "showcase" && onWeb !== undefined && !(existing.status === "review" && existing.retire) && (
-                confirm === "retire" ? (
-                  <div className="flex flex-col gap-2 rounded-xl border border-danger/40 p-3">
-                    <p className="text-sm text-ink">
-                      ¿Pedir que se retire de la web? Quien valida decidirá al publicar. Lo que dependa de él (rutas, relatos) tendrá que cambiar antes.
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      <button type="button" disabled={busy} onClick={() => void run(() => adminActions.proposeRetire(existing))} className={btnDanger}>
-                        Sí, proponer retirada
-                      </button>
-                      <button type="button" onClick={() => setConfirm(null)} className={btnSecondary}>
-                        Cancelar
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" onClick={() => setConfirm("retire")} className={btnDanger}>
-                    Proponer retirada de la web
-                  </button>
-                )
-              )}
-              {kind !== "showcase" && !existing.firstPublishedAt && (
-                confirm === "remove" ? (
-                  <div className="flex flex-col gap-2 rounded-xl border border-danger/40 p-3">
-                    <p className="text-sm text-ink">¿Eliminar este borrador? Nunca se ha publicado. No se puede deshacer.</p>
-                    <div className="flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={async () => {
-                          const res = await run(() => adminActions.remove(existing));
-                          if (res.ok) router.push(info.path);
-                        }}
-                        className={btnDanger}
-                      >
-                        Sí, eliminar
-                      </button>
-                      <button type="button" onClick={() => setConfirm(null)} className={btnSecondary}>
-                        Cancelar
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" onClick={() => setConfirm("remove")} className={btnDanger}>
-                    Eliminar borrador
-                  </button>
-                )
-              )}
-            </section>
-          )}
-
-          <section className="flex flex-col gap-2 rounded-2xl border border-stone bg-surface p-4" aria-live="polite">
-            <h2 className="text-sm font-semibold text-ink">Reglas de publicación</h2>
-            {issues.length === 0 ? (
-              <p className="text-sm text-ink-muted">{recordId ? "Todo correcto con los borradores actuales." : "Escribe el contenido para comprobarlo."}</p>
-            ) : (
-              <IssueList issues={issues} />
-            )}
-          </section>
-        </aside>
       </div>
     </div>
   );

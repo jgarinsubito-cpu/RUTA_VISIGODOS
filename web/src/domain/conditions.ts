@@ -11,9 +11,12 @@
  *
  * Operational data, not heritage claims: shown with its source and time, never as certain.
  */
-import { addDays, proposePlan } from "./planner";
+import { activePlannerT, addDays, proposePlan, type PlannerT } from "./planner";
 import { distanceMeters } from "./geo";
 import type { ItineraryProposal, Site, SiteId, Trip, TripStop } from "./types";
+import { INTL_TAG } from "@/i18n/locales";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
 
 /* ------------------------------------------------------------------ data shapes */
 
@@ -39,8 +42,12 @@ export interface WeatherDay {
   issuedAt?: string;
 }
 
+export type IncidentKind = "accident" | "works" | "restriction" | "congestion" | "road" | "obstacle" | "other";
+
 export interface TrafficIncident {
   id: string;
+  /** What happens, as a code worded in the visitor's language (absent in older responses: use `label`). */
+  kind?: IncidentKind;
   /** Spanish label: «Obras», «Accidente», «Carretera cortada»… */
   label: string;
   road?: string;
@@ -166,14 +173,19 @@ export function mergeWeather(hourly: readonly WeatherDay[], daily: readonly Weat
 
 /* ------------------------------------------------------------------ DGT (DATEX II) */
 
-const RECORD_LABEL: [RegExp, string][] = [
-  [/accident/i, "Accidente"],
-  [/roadworks|maintenancework|constructionwork/i, "Obras"],
-  [/roadorcarriagewayorlanemanagement|closure|roadclosed/i, "Restricción de circulación"],
-  [/abnormaltraffic|congestion/i, "Retenciones"],
-  [/weather|poorenvironment|nonweatherrelatedroadcondition|roadcondition/i, "Estado de la carretera"],
-  [/obstruction|vehicleobstruction|animal/i, "Obstáculo en la vía"],
+const RECORD_KIND: [RegExp, IncidentKind][] = [
+  [/accident/i, "accident"],
+  [/roadworks|maintenancework|constructionwork/i, "works"],
+  [/roadorcarriagewayorlanemanagement|closure|roadclosed/i, "restriction"],
+  [/abnormaltraffic|congestion/i, "congestion"],
+  [/weather|poorenvironment|nonweatherrelatedroadcondition|roadcondition/i, "road"],
+  [/obstruction|vehicleobstruction|animal/i, "obstacle"],
 ];
+
+/** Parsing runs on the server, in the reference language (Spanish). */
+function spanishLabel(kind: IncidentKind): string {
+  return activeT("conditions")(`incident.${kind}`);
+}
 
 function walk(node: unknown, visit: (key: string, value: unknown, parent: Json) => void, key = "", parent: Json = {}) {
   if (Array.isArray(node)) for (const n of node) walk(n, visit, key, parent);
@@ -228,8 +240,9 @@ export function parseDatexIncidents(doc: unknown): TrafficIncident[] {
     });
     if (lat === undefined || lng === undefined) continue;
     const type = String(r["@_xsi:type"] ?? r["@_type"] ?? Object.keys(r).find((k) => /Type$|type$/.test(k)) ?? "");
-    const label = RECORD_LABEL.find(([re]) => re.test(type))?.[1] ?? "Incidencia";
-    out.push({ id: String(r["@_id"] ?? `${lat},${lng},${start ?? ""}`), label, road, lat, lng, start, end, comment });
+    const kind = RECORD_KIND.find(([re]) => re.test(type))?.[1] ?? "other";
+    // The Spanish label stays for clients that read it; visitors see `kind` in their language.
+    out.push({ id: String(r["@_id"] ?? `${lat},${lng},${start ?? ""}`), kind, label: spanishLabel(kind), road, lat, lng, start, end, comment });
   }
   return out;
 }
@@ -272,7 +285,6 @@ export type IndoorTest = (site: Site) => boolean;
 const defaultIndoor: IndoorTest = (site) => !isOutdoor(site);
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-const issued = (iso?: string) => (iso && /T\d{2}:\d{2}/.test(iso) ? `, previsión de las ${iso.slice(11, 16)}` : "");
 
 function stopDate(trip: Trip, stop: TripStop): string | null {
   return trip.context.date ? addDays(trip.context.date, stop.day ?? 0) : null;
@@ -284,9 +296,15 @@ function windowsAt(day: WeatherDay, stop: TripStop): WeatherWindow[] {
   return day.windows.filter((w) => w.from < stop.departure && w.to > from);
 }
 
-function joinNames(names: string[]): string {
-  if (names.length > 3) return `${names.slice(0, 2).join(", ")} y ${names.length - 2} lugares más`;
-  return names.length <= 1 ? (names[0] ?? "") : `${names.slice(0, -1).join(", ")} y ${names.at(-1)}`;
+/** "A", "A y B", "A, B y C", "A, B y 2 lugares más". */
+function joinNames(names: string[], t: T<"conditions">): string {
+  const list = new Intl.ListFormat(INTL_TAG[t.locale], { type: "conjunction" });
+  if (names.length > 3) return list.format([...names.slice(0, 2), t("names.others", { count: names.length - 2 })]);
+  return list.format(names);
+}
+
+function aemetSource(t: T<"conditions">, iso?: string): string {
+  return iso && /T\d{2}:\d{2}/.test(iso) ? t("source.aemetIssued", { time: iso.slice(11, 16) }) : t("source.aemet");
 }
 
 export function weatherAdvisories(
@@ -294,6 +312,7 @@ export function weatherAdvisories(
   getSite: (id: SiteId) => Site | undefined,
   weather: readonly WeatherDay[],
   isIndoor: IndoorTest = defaultIndoor,
+  t: T<"conditions"> = activeT("conditions"),
 ): Advisory[] {
   type Hit = { kind: AdvisoryKind; severity: "info" | "warning"; value: number; window?: WeatherWindow; day: WeatherDay; tripDay: number };
   const groups = new Map<string, { hit: Hit; sites: Site[]; from: number; to: number }>();
@@ -327,42 +346,22 @@ export function weatherAdvisories(
   }
 
   return [...groups.values()].map(({ hit, sites, from, to }) => {
-    const names = joinNames(sites.map((s) => s.name));
+    const names = joinNames(sites.map((s) => s.name), t);
     // The hours that matter: where the forecast window and the visits overlap.
-    const when = hit.window ? `entre las ${hhmm(Math.max(hit.window.from, from))} y las ${hhmm(Math.min(hit.window.to, to))}` : "";
+    const when = hit.window ? t("between", { from: hhmm(Math.max(hit.window.from, from)), to: hhmm(Math.min(hit.window.to, to)) }) : "";
     const where = hit.day.locality;
-    const text: Record<AdvisoryKind, { title: string; detail: string }> = {
-      rain: {
-        title: `Posible lluvia en ${where} (${hit.value} %)`,
-        detail: `Probabilidad de lluvia del ${hit.value} % ${when}, mientras visitas al aire libre ${names}.`,
-      },
-      storm: {
-        title: `Posibles tormentas en ${where} (${hit.value} %)`,
-        detail: `Probabilidad de tormenta del ${hit.value} % ${when}. En el campo y en lugares altos, busca refugio si oyes truenos. Afecta a ${names}.`,
-      },
-      heat: {
-        title: `Calor en ${where}: hasta ${hit.value} °C`,
-        detail: `Las horas centrales del día en ${names} serán calurosas. Lleva agua y gorra, y deja la sombra o los museos para la tarde.`,
-      },
-      frost: {
-        title: `Helada a primera hora en ${where} (${hit.value} °C)`,
-        detail: `Mínima de ${hit.value} °C. Cuidado con el suelo helado en ${names}.`,
-      },
-      wind: {
-        title: `Rachas de viento en ${where} (${hit.value} km/h)`,
-        detail: `Rachas de hasta ${hit.value} km/h. En ${names}, aléjate de muros en ruina y de árboles.`,
-      },
-      traffic: { title: "", detail: "" },
-    };
+    const params = { where, value: hit.value, when, names };
+    const kind = hit.kind as Exclude<AdvisoryKind, "traffic">;
     return {
       id: `${hit.kind}:${hit.day.date}:${where}:${hit.window ? `${hit.window.from}-${hit.window.to}` : ""}:${hit.severity}`,
       kind: hit.kind,
       severity: hit.severity,
       day: hit.tripDay,
       date: hit.day.date,
-      ...text[hit.kind],
+      title: t(`${kind}.title`, params),
+      detail: t(`${kind}.detail`, params),
       siteIds: sites.map((s) => s.id),
-      source: `Fuente: AEMET${issued(hit.day.issuedAt)}`,
+      source: aemetSource(t, hit.day.issuedAt),
     };
   });
 }
@@ -394,6 +393,7 @@ export function trafficAdvisories(
   getSite: (id: SiteId) => Site | undefined,
   incidents: readonly TrafficIncident[],
   fetchedAt?: string,
+  t: T<"conditions"> = activeT("conditions"),
 ): Advisory[] {
   const out: Advisory[] = [];
   const car = trip.context.transport === "car";
@@ -415,27 +415,31 @@ export function trafficAdvisories(
         car &&
         sites.some((s, i) => i > 0 && distanceToSegment(inc, sites[i - 1].coordinates, s.coordinates) <= TRAFFIC_NEAR_M / 2);
       if (near.length === 0 && !onTheWay) continue;
-      const road = inc.road ? ` en la ${inc.road}` : "";
-      const nearText = near.length ? `cerca de ${joinNames(near.map((s) => s.name))}` : "en el camino entre dos paradas de tu viaje";
+      const label = inc.kind ? t(`incident.${inc.kind}`) : inc.label;
+      const title = inc.road ? t("traffic.onRoad", { label, road: inc.road }) : label;
+      const nearText = near.length ? t("traffic.near", { names: joinNames(near.map((s) => s.name), t) }) : t("traffic.onTheWay");
+      // The DGT comment is the operator's own text and is shown as it comes.
+      const until = inc.end ? t("traffic.until", { date: formatDateTime(inc.end, t) }) : undefined;
+      const detail = [t("traffic.detail", { title, where: nearText }), inc.comment, until].filter(Boolean).join(" ");
       out.push({
         id: `traffic:${inc.id}:${date}`,
         kind: "traffic",
         severity: "warning",
         day,
         date,
-        title: `${inc.label}${road}`,
-        detail: `${inc.label}${road}, ${nearText}.${inc.comment ? ` ${inc.comment}` : ""}${inc.end ? ` Previsto hasta el ${formatDateTime(inc.end)}.` : ""}`,
+        title,
+        detail,
         siteIds: near.map((s) => s.id),
-        source: `Fuente: DGT${fetchedAt ? `, consultado a las ${fetchedAt.slice(11, 16)}` : ""}`,
+        source: fetchedAt ? t("source.dgtAt", { time: fetchedAt.slice(11, 16) }) : t("source.dgt"),
       });
     }
   }
   return out;
 }
 
-function formatDateTime(iso: string): string {
+function formatDateTime(iso: string, t: T<"conditions">): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(iso);
-  return m ? `${m[3]}/${m[2]} a las ${m[4]}:${m[5]}` : iso;
+  return m ? t("traffic.dateTime", { day: m[3], month: m[2], time: `${m[4]}:${m[5]}` }) : iso;
 }
 
 /** Warnings first, then by day and kind. */
@@ -444,8 +448,9 @@ export function tripAdvisories(
   getSite: (id: SiteId) => Site | undefined,
   conditions: Pick<ConditionsResponse, "weather" | "incidents" | "fetchedAt">,
   isIndoor: IndoorTest = defaultIndoor,
+  t: T<"conditions"> = activeT("conditions"),
 ): Advisory[] {
-  const all = [...weatherAdvisories(trip, getSite, conditions.weather, isIndoor), ...trafficAdvisories(trip, getSite, conditions.incidents, conditions.fetchedAt)];
+  const all = [...weatherAdvisories(trip, getSite, conditions.weather, isIndoor, t), ...trafficAdvisories(trip, getSite, conditions.incidents, conditions.fetchedAt, t)];
   return all.sort((a, b) => (a.severity === b.severity ? a.day - b.day : a.severity === "warning" ? -1 : 1));
 }
 
@@ -476,6 +481,16 @@ export function rainExposure(
   return total;
 }
 
+/** Translators the rain proposal needs: its own wording and the planner's. */
+export interface ConditionsProposalT {
+  conditions: T<"conditions">;
+  planner: PlannerT;
+}
+
+function activeConditionsProposalT(): ConditionsProposalT {
+  return { conditions: activeT("conditions"), planner: activePlannerT() };
+}
+
 /**
  * A different order that keeps the outdoor places out of the rain: within each day, outdoor places
  * first (rain later) or last (rain earlier); with several days, the outdoor places of a wet day
@@ -487,7 +502,9 @@ export function proposeForWeather(
   getSite: (id: SiteId) => Site | undefined,
   weather: readonly WeatherDay[],
   isIndoor: IndoorTest = defaultIndoor,
+  tr: ConditionsProposalT = activeConditionsProposalT(),
 ): ItineraryProposal | null {
+  const t = tr.conditions;
   if (!trip.context.date || trip.stops.length < 2) return null;
   const now = rainExposure(trip, getSite, weather, isIndoor);
   if (now <= 0) return null;
@@ -505,22 +522,22 @@ export function proposeForWeather(
       return first === "outdoor" ? [...out, ...ins] : [...ins, ...out];
     });
   const candidates: { entries: typeof entries; why: string }[] = [
-    { entries: reorder("outdoor"), why: "Los lugares al aire libre pasan antes, y los museos quedan para las horas con más probabilidad de lluvia." },
-    { entries: reorder("indoor"), why: "Los museos pasan antes, y los lugares al aire libre quedan para las horas más secas." },
+    { entries: reorder("outdoor"), why: t("why.outdoorFirst") },
+    { entries: reorder("indoor"), why: t("why.indoorFirst") },
   ];
   if (days.length > 1) {
     for (const a of days)
       for (const b of days) {
         if (a >= b) continue;
         const swapped = entries.map((e) => (e.day === a ? { ...e, day: b } : e.day === b ? { ...e, day: a } : e));
-        candidates.push({ entries: swapped, why: `Se intercambian los días ${a + 1} y ${b + 1}, para hacer el campo el día más seco.` });
+        candidates.push({ entries: swapped, why: t("why.swapDays", { a: a + 1, b: b + 1 }) });
       }
   }
   let best: { proposal: ItineraryProposal; exposure: number } | null = null;
   for (const c of candidates) {
     const same = c.entries.every((e, i) => e.siteId === entries[i].siteId && e.day === entries[i].day);
     if (same) continue;
-    const proposal = proposePlan(trip, c.entries, trip.context, [`Para evitar la lluvia (previsión de AEMET): ${c.why}`]);
+    const proposal = proposePlan(trip, c.entries, trip.context, [t("why.note", { why: c.why })], { t: tr.planner });
     if (!proposal.ok) continue;
     const exposure = rainExposure({ context: proposal.context, stops: proposal.after }, getSite, weather, isIndoor);
     if (!best || exposure < best.exposure) best = { proposal, exposure };
@@ -529,8 +546,8 @@ export function proposeForWeather(
   const gain = now - best.exposure;
   if (gain < Math.max(20, now * 0.25)) return null;
   // proposePlan says the plan replaces the trip's stops; here it is the same stops, reordered.
-  best.proposal.warnings = best.proposal.warnings.filter((w) => !w.startsWith("Este recorrido sustituye"));
-  return best.proposal;
+  const replaces = tr.planner.domain("planner.planReplaces");
+  return { ...best.proposal, warnings: best.proposal.warnings.filter((w) => w !== replaces) };
 }
 
 export { hhmm as formatMinutes };

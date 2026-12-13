@@ -11,6 +11,7 @@ import type { Catalog, Showcase, Site } from "@/domain/types";
 import { normalize } from "@/domain/assistant/text";
 import { GENERIC_HERITAGE_KEYWORDS, PLAN_KEYWORDS, TRAVEL_KEYWORDS, keywordHits, siteNames } from "@/domain/assistant/vocabulary";
 import type { RecordKind } from "./schema";
+import { translationIssues } from "@/domain/content-i18n";
 
 export interface CatalogIssue {
   severity: "error" | "warning";
@@ -75,6 +76,22 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
 
   validateShowcase(showcase, siteById, error, warn);
 
+  /* Translations: only text fields, current with the Spanish original, never partial (content-i18n). */
+  for (const [kind, list] of [
+    ["site", sites],
+    ["stop", stops],
+    ["service", services],
+    ["piece", catalog.pieces ?? []],
+    ["claim", claims],
+    ["story", stories],
+    ["route", routes],
+    ["showcase", [{ ...showcase, id: SHOWCASE_ID }]],
+  ] as const) {
+    for (const record of list) {
+      for (const issue of translationIssues(kind, record)) (issue.severity === "error" ? error : warn)(kind, record.id, issue.message);
+    }
+  }
+
   /* Places */
   const localities = new Set(showcase.localities);
   const themes = new Set(showcase.themes);
@@ -116,6 +133,21 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
     for (const model of stop.models ?? []) {
       if (model.description.trim().length < 40) {
         error("stop", stop.id, `El modelo 3D «${model.name}» necesita una explicación de qué se ha encontrado y qué se propone.`);
+      }
+    }
+    for (const podcast of stop.podcasts ?? []) {
+      if (podcast.transcript.trim().length < 40) {
+        error("stop", stop.id, `El pódcast «${podcast.name}» necesita su transcripción completa, para quien no puede oírlo.`);
+      }
+      if (!podcast.credit) warn("stop", stop.id, `El pódcast «${podcast.name}» no tiene crédito de autoría.`);
+    }
+    for (const video of stop.videos ?? []) {
+      if (video.description.trim().length < 40) {
+        error("stop", stop.id, `El vídeo «${video.name}» necesita una descripción de lo que se ve y de quién habla, para quien no puede verlo.`);
+      }
+      if (!video.credit) warn("stop", stop.id, `El vídeo «${video.name}» no tiene crédito de autoría.`);
+      if (!video.captions && !video.transcript) {
+        warn("stop", stop.id, `El vídeo «${video.name}» no tiene subtítulos ni transcripción: quien no oye no podrá seguirlo.`);
       }
     }
     for (const video of stop.videos360 ?? []) {
@@ -207,6 +239,7 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
     for (const keyword of route.keywords ?? []) {
       if (!isMatchForm(keyword)) error("route", route.id, `Escribe la palabra clave «${keyword}» en minúsculas y sin tildes.`);
     }
+    if (route.hidden) warn("route", route.id, "Ruta oculta: no se verá en la web ni la propondrá el asistente hasta desmarcar «Ocultar en la web».");
     for (const stopId of route.tourStopIds ?? []) {
       const stop = stopById.get(stopId);
       if (!stop) error("route", route.id, `Su recorrido guiado pasa por una parada que no está publicada («${stopId}»).`);

@@ -14,7 +14,9 @@ import { useSyncExternalStore } from "react";
 import type { AuthError, PostgrestError, Session } from "@supabase/supabase-js";
 import { ACCESS_NEEDS, type AccessNeed, type TransportMode, type TravelGroup, type TravelPace, type VisitorPreferences, type VisitorProfile } from "@/domain/types";
 import { enabledProviders, supabase, supabaseConfigured } from "@/lib/supabase";
+import { activeT } from "@/i18n/runtime";
 import { actions as appActions, getAppState } from "./store";
+import { DISPLAY_KEY, parseTextSize, type TextSize } from "./appearance";
 
 export interface AccessibilityAnswers {
   /** Access needs to consider in recommendations (step-free ones switch on the planner check). */
@@ -47,16 +49,28 @@ export interface AccountState {
   /** Null until loaded, or when the visitor has not saved preferences yet. */
   profile: AccountProfile | null;
   /** Display answers on this device (applied for guests too). */
-  display: Pick<AccessibilityAnswers, "largerText" | "reduceMotion">;
+  display: DisplayAnswers;
   /** The visitor arrived from a password-reset link and must choose a new password. */
   recovering: boolean;
   /** Google sign-in is switched on in the project (the button is hidden otherwise). */
   googleEnabled: boolean;
 }
 
-export const NO_ACCESSIBILITY: AccessibilityAnswers = { needs: [], largerText: false, reduceMotion: false };
+/**
+ * On this device the larger text has two steps (state/appearance.ts); the account keeps only
+ * whether text is larger, so its answer is `textSize !== "normal"`.
+ */
+export interface DisplayAnswers {
+  textSize: TextSize;
+  reduceMotion: boolean;
+}
 
-const DISPLAY_KEY = "ruta-visigoda:display";
+/** The size for the account's answer: larger keeps a larger step already chosen here. */
+export function textSizeFor(largerText: boolean, current: TextSize): TextSize {
+  return largerText ? (current === "normal" ? "large" : current) : "normal";
+}
+
+export const NO_ACCESSIBILITY: AccessibilityAnswers = { needs: [], largerText: false, reduceMotion: false };
 
 let state: AccountState = {
   status: supabaseConfigured() ? "loading" : "unavailable",
@@ -64,7 +78,7 @@ let state: AccountState = {
   name: null,
   userId: null,
   profile: null,
-  display: { largerText: false, reduceMotion: false },
+  display: { textSize: "normal", reduceMotion: false },
   recovering: false,
   googleEnabled: false,
 };
@@ -79,7 +93,7 @@ function set(patch: Partial<AccountState>) {
 
 function applyDisplay(display: AccountState["display"]) {
   const root = document.documentElement;
-  if (display.largerText) root.dataset.textSize = "large";
+  if (display.textSize !== "normal") root.dataset.textSize = display.textSize;
   else delete root.dataset.textSize;
   if (display.reduceMotion) root.dataset.motion = "reduce";
   else delete root.dataset.motion;
@@ -87,10 +101,10 @@ function applyDisplay(display: AccountState["display"]) {
 
 function readDisplay(): AccountState["display"] {
   try {
-    const raw = JSON.parse(window.localStorage.getItem(DISPLAY_KEY) ?? "null") as Partial<AccountState["display"]> | null;
-    return { largerText: raw?.largerText === true, reduceMotion: raw?.reduceMotion === true };
+    const raw = JSON.parse(window.localStorage.getItem(DISPLAY_KEY) ?? "null") as { reduceMotion?: unknown } | null;
+    return { textSize: parseTextSize(raw), reduceMotion: raw?.reduceMotion === true };
   } catch {
-    return { largerText: false, reduceMotion: false };
+    return { textSize: "normal", reduceMotion: false };
   }
 }
 
@@ -151,7 +165,10 @@ function applyProfile(profile: AccountProfile) {
     accessNeeds: profile.accessibilityConsent ? profile.accessibility.needs : device.accessNeeds,
   });
   if (profile.accessibilityConsent) {
-    setDisplayLocal({ largerText: profile.accessibility.largerText, reduceMotion: profile.accessibility.reduceMotion });
+    setDisplayLocal({
+      textSize: textSizeFor(profile.accessibility.largerText, state.display.textSize),
+      reduceMotion: profile.accessibility.reduceMotion,
+    });
   }
 }
 
@@ -161,29 +178,35 @@ function hasPreferences(p: VisitorPreferences): boolean {
 
 /* ---------- Errors in plain Spanish ---------- */
 
-const AUTH_MESSAGES: Record<string, string> = {
-  invalid_credentials: "Correo o contraseña incorrectos.",
-  user_already_exists: "Ya existe una cuenta con este correo. Prueba a entrar.",
-  email_exists: "Ya existe una cuenta con este correo. Prueba a entrar.",
-  email_not_confirmed: "Confirma tu correo antes de entrar: revisa tu bandeja de entrada.",
-  weak_password: "La contraseña es demasiado débil: usa al menos 8 caracteres.",
-  over_request_rate_limit: "Demasiados intentos. Espera un momento y vuelve a probar.",
-  over_email_send_rate_limit: "Se han enviado demasiados correos. Espera unos minutos.",
-  validation_failed: "Revisa el correo y la contraseña.",
-  signup_disabled: "El registro de cuentas está desactivado ahora mismo.",
-};
+/** Supabase error codes we explain, and the message key for each (namespace "account"). */
+const AUTH_MESSAGES = {
+  invalid_credentials: "error.invalid_credentials",
+  user_already_exists: "error.user_already_exists",
+  email_exists: "error.user_already_exists",
+  email_not_confirmed: "error.email_not_confirmed",
+  weak_password: "error.weak_password",
+  over_request_rate_limit: "error.over_request_rate_limit",
+  over_email_send_rate_limit: "error.over_email_send_rate_limit",
+  validation_failed: "error.validation_failed",
+  signup_disabled: "error.signup_disabled",
+} as const;
+
+function isKnownAuthCode(code: string | undefined): code is keyof typeof AUTH_MESSAGES {
+  return code !== undefined && Object.hasOwn(AUTH_MESSAGES, code);
+}
 
 export function authMessage(error: AuthError | null | undefined): string {
-  if (!error) return "No se pudo completar. Inténtalo de nuevo.";
-  return (error.code && AUTH_MESSAGES[error.code]) || "No se pudo completar. Inténtalo de nuevo.";
+  const t = activeT("account");
+  if (!error) return t("error.generic");
+  return isKnownAuthCode(error.code) ? t(AUTH_MESSAGES[error.code]) : t("error.generic");
 }
 
 function dbMessage(error: PostgrestError): string {
   // Table missing: the migration in supabase/migrations has not been applied yet.
   if (error.code === "PGRST205" || error.code === "42P01") {
-    return "Las cuentas aún no están preparadas en el servidor (falta aplicar la migración de perfiles).";
+    return activeT("account")("error.noMigration");
   }
-  return "No se pudieron guardar tus preferencias. Inténtalo de nuevo.";
+  return activeT("account")("error.savePrefs");
 }
 
 export type Result = { ok: true; message?: string } | { ok: false; message: string };
@@ -291,7 +314,7 @@ export const accountActions = {
 
   async signUp(email: string, password: string, details: SignUpDetails): Promise<Result> {
     const db = supabase();
-    if (!db) return { ok: false, message: "Las cuentas no están disponibles en esta versión." };
+    if (!db) return { ok: false, message: activeT("account")("error.unavailable") };
     const { data, error } = await db.auth.signUp({
       email,
       password,
@@ -302,14 +325,14 @@ export const accountActions = {
     });
     if (error) return { ok: false, message: authMessage(error) };
     if (!data.session) {
-      return { ok: true, message: "Te hemos enviado un correo para confirmar la cuenta. Ábrelo y vuelve aquí para entrar." };
+      return { ok: true, message: activeT("account")("result.confirmEmail") };
     }
     return { ok: true };
   },
 
   async signIn(email: string, password: string): Promise<Result> {
     const db = supabase();
-    if (!db) return { ok: false, message: "Las cuentas no están disponibles en esta versión." };
+    if (!db) return { ok: false, message: activeT("account")("error.unavailable") };
     const { error } = await db.auth.signInWithPassword({ email, password });
     return error ? { ok: false, message: authMessage(error) } : { ok: true };
   },
@@ -320,9 +343,9 @@ export const accountActions = {
    */
   async signInWithGoogle(): Promise<Result> {
     const db = supabase();
-    if (!db) return { ok: false, message: "Las cuentas no están disponibles en esta versión." };
+    if (!db) return { ok: false, message: activeT("account")("error.unavailable") };
     // Check first: with the provider off, Supabase would show visitors a raw error page.
-    if (!(await enabledProviders()).google) return { ok: false, message: "El acceso con Google aún no está activado." };
+    if (!(await enabledProviders()).google) return { ok: false, message: activeT("account")("error.googleOff") };
     const { data, error } = await db.auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: `${window.location.origin}/cuenta`, skipBrowserRedirect: true },
@@ -334,19 +357,19 @@ export const accountActions = {
 
   async sendPasswordReset(email: string): Promise<Result> {
     const db = supabase();
-    if (!db) return { ok: false, message: "Las cuentas no están disponibles en esta versión." };
+    if (!db) return { ok: false, message: activeT("account")("error.unavailable") };
     const { error } = await db.auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/cuenta` });
     if (error) return { ok: false, message: authMessage(error) };
-    return { ok: true, message: "Si existe una cuenta con ese correo, te llegará un enlace para cambiar la contraseña." };
+    return { ok: true, message: activeT("account")("result.resetSent") };
   },
 
   async updatePassword(password: string): Promise<Result> {
     const db = supabase();
-    if (!db) return { ok: false, message: "Las cuentas no están disponibles en esta versión." };
+    if (!db) return { ok: false, message: activeT("account")("error.unavailable") };
     const { error } = await db.auth.updateUser({ password });
     if (error) return { ok: false, message: authMessage(error) };
     set({ recovering: false });
-    return { ok: true, message: "Contraseña actualizada." };
+    return { ok: true, message: activeT("account")("result.passwordUpdated") };
   },
 
   async signOut(): Promise<void> {
@@ -360,7 +383,7 @@ export const accountActions = {
   async saveProfile(profile: AccountProfile): Promise<Result> {
     const db = supabase();
     const userId = state.userId;
-    if (!db || !userId) return { ok: false, message: "Entra en tu cuenta para guardar tus preferencias." };
+    if (!db || !userId) return { ok: false, message: activeT("account")("error.signInToSave") };
     const { data, error } = await db
       .from("profiles")
       .upsert({
@@ -379,22 +402,22 @@ export const accountActions = {
     const saved = profileFromRow(data);
     set({ profile: saved });
     applyProfile(saved);
-    return { ok: true, message: "Preferencias guardadas en tu cuenta." };
+    return { ok: true, message: activeT("account")("result.prefsSaved") };
   },
 
   /** Remove everything the account stores about the visitor's preferences. */
   async deleteProfile(): Promise<Result> {
     const db = supabase();
     const userId = state.userId;
-    if (!db || !userId) return { ok: false, message: "Entra en tu cuenta para borrar tus datos." };
+    if (!db || !userId) return { ok: false, message: activeT("account")("error.signInToDelete") };
     const { error } = await db.from("profiles").delete().eq("id", userId);
     if (error) return { ok: false, message: dbMessage(error) };
     set({ profile: null });
-    return { ok: true, message: "Hemos borrado tus preferencias y respuestas de accesibilidad de la cuenta." };
+    return { ok: true, message: activeT("account")("result.deleted") };
   },
 
-  /** Display choices on this device (guests included). */
-  setDisplay(display: AccountState["display"]) {
+  /** Display choices on this device (guests included): the account screen and the menu's text size. */
+  setDisplay(display: DisplayAnswers) {
     setDisplayLocal(display);
   },
 };
