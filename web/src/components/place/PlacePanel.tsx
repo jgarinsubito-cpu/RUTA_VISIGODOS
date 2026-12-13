@@ -55,6 +55,7 @@ import { StopPanoramas } from "@/components/tour/StopPanoramas";
 import { StopPodcasts } from "@/components/tour/StopPodcasts";
 import { StopVideos } from "@/components/tour/StopVideos";
 import { StopVideos360 } from "@/components/tour/StopVideos360";
+import { StopsPlan } from "@/components/tour/StopsPlan";
 
 export interface PlacePanelProps {
   siteId: string;
@@ -359,6 +360,7 @@ export function PlacePanel({ siteId, onClose, variant, nearby }: PlacePanelProps
             <IconHeadphones width={18} height={18} />
             {t("startGuided")}
           </Link>
+          <StopsPlan site={site} stops={stops} />
           <ol className="flex flex-col divide-y divide-stone border-y border-stone">
             {stops.map((stop) => {
               const own = storiesForStop(stop.id);

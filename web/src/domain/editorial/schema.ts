@@ -93,7 +93,7 @@ export const PlaceImageSchema = z.object({
   author: text(200),
   license: text(80),
   sourceUrl: httpsUrl.optional(),
-  caption: text(300).optional(),
+  caption: text(600).optional(),
   focus: z
     .string()
     .regex(/^\d{1,3}% \d{1,3}%$/, "Formato «50% 40%»")

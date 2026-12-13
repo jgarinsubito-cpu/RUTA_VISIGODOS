@@ -18,7 +18,7 @@ import { distanceMeters, formatDistance, MAX_ACCURACY_M, updateGeofence } from "
 import { routeMinutes } from "@/domain/planner";
 import { actions, useAppState } from "@/state/store";
 import { directionsUrl } from "@/lib/directions";
-import { StopsMap } from "./StopsMapLazy";
+import { aerialFirst, planStops, StopsPlanView } from "./StopsPlan";
 import { formatDuration, KIND_LABEL, TRANSPORT_LABEL } from "@/lib/labels";
 import { useGeolocation, type GeoStatus } from "@/lib/useGeolocation";
 import { useSpeech } from "@/lib/useSpeech";
@@ -430,11 +430,11 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
             {t("stopsMap")}
           </summary>
           <div className="mt-2 flex flex-col gap-2">
-            <StopsMap
-              stops={stops.map((s) => ({ id: s.id, name: s.name, lat: s.coordinates.lat, lng: s.coordinates.lng }))}
+            <StopsPlanView
+              stops={planStops(stop.site, stops.map((s) => ({ id: s.id, name: s.name, coordinates: s.stop ? s.stop.coordinates : s.coordinates })))}
               currentIndex={index}
               fix={fix}
-              youLabel={t("stopsMap.you")}
+              aerial={aerialFirst(stop.site)}
             />
             <p className="text-caption text-ink-muted">{fix ? t("stopsMap.withPosition") : t("stopsMap.noPosition")}</p>
           </div>

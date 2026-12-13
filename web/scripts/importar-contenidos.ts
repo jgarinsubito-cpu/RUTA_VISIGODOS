@@ -544,7 +544,7 @@ function imageFor(file: string, stopName: string): PlaceImage | undefined {
     author: credit.autor.slice(0, 200),
     license: credit.licencia.slice(0, 80),
     ...(fuente ? { sourceUrl: fuente.slice(0, 500) } : {}),
-    ...(credit.pie ? { caption: credit.pie.slice(0, 300) } : {}),
+    ...(credit.pie ? { caption: credit.pie.slice(0, 600) } : {}),
   };
 }
 
