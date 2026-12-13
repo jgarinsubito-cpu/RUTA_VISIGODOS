@@ -726,10 +726,13 @@
    "zone": "Guadamur",
    "title": "Enterrarse junto a lo sagrado",
    "text": "Desde el edificio del manantial hacia el este se extiende, en línea, el cementerio del santuario, y al final, una pequeña capilla funeraria. Manantial, tumbas y capilla forman un eje de unos 70 metros. Enterrarse aquí era enterrarse junto a lo sagrado.\nLo cuenta una lápida. En el año 693, un sacerdote llamado Crispín dejó escrito que había elegido este «lugar santo» para su sepultura. Su epitafio imita en parte el que el obispo Eugenio de Toledo compuso para una reina, Reciberga: incluso aquí llegaba la cultura de la corte.\nLa capilla de Crispín la excavó José Amador de los Ríos en 1859, al año siguiente del hallazgo del tesoro. Un dibujo de 1879 muestra su planta, que parecía una cruz. Después se perdió su rastro, hasta que en 2025 los arqueólogos la volvieron a localizar. Está pendiente de excavar de nuevo.",
+   "guion": "Deja atrás el lugar del tesoro y mira hacia el este. Lo que tienes delante es el cementerio del santuario.\nLas tumbas no están puestas al azar. Siguen una línea: empieza en el edificio del manantial y termina, unos setenta metros más allá, en una pequeña capilla. Agua, tumbas y capilla, en fila. Enterrarse aquí era quedarse para siempre junto a lo sagrado.\nLo sabemos porque alguien lo dejó escrito. En el año 693, un sacerdote llamado Crispín mandó grabar su lápida. En ella dice que eligió este sitio para su sepultura porque era un lugar santo.\nY hay un detalle más. Su epitafio copia en parte el que un obispo, Eugenio de Toledo, había compuesto años antes para una reina, Reciberga. Hasta este rincón del campo llegaban las palabras de la corte.\nLa capilla de Crispín se excavó en 1859, un año después de aparecer el tesoro. La excavó José Amador de los Ríos. Un dibujo de 1879 enseña su planta, que parecía una cruz. Después se le perdió la pista durante más de un siglo.\nEn 2025, los arqueólogos la volvieron a encontrar. Sigue bajo tierra, a la espera de una nueva excavación.\nAhora sube hacia el mirador. Desde allí verás lo que todavía no se ha excavado.",
+   "audio": "g7.mp3",
+   "audiolabel": "Locución",
    "photos": [],
    "lat": 39.814205,
    "lon": -4.118085,
-   "coordnote": "39.814205, -4.118085 (dato de Garin, 13/12/2026). Sin locución propia: pendiente de grabar."
+   "coordnote": "39.814205, -4.118085 (dato de Garin, 13/12/2026). Locución por grabar: guardar como g7.mp3."
   },
   {
    "id": "guarrazar-6",
