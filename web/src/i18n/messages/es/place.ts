@@ -2,7 +2,7 @@
 const messages = {
   addError: "No se pudo calcular el cambio en tu viaje. Inténtalo de nuevo.",
   quickActions: "Acciones rápidas",
-  directions: "Cómo llegar",
+  directions: "Cómo llegar (Google Maps)",
   directionsNewTab: "(abre Google Maps en otra pestaña)",
   website: "Sitio web",
   call: "Llamar",

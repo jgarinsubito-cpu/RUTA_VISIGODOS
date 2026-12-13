@@ -4,7 +4,7 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"place"> = {
   addError: "Impossible de calculer la modification de votre voyage. Réessayez.",
   quickActions: "Actions rapides",
-  directions: "Itinéraire d'accès",
+  directions: "Itinéraire d'accès (Google Maps)",
   directionsNewTab: "(ouvre Google Maps dans un autre onglet)",
   website: "Site web",
   call: "Appeler",

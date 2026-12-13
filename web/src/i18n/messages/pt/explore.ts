@@ -51,7 +51,7 @@ const messages: NamespaceMessages<"explore"> = {
   photoCredits: "Autoria e licença de cada foto na respetiva ficha.",
 
   "route.error": "Não foi possível calcular a rota para a sua viagem. Tente novamente.",
-  "route.adapt": "Adaptar esta rota",
+  "route.adapt": "Usar esta rota na minha viagem",
   "route.ask": "Perguntar sobre esta rota",
   "route.askPrompt": "Fale-me da rota «{name}»",
   "route.guided": "Percurso guiado",

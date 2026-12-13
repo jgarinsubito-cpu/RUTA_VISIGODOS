@@ -83,6 +83,8 @@ interface ParadaFuente {
   guion?: string;
   audio?: string;
   audiolabel?: string;
+  /** Crédito que se muestra bajo la locución de la parada (p. ej., quién propuso el recorrido). */
+  audiocredit?: string;
   photos?: string[] | string;
   hero?: string;
   lat?: string | number;
@@ -704,6 +706,7 @@ for (const recorrido of recorridos) {
           // Sin guion aparte, el audio es el relato leído (decisión del 04/11/2026).
           label: p.guion ? (p.audiolabel ?? "Locución") : "Relato en audio",
           transcript,
+          ...(p.audiocredit ? { credit: p.audiocredit.slice(0, 200) } : {}),
         };
       }
     }

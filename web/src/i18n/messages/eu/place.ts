@@ -4,7 +4,7 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"place"> = {
   addError: "Ezin izan da zure bidaiaren aldaketa kalkulatu. Saiatu berriro.",
   quickActions: "Ekintza azkarrak",
-  directions: "Nola iritsi",
+  directions: "Nola iritsi (Google Maps)",
   directionsNewTab: "(Google Maps beste fitxa batean irekitzen da)",
   website: "Webgunea",
   call: "Deitu",

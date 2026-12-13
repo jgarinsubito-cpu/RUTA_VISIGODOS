@@ -4,7 +4,7 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"place"> = {
   addError: "Couldn't work out the change to your trip. Please try again.",
   quickActions: "Quick actions",
-  directions: "Directions",
+  directions: "Directions (Google Maps)",
   directionsNewTab: "(opens Google Maps in a new tab)",
   website: "Website",
   call: "Call",

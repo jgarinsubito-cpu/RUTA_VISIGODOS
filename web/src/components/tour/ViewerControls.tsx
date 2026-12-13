@@ -8,18 +8,18 @@
  * - useFullscreen: the canvas and its controls go full screen together; lying down (landscape) the
  *   controls stand in a column beside the canvas, so the picture keeps the height.
  */
-import { useCallback, useSyncExternalStore, type ReactNode, type RefObject } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import { useT } from "@/components/shell/I18nProvider";
 
 export const VIEW_FRAME =
-  "relative aspect-[4/3] w-full overflow-hidden rounded-card md:aspect-video [:fullscreen_&]:aspect-auto [:fullscreen_&]:min-h-0 [:fullscreen_&]:flex-1 [:fullscreen_&]:rounded-none";
+  "relative aspect-[4/3] w-full overflow-hidden rounded-card md:aspect-video [:fullscreen_&]:aspect-auto [:fullscreen_&]:min-h-0 [:fullscreen_&]:flex-1 [:fullscreen_&]:rounded-none [[data-pseudo-fullscreen]_&]:aspect-auto [[data-pseudo-fullscreen]_&]:min-h-0 [[data-pseudo-fullscreen]_&]:flex-1 [[data-pseudo-fullscreen]_&]:rounded-none";
 
 /** The element that goes full screen: the frame and its controls. */
 export const VIEW_WRAP =
-  "flex flex-col gap-2 [&:fullscreen]:gap-3 [&:fullscreen]:bg-ivory [&:fullscreen]:p-3 landscape:[&:fullscreen]:flex-row";
+  "flex flex-col gap-2 [&:fullscreen]:gap-3 [&:fullscreen]:bg-ivory [&:fullscreen]:p-3 landscape:[&:fullscreen]:flex-row data-[pseudo-fullscreen]:fixed data-[pseudo-fullscreen]:inset-0 data-[pseudo-fullscreen]:z-50 data-[pseudo-fullscreen]:gap-3 data-[pseudo-fullscreen]:bg-ivory data-[pseudo-fullscreen]:p-3 landscape:data-[pseudo-fullscreen]:flex-row";
 
 const CONTROLS =
-  "grid auto-rows-fr grid-cols-2 gap-2 md:flex md:flex-wrap [:fullscreen_&]:shrink-0 landscape:[:fullscreen_&]:flex landscape:[:fullscreen_&]:w-52 landscape:[:fullscreen_&]:flex-col landscape:[:fullscreen_&]:overflow-y-auto";
+  "grid auto-rows-fr grid-cols-2 gap-2 md:flex md:flex-wrap [:fullscreen_&]:shrink-0 landscape:[:fullscreen_&]:flex landscape:[:fullscreen_&]:w-52 landscape:[:fullscreen_&]:flex-col landscape:[:fullscreen_&]:overflow-y-auto [[data-pseudo-fullscreen]_&]:shrink-0 landscape:[[data-pseudo-fullscreen]_&]:flex landscape:[[data-pseudo-fullscreen]_&]:w-52 landscape:[[data-pseudo-fullscreen]_&]:flex-col landscape:[[data-pseudo-fullscreen]_&]:overflow-y-auto";
 
 export const CONTROL = "chip w-full px-2 text-center md:w-auto md:px-4";
 
@@ -77,19 +77,39 @@ const subscribeFullscreen = (cb: () => void) => {
   return () => document.removeEventListener("fullscreenchange", cb);
 };
 
-/** Full screen for `ref` (the VIEW_WRAP element): whether it can, whether it is, and a toggle. */
+/**
+ * Full screen for `ref` (the VIEW_WRAP element): whether it can, whether it is, and a toggle.
+ * The iPhone has no Fullscreen API for page elements (only for video), so there the element fills
+ * the window instead (`data-pseudo-fullscreen`: fixed over the page, same layout as real full
+ * screen) and the button is offered all the same (field test of 12/12/2026).
+ */
 export function useFullscreen(ref: RefObject<HTMLElement | null>) {
-  const can = useSyncExternalStore(subscribeFullscreen, () => Boolean(document.fullscreenEnabled), () => false);
-  const on = useSyncExternalStore(
+  const can = useSyncExternalStore(subscribeFullscreen, () => true, () => false);
+  const native = useSyncExternalStore(
     subscribeFullscreen,
     () => Boolean(ref.current) && document.fullscreenElement === ref.current,
     () => false,
   );
+  const [pseudo, setPseudo] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!pseudo || !el) return;
+    el.setAttribute("data-pseudo-fullscreen", "");
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden"; // The page behind does not scroll.
+    window.dispatchEvent(new Event("resize")); // The viewers size their canvas on resize.
+    return () => {
+      el.removeAttribute("data-pseudo-fullscreen");
+      document.body.style.overflow = overflow;
+      window.dispatchEvent(new Event("resize"));
+    };
+  }, [pseudo, ref]);
   const toggle = useCallback(() => {
-    if (document.fullscreenElement) void document.exitFullscreen();
+    if (!document.fullscreenEnabled) setPseudo((p) => !p);
+    else if (document.fullscreenElement) void document.exitFullscreen();
     else void ref.current?.requestFullscreen();
   }, [ref]);
-  return { can, on, toggle };
+  return { can, on: native || pseudo, toggle };
 }
 
 /** "Pantalla completa", pressed while full screen. */

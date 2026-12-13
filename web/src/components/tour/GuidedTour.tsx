@@ -18,6 +18,7 @@ import { distanceMeters, formatDistance, MAX_ACCURACY_M, updateGeofence } from "
 import { routeMinutes } from "@/domain/planner";
 import { actions, useAppState } from "@/state/store";
 import { directionsUrl } from "@/lib/directions";
+import { StopsMap } from "./StopsMapLazy";
 import { formatDuration, KIND_LABEL, TRANSPORT_LABEL } from "@/lib/labels";
 import { useGeolocation, type GeoStatus } from "@/lib/useGeolocation";
 import { useSpeech } from "@/lib/useSpeech";
@@ -422,6 +423,23 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
           </>
         )}
       </p>
+
+      {stops.length > 0 && (
+        <details className="max-w-measure border-t border-stone pt-2">
+          <summary className="min-h-11 cursor-pointer content-center text-body font-semibold text-ink underline-offset-4 hover:underline">
+            {t("stopsMap")}
+          </summary>
+          <div className="mt-2 flex flex-col gap-2">
+            <StopsMap
+              stops={stops.map((s) => ({ id: s.id, name: s.name, lat: s.coordinates.lat, lng: s.coordinates.lng }))}
+              currentIndex={index}
+              fix={fix}
+              youLabel={t("stopsMap.you")}
+            />
+            <p className="text-caption text-ink-muted">{fix ? t("stopsMap.withPosition") : t("stopsMap.noPosition")}</p>
+          </div>
+        </details>
+      )}
 
       <section aria-labelledby="tour-story" className="flex max-w-measure flex-col gap-4">
         <h2 id="tour-story" className="font-display text-title text-ink">

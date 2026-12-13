@@ -4,7 +4,7 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"place"> = {
   addError: "Non se puido calcular o cambio na túa viaxe. Téntao de novo.",
   quickActions: "Accións rápidas",
-  directions: "Como chegar",
+  directions: "Como chegar (Google Maps)",
   directionsNewTab: "(abre Google Maps noutra lapela)",
   website: "Sitio web",
   call: "Chamar",

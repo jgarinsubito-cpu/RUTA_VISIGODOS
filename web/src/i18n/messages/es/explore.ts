@@ -49,7 +49,7 @@ const messages = {
   photoCredits: "Autoría y licencia de cada foto en su ficha.",
 
   "route.error": "No se pudo calcular la ruta para tu viaje. Inténtalo de nuevo.",
-  "route.adapt": "Adaptar esta ruta",
+  "route.adapt": "Usar esta ruta en mi viaje",
   "route.ask": "Preguntar sobre esta ruta",
   "route.askPrompt": "Cuéntame sobre la ruta «{name}»",
   "route.guided": "Recorrido guiado",

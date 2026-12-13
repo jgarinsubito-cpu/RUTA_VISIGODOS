@@ -51,7 +51,7 @@ const messages: NamespaceMessages<"explore"> = {
   photoCredits: "Auteur et licence de chaque photo sur sa fiche.",
 
   "route.error": "Impossible de calculer l'itinéraire pour votre voyage. Réessayez.",
-  "route.adapt": "Adapter cet itinéraire",
+  "route.adapt": "Utiliser cet itinéraire pour mon voyage",
   "route.ask": "Poser une question sur cet itinéraire",
   "route.askPrompt": "Parlez-moi de l'itinéraire « {name} »",
   "route.guided": "Visite guidée",

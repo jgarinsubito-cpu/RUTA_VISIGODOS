@@ -2,6 +2,7 @@
  "stops": [
   {
    "id": "santa-justa",
+   "audiocredit": "Recorrido propuesto por Amador Valdés",
    "n": 1,
    "name": "Calle Santa Justa",
    "sub": "Pilastra visigoda y lápida árabe",
@@ -22,6 +23,7 @@
   },
   {
    "id": "cuevas-hercules",
+   "audiocredit": "Recorrido propuesto por Amador Valdés",
    "n": 2,
    "name": "Cuevas de Hércules",
    "sub": "Antigua iglesia de San Ginés",
@@ -44,6 +46,7 @@
   },
   {
    "id": "el-salvador",
+   "audiocredit": "Recorrido propuesto por Amador Valdés",
    "n": 3,
    "name": "El Salvador",
    "sub": "Mezquita e iglesia",
@@ -68,6 +71,7 @@
   },
   {
    "id": "santo-tome",
+   "audiocredit": "Recorrido propuesto por Amador Valdés",
    "n": 4,
    "name": "Santo Tomé",
    "sub": "Torre mudéjar sobre el alminar",
@@ -88,6 +92,7 @@
   },
   {
    "id": "san-bartolome",
+   "audiocredit": "Recorrido propuesto por Amador Valdés",
    "n": 5,
    "name": "San Bartolomé",
    "sub": "Friso visigodo en la torre",
@@ -112,6 +117,7 @@
   },
   {
    "id": "covarrubias",
+   "audiocredit": "Recorrido propuesto por Amador Valdés",
    "n": 6,
    "name": "Portada de San Clemente",
    "sub": "Monasterio de San Clemente",

@@ -4,7 +4,7 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"place"> = {
   addError: "No s'ha pogut calcular el canvi al teu viatge. Torna-ho a provar.",
   quickActions: "Accions ràpides",
-  directions: "Com arribar-hi",
+  directions: "Com arribar-hi (Google Maps)",
   directionsNewTab: "(obre Google Maps en una altra pestanya)",
   website: "Lloc web",
   call: "Truca",

@@ -51,7 +51,7 @@ const messages: NamespaceMessages<"explore"> = {
   photoCredits: "Argazki bakoitzaren egilea eta lizentzia bere fitxan daude.",
 
   "route.error": "Ezin izan da zure bidaiarako ibilbidea kalkulatu. Saiatu berriro.",
-  "route.adapt": "Egokitu ibilbide hau",
+  "route.adapt": "Erabili ibilbide hau nire bidaian",
   "route.ask": "Galdetu ibilbide honi buruz",
   "route.askPrompt": "Kontatu iezadazu «{name}» ibilbideari buruz",
   "route.guided": "Gidatutako ibilbidea",

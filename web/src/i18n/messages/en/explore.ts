@@ -51,7 +51,7 @@ const messages: NamespaceMessages<"explore"> = {
   photoCredits: "Author and licence of each photo on its page.",
 
   "route.error": "Couldn't work out the route for your trip. Please try again.",
-  "route.adapt": "Adapt this route",
+  "route.adapt": "Use this route for my trip",
   "route.ask": "Ask about this route",
   "route.askPrompt": "Tell me about the route “{name}”",
   "route.guided": "Guided tour",
