@@ -195,8 +195,26 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
   // Moving the phone: turning it turns the view; tilting it looks up and down.
   useEffect(() => {
     if (!gyroOn) return;
+    // With the image's bearing known (centreBearing), the first compass reading lines the view up
+    // with the real place; from then on the view follows the phone's turns as before. iOS gives the
+    // heading as webkitCompassHeading; Android in the alpha of deviceorientationabsolute.
+    const bearing = panorama.centreBearing;
+    let aligned = bearing === undefined;
+    let lastAlpha: number | null = null;
+    const align = (heading: number) => {
+      if (aligned || bearing === undefined || lastAlpha === null || !Number.isFinite(heading)) return;
+      aligned = true;
+      gyro.current = { alpha0: lastAlpha, lon0: heading - bearing };
+    };
+    const onAbsolute = (e: DeviceOrientationEvent) => {
+      if (e.absolute && e.alpha !== null) align(360 - e.alpha);
+    };
     const onOrient = (e: DeviceOrientationEvent) => {
       if (e.alpha === null || e.beta === null) return;
+      lastAlpha = e.alpha;
+      const compass = (e as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
+      if (typeof compass === "number") align(compass);
+      else if (e.absolute) align(360 - e.alpha);
       gyro.current ??= { alpha0: e.alpha, lon0: look.current.lon };
       let turn = gyro.current.alpha0 - e.alpha;
       if (turn > 180) turn -= 360;
@@ -206,11 +224,13 @@ function Viewer({ panorama, onClose }: { panorama: StopPanorama; onClose: () => 
       redraw.current();
     };
     window.addEventListener("deviceorientation", onOrient);
+    window.addEventListener("deviceorientationabsolute", onAbsolute as EventListener);
     return () => {
       window.removeEventListener("deviceorientation", onOrient);
+      window.removeEventListener("deviceorientationabsolute", onAbsolute as EventListener);
       gyro.current = null;
     };
-  }, [gyroOn]);
+  }, [gyroOn, panorama.centreBearing]);
 
   async function toggleGyro() {
     if (gyroOn) return setGyroOn(false);

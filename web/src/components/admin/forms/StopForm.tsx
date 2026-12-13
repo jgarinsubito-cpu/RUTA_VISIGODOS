@@ -318,6 +318,13 @@ function PanoramasEditor({ panoramas, onChange }: { panoramas: StopPanorama[]; o
                 hint="Hacia dónde mira al abrirse: 0 es el centro de la imagen; 90, a la derecha."
                 onChange={(startYaw) => patch(i, { startYaw: startYaw || undefined })}
               />
+              <NumberField
+                label="Rumbo del centro de la imagen (grados)"
+                value={p.centreBearing ?? 0}
+                path={`panoramas.${i}.centreBearing`}
+                hint="Rumbo de brújula (0 norte, 90 este) hacia el que mira el centro de la imagen en el lugar real. Con él, «Mover con el móvil» orienta la vista como el sitio. 0 = sin dato."
+                onChange={(centreBearing) => patch(i, { centreBearing: centreBearing || undefined })}
+              />
             </div>
           </li>
         ))}

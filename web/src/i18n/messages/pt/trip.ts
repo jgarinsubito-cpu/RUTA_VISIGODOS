@@ -103,9 +103,9 @@ const messages: NamespaceMessages<"trip"> = {
   "stop.removeSr": " {name} da viagem",
 
   "status.verified": "Plano verificado com horários confirmados",
-  "status.provisional": "Plano provisório: há dados por verificar",
+  "status.provisional": "Plano provisório: confirme os dados antes de ir",
   "status.demo": "Plano de demonstração",
-  "status.accessUnverified": "Horários verificados; acessibilidade por verificar",
+  "status.accessUnverified": "Horários verificados; consulte a acessibilidade",
   "stops.one": "{count} paragem",
   "stops.other": "{count} paragens",
   "totals.detail": "{stops} · {visit} de visita · ≈ {travel} de trajetos",

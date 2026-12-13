@@ -213,6 +213,7 @@ export const StopPanoramaSchema = z.object({
   certainty: z.enum(["excavated", "restored", "hypothesis", "geophysical", "interpretive"]).optional(),
   source: text(300).optional(),
   startYaw: z.number().min(-180).max(180).optional(),
+  centreBearing: z.number().min(0).max(360).optional(),
   credit: text(200).optional(),
 });
 

@@ -456,6 +456,15 @@ export const actions = {
     }));
   },
 
+  /** Forget that these places were announced (the visitor left them): coming back announces them again. */
+  forgetNearbyAnnounced(ids: readonly SiteId[]) {
+    if (ids.length === 0) return;
+    setState((s) => ({
+      ...s,
+      nearby: { ...s.nearby, notified: Object.fromEntries(Object.entries(s.nearby.notified).filter(([id]) => !ids.includes(id))) },
+    }));
+  },
+
   dismissNearbyAlert() {
     setState((s) => (s.nearbyAlert ? { ...s, nearbyAlert: null } : s));
   },

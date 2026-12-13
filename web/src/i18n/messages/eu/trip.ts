@@ -103,9 +103,9 @@ const messages: NamespaceMessages<"trip"> = {
   "stop.removeSr": " {name} bidaiatik",
 
   "status.verified": "Plana egiaztatuta, ordutegi berretsiekin",
-  "status.provisional": "Behin-behineko plana: egiaztatu gabeko datuak daude",
+  "status.provisional": "Behin-behineko plana: egiaztatu datuak joan aurretik",
   "status.demo": "Erakustaldi-plana",
-  "status.accessUnverified": "Ordutegiak egiaztatuta; irisgarritasuna egiaztatu gabe",
+  "status.accessUnverified": "Ordutegiak egiaztatuta; galdetu irisgarritasunari buruz",
   "stops.one": "{count} geldiune",
   "stops.other": "{count} geldiune",
   "totals.detail": "{stops} · {visit} bisitan · ≈ {travel} bidaian",

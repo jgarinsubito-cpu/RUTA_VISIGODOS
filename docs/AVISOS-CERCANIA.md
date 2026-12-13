@@ -12,13 +12,13 @@ Con la app abierta, el asistente avisa al visitante cuando pasa cerca de un luga
   - Cada lugar se puede silenciar desde su aviso («No avisar de este lugar»).
   - Los silenciados se recuperan desde el control.
 - **Zona de cada lugar** (`domain/nearby.ts`):
-  - unos 250 m en la ciudad (museos y monumentos);
+  - unos 80 m en la ciudad (museos y monumentos); eran 250 m hasta la prueba de campo del 12/12/2026;
   - 1,5 km en el campo (yacimientos y paisajes), para decidir a tiempo el desvío;
   - si la coordenada es aproximada, la zona se amplía 100 m.
 - **Mesura:**
   - un aviso cada vez;
   - al menos 90 s entre dos avisos;
-  - el mismo lugar no se repite antes de 6 horas;
+  - el mismo lugar no se repite mientras el visitante sigue junto a él; si se aleja y vuelve, se avisa de nuevo (decisión del PO, 13/12/2026);
   - no se avisa del lugar que ya se está mirando ni del que se está recorriendo.
   - Las posiciones menos precisas que la propia zona se ignoran.
 - **El aviso:**

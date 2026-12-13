@@ -110,9 +110,9 @@ const messages: NamespaceMessages<"trip"> = {
 
   // Summary.
   "status.verified": "Programme vérifié avec des horaires confirmés",
-  "status.provisional": "Programme provisoire : certaines données ne sont pas vérifiées",
+  "status.provisional": "Plan provisoire : vérifiez les informations avant la visite",
   "status.demo": "Programme de démonstration",
-  "status.accessUnverified": "Horaires vérifiés ; accessibilité non vérifiée",
+  "status.accessUnverified": "Horaires vérifiés ; renseignez-vous sur l’accessibilité",
   "stops.one": "{count} étape",
   "stops.other": "{count} étapes",
   "totals.detail": "{stops} · {visit} de visite · ≈ {travel} de trajets",

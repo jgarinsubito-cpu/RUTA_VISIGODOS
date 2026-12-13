@@ -58,7 +58,7 @@ const messages: NamespaceMessages<"shared"> = {
   "hours.verifiedOn": "Horari verificat el {date}",
   "hours.verified": "Horari verificat",
   "hours.example": "Horari d'exemple (no verificat)",
-  "hours.unknown": "Sense verificar",
+  "hours.unknown": "Consulteu-ho abans d’anar-hi",
   "hours.everyDay": "Cada dia",
   "hours.freeOutdoor": "Accés lliure (espai exterior)",
   "hours.free": "Accés lliure",
@@ -68,7 +68,7 @@ const messages: NamespaceMessages<"shared"> = {
   "hours.dayRange": "{from}–{to}",
   "hours.dayLabel": "{weekday} {date}",
 
-  "access.unknown": "Sense verificar",
+  "access.unknown": "Consulteu-ho",
   "access.stepFree": "Accessible sense graons (verificat)",
   "access.barriers": "Amb graons o barreres (verificat)",
   "access.seeNote": "Verificat: consulta la nota",

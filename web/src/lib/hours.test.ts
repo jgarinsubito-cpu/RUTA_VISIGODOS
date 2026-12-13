@@ -15,7 +15,7 @@ const example: OpeningInfo = {
 describe("hours", () => {
   it("labels status honestly", () => {
     expect(hoursStatusLabel(example)).toBe("Horario de ejemplo (no verificado)");
-    expect(hoursStatusLabel({ status: "unknown" })).toBe("Sin verificar");
+    expect(hoursStatusLabel({ status: "unknown" })).toBe("Consultar antes de ir");
     expect(hoursStatusLabel({ status: "verified", verifiedAt: "2026-09-01" })).toBe("Horario verificado el 01/09/2026");
   });
 
@@ -37,7 +37,7 @@ describe("hours", () => {
   it("never renders unknown hours as open", () => {
     const unknown: OpeningInfo = { status: "unknown", weekly: { 1: [{ open: "09:00", close: "20:00" }] } };
     expect(weeklyRows(unknown)).toEqual([]);
-    expect(dayHoursText(unknown, "2026-09-28")).toBe("Sin verificar");
+    expect(dayHoursText(unknown, "2026-09-28")).toBe("Consultar antes de ir");
   });
 
   it("describes a given date", () => {
@@ -47,7 +47,7 @@ describe("hours", () => {
   });
 
   it("labels access and durations", () => {
-    expect(accessLabel({ status: "unknown", stepFree: true })).toBe("Sin verificar");
+    expect(accessLabel({ status: "unknown", stepFree: true })).toBe("Consultar");
     expect(accessLabel({ status: "verified", stepFree: true })).toBe("Accesible sin escalones (verificado)");
     expect(formatDuration(45)).toBe("45 min");
     expect(formatDuration(60)).toBe("1 h");

@@ -111,9 +111,9 @@ const messages = {
 
   // Summary.
   "status.verified": "Plan verificado con horarios confirmados",
-  "status.provisional": "Plan provisional: hay datos sin verificar",
+  "status.provisional": "Plan provisional: confirma los datos antes de ir",
   "status.demo": "Plan de demostración",
-  "status.accessUnverified": "Horarios verificados; accesibilidad sin verificar",
+  "status.accessUnverified": "Horarios verificados; consulta la accesibilidad",
   "stops.one": "{count} parada",
   "stops.other": "{count} paradas",
   "totals.detail": "{stops} · {visit} de visita · ≈ {travel} de trayectos",

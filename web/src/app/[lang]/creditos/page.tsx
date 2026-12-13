@@ -79,8 +79,8 @@ export default async function CreditosPage({ params }: Props) {
         <ul className="list-none! flex flex-wrap items-center gap-3 pl-0!">
           {PARTNER_LOGOS.map((logo) => (
             <li key={logo.src} className="pl-0!">
-              <span className="inline-block max-w-full rounded-control bg-logo-plate p-3">
-                <Image src={logo.src} width={Math.round((56 * logo.width) / logo.height)} height={56} alt={logo.alt} className="block h-14 w-auto max-w-full" />
+              <span className={`inline-block max-w-full rounded-control p-3 ${logo.plate === "dark" ? "bg-logo-plate-dark" : "bg-logo-plate"}`}>
+                <Image src={logo.src} width={Math.round((80 * logo.width) / logo.height)} height={80} alt={logo.alt} className="block h-20 w-auto max-w-full" />
               </span>
             </li>
           ))}

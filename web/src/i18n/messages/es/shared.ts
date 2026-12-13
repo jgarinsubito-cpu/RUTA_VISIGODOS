@@ -56,7 +56,7 @@ const messages = {
   "hours.verifiedOn": "Horario verificado el {date}",
   "hours.verified": "Horario verificado",
   "hours.example": "Horario de ejemplo (no verificado)",
-  "hours.unknown": "Sin verificar",
+  "hours.unknown": "Consultar antes de ir",
   "hours.everyDay": "Todos los días",
   "hours.freeOutdoor": "Acceso libre (espacio exterior)",
   "hours.free": "Acceso libre",
@@ -66,7 +66,7 @@ const messages = {
   "hours.dayRange": "{from}–{to}",
   "hours.dayLabel": "{weekday} {date}",
 
-  "access.unknown": "Sin verificar",
+  "access.unknown": "Consultar",
   "access.stepFree": "Accesible sin escalones (verificado)",
   "access.barriers": "Con escalones o barreras (verificado)",
   "access.seeNote": "Verificado: consulta la nota",

@@ -475,6 +475,7 @@
    "panoramas360": [
     {
      "file": "guarrazar-basilica-interior.webp",
+     "centreBearing": 89,
      "name": "Dentro de la basílica",
      "status": "Reconstrucción hipotética",
      "text": "El interior de la basílica visto desde la nave central: dos filas de columnas con arcos, las naves laterales y, al fondo, la cabecera con el altar tras los canceles. La posición de observación es fija. El pavimento, las ventanas, la decoración y la cabecera son decisiones de restitución pendientes de validación.",
@@ -590,7 +591,13 @@
    "audiolabel": "Locución",
    "photos": [
     "GM01",
-    "GM02"
+    "GM02",
+    "GM03",
+    "GM04",
+    "GM05",
+    "GM06",
+    "GM07",
+    "GM08"
    ],
    "lat": 39.814194,
    "lon": -4.118556,

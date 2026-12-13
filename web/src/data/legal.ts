@@ -199,9 +199,11 @@ export const PROJECT_CREDITS: { heading: string; entries: { name: string; role: 
 
 /**
  * Logos of the organisations of the project, shown on /creditos under the project credits, each as
- * its owner supplies it (unaltered). The Urbs Regia logo is still to be received (field test 12/12/2026).
+ * its owner supplies it (unaltered).
  */
-export const PARTNER_LOGOS: { src: string; width: number; height: number; alt: string }[] = [
+export const PARTNER_LOGOS: { src: string; width: number; height: number; alt: string; plate?: "dark" }[] = [
+  // Urbs Regia's lettering is white: it needs the dark plate.
+  { src: "/logos/urbs-regia.png", width: 1153, height: 1347, alt: "Logotipo de la Asociación Urbs Regia", plate: "dark" },
   { src: "/logos/yacimiento-guarrazar.png", width: 468, height: 150, alt: "Logotipo del yacimiento de Guarrazar, «Tierra de reyes»" },
 ];
 

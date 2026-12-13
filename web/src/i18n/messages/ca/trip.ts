@@ -110,9 +110,9 @@ const messages: NamespaceMessages<"trip"> = {
 
   // Summary.
   "status.verified": "Pla verificat amb horaris confirmats",
-  "status.provisional": "Pla provisional: hi ha dades sense verificar",
+  "status.provisional": "Pla provisional: confirmeu les dades abans d’anar-hi",
   "status.demo": "Pla de demostració",
-  "status.accessUnverified": "Horaris verificats; accessibilitat sense verificar",
+  "status.accessUnverified": "Horaris verificats; consulteu l’accessibilitat",
   "stops.one": "{count} parada",
   "stops.other": "{count} parades",
   "totals.detail": "{stops} · {visit} de visita · ≈ {travel} de trajectes",

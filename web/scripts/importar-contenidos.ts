@@ -94,7 +94,7 @@ interface ParadaFuente {
   audioPendiente?: boolean;
   models3d?: Modelo3dFuente[];
   /** Panorámicas 360° (imagen fija), con su archivo en `panoramas/` de --origen. */
-  panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
+  panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number; centreBearing?: number }[];
   /** Pódcast de la parada: `file` (y `image`) están en `podcast/` de --origen; `transcript`, el texto completo. */
   podcasts?: { file: string; name: string; text?: string; transcript: string; credit?: string; image?: string; imageAlt?: string }[];
   /**
@@ -747,6 +747,7 @@ for (const recorrido of recorridos) {
           ...(m.status ? { certainty: certaintyOf(m.status) } : {}),
           ...(m.src ? { source: m.src.slice(0, 300) } : {}),
           ...(m.startYaw ? { startYaw: m.startYaw } : {}),
+          ...(m.centreBearing !== undefined ? { centreBearing: m.centreBearing } : {}),
           ...(m.credit ? { credit: m.credit.slice(0, 200) } : {}),
         },
       ];

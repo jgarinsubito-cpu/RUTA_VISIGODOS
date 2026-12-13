@@ -4,8 +4,8 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"warnings"> = {
   noDate: "Escolle unha data para comprobar horarios",
   exampleHours: "Horario de exemplo (non verificado)",
-  unknownHours: "Horario sen verificar",
-  access: "Accesibilidade sen verificar",
+  unknownHours: "Confirma o horario antes de ir",
+  access: "Consulta a accesibilidade",
   tooFar: "Demasiado lonxe para ir a pé",
   travelEstimate: "Tempos de desprazamento aproximados (estimación, non ruta real)",
   conditional: "Segundo o horario de exemplo (non verificado), {fact}",

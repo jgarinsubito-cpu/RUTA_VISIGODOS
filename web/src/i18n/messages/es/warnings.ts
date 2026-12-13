@@ -2,8 +2,8 @@
 const messages = {
   noDate: "Elige una fecha para comprobar horarios",
   exampleHours: "Horario de ejemplo (no verificado)",
-  unknownHours: "Horario sin verificar",
-  access: "Accesibilidad sin verificar",
+  unknownHours: "Confirma el horario antes de ir",
+  access: "Consulta la accesibilidad",
   tooFar: "Demasiado lejos para ir a pie",
   travelEstimate: "Tiempos de desplazamiento aproximados (estimación, no ruta real)",
   conditional: "Según el horario de ejemplo (no verificado), {fact}",

@@ -110,9 +110,9 @@ const messages: NamespaceMessages<"trip"> = {
 
   // Summary.
   "status.verified": "Plan mit bestätigten Öffnungszeiten überprüft",
-  "status.provisional": "Vorläufiger Plan: Es gibt nicht überprüfte Angaben",
+  "status.provisional": "Vorläufiger Plan: Angaben vor dem Besuch prüfen",
   "status.demo": "Demonstrationsplan",
-  "status.accessUnverified": "Öffnungszeiten überprüft; Barrierefreiheit nicht überprüft",
+  "status.accessUnverified": "Öffnungszeiten überprüft; Barrierefreiheit bitte erfragen",
   "stops.one": "{count} Station",
   "stops.other": "{count} Stationen",
   "totals.detail": "{stops} · {visit} Besichtigung · ≈ {travel} Wege",

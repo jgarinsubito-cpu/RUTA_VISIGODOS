@@ -4,8 +4,8 @@ import type { NamespaceMessages } from "@/i18n/types";
 const messages: NamespaceMessages<"warnings"> = {
   noDate: "Aukeratu data bat ordutegiak egiaztatzeko",
   exampleHours: "Adibidezko ordutegia (egiaztatu gabea)",
-  unknownHours: "Ordutegia egiaztatu gabe",
-  access: "Irisgarritasuna egiaztatu gabe",
+  unknownHours: "Egiaztatu ordutegia joan aurretik",
+  access: "Galdetu irisgarritasunari buruz",
   tooFar: "Urrunegi oinez joateko",
   travelEstimate: "Gutxi gorabeherako joan-etorri denborak (zenbatespena, ez benetako ibilbidea)",
   conditional: "Adibidezko ordutegiaren (egiaztatu gabea) arabera, {fact}",

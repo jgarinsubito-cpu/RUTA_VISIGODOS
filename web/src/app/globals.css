@@ -59,6 +59,8 @@
   --scrim: rgb(20 21 18 / 0.45);
   /* Plate under official logos drawn black on transparent (the Ministry's): marfil in both modes. */
   --logo-plate: #fffdf9;
+  /* Plate under logos drawn light on transparent (Urbs Regia's white lettering): dark in both modes. */
+  --logo-plate-dark: #252722;
   /* Outlines of fields and controls need 3:1 (WCAG 1.4.11); stone (1.4:1) is for dividers only. */
   --field-border: var(--ink-muted);
   /* Phone bars (AppShell): the bottom navigation (above the safe area) and the top bar. */
@@ -167,6 +169,7 @@
   --color-ok-soft: var(--ok-soft);
   --color-scrim: var(--scrim);
   --color-logo-plate: var(--logo-plate);
+  --color-logo-plate-dark: var(--logo-plate-dark);
   --color-oro: var(--oro);
   --color-granate: var(--granate);
   --color-cenefa: var(--cenefa);

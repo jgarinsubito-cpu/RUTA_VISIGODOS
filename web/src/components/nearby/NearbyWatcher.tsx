@@ -9,7 +9,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
 import { getSite, sites } from "@/data/content";
-import { nextNearbyAlert, stillNear } from "@/domain/nearby";
+import { leftPlaces, nextNearbyAlert, stillNear } from "@/domain/nearby";
 import { useGeolocation } from "@/lib/useGeolocation";
 import { actions, getAppState, useAppState } from "@/state/store";
 
@@ -49,6 +49,8 @@ export function NearbyWatcher() {
 
   useEffect(() => {
     if (!fix) return;
+    // Places left behind can be announced again on the way back.
+    actions.forgetNearbyAnnounced(leftPlaces(getAppState().nearby.notified, sites(), fix));
     const s = getAppState();
     if (s.nearbyAlert) {
       const site = getSite(s.nearbyAlert.siteId);

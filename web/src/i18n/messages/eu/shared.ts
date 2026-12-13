@@ -58,7 +58,7 @@ const messages: NamespaceMessages<"shared"> = {
   "hours.verifiedOn": "Ordutegia {date}(e)an egiaztatua",
   "hours.verified": "Ordutegia egiaztatuta",
   "hours.example": "Adibidezko ordutegia (egiaztatu gabea)",
-  "hours.unknown": "Egiaztatu gabe",
+  "hours.unknown": "Joan aurretik kontsultatu",
   "hours.everyDay": "Egun guztietan",
   "hours.freeOutdoor": "Sarrera librea (kanpoko espazioa)",
   "hours.free": "Sarrera librea",
@@ -68,7 +68,7 @@ const messages: NamespaceMessages<"shared"> = {
   "hours.dayRange": "{from}–{to}",
   "hours.dayLabel": "{weekday} {date}",
 
-  "access.unknown": "Egiaztatu gabe",
+  "access.unknown": "Kontsultatu",
   "access.stepFree": "Mailarik gabe irisgarria (egiaztatua)",
   "access.barriers": "Mailekin edo oztopoekin (egiaztatua)",
   "access.seeNote": "Egiaztatua: ikusi oharra",

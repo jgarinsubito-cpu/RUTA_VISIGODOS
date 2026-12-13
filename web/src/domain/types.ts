@@ -427,6 +427,12 @@ export interface StopPanorama {
   source?: string;
   /** Where the camera looks first, in degrees from the image's centre (positive: to the right). */
   startYaw?: number;
+  /**
+   * True compass bearing (0–359, clockwise from north) of the image's centre, taken on site. With
+   * it, «Mover con el móvil» lines the view up with the real place: what is to the west in the
+   * image shows when the phone points west. Without it, the view only follows the phone's turns.
+   */
+  centreBearing?: number;
   credit?: string;
 }
 
