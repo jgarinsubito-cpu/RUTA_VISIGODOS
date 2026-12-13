@@ -22,6 +22,8 @@ Create a mobile-first cultural travel companion that helps visitors discover the
 
 **Visual direction**
 
+> The «caliza» identity in docs/identidad-visual.md replaces the colours, type, corners and ornament described here: caliza and granate, Lato with Noto Serif Display, 4–8 px corners and the quatrefoil rosette. The original direction stays below for the record.
+
 Urbs Regia's homepage uses heritage photography, Montserrat and Playfair Display, olive-gold accents, white surfaces, and dark text. Its published stylesheet specifies #988A38 for many accents and #424242 for paragraph text. These observations ground the proposed design; the additional colors and component choices below are app-specific recommendations. References: [homepage](https://urbsregia.eu/) and [published theme styles](https://urbsregia.eu/wp-content/themes/roam/assets/css/style_dynamic.css).
 
 | Element | Proposed treatment |

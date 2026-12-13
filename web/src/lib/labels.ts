@@ -1,46 +1,53 @@
-/** Shared Spanish labels and small formatters for UI text. */
+/**
+ * Shared labels and small formatters for UI text, in the page's language (message namespace
+ * "labels"). The tables read the active language on each access (i18n/runtime), so existing
+ * `KIND_LABEL[kind]` call sites stay as they are; the admin pages render in Spanish.
+ */
 import type { AccessNeed, ServiceCategory, SiteKind, TransportMode, TravelGroup, TravelPace } from "@/domain/types";
+import { activeT } from "@/i18n/runtime";
+import type { MessageKey } from "@/i18n/types";
 
-export const KIND_LABEL: Record<SiteKind, string> = {
-  museum: "Museo",
-  archaeological: "Yacimiento arqueológico",
-  monument: "Monumento",
-  landscape: "Paisaje y territorio",
-  service: "Servicio",
-};
+type LabelKey = MessageKey<"labels">;
 
-export const TRANSPORT_LABEL: Record<TransportMode, string> = {
-  walk: "A pie",
-  car: "En coche",
-};
+/** A read-only table whose values are looked up in the active language when read. */
+function liveTable<K extends string, V>(keys: readonly K[], read: (key: K) => V): Readonly<Record<K, V>> {
+  const table = {} as Record<K, V>;
+  for (const key of keys) Object.defineProperty(table, key, { enumerable: true, get: () => read(key) });
+  return table;
+}
 
-export const PACE_LABEL: Record<TravelPace, { label: string; hint: string }> = {
-  relaxed: { label: "Tranquilo", hint: "Pocas paradas y tiempo de sobra" },
-  balanced: { label: "Equilibrado", hint: "Lo esencial sin prisas" },
-  full: { label: "Intenso", hint: "Aprovechar al máximo el día" },
-};
+const label = (key: string) => activeT("labels")(key as LabelKey);
 
-export const GROUP_LABEL: Record<TravelGroup, string> = {
-  solo: "Solo",
-  couple: "En pareja",
-  family: "Con niños",
-  friends: "Con amigos",
-  seniors: "Con personas mayores",
-};
+const KINDS: readonly SiteKind[] = ["museum", "archaeological", "monument", "landscape", "service"];
+const TRANSPORTS: readonly TransportMode[] = ["walk", "car"];
+const PACES: readonly TravelPace[] = ["relaxed", "balanced", "full"];
+const GROUPS: readonly TravelGroup[] = ["solo", "couple", "family", "friends", "seniors"];
+const ACCESS_NEEDS: readonly AccessNeed[] = ["wheelchair", "reduced-mobility", "stroller", "avoid-slopes", "rest-stops", "low-vision", "hearing", "quiet"];
+const SERVICE_CATEGORIES: readonly ServiceCategory[] = [
+  "restaurant",
+  "cafe",
+  "lodging",
+  "car-rental",
+  "guided-visit",
+  "experience",
+  "transport",
+  "shop",
+  "parking",
+  "tourist-office",
+];
+
+export const KIND_LABEL = liveTable(KINDS, (k) => label(`kind.${k}`));
+
+export const TRANSPORT_LABEL = liveTable(TRANSPORTS, (k) => label(`transport.${k}`));
+
+export const PACE_LABEL = liveTable(PACES, (k) => ({ label: label(`pace.${k}`), hint: label(`pace.${k}.hint`) }));
+
+export const GROUP_LABEL = liveTable(GROUPS, (k) => label(`group.${k}`));
 
 /** Access needs as visitors would say them, with what the app does about each. */
-export const ACCESS_NEED_LABEL: Record<AccessNeed, { label: string; effect: string }> = {
-  wheelchair: { label: "Silla de ruedas", effect: "Marcamos las paradas sin acceso sin escalones verificado." },
-  "reduced-mobility": { label: "Movilidad reducida", effect: "Marcamos las paradas sin acceso sin escalones verificado." },
-  stroller: { label: "Carrito de bebé", effect: "Marcamos las paradas sin acceso sin escalones verificado." },
-  "avoid-slopes": { label: "Evitar cuestas", effect: "Te avisamos cuando una ruta a pie tiene cuestas o no sabemos sus pendientes." },
-  "rest-stops": { label: "Descansos frecuentes", effect: "El asistente propone menos paradas y más tiempo." },
-  "low-vision": { label: "Baja visión", effect: "Puedes activar el texto grande; el asistente lo tiene en cuenta." },
-  hearing: { label: "Sordera o hipoacusia", effect: "Toda narración tiene su texto; el asistente lo recuerda." },
-  quiet: { label: "Lugares tranquilos", effect: "El asistente lo tiene en cuenta al recomendar." },
-};
+export const ACCESS_NEED_LABEL = liveTable(ACCESS_NEEDS, (k) => ({ label: label(`access.${k}`), effect: label(`access.${k}.effect`) }));
 
-/** "arqueología" -> "Arqueología". */
+/** "arqueología" -> "Arqueología" (themes are content, written by editors). */
 export function themeLabel(theme: string): string {
   return theme.charAt(0).toUpperCase() + theme.slice(1);
 }
@@ -50,42 +57,21 @@ export function formatDuration(minutes: number): string {
   const total = Math.max(0, Math.round(minutes));
   const h = Math.floor(total / 60);
   const m = total % 60;
-  if (h === 0) return `${m} min`;
-  return m === 0 ? `${h} h` : `${h} h ${m} min`;
+  const t = activeT("labels");
+  if (h === 0) return t("duration.minutes", { m });
+  return m === 0 ? t("duration.hours", { h }) : t("duration.hoursMinutes", { h, m });
 }
 
 export function travelLegText(minutes: number, transport?: TransportMode): string {
-  const how = transport === "car" ? "en coche" : transport === "walk" ? "a pie" : "de trayecto";
-  return `${formatDuration(minutes)} ${how}`;
+  const key = transport === "car" ? "leg.car" : transport === "walk" ? "leg.walk" : "leg.other";
+  return activeT("labels")(key, { duration: formatDuration(minutes) });
 }
 
 /** Complementary service categories, as visitors read them. */
-export const SERVICE_CATEGORY_LABEL: Record<ServiceCategory, string> = {
-  restaurant: "Restaurante",
-  cafe: "Cafetería",
-  lodging: "Alojamiento",
-  "car-rental": "Alquiler de coches",
-  "guided-visit": "Visita guiada",
-  experience: "Experiencia",
-  transport: "Transporte",
-  shop: "Tienda y productos locales",
-  parking: "Aparcamiento",
-  "tourist-office": "Oficina de turismo",
-};
+export const SERVICE_CATEGORY_LABEL = liveTable(SERVICE_CATEGORIES, (k) => label(`service.${k}`));
 
 /** Plural headings for lists of services. */
-export const SERVICE_CATEGORY_PLURAL: Record<ServiceCategory, string> = {
-  restaurant: "Dónde comer",
-  cafe: "Cafeterías",
-  lodging: "Dónde dormir",
-  "car-rental": "Alquiler de coches",
-  "guided-visit": "Visitas guiadas",
-  experience: "Experiencias",
-  transport: "Transporte",
-  shop: "Tiendas y productos locales",
-  parking: "Aparcamientos",
-  "tourist-office": "Oficinas de turismo",
-};
+export const SERVICE_CATEGORY_PLURAL = liveTable(SERVICE_CATEGORIES, (k) => label(`servicePlural.${k}`));
 
 /** "€€" for a price level. */
 export function priceLabel(level: 1 | 2 | 3 | 4): string {

@@ -1,16 +1,16 @@
 /**
  * Importa los contenidos definitivos de la Ruta Visigoda (recorridos, paradas, relatos, locuciones,
- * fotos, ilustraciones y modelos 3D) al formato del gestor de contenidos (docs/ADMIN.md).
+ * fotos, ilustraciones, modelos 3D y panorámicas 360°) al formato del gestor de contenidos (docs/ADMIN.md).
  *
  * Uso (desde web/):
- *   npx tsx scripts/importar-contenidos.ts --origen <carpeta con data.json, img/, audio/, 3d/>
+ *   npx tsx scripts/importar-contenidos.ts --origen <carpeta con data.json, img/, audio/, 3d/, panoramas/, video/, podcast/>
  *     [--config ../contenidos/config-importacion.json] [--salida ../contenidos/salida]
- *     [--copiar-medios]   copia fotos, audios y modelos a web/public
+ *     [--copiar-medios]   copia fotos, audios, pódcast, modelos, panorámicas y vídeos a web/public
  *     (piezas de museo: contenidos/piezas.json, junto a la configuración; sus fotos en contenidos/piezas/)
  *     [--videos360 <carpeta>]  vídeos 360° ya preparados con scripts/preparar-360.ts (con su manifiesto.json)
  *     [--subir]           sube los registros al gestor «en revisión» (necesita variables de entorno)
  *     [--actualizar]      con --subir: también reemplaza registros que ya existen (vuelven a revisión)
- *     [--subir-medios]    con --subir: sube antes fotos, audios, modelos 3D y vídeos 360° al almacén
+ *     [--subir-medios]    con --subir: sube antes fotos, audios, modelos 3D, panorámicas, vídeos y vídeos 360° al almacén
  *                         del gestor, y los registros llevan esas direcciones en vez de /media y /images
  *     [--incluir-borradores]  incluye afirmaciones aún no validadas (solo para previsualizar; nunca con --subir)
  *     [--pendientes-de-validacion]  incluye las afirmaciones aún no validadas marcadas como «Pendiente de
@@ -33,6 +33,7 @@ import path from "node:path";
 import { parseCatalog } from "@/domain/editorial/schema";
 import { validateCatalog } from "@/domain/editorial/validate";
 import { recordsFromCatalog } from "@/domain/editorial/records";
+import { aplicarTraducciones } from "./traducciones-lib";
 import { bundledMediaPaths, mediaTarget, publicMediaUrl, replaceMediaPaths, type MediaBucket } from "@/lib/media-store";
 import type {
   Catalog,
@@ -92,12 +93,12 @@ interface ParadaFuente {
   /** El relato cambió y la locución está por regrabar. */
   audioPendiente?: boolean;
   models3d?: Modelo3dFuente[];
-  /** Panorámicas 360° (imagen fija) que están en `contenidos/360`. */
+  /** Panorámicas 360° (imagen fija), con su archivo en `panoramas/` de --origen. */
   panoramas360?: { file: string; name: string; status?: string; text: string; src?: string; credit?: string; startYaw?: number }[];
-  /** Pódcast de la parada: `file` está en `contenidos/podcast`; `transcript`, el texto completo. */
+  /** Pódcast de la parada: `file` (y `image`) están en `podcast/` de --origen; `transcript`, el texto completo. */
   podcasts?: { file: string; name: string; text?: string; transcript: string; credit?: string; image?: string; imageAlt?: string }[];
   /**
-   * Vídeos corrientes (entrevistas, piezas explicadas): `file` está en `contenidos/video`, o `url`
+   * Vídeos corrientes (entrevistas, piezas explicadas): `file` está en `video/` de --origen, o `url`
    * es su dirección https:// en un servidor de vídeo. `duration`, en segundos.
    */
   videos?: { file?: string; url?: string; poster?: string; name: string; text: string; duration: number; captions?: string; transcript?: string; credit?: string }[];
@@ -190,25 +191,8 @@ interface ConfigVideo360 {
   orientacion?: number;
   revisar?: string;
 }
-/** Datos prácticos de un lugar, por su dirección en la web (slug). Cada dato lleva su fuente en «fuente». */
-interface ConfigVisita {
-  /** Horario semanal: clave 1 (lunes) … 7 (domingo); cada día, tramos [apertura, cierre]. Día sin clave = cerrado. */
-  semanal?: Partial<Record<"1" | "2" | "3" | "4" | "5" | "6" | "7", [string, string][]>>;
-  /** Lugar exterior que se ve a cualquier hora (una fachada, un camino). */
-  siempreAbierto?: boolean;
-  /** Fecha (AAAA-MM-DD) en que se comprobó el horario en la fuente oficial. Sin ella, el horario queda «sin verificar». */
-  comprobado?: string;
-  /** Texto que acompaña al horario: cierres, precios, reserva. Máximo 400 caracteres. */
-  nota?: string;
-  direccion?: string;
-  telefono?: string;
-  web?: string;
-  /** De dónde sale el dato; solo para el informe. */
-  fuente?: string;
-}
 interface Config {
   lugares: Record<string, ConfigLugar>;
-  visita?: Record<string, ConfigVisita>;
   videos360?: {
     base: string;
     credito?: string;
@@ -368,7 +352,7 @@ const csvField = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"`
 /* ---------- Lectura ---------- */
 
 /* Textos de la ruta: contenidos/ruta.json, que es la fuente de la web app (los textos se corrigen ahí).
- * El prototipo solo aporta los medios (img/, audio/, 3d/) en --origen. Sin ruta.json se lee el
+ * El prototipo solo aporta los medios (img/, audio/, 3d/, panoramas/) en --origen. Sin ruta.json se lee el
  * data.json del prototipo, como antes. */
 const rutaPath = path.join(configDir, "ruta.json");
 const fuentePath = fs.existsSync(rutaPath) ? rutaPath : path.join(origen, "data.json");
@@ -581,10 +565,6 @@ function certaintyOf(status: string, cls?: string): ModelCertainty {
   if (/huella|geof/i.test(status) || cls === "geo") return "geophysical";
   return "hypothesis";
 }
-/** Un modelo 3D está en `contenidos/3d` (los del repositorio) o en `3d/` de --origen (los del prototipo). */
-function modelPath(file: string): string | undefined {
-  return [path.join(configDir, "3d", file), path.join(origen!, "3d", file)].find((f) => fs.existsSync(f));
-}
 /** Lugar de cada clave: la de un lugar de la configuración o la de la parada que lo creó. */
 const siteByKey = new Map<string, Site>();
 
@@ -740,8 +720,8 @@ for (const recorrido of recorridos) {
     // Modelos 3D, con el sello de certeza del prototipo.
     const models: StopModel[] = (p.models3d ?? []).flatMap((m) => {
       const base = m.file.replace(/\.(glb|json)$/, "");
-      const file = modelPath(`${base}.glb`) ? `${base}.glb` : `${base}.json`;
-      if (!modelPath(file)) {
+      const file = fs.existsSync(path.join(origen!, "3d", `${base}.glb`)) ? `${base}.glb` : `${base}.json`;
+      if (!fs.existsSync(path.join(origen!, "3d", file))) {
         avisos.mediosQueFaltan.push(`3d/${file}`);
         return [];
       }
@@ -751,16 +731,17 @@ for (const recorrido of recorridos) {
     });
     if (models.length) avisos.revisar.push(`${p.id} (${name}): ${models.length} modelo(s) 3D pendientes de validar por Rojas (sello de certeza y explicación).`);
 
-    // Panorámicas 360°: con sello de certeza si son una reconstrucción (`status`).
+    // Panorámicas 360°: con sello de certeza si son una reconstrucción (`status`). Su prefijo no es
+    // /media/360/, que es de los vídeos 360°: una imagen ahí no tendría almacén (lib/media-store.ts).
     const panoramas: StopPanorama[] = (p.panoramas360 ?? []).flatMap((m) => {
-      if (!fs.existsSync(path.join(configDir, "360", m.file))) {
-        avisos.mediosQueFaltan.push(`contenidos/360/${m.file}`);
+      if (!fs.existsSync(path.join(origen!, "panoramas", m.file))) {
+        avisos.mediosQueFaltan.push(`panoramas/${m.file}`);
         return [];
       }
       panoramasUsadas.add(m.file);
       return [
         {
-          src: `/media/360/${m.file}`,
+          src: `/media/panoramas/${m.file}`,
           name: m.name.slice(0, 120),
           description: m.text.slice(0, 1200),
           ...(m.status ? { certainty: certaintyOf(m.status) } : {}),
@@ -774,12 +755,12 @@ for (const recorrido of recorridos) {
 
     const videos360 = videos360Of(p.id, name);
 
-    // Pódcast: archivos de `contenidos/podcast`, cada uno con su transcripción completa.
+    // Pódcast: archivos de `podcast/` de --origen, cada uno con su transcripción completa.
     const podcasts: StopPodcast[] = (p.podcasts ?? []).flatMap((m) => {
       const where = `${p.id} (${name}) · pódcast «${m.name}»`;
-      const file = path.join(configDir, "podcast", m.file);
+      const file = path.join(origen!, "podcast", m.file);
       if (!fs.existsSync(file)) {
-        avisos.mediosQueFaltan.push(`contenidos/podcast/${m.file}`);
+        avisos.mediosQueFaltan.push(`podcast/${m.file}`);
         return [];
       }
       if ((m.transcript ?? "").trim().length < 40) {
@@ -793,10 +774,10 @@ for (const recorrido of recorridos) {
       }
       if (!m.credit) avisos.podcasts.push(`${where}: falta el crédito.`);
       podcastsUsados.add(m.file);
-      // Foto de quien habla: un archivo de `contenidos/podcast`, con su texto alternativo.
+      // Foto de quien habla: un archivo de `podcast/` de --origen, con su texto alternativo.
       let image: StopPodcast["image"];
       if (m.image) {
-        if (!fs.existsSync(path.join(configDir, "podcast", m.image))) avisos.mediosQueFaltan.push(`contenidos/podcast/${m.image}`);
+        if (!fs.existsSync(path.join(origen!, "podcast", m.image))) avisos.mediosQueFaltan.push(`podcast/${m.image}`);
         else if (!m.imageAlt?.trim()) avisos.podcasts.push(`${where}: la foto no tiene texto alternativo (imageAlt); no se importa la foto.`);
         else {
           podcastsUsados.add(m.image);
@@ -816,12 +797,12 @@ for (const recorrido of recorridos) {
       ];
     });
 
-    // Vídeos corrientes: un archivo de `contenidos/video` o una dirección https://.
+    // Vídeos corrientes: un archivo de `video/` de --origen (con su portada y sus subtítulos) o una dirección https://.
     const videos: StopVideo[] = (p.videos ?? []).flatMap((v) => {
       const where = `${p.id} (${name}) · vídeo «${v.name}»`;
       const local = (f: string) => {
-        if (!fs.existsSync(path.join(configDir, "video", f))) {
-          avisos.mediosQueFaltan.push(`contenidos/video/${f}`);
+        if (!fs.existsSync(path.join(origen!, "video", f))) {
+          avisos.mediosQueFaltan.push(`video/${f}`);
           return undefined;
         }
         videosDeParadaUsados.add(f);
@@ -1084,38 +1065,8 @@ const showcase: Showcase = {
 };
 avisos.otros.push("Los textos de portada y del asistente (preguntas de inicio, ejemplos, vocabulario) son provisionales: revísalos en «Portada y asistente».");
 
-// Datos prácticos (horario, dirección, web oficial) de «visita» en la configuración.
-for (const [slug, v] of Object.entries(config.visita ?? {})) {
-  if (slug.startsWith("_")) continue;
-  const site = sites.find((x) => x.slug === slug);
-  if (!site) {
-    avisos.otros.push(`visita: no hay ningún lugar con la dirección «${slug}».`);
-    continue;
-  }
-  const conHorario = Boolean(v.semanal && Object.keys(v.semanal).length) || v.siempreAbierto === true;
-  if (conHorario && v.comprobado) {
-    site.hours = {
-      status: "verified",
-      verifiedAt: v.comprobado,
-      ...(v.siempreAbierto ? { alwaysOpen: true } : {}),
-      ...(v.semanal
-        ? {
-            weekly: Object.fromEntries(
-              Object.entries(v.semanal).map(([dia, tramos]) => [Number(dia), (tramos ?? []).map(([open, close]) => ({ open, close }))]),
-            ) as Site["hours"]["weekly"],
-          }
-        : {}),
-      ...(v.nota ? { note: v.nota.slice(0, 400) } : {}),
-    };
-  } else if (v.nota) {
-    site.hours = { status: "unknown", note: v.nota.slice(0, 400) };
-  }
-  if (v.direccion) site.address = v.direccion;
-  if (v.telefono) site.phone = v.telefono;
-  if (v.web) site.officialUrl = v.web;
-}
-
-const catalog: Catalog = { sites, stops, ...(pieces.length ? { pieces } : {}), claims, stories, routes, showcase };
+// Translations kept in src/data/translations/<idioma>.json enter as machine translations (docs/TRADUCCIONES.md).
+const catalog: Catalog = aplicarTraducciones({ sites, stops, ...(pieces.length ? { pieces } : {}), claims, stories, routes, showcase });
 
 /* ---------- Comprobaciones con las reglas del gestor ---------- */
 
@@ -1178,6 +1129,7 @@ Generado el ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC con l
 | Afirmaciones | ${claims.length}${afirmacionesSinValidar ? ` (${afirmacionesSinValidar} más sin validar, fuera de la importación)` : ""}${flag("incluir-borradores") ? " (incluye borradores: solo previsualización)" : ""}${conPendientes ? ` (${claims.filter((c) => c.validation === "pending").length} con la etiqueta «Pendiente de validación»)` : ""} |
 | Historias | ${stories.length} |
 | Imágenes publicables (con créditos) | ${stops.reduce((n, x) => n + x.gallery.length, 0)} |
+| Pódcast | ${stops.reduce((n, x) => n + (x.podcasts?.length ?? 0), 0)} |
 | Registros para el gestor (en revisión) | ${registros.length} |
 
 **Comprobación con las reglas del gestor:** ${errores.length === 0 ? "sin errores; se puede importar." : `${errores.length} errores; corrígelos antes de importar.`}
@@ -1263,10 +1215,10 @@ if (flag("copiar-medios")) {
   for (const p of fuente.stops) {
     if (p.audio) copy(path.join(origen, "audio", p.audio), path.join(webDir, "public/media/audio", p.audio));
   }
-  for (const file of modelosUsados) copy(modelPath(file)!, path.join(webDir, "public/media/3d", file));
-  for (const file of panoramasUsadas) copy(path.join(configDir, "360", file), path.join(webDir, "public/media/360", file));
-  for (const file of podcastsUsados) copy(path.join(configDir, "podcast", file), path.join(webDir, "public/media/podcast", file));
-  for (const file of videosDeParadaUsados) copy(path.join(configDir, "video", file), path.join(webDir, "public/media/video", file));
+  for (const file of modelosUsados) copy(path.join(origen, "3d", file), path.join(webDir, "public/media/3d", file));
+  for (const file of panoramasUsadas) copy(path.join(origen, "panoramas", file), path.join(webDir, "public/media/panoramas", file));
+  for (const file of podcastsUsados) copy(path.join(origen, "podcast", file), path.join(webDir, "public/media/podcast", file));
+  for (const file of videosDeParadaUsados) copy(path.join(origen, "video", file), path.join(webDir, "public/media/video", file));
   if (videosDir && config.videos360?.base.startsWith("/media/")) {
     const dest = path.join(webDir, "public", config.videos360.base);
     for (const a of videosUsados) for (const f of [`${a}-4k.mp4`, `${a}-movil.mp4`, `${a}.jpg`]) copy(path.join(videosDir, f), path.join(dest, f));
@@ -1287,7 +1239,10 @@ function archivoLocal(src: string): string | undefined {
     // El mapa ilustrado de un recorrido vive donde diga el prototipo.
     for (const r of recorridos) if (r.illus && path.basename(r.illus.img) === name) candidatos.push(path.join(origen!, r.illus.img));
   } else if ((name = tras("/media/audio/"))) candidatos.push(path.join(origen!, "audio", name));
+  else if ((name = tras("/media/podcast/"))) candidatos.push(path.join(origen!, "podcast", name));
   else if ((name = tras("/media/3d/"))) candidatos.push(path.join(origen!, "3d", name));
+  else if ((name = tras("/media/video/"))) candidatos.push(path.join(origen!, "video", name));
+  else if ((name = tras("/media/panoramas/"))) candidatos.push(path.join(origen!, "panoramas", name));
   else if ((name = tras("/media/piezas/"))) candidatos.push(path.join(configDir, "piezas", name));
   else if (videosDir && config.videos360?.base.startsWith("/media/") && (name = tras(config.videos360.base))) candidatos.push(path.join(videosDir, name));
   return candidatos.find((f) => fs.existsSync(f));
@@ -1318,7 +1273,14 @@ async function subirMedios(db: Almacen, storeUrl: string): Promise<typeof regist
   for (const src of [...bundledMediaPaths(registros.map((r) => r.data))].sort()) {
     if (sinPermiso.has(src)) continue;
     const target = mediaTarget(src, videoBase);
-    if (!target) continue; // medios que van con la app (iconos, imágenes de demostración)
+    if (!target) {
+      // Fuera de /images/ruta/, las imágenes van con la app (iconos, demostración). /media/ no va en
+      // git (web/public/media/ está ignorada): sin almacén, en producción el archivo no existiría.
+      if (src.startsWith("/media/")) {
+        problemas.push(`${src}: no tiene almacén (falta su prefijo en mediaTarget(), src/lib/media-store.ts); en producción daría 404.`);
+      }
+      continue;
+    }
     const file = archivoLocal(src);
     if (!file) {
       problemas.push(`${src}: no está en la carpeta de origen.`);
@@ -1423,7 +1385,8 @@ async function subir() {
   );
 }
 
-console.log(`Importación: ${routes.length} rutas, ${sites.length} lugares, ${stops.length} paradas, ${claims.length} afirmaciones, ${stories.length} historias.`);
+console.log(`Importación: ${routes.length} rutas, ${sites.length} lugares, ${stops.length} paradas (${stops.filter((x) => x.audio).length} con audio), ${claims.length} afirmaciones${conPendientes ? ` (${claims.filter((c) => c.validation === "pending").length} pendientes de validación)` : ""}, ${stories.length} historias, ${stops.reduce((n, x) => n + x.gallery.length, 0)} imágenes publicables, ${stops.reduce((n, x) => n + (x.podcasts?.length ?? 0), 0)} pódcast.`);
+console.log(avisos.mediosQueFaltan.length ? `Medios que faltan: ${avisos.mediosQueFaltan.length} (ver el informe).` : "Ningún medio faltante.");
 console.log(errores.length ? `${errores.length} errores: ver ${path.join(salida, "informe.md")}` : "Sin errores con las reglas del gestor.");
 console.log(`Salida en ${salida}`);
 

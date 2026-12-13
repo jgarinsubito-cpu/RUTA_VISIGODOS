@@ -49,7 +49,7 @@ export async function answerWithDeepSeek(
         reasoning_effort: "low",
         max_tokens: 4000,
         messages: [
-          { role: "system", content: systemPrompt(input.req.mode) + JSON_FORMAT },
+          { role: "system", content: systemPrompt(input.req.mode, input.req.locale) + JSON_FORMAT },
           { role: "user", content: buildUserContent(input, local) },
         ],
       }),

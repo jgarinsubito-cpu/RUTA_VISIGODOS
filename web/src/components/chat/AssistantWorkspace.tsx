@@ -1,17 +1,19 @@
 "use client";
 /**
- * Assistant workspace (/asistente), modelled on Mindtrip /chat: conversation title menu, context
+ * Assistant workspace (/tu-guia), modelled on Mindtrip /chat: conversation title menu, context
  * pill and trip button on top; empty state or message list in the middle (the only scrolling
  * region); composer at the bottom; place panel beside the chat on lg+ or as a sheet below lg.
  */
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { getSite } from "@/data/content";
 import { reschedule } from "@/domain/planner";
 import { actions, getAppState, useAppState } from "@/state/store";
 import { DESKTOP_QUERY, useMediaQuery } from "@/lib/useMediaQuery";
 import { IconInfo, IconTrip } from "@/components/shell/icons";
+import { useLocale, useT } from "@/components/shell/I18nProvider";
+import { Link, useRouter } from "@/i18n/navigation";
+import type { T } from "@/i18n/types";
 import { PlacePanel } from "@/components/place/PlacePanel";
 import { AssistantMessage } from "./AssistantMessage";
 import { Composer } from "./Composer";
@@ -26,28 +28,29 @@ import { useAssistant } from "./useAssistant";
 import { consumeAskHandoff } from "./askHandoff";
 import { NearbyControl } from "@/components/nearby/NearbyControl";
 
-function prefillFor(siteId: string | null): string {
+function prefillFor(siteId: string | null, t: T<"chat">): string {
   const site = siteId ? getSite(siteId) : undefined;
-  return site ? `Cuéntame sobre ${site.name}` : "";
+  return site ? t("prefill", { name: site.name }) : "";
 }
 
-function recalculate() {
+function recalculate(failed: string) {
   const s = getAppState();
   if (s.pendingProposal) return;
   try {
     actions.propose(reschedule(s.trip, s.context));
   } catch {
-    actions.notify("No se pudo calcular el cambio en tu viaje. Inténtalo de nuevo.");
+    actions.notify(failed);
   }
 }
 
 function TypingIndicator() {
+  const t = useT("chat");
   return (
     <div className="flex items-center gap-3">
-      <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary font-display text-xs text-on-primary">
+      <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-2xs font-bold text-on-primary">
         RV
       </span>
-      <span className="inline-flex items-center gap-2 rounded-2xl bg-surface px-4 py-3 text-sm text-ink-muted">
+      <span className="inline-flex items-center gap-2 rounded-card bg-surface px-4 py-3 text-caption text-ink-muted">
         <span aria-hidden="true" className="flex gap-1">
           {[0, 150, 300].map((d) => (
             <span
@@ -57,13 +60,15 @@ function TypingIndicator() {
             />
           ))}
         </span>
-        Buscando en las fichas…
+        {t("searching")}
       </span>
     </div>
   );
 }
 
 export function AssistantWorkspace() {
+  const t = useT("chat");
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const siteParam = searchParams.get("site");
@@ -79,9 +84,9 @@ export function AssistantWorkspace() {
   const messages = active?.messages ?? [];
   const isDesktop = useMediaQuery(DESKTOP_QUERY);
 
-  const { send, retry, failure, pendingConversationId, sending } = useAssistant();
+  const { send, retry, failure, pendingConversationId, sending } = useAssistant(locale);
   const [openSegment, setOpenSegment] = useState<Segment | null>(null);
-  const [text, setText] = useState(() => prefillFor(siteParam));
+  const [text, setText] = useState(() => prefillFor(siteParam, t));
   const [seenSite, setSeenSite] = useState(siteParam);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -90,7 +95,7 @@ export function AssistantWorkspace() {
   // ?site=<id> arriving while mounted (e.g. "Preguntar sobre este lugar"): prefill, don't send.
   if (siteParam !== seenSite) {
     setSeenSite(siteParam);
-    const prefill = prefillFor(siteParam);
+    const prefill = prefillFor(siteParam, t);
     if (prefill) setText(prefill);
   }
 
@@ -121,7 +126,7 @@ export function AssistantWorkspace() {
         });
       }
     }
-    router.replace("/asistente", { scroll: false });
+    router.replace("/tu-guia", { scroll: false });
   });
 
   useEffect(() => handleUrl(siteParam, qParam), [siteParam, qParam]);
@@ -152,28 +157,19 @@ export function AssistantWorkspace() {
 
   const diverged = trip.stops.length > 0 && !sameContext(context, trip.context);
   const panelSiteId = selectedSiteId && getSite(selectedSiteId) ? selectedSiteId : null;
-  const panelOpen = panelSiteId !== null;
   const empty = messages.length === 0;
   const lastAssistant = messages.at(-1)?.role === "assistant";
 
-  const threeCol = panelOpen && isDesktop
-    ? {
-        grid: "2xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
-        pill: "2xl:order-2 2xl:col-span-1",
-        trip: "2xl:order-3",
-      }
-    : {
-        grid: "lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]",
-        pill: "lg:order-2 lg:col-span-1",
-        trip: "lg:order-3",
-      };
 
   return (
     <>
-      <div className="flex h-[calc(100dvh-var(--mobile-nav)-env(safe-area-inset-bottom))] min-h-0 md:h-dvh">
+      <div className="flex h-[calc(100dvh-var(--top-bar)-env(safe-area-inset-top)-var(--mobile-nav)-env(safe-area-inset-bottom))] min-h-0 md:h-dvh">
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="border-b border-stone bg-ivory px-3 py-2 md:px-6">
-            <div className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 ${threeCol.grid}`}>
+          <header className="@container/head border-b border-stone bg-ivory px-3 py-2 md:px-6">
+            {/* One row (conversation, preferences, «Avisarme cerca» and Mi viaje) only when the header
+                is wide enough for all of it with its text (64rem, so the place panel counts too);
+                otherwise the preferences go on a row of their own. */}
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 @5xl/head:grid-cols-[minmax(0,1fr)_auto_auto]">
               <div className="order-1 min-w-0">
                 <ConversationMenu />
               </div>
@@ -181,69 +177,71 @@ export function AssistantWorkspace() {
                 context={context}
                 open={openSegment}
                 onOpenChange={onSegmentChange}
-                className={`order-3 col-span-2 justify-self-stretch ${threeCol.pill} lg:justify-self-center`}
+                className="order-3 col-span-2 justify-self-stretch @5xl/head:order-2 @5xl/head:col-span-1"
               />
-              <div className={`order-2 flex items-center gap-2 justify-self-end ${threeCol.trip}`}>
-              <NearbyControl variant="icon" />
+              <div className="order-2 flex items-center gap-2 justify-self-end @5xl/head:order-3">
+              <NearbyControl variant="pill" />
+              {/* Below 768 px the tab bar's «Mi viaje» is right under the chat; the header keeps the
+                  room for «Avisarme cerca» with its text. */}
               <Link
                 href="/mi-viaje"
-                className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border border-stone bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+                className="btn btn-secondary hidden whitespace-nowrap md:inline-flex"
               >
                 <IconTrip width={18} height={18} />
                 {trip.stops.length > 0 ? (
                   <>
-                    Mi viaje ({trip.stops.length})<span className="sr-only"> paradas</span>
+                    {t("trip.count", { count: trip.stops.length })}<span className="sr-only">{t("trip.countSr")}</span>
                   </>
                 ) : (
-                  "Crear un viaje"
+                  t("trip.create")
                 )}
               </Link>
               </div>
             </div>
             <p className="sr-only" aria-live="polite">
-              Preferencias: {contextLine(context)}
+              {t("preferencesLive", { line: contextLine(context, t) })}
             </p>
           </header>
 
           {diverged && (
             <div role="status" className="border-b border-stone bg-warn-soft px-3 py-2 md:px-6">
-              <div className="mx-auto flex max-w-3xl flex-col gap-2 text-sm text-ink sm:flex-row sm:items-center sm:justify-between">
+              <div className="mx-auto flex max-w-3xl flex-col gap-2 text-body text-ink md:flex-row md:items-center md:justify-between">
                 <p className="flex items-start gap-2">
                   <IconInfo width={18} height={18} className="mt-0.5 shrink-0 text-warn" />
-                  Has cambiado tus preferencias; tu viaje sigue calculado con las anteriores.
+                  {t("diverged.text")}
                 </p>
                 <div className="flex shrink-0 flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => actions.setContext(trip.context)}
-                    className="min-h-11 rounded-full border border-stone bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+                    className="btn btn-secondary"
                   >
-                    Mantener las anteriores
+                    {t("diverged.keep")}
                   </button>
                   <button
                     type="button"
                     disabled={pendingProposal}
-                    onClick={recalculate}
-                    className="min-h-11 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+                    onClick={() => recalculate(t("recalcFailed"))}
+                    className="btn btn-primary"
                   >
-                    Recalcular mi viaje
+                    {t("diverged.recalculate")}
                   </button>
                 </div>
               </div>
             </div>
           )}
 
-          <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+          <div ref={listRef} className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {empty && !showTyping && !showFailure ? (
               <EmptyState onPrompt={onSend} onConfigure={() => onSegmentChange("who")} disabled={sending} />
             ) : (
               <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-6 md:px-6">
-                <h1 className="sr-only">Asistente de la ruta: {active?.title ?? "Nuevo chat"}</h1>
+                <h1 className="sr-only">{t("heading", { title: active?.title ?? t("newChat") })}</h1>
                 {messages.map((m) =>
                   m.role === "user" ? (
                     <div key={m.id} className="flex justify-end">
-                      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-surface-muted px-4 py-2.5 text-body text-ink">
-                        <span className="sr-only">Tú: </span>
+                      <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-card rounded-br-md bg-surface-muted px-4 py-2.5 text-body text-ink">
+                        <span className="sr-only">{t("youSr")}</span>
                         {m.text}
                       </p>
                     </div>
@@ -260,28 +258,25 @@ export function AssistantWorkspace() {
                 )}
                 {showTyping && <TypingIndicator />}
                 {showFailure && (
-                  <div role="alert" className="flex flex-col gap-3 rounded-xl border border-warn/40 bg-warn-soft p-4 text-sm text-ink">
+                  <div role="alert" className="notice notice-warn flex-col gap-3 text-body">
                     <p className="flex items-start gap-2">
                       <IconInfo width={18} height={18} className="mt-0.5 shrink-0 text-warn" />
-                      <span>
-                        {failure.timedOut && "La respuesta está tardando demasiado. "}
-                        El asistente no está disponible ahora. Puedes seguir explorando la ruta.
-                      </span>
+                      <span>{t(failure.timedOut ? "failure.timeout" : "failure.unavailable")}</span>
                     </p>
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
                         onClick={retry}
                         disabled={sending}
-                        className="min-h-11 rounded-full bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+                        className="btn btn-primary"
                       >
-                        Reintentar
+                        {t("retry")}
                       </button>
                       <Link
                         href="/"
-                        className="inline-flex min-h-11 items-center rounded-full border border-stone bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+                        className="btn btn-secondary"
                       >
-                        Explorar la ruta
+                        {t("exploreRoute")}
                       </Link>
                     </div>
                   </div>
@@ -290,14 +285,14 @@ export function AssistantWorkspace() {
             )}
           </div>
           <p className="sr-only" aria-live="polite">
-            {showTyping ? "El asistente está preparando la respuesta." : lastAssistant ? "Respuesta del asistente disponible." : ""}
+            {showTyping ? t("live.preparing") : lastAssistant ? t("live.ready") : ""}
           </p>
 
           <Composer value={text} onChange={setText} onSend={onSend} sending={sending} inputRef={inputRef} />
         </div>
 
         {panelSiteId && isDesktop && (
-          <aside aria-label="Ficha del lugar" className="flex min-h-0 w-[420px] shrink-0 flex-col border-l border-stone">
+          <aside aria-label={t("placePanel")} className="flex min-h-0 w-[420px] shrink-0 flex-col border-l border-stone">
             <PlacePanel key={panelSiteId} siteId={panelSiteId} variant="panel" onClose={() => actions.selectSite(null)} />
           </aside>
         )}
@@ -311,10 +306,11 @@ export function AssistantWorkspace() {
 
 /** Suspense fallback while search params resolve on the client. */
 export function WorkspaceFallback() {
+  const t = useT("chat");
   return (
-    <div className="flex h-[calc(100dvh-var(--mobile-nav)-env(safe-area-inset-bottom))] flex-col md:h-dvh" aria-busy="true">
-      <div className="h-[6.5rem] border-b border-stone lg:h-[3.75rem]" />
-      <div className="grid flex-1 place-items-center text-sm text-ink-muted">Cargando el asistente…</div>
+    <div className="flex h-[calc(100dvh-var(--top-bar)-env(safe-area-inset-top)-var(--mobile-nav)-env(safe-area-inset-bottom))] flex-col md:h-dvh" aria-busy="true">
+      <div className="h-[6.5rem] border-b border-stone min-[83rem]:h-[3.75rem]" />
+      <div className="grid flex-1 place-items-center text-caption text-ink-muted">{t("loading")}</div>
     </div>
   );
 }

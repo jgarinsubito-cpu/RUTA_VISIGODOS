@@ -1,6 +1,6 @@
 /**
  * Optional Claude provider. Used only when ANTHROPIC_API_KEY is set (server-side). The model receives
- * ONLY retrieved published claims and catalog site/route records as data, answers in Spanish via a
+ * ONLY retrieved published claims and catalog site/route records as data, answers in the visitor's language via a
  * structured JSON schema, and its output is re-validated. Any failure returns null so the caller
  * falls back to the local composer.
  */
@@ -42,7 +42,7 @@ export async function answerWithAnthropic(
     const response = await client().beta.messages.parse({
       model,
       max_tokens: 4000,
-      system: systemPrompt(input.req.mode),
+      system: systemPrompt(input.req.mode, input.req.locale),
       messages: buildMessages(input, local),
       output_config: { effort: "low", format: betaZodOutputFormat(OutputSchema) },
       ...(FALLBACK_MODELS.has(model)

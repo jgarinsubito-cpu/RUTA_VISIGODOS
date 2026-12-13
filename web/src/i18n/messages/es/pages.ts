@@ -1,0 +1,113 @@
+/** Namespace "pages": page titles and descriptions (metadata) and server-rendered page text. Spanish reference. */
+const messages = {
+  "site.title": "Ruta Visigoda de Toledo",
+  "site.titleTemplate": "%s · Ruta Visigoda",
+  "site.description": "Descubre la ruta visigoda de Toledo y Guadamur, planifica un viaje viable y pregunta a tu guía, una inteligencia artificial que responde con fuentes.",
+
+  // Metadata of each page
+  "home.title": "Explorar · Ruta Visigoda de Toledo",
+  "rutas.title": "Rutas",
+  "rutas.description": "Rutas temáticas por la Toledo visigoda y Guadamur, listas para adaptar a tu día.",
+  "ruta.notFoundTitle": "Ruta no encontrada",
+  "lugar.notFoundTitle": "Lugar no encontrado",
+  "mapa.title": "Mapa",
+  "mapa.description": "Mapa de los lugares de la ruta visigoda de Toledo y Guadamur.",
+  "guardados.title": "Guardados",
+  "guardados.description": "Lugares que has guardado como ideas para tu visita, en este dispositivo.",
+  "cuenta.title": "Tu cuenta",
+  "cuenta.description": "Cuenta opcional para guardar tus preferencias de visita y de accesibilidad.",
+  "offline.title": "Sin conexión",
+  "avisoLegal.title": "Aviso legal",
+  "avisoLegal.description": "Quién ofrece Ruta Visigoda de Toledo, condiciones de uso y propiedad intelectual.",
+  "privacidad.title": "Privacidad",
+  "privacidad.description": "Qué datos trata Ruta Visigoda, dónde, para qué y cómo ejercer tus derechos.",
+  "cookies.title": "Cookies y almacenamiento",
+  "cookies.description": "Qué guarda Ruta Visigoda en tu dispositivo y por qué no necesita un aviso de cookies.",
+  "accesibilidad.title": "Accesibilidad",
+  "accesibilidad.description": "Cómo hacemos accesible Ruta Visigoda, qué limitaciones conocemos y cómo avisarnos.",
+  "creditos.title": "Créditos",
+  "creditos.description":
+    "Quién hace Ruta Visigoda de Toledo: equipo, validación científica, fuentes, fotografías, locuciones y reconstrucciones.",
+
+  // /rutas
+  "routes.eyebrow": "Crear mi viaje",
+  "routes.heading": "Elige una ruta para empezar",
+  "routes.intro":
+    "Cada ruta es un punto de partida. Al adaptarla, calculamos horarios con tu fecha y hora de inicio, y te mostramos el resultado antes de cambiar nada en tu viaje.",
+  "routes.customTitle": "¿Lo prefieres a medida?",
+  "routes.customText": "Elige temas, días y ritmo, y te proponemos un recorrido; luego añades dónde comer, dormir y alquilar un coche.",
+  "routes.onePerOne": "¿Prefieres elegir lugares uno a uno? Añádelos desde su ficha en {link}.",
+  "routes.exploreLink": "Explorar",
+
+  // /rutas/[slug]
+  "route.allRoutes": "Todas las rutas",
+  "route.eyebrow": "Ruta · {places}",
+  "route.duration": "Duración estimada",
+  "route.durationValue": "Aprox. {duration}",
+  "route.transport": "Transporte",
+  "route.stops": "Paradas",
+  "route.stopCount.one": "{count} parada",
+  "route.stopCount.other": "{count} paradas",
+  "route.mapHeading": "El recorrido",
+  "route.stopsHeading": "Paradas en orden",
+  "route.estimates": "Duración y trayectos son estimaciones; las horas exactas se calculan al adaptar la ruta a tu día.",
+  "route.approximate": "Coordenadas aproximadas, pendientes de verificación.",
+  "route.stopNumber": "Parada {n}",
+  "route.start": "Inicio",
+  "route.leg": "≈ {leg} desde la anterior",
+  "route.photoCredits": "Autoría y licencia de cada foto en la ficha del lugar.",
+  "route.limitations": "Limitaciones a tener en cuenta",
+  "route.notFound": "No encontramos esta ruta",
+  "route.notFoundText": "Puede que el enlace sea antiguo o que la ruta ya no esté publicada.",
+  "route.notFoundLink": "Ver todas las rutas",
+
+  // /lugares/[slug]
+  "place.back": "Volver",
+  "place.backToExplore": "Volver a Explorar",
+  "place.notFound": "No encontramos este lugar",
+  "place.notFoundText": "Puede que el enlace sea antiguo o que el lugar ya no esté publicado.",
+
+  // /mapa
+  "map.heading": "Mapa",
+  "map.filter.all": "Todos",
+  "map.filter.visigothic": "Visigodo",
+  "map.filter.other": "Otro patrimonio",
+  "map.filter.trip": "En mi viaje",
+  "map.filter.saved": "Guardados",
+  "map.empty.all": "No hay lugares en el catálogo.",
+  "map.empty.visigothic": "No hay lugares visigodos en el catálogo.",
+  "map.empty.other": "No hay otro patrimonio en el catálogo.",
+  "map.empty.trip": "Aún no has añadido lugares a tu viaje.",
+  "map.empty.saved": "Aún no has guardado lugares.",
+  "map.filterLabel": "Filtrar lugares",
+  "map.seeRoutes": "Ver rutas propuestas",
+  "map.results": "Resultados",
+  "map.count.one": "{count} lugar",
+  "map.count.other": "{count} lugares",
+  "map.approximate": " · algunas ubicaciones son aproximadas",
+  "map.viewToggle": "Ver lugares como mapa o lista",
+  "map.legend": "Leyenda",
+  "map.placePanel": "Ficha del lugar",
+  "map.places": "Lugares",
+  "map.mapRegion": "Mapa de lugares",
+  "map.legendDesktop":
+    "Marcadores cuadrados: patrimonio no visigodo. Números: paradas de tu viaje. Círculos con cifra: varios lugares; tócalos para acercar.",
+  "map.legendMobile":
+    "Toca un marcador para ver su ficha. Cuadrados: patrimonio no visigodo. Números: paradas de tu viaje. Círculos con cifra: varios lugares juntos.",
+
+  // /guardados
+  "saved.eyebrow": "Tus ideas",
+  "saved.heading": "Guardados",
+  "saved.notScheduled": "Guardar no lo programa en tu viaje: usa «Añadir a mi viaje» para colocarlo en el horario.",
+  "saved.count.one": "{count} lugar guardado",
+  "saved.count.other": "{count} lugares guardados",
+  "saved.inTrip.one": "{count} ya está en tu viaje",
+  "saved.inTrip.other": "{count} ya están en tu viaje",
+  "saved.emptyTitle": "Aún no has guardado lugares",
+  "saved.emptyText": "Pulsa «Guardar» en la ficha de un lugar para tenerlo a mano mientras decides tu visita.",
+  "saved.explore": "Explorar lugares",
+  "saved.map": "Ver el mapa",
+  "saved.list": "Lugares guardados",
+} satisfies Record<string, string>;
+
+export default messages;

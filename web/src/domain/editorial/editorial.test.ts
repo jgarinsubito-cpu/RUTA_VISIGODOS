@@ -116,7 +116,7 @@ describe("validateCatalog", () => {
 
   it("asks every 360° panorama for a description, and warns without a credit", () => {
     const c = clone(DEMO);
-    const panorama = { src: "/media/360/interior.webp", name: "Interior", description: "Interior." };
+    const panorama = { src: "/media/panoramas/interior.webp", name: "Interior", description: "Interior." };
     c.stops = [{ id: "stop-prueba", siteId: c.sites[0].id, order: 1, name: "Basílica", indoor: true, gallery: [], storyIds: [], panoramas: [panorama] }];
     expect(errorsFor(c, "stop-prueba").join()).toContain("descripción");
     expect(validateCatalog(c).filter((i) => i.id === "stop-prueba" && i.severity === "warning").map((i) => i.message).join()).toContain("crédito");

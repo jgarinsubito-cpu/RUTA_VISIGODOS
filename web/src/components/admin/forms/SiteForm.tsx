@@ -1,14 +1,14 @@
 "use client";
 /** Place form: identity, texts, location, hours, access, photo, practical data and assistant words. */
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { slugify } from "@/domain/editorial/records";
 import type { OpeningInfo, PlaceImage, PlaceTone, SiteKind, SourceRef, TimeWindow } from "@/domain/types";
 import { KIND_LABEL } from "@/lib/labels";
 import { SiteImage } from "@/components/shared/SiteImage";
 import { adminActions } from "@/state/admin";
 import { KIND_INFO, recordTitle } from "../model";
-import { CheckField, Field, LinesField, NumberField, Section, SelectField, StatusBadge, TextField, btnSecondary, inputClass } from "../ui";
+import { CheckField, FileButton, Field, LinesField, NumberField, Section, SelectField, StatusBadge, TextField, btnSecondary, inputClass } from "../ui";
 import { DAY_NAMES, type FormProps } from "./shared";
 
 const TONES: PlaceTone[] = ["ochre", "moss", "terracotta", "umber", "stone", "slate"];
@@ -80,7 +80,7 @@ export function HoursEditor({ hours, onChange }: { hours: OpeningInfo; onChange:
       />
       {hours.status !== "unknown" && !hours.alwaysOpen && (
         <fieldset className="grid gap-3 sm:grid-cols-2">
-          <legend className="mb-1 text-sm font-semibold text-ink">Franjas por día (vacío = cerrado)</legend>
+          <legend className="mb-1 text-caption font-semibold text-ink">Franjas por día (vacío = cerrado)</legend>
           {DAY_NAMES.map((name, i) => (
             <Field key={name} label={name} path={`hours.weekly.${i + 1}`} hint={i === 0 ? "Por ejemplo: 10:00-14:00, 16:00-18:00" : undefined}>
               {(control) => <input {...control} value={days[i]} onChange={(e) => setDay(i, e.target.value)} className={inputClass} />}
@@ -105,7 +105,6 @@ export function HoursEditor({ hours, onChange }: { hours: OpeningInfo; onChange:
 function ImageEditor({ data, set }: Pick<FormProps<"site">, "data" | "set">) {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileId = useId();
   const image = data.image;
   const setImage = (patch: Partial<PlaceImage>) => set({ image: { ...(image as PlaceImage), ...patch } });
 
@@ -138,25 +137,14 @@ function ImageEditor({ data, set }: Pick<FormProps<"site">, "data" | "set">) {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[16rem_minmax(0,1fr)]">
         <SiteImage site={{ name: data.name || "este lugar", imageTone: data.imageTone, image }} aspect="aspect-[4/3]" sizes="16rem" caption />
         <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <label htmlFor={fileId} className="text-sm font-semibold text-ink">
-              {image ? "Cambiar la foto" : "Subir una foto"}
-            </label>
-            <input
-              id={fileId}
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              disabled={busy}
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) void upload(file);
-                e.target.value = "";
-              }}
-              className="min-h-11 w-full min-w-0 text-sm text-ink file:mr-3 file:min-h-11 file:rounded-full file:border file:border-stone file:bg-surface file:px-4 file:text-sm file:font-semibold file:text-ink"
-            />
-            <p className="text-xs text-ink-muted">JPG, PNG o WebP de hasta 5 MB, con licencia libre o permiso de uso.</p>
-          </div>
-          <p aria-live="polite" className="min-h-5 text-sm text-ink-muted">
+          <FileButton
+            label={image ? "Cambiar la foto" : "Subir una foto"}
+            accept="image/jpeg,image/png,image/webp"
+            disabled={busy}
+            hint="JPG, PNG o WebP de hasta 5 MB, con licencia libre o permiso de uso."
+            onFile={(file) => void upload(file)}
+          />
+          <p aria-live="polite" className="min-h-5 text-caption text-ink-muted">
             {message ?? ""}
           </p>
           {image && (
@@ -210,9 +198,9 @@ function SourcesEditor({ sources, onChange }: { sources: SourceRef[] | undefined
   const update = (index: number, patch: Partial<SourceRef>) => onChange(list.map((s, i) => (i === index ? { ...s, ...patch } : s)));
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-sm font-semibold text-ink">Fuentes de la descripción y los datos prácticos</p>
+      <p className="text-caption font-semibold text-ink">Fuentes de la descripción y los datos prácticos</p>
       {list.map((source, i) => (
-        <fieldset key={i} className="grid gap-3 rounded-xl border border-stone p-3 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_6rem_auto] md:items-end">
+        <fieldset key={i} className="grid gap-3 rounded-card border border-stone p-3 md:grid-cols-[minmax(0,2fr)_minmax(0,2fr)_6rem_auto] md:items-end">
           <legend className="sr-only">Fuente {i + 1}</legend>
           <TextField label="Título" value={source.title} path={`sources.${i}.title`} onChange={(title) => update(i, { title: title ?? "" })} />
           <TextField label="Enlace" optional type="url" value={source.url} path={`sources.${i}.url`} onChange={(url) => update(i, { url })} />
@@ -238,7 +226,7 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
 
   return (
     <>
-      <Section title="Lugar">
+      <Section paths={["category", "kind", "locality", "name", "slug"]} title="Lugar">
         <div className="grid gap-4 md:grid-cols-2">
           <TextField
             label="Nombre"
@@ -288,11 +276,11 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
         />
       </Section>
 
-      <Section title="Textos" description="La historia que cuenta el asistente sale de las fichas publicadas, no de estos textos.">
+      <Section paths={["summary", "tagline"]} title="Textos" description="La historia que cuenta el asistente sale de las fichas publicadas, no de estos textos.">
         <TextField label="Entradilla" value={data.tagline} path="tagline" onChange={(tagline) => set({ tagline: tagline ?? "" })} />
         <TextField label="Resumen" multiline rows={5} value={data.summary} path="summary" onChange={(summary) => set({ summary: summary ?? "" })} />
         <fieldset className="flex flex-col gap-1">
-          <legend className="mb-1 text-sm font-semibold text-ink">Temas</legend>
+          <legend className="mb-1 text-caption font-semibold text-ink">Temas</legend>
           <div className="flex flex-wrap gap-x-5">
             {themes.map((theme) => (
               <CheckField
@@ -303,11 +291,11 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
               />
             ))}
           </div>
-          <p className="text-xs text-ink-muted">Los temas se definen en «Portada y asistente»; ordenan Explorar según los intereses del visitante.</p>
+          <p className="text-2xs text-ink-muted">Los temas se definen en «Portada y asistente»; ordenan Explorar según los intereses del visitante.</p>
         </fieldset>
       </Section>
 
-      <Section title="Ubicación y visita">
+      <Section paths={["coordinates", "narrativeOrder", "visitMinutes"]} title="Ubicación y visita">
         <div className="grid gap-4 md:grid-cols-3">
           <NumberField label="Latitud" step="any" value={data.coordinates.lat} path="coordinates.lat" onChange={(lat) => set({ coordinates: { ...data.coordinates, lat } })} />
           <NumberField label="Longitud" step="any" value={data.coordinates.lng} path="coordinates.lng" onChange={(lng) => set({ coordinates: { ...data.coordinates, lng } })} />
@@ -334,11 +322,11 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
         />
       </Section>
 
-      <Section title="Horario">
+      <Section paths={["hours"]} title="Horario">
         <HoursEditor hours={data.hours} onChange={(hours) => set({ hours })} />
       </Section>
 
-      <Section title="Accesibilidad">
+      <Section paths={["access"]} title="Accesibilidad">
         <SelectField<"verified" | "unknown">
           label="Estado"
           value={data.access.status}
@@ -356,11 +344,11 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
         <TextField label="Nota" optional multiline rows={2} value={data.access.note} path="access.note" onChange={(note) => set({ access: { ...data.access, note } })} />
       </Section>
 
-      <Section title="Foto">
+      <Section paths={["image", "imageCredit", "imageTone"]} title="Foto">
         <ImageEditor data={data} set={set} />
       </Section>
 
-      <Section title="Datos prácticos" description="De la web del lugar o de turismo; no son fichas de evidencia.">
+      <Section paths={["address", "officialUrl", "phone", "sources"]} title="Datos prácticos" description="De la web del lugar o de turismo; no son fichas de evidencia.">
         <div className="grid gap-4 md:grid-cols-2">
           <TextField label="Dirección postal" optional value={data.address} path="address" onChange={(address) => set({ address })} />
           <TextField label="Teléfono" optional type="tel" value={data.phone} path="phone" placeholder="+34 925 00 00 00" onChange={(phone) => set({ phone })} />
@@ -369,7 +357,7 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
         <SourcesEditor sources={data.sources} onChange={(sources) => set({ sources })} />
       </Section>
 
-      <Section title="Asistente">
+      <Section paths={["aliases", "suggestedPrompts"]} title="Asistente">
         <LinesField
           label="Otros nombres"
           optional
@@ -392,14 +380,14 @@ export function SiteForm({ data, set, catalog, records, isNew, locked, recordId 
         <Section title="Fichas y relatos de este lugar">
           <ul className="flex flex-col gap-2">
             {[...claims, ...stories].map((r) => (
-              <li key={`${r.kind}:${r.id}`} className="flex flex-wrap items-center gap-2 text-sm">
+              <li key={`${r.kind}:${r.id}`} className="flex flex-wrap items-center gap-2 text-caption">
                 <Link href={`${KIND_INFO[r.kind].path}/${r.id}`} className="font-semibold text-ink underline underline-offset-2">
                   {KIND_INFO[r.kind].one}: {recordTitle(r)}
                 </Link>
                 <StatusBadge status={r.status} retire={r.retire} />
               </li>
             ))}
-            {claims.length + stories.length === 0 && <li className="text-sm text-ink-muted">Todavía no tiene fichas ni relatos.</li>}
+            {claims.length + stories.length === 0 && <li className="text-caption text-ink-muted">Todavía no tiene fichas ni relatos.</li>}
           </ul>
           <div className="flex flex-wrap gap-2">
             <Link href={`${KIND_INFO.claim.path}/nuevo?lugar=${recordId}`} className={btnSecondary}>

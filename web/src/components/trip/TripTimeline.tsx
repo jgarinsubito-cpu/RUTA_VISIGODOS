@@ -9,18 +9,13 @@ import type { SiteId, StopWarning, StopWarningCode, TransportMode, TripBreak, Tr
 import { getService, getSite } from "@/data/content";
 import { formatClock } from "@/domain/time";
 import { describeSharedWarning, describeWarning, warningKey } from "@/domain/warnings";
-import { travelLegText } from "@/lib/labels";
+import { useT } from "@/components/shell/I18nProvider";
 import { IconClock, IconInfo } from "@/components/shell/icons";
+import { legText } from "./tripText";
 
 export type StopMark = "added" | "removed" | "changed";
 /** How a warning differs from the other side of a before/after comparison. */
 export type WarningMark = "new" | "gone";
-
-const MARK_LABEL: Record<StopMark, string> = {
-  added: "Nuevo",
-  removed: "Se quita",
-  changed: "Hora cambiada",
-};
 
 export interface TripTimelineProps {
   stops: TripStop[];
@@ -45,25 +40,26 @@ export interface TripTimelineProps {
 
 /** A lunch break in the timeline: when, and where if a restaurant was chosen. */
 function BreakItem({ item, transport }: { item: TripBreak; transport?: TransportMode }) {
+  const t = useT("trip");
   const place = item.serviceId ? getService(item.serviceId) : undefined;
   return (
     <li className="flex flex-col">
       {item.travelMinutesFromPrevious > 0 && (
-        <p className="ml-4 flex items-center gap-2 border-l-2 border-dotted border-stone py-1.5 pl-6 text-xs text-ink-muted">
-          <span className="sr-only">Trayecto: </span>
-          {travelLegText(item.travelMinutesFromPrevious, transport)}
+        <p className="ml-4 flex items-center gap-2 border-l-2 border-dotted border-stone py-1.5 pl-6 text-caption text-ink-muted">
+          <span className="sr-only">{t("timeline.leg")}</span>
+          {legText(t, item.travelMinutesFromPrevious, transport)}
         </p>
       )}
-      <div className="flex items-center gap-3 rounded-xl border border-dashed border-stone bg-surface-muted px-3.5 py-2.5 text-sm">
+      <div className="flex items-center gap-3 rounded-card border border-dashed border-stone bg-surface-muted px-3.5 py-2.5 text-caption">
         <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-stone bg-surface text-ink-muted">
           <IconClock width={14} height={14} />
         </span>
         <p className="min-w-0 text-ink">
-          <span className="tabular-nums text-xs font-semibold text-ink-muted">
+          <span className="tabular-nums text-caption font-semibold text-ink-muted">
             {formatClock(item.start)}–{formatClock(item.end)}
           </span>{" "}
-          <span className="font-medium">Comida</span>
-          {place ? <span className="text-ink-muted"> · {place.name}</span> : <span className="text-ink-muted"> · elige dónde abajo, en «Servicios»</span>}
+          <span className="font-medium">{t("timeline.lunch")}</span>
+          {place ? <span className="text-ink-muted"> · {place.name}</span> : <span className="text-ink-muted">{t("timeline.lunchChoose")}</span>}
         </p>
       </div>
     </li>
@@ -80,17 +76,19 @@ export function TripTimeline({
   warningMark,
   hiddenCodes,
   compact = false,
-  "aria-label": ariaLabel = "Paradas del viaje",
+  "aria-label": ariaLabel,
   className = "",
   breaks = [],
   startNumber = 1,
 }: TripTimelineProps) {
+  const t = useT("trip");
+  const warningT = { warnings: useT("warnings"), common: useT("common") };
   // Each break goes before the first stop that starts after it; the rest go at the end.
   const breakBefore = (i: number) => breaks.filter((b) => b.end <= stops[i].arrival && (i === 0 || b.start >= stops[i - 1].departure));
   const placed = new Set(stops.flatMap((_, i) => breakBefore(i)));
   const trailing = breaks.filter((b) => !placed.has(b));
   return (
-    <ol aria-label={ariaLabel} className={`flex flex-col ${className}`}>
+    <ol aria-label={ariaLabel ?? t("timeline.label")} className={`flex flex-col ${className}`}>
       {stops.map((stop, i) => {
         const site = getSite(stop.siteId);
         const name = site?.name ?? stop.siteId;
@@ -103,22 +101,28 @@ export function TripTimeline({
           ...breakBefore(i).map((b) => <BreakItem key={`break-${b.day}-${b.start}`} item={b} transport={transport} />),
           <li key={`${stop.siteId}-${i}`} className="flex flex-col">
             {i > 0 && stop.travelMinutesFromPrevious > 0 && (
-              <p className="ml-4 flex items-center gap-2 border-l-2 border-dotted border-stone py-1.5 pl-6 text-xs text-ink-muted">
-                <span className="sr-only">Trayecto: </span>
-                {travelLegText(stop.travelMinutesFromPrevious, transport)}
+              <p className="ml-4 flex items-center gap-2 border-l-2 border-dotted border-stone py-1.5 pl-6 text-caption text-ink-muted">
+                <span className="sr-only">{t("timeline.leg")}</span>
+                {legText(t, stop.travelMinutesFromPrevious, transport)}
               </p>
             )}
             {i > 0 && stop.travelMinutesFromPrevious <= 0 && <span aria-hidden="true" className="ml-4 h-3 border-l-2 border-dotted border-stone" />}
+            {/* Mi viaje: no box, the stop is a row (selected on the map: soft fill). A proposal keeps
+                the frame, because its outline tells what is added and what goes. */}
             <div
-              className={`flex items-start gap-3 rounded-xl border bg-surface ${compact ? "p-2.5" : "p-3.5"} ${
-                mark === "added"
-                  ? "border-ink"
-                  : mark === "removed"
-                    ? "border-dashed border-danger/60 opacity-70"
-                    : selected
-                      ? "border-ink"
-                      : "border-stone"
-              }`}
+              className={
+                marks
+                  ? `flex items-start gap-3 rounded-card border bg-surface ${compact ? "p-2.5" : "p-3.5"} ${
+                      mark === "added"
+                        ? "border-ink"
+                        : mark === "removed"
+                          ? "border-dashed border-danger/60 opacity-70"
+                          : selected
+                            ? "border-ink"
+                            : "border-stone"
+                    }`
+                  : `-mx-2 flex items-start gap-3 rounded-card px-2 py-2 ${selected ? "bg-surface-muted" : ""}`
+              }
             >
               <span
                 aria-hidden="true"
@@ -127,23 +131,23 @@ export function TripTimeline({
                 {number}
               </span>
               <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-ink-muted">
-                  <span className="sr-only">Parada {number}, </span>
+                <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption font-semibold text-ink-muted">
+                  <span className="sr-only">{t("timeline.stopSr", { number })}</span>
                   {stop.visitStart !== undefined && stop.visitStart > stop.arrival && (
-                    <span className="tabular-nums font-normal">Llegada {formatClock(stop.arrival)} ·</span>
+                    <span className="tabular-nums font-normal">{t("timeline.arrival", { time: formatClock(stop.arrival) })}</span>
                   )}
                   <span className="tabular-nums">
-                    <span className="sr-only">Visita </span>
+                    <span className="sr-only">{t("timeline.visitSr")}</span>
                     {formatClock(stop.visitStart ?? stop.arrival)}–{formatClock(stop.departure)}
                   </span>
                   {provisional && (
-                    <span className="rounded-full border border-warn/40 bg-warn-soft px-2 py-0.5 text-xs font-semibold text-warn">
-                      Provisional
+                    <span className="rounded-control bg-warn-soft px-2 py-0.5 text-2xs font-semibold text-ink">
+                      {t("timeline.provisional")}
                     </span>
                   )}
                   {mark && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-xs ${
+                      className={`rounded-control px-2 py-0.5 text-2xs ${
                         mark === "removed"
                           ? "border border-danger/50 text-danger"
                           : mark === "added"
@@ -151,7 +155,7 @@ export function TripTimeline({
                             : "bg-surface-muted text-ink"
                       }`}
                     >
-                      {MARK_LABEL[mark]}
+                      {t(`mark.${mark}`)}
                     </span>
                   )}
                 </p>
@@ -167,23 +171,23 @@ export function TripTimeline({
                 ) : (
                   <p className={`mt-0.5 font-medium text-ink ${mark === "removed" ? "line-through" : ""}`}>{name}</p>
                 )}
-                {!compact && site && <p className="text-xs text-ink-muted">{site.locality}</p>}
+                {!compact && site && <p className="text-caption text-ink-muted">{site.locality}</p>}
                 {warnings.length > 0 && (
-                  <ul className="mt-1.5 flex flex-col gap-1 text-xs text-warn">
+                  <ul className="mt-1.5 flex flex-col gap-1 text-caption text-ink">
                     {warnings.map((w) => {
                       const wm = warningMark?.(stop.siteId, w);
                       return (
                         <li key={warningKey(w)} className={`flex items-baseline gap-1.5 ${wm === "gone" ? "text-ink-muted line-through" : ""}`}>
                           {wm === "new" ? (
-                            <span className="shrink-0 rounded bg-warn-soft px-1.5 py-px text-2xs font-bold uppercase tracking-wide">
-                              Nuevo
+                            <span className="shrink-0 rounded-control bg-warn-soft px-2 py-px text-2xs font-bold">
+                              {t("timeline.new")}
                             </span>
                           ) : (
-                            <span aria-hidden="true">•</span>
+                            <span aria-hidden="true" className="text-warn">•</span>
                           )}
                           <span>
-                            {describeWarning(w, name)}
-                            {wm === "gone" && <span className="sr-only"> (desaparece con el cambio)</span>}
+                            {describeWarning(w, name, warningT)}
+                            {wm === "gone" && <span className="sr-only">{t("timeline.goneSr")}</span>}
                           </span>
                         </li>
                       );
@@ -216,14 +220,15 @@ export function SharedWarnings({
   action?: ReactNode;
   className?: string;
 }) {
+  const warningT = { warnings: useT("warnings"), common: useT("common") };
   if (warnings.length === 0) return null;
   return (
-    <div className={`flex flex-col gap-2 rounded-xl border border-warn/40 bg-warn-soft p-3 sm:flex-row sm:items-center sm:justify-between ${className}`}>
-      <ul className="flex flex-col gap-1 text-sm text-ink">
+    <div className={`notice notice-warn flex-col md:flex-row md:items-center md:justify-between ${className}`}>
+      <ul className="flex flex-col gap-1 text-body text-ink">
         {warnings.map((w) => (
           <li key={w.code} className="flex items-start gap-2">
             <IconInfo width={16} height={16} className="mt-0.5 shrink-0 text-warn" />
-            {describeSharedWarning(w)}
+            {describeSharedWarning(w, warningT)}
           </li>
         ))}
       </ul>

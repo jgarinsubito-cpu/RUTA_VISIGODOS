@@ -75,16 +75,16 @@ export function AssistantPreview() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-2">
-        <h1 className="font-display text-3xl text-ink md:text-4xl">Probar el asistente</h1>
-        <p className="max-w-2xl text-sm text-ink-muted">
+        <h1 className="font-display text-heading text-ink md:text-heading-lg">Probar el asistente</h1>
+        <p className="max-w-2xl text-caption text-ink-muted">
           Pregunta como lo haría un visitante y comprueba qué lugares reconoce, qué fichas cita y qué preguntas sugiere. Es el asistente sin
           modelo de lenguaje; con modelo, la redacción cambia pero usa las mismas fichas y reglas. Nada de lo que preguntes se guarda.
         </p>
       </header>
 
-      <Section title="Pregunta">
+      <Section foldable={false} title="Pregunta">
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-semibold text-ink">Contenido</legend>
+          <legend className="text-caption font-semibold text-ink">Contenido</legend>
           <div className="flex flex-col gap-1 sm:flex-row sm:gap-5">
             {(
               [
@@ -92,7 +92,7 @@ export function AssistantPreview() {
                 ["live", "Solo lo publicado"],
               ] as const
             ).map(([value, label]) => (
-              <label key={value} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-ink">
+              <label key={value} className="flex min-h-target cursor-pointer items-center gap-3 text-caption text-ink">
                 <input
                   type="radio"
                   name={sourceName}
@@ -101,7 +101,7 @@ export function AssistantPreview() {
                     setSource(value);
                     setRun(null);
                   }}
-                  className="h-5 w-5 accent-primary"
+                  className="size-5 accent-primary"
                 />
                 {label}
               </label>
@@ -109,7 +109,7 @@ export function AssistantPreview() {
           </div>
         </fieldset>
         <form onSubmit={onSubmit} className="flex flex-col gap-3">
-          <label htmlFor={inputId} className="text-sm font-semibold text-ink">
+          <label htmlFor={inputId} className="text-caption font-semibold text-ink">
             Pregunta del visitante
           </label>
           <div className="flex flex-col gap-2 sm:flex-row">
@@ -128,7 +128,7 @@ export function AssistantPreview() {
           </div>
         </form>
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-semibold text-ink">Preguntas de inicio</p>
+          <p className="text-caption font-semibold text-ink">Preguntas de inicio</p>
           <ul className="flex flex-wrap gap-2">
             {catalog.showcase.starterPrompts.map((p) => (
               <li key={p}>
@@ -142,8 +142,8 @@ export function AssistantPreview() {
       </Section>
 
       {run && answer && (
-        <Section title="Respuesta">
-          <dl className="grid gap-2 text-sm sm:grid-cols-[10rem_minmax(0,1fr)]">
+        <Section foldable={false} title="Respuesta">
+          <dl className="grid gap-2 text-caption sm:grid-cols-[10rem_minmax(0,1fr)]">
             <dt className="font-semibold text-ink">Pregunta</dt>
             <dd className="text-ink">{run.question}</dd>
             <dt className="font-semibold text-ink">Tipo</dt>
@@ -154,20 +154,20 @@ export function AssistantPreview() {
             <dt className="font-semibold text-ink">Lugares reconocidos</dt>
             <dd className="text-ink">{run.mentioned.length > 0 ? run.mentioned.join(", ") : "Ninguno por su nombre"}</dd>
           </dl>
-          <div aria-live="polite" className="flex flex-col gap-3 rounded-xl bg-surface-muted p-4 text-body text-ink">
+          <div aria-live="polite" className="flex flex-col gap-3 rounded-card bg-surface-muted p-4 text-body text-ink">
             {paragraphs(answer.text).map((p, i) => (
               <p key={i}>{plainText(p, nameOf)}</p>
             ))}
           </div>
           {answer.citations.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold text-ink">Fichas citadas</h3>
+              <h3 className="text-caption font-semibold text-ink">Fichas citadas</h3>
               <ul className="flex flex-col gap-2">
                 {answer.citations.map((c) => (
-                  <li key={c.claimId} className="flex flex-col gap-1 rounded-xl border border-stone p-3 text-sm">
+                  <li key={c.claimId} className="flex flex-col gap-1 rounded-card border border-stone p-3 text-caption">
                     <EvidenceBadge level={c.evidence} attribution={c.evidence === "I" ? c.attribution : undefined} />
                     <span className="text-ink">{catalog.claims.find((cl) => cl.id === c.claimId)?.text ?? c.claimId}</span>
-                    <span className="text-xs text-ink-muted">
+                    <span className="text-2xs text-ink-muted">
                       Fuente: {c.sourceTitle}
                       {c.page ? ` · p. ${c.page}` : ""}
                     </span>
@@ -177,7 +177,7 @@ export function AssistantPreview() {
             </div>
           )}
           {answer.suggestedAction && (
-            <p className="text-sm text-ink">
+            <p className="text-caption text-ink">
               <span className="font-semibold">Botón que ofrece: </span>
               {answer.suggestedAction.type === "use-route"
                 ? `Usar la ruta «${routeName(answer.suggestedAction.routeId)}»`
@@ -186,7 +186,7 @@ export function AssistantPreview() {
           )}
           {answer.suggestedPrompts.length > 0 && (
             <div className="flex flex-col gap-2">
-              <h3 className="text-sm font-semibold text-ink">Preguntas que sugiere</h3>
+              <h3 className="text-caption font-semibold text-ink">Preguntas que sugiere</h3>
               <ul className="flex flex-wrap gap-2">
                 {answer.suggestedPrompts.map((p) => (
                   <li key={p}>

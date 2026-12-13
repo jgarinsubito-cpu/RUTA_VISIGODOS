@@ -3,20 +3,17 @@
  * Stop form: where the stop is inside its place, how arrival is detected, its recorded narration
  * (with the full transcript, required) and its image gallery (each image with its credits).
  */
-import { useId, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ModelCertainty, PlaceImage, StopAudio, StopModel, StopPanorama, StopPodcast, StopVideo, StopVideo360 } from "@/domain/types";
 import { CERTAINTY_DESCRIPTION, CERTAINTY_LABEL } from "@/components/shared/CertaintyBadge";
 import { adminActions } from "@/state/admin";
 import { AudioPlayer } from "@/components/tour/AudioPlayer";
 import { SiteImage } from "@/components/shared/SiteImage";
 import { IconChevronDown, IconClose } from "@/components/shell/icons";
-import { CheckField, NumberField, Section, SelectField, TextField, btnSecondary } from "../ui";
+import { CheckField, FileButton, NumberField, Section, SelectField, TextField, btnSecondary } from "../ui";
 import type { FormProps } from "./shared";
 
-const fileInput =
-  "min-h-11 w-full min-w-0 text-sm text-ink file:mr-3 file:min-h-11 file:rounded-full file:border file:border-stone file:bg-surface file:px-4 file:text-sm file:font-semibold file:text-ink";
-
-const iconButton = "grid h-11 w-11 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30";
+const iconButton = "grid size-12 place-items-center rounded-full text-ink-muted hover:bg-surface-muted disabled:opacity-30";
 
 /** Upload and describe one recording. `path` is where its fields sit in the record ("audio", "legs.0.audio"). */
 export function AudioEditor({
@@ -32,7 +29,6 @@ export function AudioEditor({
 }) {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileId = useId();
   const patch = (p: Partial<StopAudio>) => onChange({ ...(audio as StopAudio), ...p });
 
   async function upload(file: File) {
@@ -57,23 +53,14 @@ export function AudioEditor({
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-1">
-        <label htmlFor={fileId} className="text-sm font-semibold text-ink">
-          {audio ? "Cambiar el audio" : "Subir el audio"}
-        </label>
-        <input
-          id={fileId}
-          type="file"
+        <FileButton
+          label={audio ? "Cambiar el audio" : "Subir el audio"}
           accept="audio/mpeg,audio/mp4,audio/aac,audio/ogg"
           disabled={busy}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void upload(file);
-            e.target.value = "";
-          }}
-          className={fileInput}
+          hint="MP3, M4A, AAC u OGG de hasta 30 MB. Para el móvil basta MP3 mono a 64-96 kbps."
+          onFile={(file) => void upload(file)}
         />
-        <p className="text-xs text-ink-muted">MP3, M4A, AAC u OGG de hasta 30 MB. Para el móvil basta MP3 mono a 64-96 kbps.</p>
-        <p aria-live="polite" className="min-h-5 text-sm text-ink-muted">
+        <p aria-live="polite" className="min-h-5 text-caption text-ink-muted">
           {message ?? ""}
         </p>
       </div>
@@ -109,10 +96,27 @@ export function AudioEditor({
   );
 }
 
+/** Credits an image still needs before it can be published (they are required). */
+export function missingCredits(img: PlaceImage): string[] {
+  return [
+    !img.alt.trim() ? "texto alternativo" : null,
+    !img.author.trim() ? "autoría" : null,
+    !img.license.trim() ? "licencia o permiso" : null,
+  ].filter((x): x is string => x !== null);
+}
+
 function GalleryEditor({ gallery, onChange, name }: { gallery: PlaceImage[]; onChange: (g: PlaceImage[]) => void; name: string }) {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileId = useId();
+  // The image just uploaded: brought into view with its fields to fill in.
+  const [added, setAdded] = useState<number | null>(null);
+  const listRef = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    if (added === null) return;
+    const item = listRef.current?.querySelector<HTMLElement>(`[data-image="${added}"]`);
+    item?.scrollIntoView({ block: "center" });
+    item?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true });
+  }, [added]);
   const patch = (i: number, p: Partial<PlaceImage>) => onChange(gallery.map((g, j) => (j === i ? { ...g, ...p } : g)));
   const move = (i: number, d: -1 | 1) => {
     const next = [...gallery];
@@ -130,19 +134,19 @@ function GalleryEditor({ gallery, onChange, name }: { gallery: PlaceImage[]; onC
       return;
     }
     onChange([...gallery, { src: result.src, width: result.width, height: result.height, alt: "", author: "", license: "" }]);
+    setAdded(gallery.length);
     setMessage("Imagen añadida. Completa el texto alternativo y los créditos.");
   }
 
   return (
     <div className="flex flex-col gap-4">
-      <ol className="flex flex-col gap-4">
-        {gallery.map((img, i) => (
-          <li key={`${img.src}-${i}`} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
-            <div className="flex items-start gap-3">
-              <SiteImage site={{ name, imageTone: "stone", image: img }} aspect="aspect-[4/3]" width="w-32" sizes="8rem" />
-              <p className="min-w-0 flex-1 text-xs text-ink-muted">
-                {i === 0 ? "Imagen principal de la parada." : `Imagen ${i + 1}.`}
-              </p>
+      <ol ref={listRef} className="flex flex-col gap-4">
+        {gallery.map((img, i) => {
+          const missing = missingCredits(img);
+          return (
+          <li key={`${img.src}-${i}`} data-image={i} className={`flex flex-col gap-3 rounded-card border p-3 md:p-4 ${added === i ? "border-ink" : "border-stone"}`}>
+            <div className="flex items-center gap-1">
+              <p className="min-w-0 flex-1 text-caption font-semibold text-ink">{i === 0 ? "Imagen principal de la parada" : `Imagen ${i + 1}`}</p>
               <button type="button" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Subir imagen ${i + 1}`} className={iconButton}>
                 <IconChevronDown width={18} className="rotate-180" />
               </button>
@@ -153,33 +157,38 @@ function GalleryEditor({ gallery, onChange, name }: { gallery: PlaceImage[]; onC
                 <IconClose width={18} />
               </button>
             </div>
+            <div className="flex flex-wrap items-start gap-3">
+              <SiteImage site={{ name, imageTone: "stone", image: img }} aspect="aspect-[4/3]" width="w-28 md:w-32" sizes="8rem" />
+              {missing.length > 0 ? (
+                <p className="min-w-[9rem] flex-1 text-caption text-warn">
+                  <span aria-hidden="true">! </span>Falta: {missing.join(", ")}
+                </p>
+              ) : (
+                <p className="min-w-[9rem] flex-1 text-caption text-ok">
+                  <span aria-hidden="true">✓ </span>Créditos completos
+                </p>
+              )}
+            </div>
             <div className="grid gap-3 md:grid-cols-2">
-              <TextField label="Texto alternativo" value={img.alt} path={`gallery.${i}.alt`} onChange={(alt) => patch(i, { alt: alt ?? "" })} />
+              <TextField label="Texto alternativo" hint="Qué se ve, para quien no puede ver la imagen." value={img.alt} path={`gallery.${i}.alt`} onChange={(alt) => patch(i, { alt: alt ?? "" })} />
               <TextField label="Pie" optional value={img.caption} path={`gallery.${i}.caption`} hint="Obligatorio si es una ilustración o una reconstrucción: dilo." onChange={(caption) => patch(i, { caption })} />
               <TextField label="Autoría" value={img.author} path={`gallery.${i}.author`} onChange={(author) => patch(i, { author: author ?? "" })} />
               <TextField label="Licencia o permiso" value={img.license} path={`gallery.${i}.license`} placeholder="CC BY 4.0 · Cedida por…" onChange={(license) => patch(i, { license: license ?? "" })} />
               <TextField label="Página de origen" optional type="url" value={img.sourceUrl} path={`gallery.${i}.sourceUrl`} hint="Vacía si la imagen es propia o cedida al proyecto." onChange={(sourceUrl) => patch(i, { sourceUrl })} />
             </div>
           </li>
-        ))}
+          );
+        })}
       </ol>
       <div className="flex flex-col gap-1">
-        <label htmlFor={fileId} className="text-sm font-semibold text-ink">
-          Añadir una imagen
-        </label>
-        <input
-          id={fileId}
-          type="file"
+        <FileButton
+          label="Añadir una imagen"
           accept="image/jpeg,image/png,image/webp"
           disabled={busy}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void upload(file);
-            e.target.value = "";
-          }}
-          className={fileInput}
+          hint="JPG, PNG o WebP de hasta 5 MB. Después, completa el texto alternativo, la autoría y la licencia."
+          onFile={(file) => void upload(file)}
         />
-        <p aria-live="polite" className="min-h-5 text-sm text-ink-muted">
+        <p aria-live="polite" className="min-h-5 text-caption text-ink-muted">
           {message ?? ""}
         </p>
       </div>
@@ -190,7 +199,6 @@ function GalleryEditor({ gallery, onChange, name }: { gallery: PlaceImage[]; onC
 function ModelsEditor({ models, onChange }: { models: StopModel[]; onChange: (m: StopModel[] | undefined) => void }) {
   const [message, setMessage] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const fileId = useId();
   const patch = (i: number, p: Partial<StopModel>) => onChange(models.map((m, j) => (j === i ? { ...m, ...p } : m)));
 
   async function upload(file: File) {
@@ -210,9 +218,9 @@ function ModelsEditor({ models, onChange }: { models: StopModel[]; onChange: (m:
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {models.map((m, i) => (
-          <li key={`${m.src}-${i}`} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+          <li key={`${m.src}-${i}`} className="flex flex-col gap-3 rounded-card border border-stone p-3 md:p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="min-w-0 break-all text-xs text-ink-muted">{m.src}</p>
+              <p className="min-w-0 break-all text-2xs text-ink-muted">{m.src}</p>
               <button type="button" onClick={() => onChange(models.length > 1 ? models.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar modelo ${i + 1}`} className={iconButton}>
                 <IconClose width={18} />
               </button>
@@ -227,7 +235,7 @@ function ModelsEditor({ models, onChange }: { models: StopModel[]; onChange: (m:
                 onChange={(certainty) => patch(i, { certainty })}
               />
             </div>
-            <p className="text-xs text-ink-muted">{CERTAINTY_DESCRIPTION[m.certainty]}</p>
+            <p className="text-caption text-ink-muted">{CERTAINTY_DESCRIPTION[m.certainty]}</p>
             <TextField
               label="Explicación"
               multiline
@@ -243,23 +251,14 @@ function ModelsEditor({ models, onChange }: { models: StopModel[]; onChange: (m:
         ))}
       </ol>
       <div className="flex flex-col gap-1">
-        <label htmlFor={fileId} className="text-sm font-semibold text-ink">
-          Añadir un modelo 3D
-        </label>
-        <input
-          id={fileId}
-          type="file"
+        <FileButton
+          label="Añadir un modelo 3D"
           accept=".glb,.gltf,.usdz,model/gltf-binary,model/gltf+json"
           disabled={busy}
-          onChange={(e) => {
-            const file = e.target.files?.[0];
-            if (file) void upload(file);
-            e.target.value = "";
-          }}
-          className={fileInput}
+          hint="GLB o glTF; para el móvil, mejor menos de 10 MB."
+          onFile={(file) => void upload(file)}
         />
-        <p className="text-xs text-ink-muted">GLB o glTF; para el móvil, mejor menos de 10 MB.</p>
-        <p aria-live="polite" className="min-h-5 text-sm text-ink-muted">
+        <p aria-live="polite" className="min-h-5 text-caption text-ink-muted">
           {message ?? ""}
         </p>
       </div>
@@ -274,9 +273,9 @@ function PanoramasEditor({ panoramas, onChange }: { panoramas: StopPanorama[]; o
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {panoramas.map((p, i) => (
-          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+          <li key={i} className="flex flex-col gap-3 rounded-card border border-stone p-3 md:p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-semibold text-ink">Panorámica 360° {i + 1}</p>
+              <p className="text-caption font-semibold text-ink">Panorámica 360° {i + 1}</p>
               <button type="button" onClick={() => onChange(panoramas.length > 1 ? panoramas.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar panorámica 360° ${i + 1}`} className={iconButton}>
                 <IconClose width={18} />
               </button>
@@ -286,7 +285,7 @@ function PanoramasEditor({ panoramas, onChange }: { panoramas: StopPanorama[]; o
               label="Imagen"
               value={p.src}
               path={`panoramas.${i}.src`}
-              placeholder="/media/360/basilica-interior.webp"
+              placeholder="/media/panoramas/basilica-interior.webp"
               hint="Imagen equirrectangular (2:1), de 4096 × 2048 px como máximo."
               onChange={(src) => patch(i, { src: src ?? "" })}
             />
@@ -337,9 +336,9 @@ function PodcastsEditor({ podcasts, onChange }: { podcasts: StopPodcast[]; onCha
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {podcasts.map((p, i) => (
-          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+          <li key={i} className="flex flex-col gap-3 rounded-card border border-stone p-3 md:p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-semibold text-ink">Pódcast {i + 1}</p>
+              <p className="text-caption font-semibold text-ink">Pódcast {i + 1}</p>
               <button type="button" onClick={() => onChange(podcasts.length > 1 ? podcasts.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar pódcast ${i + 1}`} className={iconButton}>
                 <IconClose width={18} />
               </button>
@@ -413,9 +412,9 @@ function VideosEditor({ videos, onChange }: { videos: StopVideo[]; onChange: (v:
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {videos.map((v, i) => (
-          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+          <li key={i} className="flex flex-col gap-3 rounded-card border border-stone p-3 md:p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-semibold text-ink">Vídeo {i + 1}</p>
+              <p className="text-caption font-semibold text-ink">Vídeo {i + 1}</p>
               <button type="button" onClick={() => onChange(videos.length > 1 ? videos.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar vídeo ${i + 1}`} className={iconButton}>
                 <IconClose width={18} />
               </button>
@@ -485,9 +484,9 @@ function Videos360Editor({ videos, onChange }: { videos: StopVideo360[]; onChang
     <div className="flex flex-col gap-4">
       <ol className="flex flex-col gap-4">
         {videos.map((v, i) => (
-          <li key={i} className="flex flex-col gap-3 rounded-xl border border-stone p-3">
+          <li key={i} className="flex flex-col gap-3 rounded-card border border-stone p-3 md:p-4">
             <div className="flex items-start justify-between gap-2">
-              <p className="text-sm font-semibold text-ink">Vídeo 360° {i + 1}</p>
+              <p className="text-caption font-semibold text-ink">Vídeo 360° {i + 1}</p>
               <button type="button" onClick={() => onChange(videos.length > 1 ? videos.filter((_, j) => j !== i) : undefined)} aria-label={`Quitar vídeo 360° ${i + 1}`} className={iconButton}>
                 <IconClose width={18} />
               </button>
@@ -540,12 +539,25 @@ function Videos360Editor({ videos, onChange }: { videos: StopVideo360[]; onChang
   );
 }
 
+const count = (n: number, one: string, many: string) => (n === 0 ? "Ninguno" : `${n} ${n === 1 ? one : many}`);
+
 export function StopForm({ data, set, catalog }: FormProps<"stop">) {
   const site = catalog.sites.find((s) => s.id === data.siteId);
   const hasPoint = data.coordinates !== undefined;
+  const uncredited = data.gallery.filter((g) => missingCredits(g).length > 0).length;
+  const models = data.models?.length ?? 0;
+  const podcasts = data.podcasts?.length ?? 0;
+  const videos = data.videos?.length ?? 0;
+  const panoramas = data.panoramas?.length ?? 0;
+  const videos360 = data.videos360?.length ?? 0;
   return (
     <>
-      <Section title="Parada" description="Un punto del lugar donde se detiene la visita guiada: un área del yacimiento, una sala, un mirador.">
+      <Section
+        title="Parada"
+        description="Un punto del lugar donde se detiene la visita guiada: un área del yacimiento, una sala, un mirador."
+        summary={[site?.name, `parada ${data.order}`, data.routeOnly ? "solo en rutas" : null].filter(Boolean).join(" · ")}
+        paths={["siteId", "name", "order", "tagline", "routeOnly"]}
+      >
         <SelectField
           label="Lugar"
           value={data.siteId}
@@ -566,7 +578,12 @@ export function StopForm({ data, set, catalog }: FormProps<"stop">) {
         />
       </Section>
 
-      <Section title="Llegada" description="Cómo sabe la app que el visitante ha llegado.">
+      <Section
+        title="Llegada"
+        description="Cómo sabe la app que el visitante ha llegado."
+        summary={data.indoor ? "En interior: se avanza a mano" : hasPoint ? `Coordenadas propias${data.coordinates?.approximate ? " (aproximadas)" : ""}` : "Usa el punto del lugar"}
+        paths={["indoor", "coordinates", "radiusMeters"]}
+      >
         <CheckField
           label="En interior"
           checked={Boolean(data.indoor)}
@@ -604,31 +621,71 @@ export function StopForm({ data, set, catalog }: FormProps<"stop">) {
         )}
       </Section>
 
-      <Section title="Locución" description="La grabación que se escucha en la parada, con su transcripción completa.">
+      <Section
+        title="Locución"
+        description="La grabación que se escucha en la parada, con su transcripción completa."
+        summary={data.audio ? `Con audio · ${Math.max(1, Math.round(data.audio.durationSeconds / 60))} min${data.audio.transcript.trim() ? "" : " · falta la transcripción"}` : "Sin locución"}
+        paths={["audio"]}
+      >
         <AudioEditor audio={data.audio} onChange={(audio) => set({ audio })} />
       </Section>
 
-      <Section title="Pódcast" description="Piezas más largas que la locución, como una entrevista. Una parada puede tener varios; entran en las descargas sin conexión.">
+      <Section
+        title="Pódcast"
+        description="Piezas más largas que la locución, como una entrevista. Una parada puede tener varios; entran en las descargas sin conexión."
+        summary={count(podcasts, "pódcast", "pódcast")}
+        paths={["podcasts"]}
+        defaultOpen={podcasts > 0}
+      >
         <PodcastsEditor podcasts={data.podcasts ?? []} onChange={(podcasts) => set({ podcasts })} />
       </Section>
 
-      <Section title="Imágenes" description="Fotos, ilustraciones y reconstrucciones de la parada. Solo con autoría, licencia y página de origen.">
+      <Section
+        title="Imágenes"
+        description="Fotos, ilustraciones y reconstrucciones de la parada. Solo con autoría, licencia y página de origen."
+        summary={`${count(data.gallery.length, "imagen", "imágenes").replace("Ninguno", "Ninguna")}${uncredited ? ` · ${uncredited} sin créditos completos` : ""}`}
+        paths={["gallery"]}
+      >
         <GalleryEditor gallery={data.gallery} name={data.name || "esta parada"} onChange={(gallery) => set({ gallery })} />
       </Section>
 
-      <Section title="Modelos 3D" description="Cada modelo lleva un sello de certeza: lo excavado, lo restituido, la hipótesis o la huella de la prospección.">
+      <Section
+        title="Modelos 3D"
+        description="Cada modelo lleva un sello de certeza: lo excavado, lo restituido, la hipótesis o la huella de la prospección."
+        summary={count(models, "modelo", "modelos")}
+        paths={["models"]}
+        defaultOpen={models > 0}
+      >
         <ModelsEditor models={data.models ?? []} onChange={(models) => set({ models })} />
       </Section>
 
-      <Section title="Vídeos" description="Entrevistas, piezas explicadas ante su vitrina o imágenes del lugar. Se enlazan por su dirección; no se guardan en las descargas sin conexión.">
+      <Section
+        title="Vídeos"
+        description="Entrevistas, piezas explicadas ante su vitrina o imágenes del lugar. Se enlazan por su dirección; no se guardan en las descargas sin conexión."
+        summary={count(videos, "vídeo", "vídeos")}
+        paths={["videos"]}
+        defaultOpen={videos > 0}
+      >
         <VideosEditor videos={data.videos ?? []} onChange={(videos) => set({ videos })} />
       </Section>
 
-      <Section title="Panorámicas 360°" description="Imágenes fijas en 360°: fotografías del lugar o el interior de una reconstrucción, que lleva su sello de certeza. Entran en las descargas sin conexión.">
+      <Section
+        title="Panorámicas 360°"
+        description="Imágenes fijas en 360°: fotografías del lugar o el interior de una reconstrucción, que lleva su sello de certeza. Entran en las descargas sin conexión."
+        summary={count(panoramas, "panorámica", "panorámicas").replace("Ninguno", "Ninguna")}
+        paths={["panoramas"]}
+        defaultOpen={panoramas > 0}
+      >
         <PanoramasEditor panoramas={data.panoramas ?? []} onChange={(panoramas) => set({ panoramas })} />
       </Section>
 
-      <Section title="Vídeos 360°" description="Grabaciones en 360° de la parada. Se preparan con el guion de vídeo 360 y se enlazan por su dirección; no se guardan en las descargas sin conexión.">
+      <Section
+        title="Vídeos 360°"
+        description="Grabaciones en 360° de la parada. Se preparan con el guion de vídeo 360 y se enlazan por su dirección; no se guardan en las descargas sin conexión."
+        summary={count(videos360, "vídeo", "vídeos")}
+        paths={["videos360"]}
+        defaultOpen={videos360 > 0}
+      >
         <Videos360Editor videos={data.videos360 ?? []} onChange={(videos360) => set({ videos360 })} />
       </Section>
     </>

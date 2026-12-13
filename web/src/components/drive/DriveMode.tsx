@@ -8,8 +8,9 @@
  * Nothing plays until the visitor presses «Empezar». After that, stretches follow each other on
  * their own and a stop's narration plays on arrival, never cutting the audio that is playing.
  */
-import Link from "next/link";
 import { useEffect, useEffectEvent, useId, useMemo, useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { useLocale, useT } from "@/components/shell/I18nProvider";
 import { getRoute, tourStopsForRoute } from "@/data/content";
 import { afterEnded, arrivedAt, driveItems, driveRadius, narrationFor, programmeMinutes } from "@/domain/drive";
 import { distanceMeters, formatDistance, type GeoFix } from "@/domain/geo";
@@ -17,6 +18,12 @@ import { directionsUrl } from "@/lib/directions";
 import { useGeolocation } from "@/lib/useGeolocation";
 import { IconCheck, IconChevronLeft, IconChevronRight, IconDirections, IconPause, IconPlay } from "@/components/shell/icons";
 import { OfflinePack } from "@/components/tour/OfflinePack";
+import { ReadAloud } from "@/components/tour/ReadAloud";
+import { RecordingLanguage, transcriptLang } from "@/components/tour/RecordingLanguage";
+
+/** A transport control: the icon in its circle and the action's name under it. */
+const transport =
+  "group flex min-w-0 flex-col items-center gap-1.5 text-center text-caption font-semibold text-ink disabled:opacity-40";
 
 function clock(seconds: number): string {
   const s = Math.max(0, Math.floor(seconds));
@@ -57,9 +64,11 @@ function useWakeLock(on: boolean) {
 }
 
 export function DriveMode({ routeId }: { routeId: string }) {
+  const t = useT("tour");
+  const locale = useLocale();
   const route = getRoute(routeId);
   const stops = useMemo(() => (route ? tourStopsForRoute(route) : []), [route]);
-  const items = driveItems(stops, route?.legs ?? []);
+  const items = driveItems(stops, route?.legs ?? [], t, route?.shown);
   const audioRef = useRef<HTMLAudioElement>(null);
   const id = useId();
 
@@ -165,7 +174,7 @@ export function DriveMode({ routeId }: { routeId: string }) {
     setNowPlaying({
       title: item.title,
       artist: route.name,
-      album: "Ruta Visigoda · Modo coche",
+      album: t("drive.album"),
       artwork: site?.image ? [{ src: site.image.src, sizes: "512x512" }] : [],
     });
     const actions: MediaSessionAction[] = ["play", "pause", "nexttrack", "previoustrack"];
@@ -185,16 +194,16 @@ export function DriveMode({ routeId }: { routeId: string }) {
         }
       }
     };
-  }, [route, item, stops]);
+  }, [route, item, stops, t]);
 
   if (!route) return null;
   if (items.length === 0) {
     return (
       <div className="mx-auto flex max-w-xl flex-col gap-4 px-4 py-10">
-        <h1 className="font-display text-3xl text-ink">Modo coche</h1>
-        <p className="text-ink-muted">Esta ruta todavía no tiene audios.</p>
-        <Link href={`/rutas/${route.slug}`} className="font-semibold text-ink underline underline-offset-4">
-          Volver a la ruta
+        <h1 className="font-display text-heading text-ink">{t("drive.title")}</h1>
+        <p className="text-body text-ink-muted">{t("drive.noAudio")}</p>
+        <Link href={`/rutas/${route.slug}`} className="btn btn-tertiary self-start">
+          {t("drive.backToRoute")}
         </Link>
       </div>
     );
@@ -203,53 +212,51 @@ export function DriveMode({ routeId }: { routeId: string }) {
   const legCount = items.filter((it) => it.kind === "leg").length;
   const duration = item?.audio.durationSeconds ?? 0;
   const statusLine = failed
-    ? "No se pudo reproducir el audio. Comprueba la conexión o descarga la ruta."
+    ? t("drive.status.failed")
     : !started
       ? null
       : playing
         ? queued !== null
-          ? `Has llegado a ${stops[items[queued].stopIndex]?.name}: su relato sonará al terminar este audio.`
+          ? t("drive.status.queued", { name: stops[items[queued].stopIndex]?.name ?? "" })
           : null
         : item?.kind === "stop" && !heard.has(item.id)
           ? positionOn
-            ? `El relato de ${item.title} sonará al llegar. También puedes pulsar «Reproducir».`
-            : `Pulsa «Reproducir» cuando llegues a ${item.title}.`
-          : "En pausa.";
+            ? t("drive.status.onArrival", { name: item.title })
+            : t("drive.status.pressPlay", { name: item.title })
+          : t("drive.status.paused");
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-10 pt-4 md:pt-8">
       <Link
         href={`/rutas/${route.slug}`}
-        className="-ml-2 inline-flex min-h-11 items-center gap-1 self-start rounded-full px-2 text-sm font-semibold text-ink-muted hover:text-ink"
+        className="back-link"
       >
         <IconChevronLeft width={18} height={18} />
-        Salir del modo coche
+        {t("drive.exit")}
       </Link>
 
       <header className="flex flex-col gap-2">
-        <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-accent">Modo coche</p>
-        <h1 className="font-display text-3xl leading-tight text-ink">{route.name}</h1>
-        <p role="note" className="rounded-xl border border-warn/40 bg-warn-soft px-3 py-2 text-sm text-ink">
-          Si conduces, no mires la pantalla: maneja los audios con los mandos del coche o deja que lo haga quien te acompaña.
+        <p className="eyebrow">{t("drive.title")}</p>
+        <h1 className="font-display text-heading leading-tight text-ink">{route.name}</h1>
+        <p role="note" className="notice notice-warn text-body">
+          {t("drive.warning")}
         </p>
       </header>
 
       {!started && (
-        <section aria-labelledby={`${id}-start`} className="flex flex-col gap-4 rounded-2xl border border-stone bg-surface p-4">
-          <h2 id={`${id}-start`} className="font-display text-xl text-ink">
-            {items.length} audios · {programmeMinutes(items)} min
+        <section aria-labelledby={`${id}-start`} className="flex flex-col gap-4 rounded-card bg-surface-muted p-4">
+          <h2 id={`${id}-start`} className="font-display text-title text-ink">
+            {t("drive.summary", { items: items.length, minutes: programmeMinutes(items) })}
           </h2>
-          <p className="text-sm text-ink-muted">
-            {legCount > 0
-              ? `${legCount} ${legCount === 1 ? "tramo se escucha" : "tramos se escuchan"} de camino; el relato de cada parada, al llegar.`
-              : "El relato de cada parada suena al llegar. Los tramos para escuchar de camino se añadirán próximamente."}
+          <p className="text-caption text-ink-muted">
+            {legCount > 0 ? t.plural("drive.legs", legCount) : t("drive.noLegs")}
           </p>
           <button
             type="button"
             role="switch"
             aria-checked={positionOn}
             onClick={() => setPositionOn((v) => !v)}
-            className="inline-flex min-h-11 items-center gap-3 text-left text-sm font-semibold text-ink"
+            className="inline-flex min-h-11 items-center gap-3 text-left text-body font-semibold text-ink"
           >
             <span
               aria-hidden="true"
@@ -257,25 +264,26 @@ export function DriveMode({ routeId }: { routeId: string }) {
             >
               <span className={`absolute top-0.5 h-3.5 w-3.5 rounded-full transition-[left] motion-reduce:transition-none ${positionOn ? "left-[1.125rem] bg-on-primary" : "left-0.5 bg-ink-muted"}`} />
             </span>
-            Usar mi posición para que cada parada suene al llegar
+            {t("drive.usePosition")}
           </button>
-          <p className="text-xs text-ink-muted">
-            Tu posición se usa solo en este dispositivo. La pantalla se mantiene encendida mientras la usas: lleva el móvil en un soporte y con
-            carga.
+          <p className="text-caption text-ink-muted">
+            {t("drive.positionNote")}
           </p>
-          <button type="button" onClick={start} className="min-h-16 rounded-full bg-primary px-6 text-lg font-semibold text-on-primary hover:bg-primary-hover">
-            Empezar
+          <button type="button" onClick={start} className="btn btn-primary min-h-16 px-6 text-lead">
+            {t("drive.start")}
           </button>
         </section>
       )}
 
       {item && (
-        <section aria-labelledby={`${id}-now`} className="flex flex-col gap-4 rounded-2xl border border-stone bg-surface p-5">
+        <section aria-labelledby={`${id}-now`} className="flex flex-col gap-4 rounded-card border border-stone bg-surface p-5">
           <div className="flex flex-col gap-1">
-            <p className="text-sm font-semibold text-accent">
-              {item.kind === "leg" ? `Tramo · hacia la parada ${item.stopIndex + 1} de ${stops.length}` : `Parada ${item.stopIndex + 1} de ${stops.length}`}
+            <p className="eyebrow">
+              {item.kind === "leg"
+                ? t("drive.legHeading", { number: item.stopIndex + 1, total: stops.length })
+                : t("stopOf", { current: item.stopIndex + 1, total: stops.length })}
             </p>
-            <h2 id={`${id}-now`} className="font-display text-2xl leading-snug text-ink">
+            <h2 id={`${id}-now`} className="font-display text-title leading-snug text-ink">
               {item.title}
             </h2>
           </div>
@@ -294,76 +302,89 @@ export function DriveMode({ routeId }: { routeId: string }) {
             <div className="h-2 overflow-hidden rounded-full bg-surface-muted" aria-hidden="true">
               <div className="h-full bg-primary" style={{ width: `${duration ? Math.min(100, (time / duration) * 100) : 0}%` }} />
             </div>
-            <p className="flex justify-between text-xs tabular-nums text-ink-muted">
+            <p className="flex justify-between text-caption tabular-nums text-ink-muted">
               <span>{clock(time)}</span>
               <span>{clock(duration)}</span>
             </p>
           </div>
 
-          <div className="flex items-center justify-center gap-6">
+          {/* Each control says what it does under its icon: the icon alone is not clear to everyone. */}
+          <div className="grid grid-cols-3 items-start justify-items-center gap-3">
             <button
               type="button"
               onClick={() => goTo(current - 1, started)}
               disabled={current === 0}
-              aria-label="Audio anterior"
-              className="grid h-16 w-16 place-items-center rounded-full border border-stone text-ink hover:bg-surface-muted disabled:opacity-40"
+              className={transport}
             >
-              <IconChevronLeft width={28} height={28} />
+              <span className="grid h-16 w-16 place-items-center rounded-full border-[1.5px] border-field-border group-hover:bg-surface-muted">
+                <IconChevronLeft width={28} height={28} />
+              </span>
+              {t("drive.previous")}
             </button>
             <button
               type="button"
               onClick={() => (!started ? start() : playing ? audioRef.current?.pause() : void play())}
-              aria-label={playing ? "Pausar" : "Reproducir"}
-              className="grid h-20 w-20 place-items-center rounded-full bg-primary text-on-primary hover:bg-primary-hover"
+              className={transport}
             >
-              {playing ? <IconPause width={34} height={34} /> : <IconPlay width={34} height={34} />}
+              <span className="grid h-20 w-20 place-items-center rounded-full bg-primary text-on-primary group-hover:bg-primary-hover">
+                {playing ? <IconPause width={34} height={34} /> : <IconPlay width={34} height={34} />}
+              </span>
+              {playing ? t("pause") : t("play")}
             </button>
             <button
               type="button"
               onClick={() => goTo(current + 1, started)}
               disabled={current >= items.length - 1}
-              aria-label="Audio siguiente"
-              className="grid h-16 w-16 place-items-center rounded-full border border-stone text-ink hover:bg-surface-muted disabled:opacity-40"
+              className={transport}
             >
-              <IconChevronRight width={28} height={28} />
+              <span className="grid h-16 w-16 place-items-center rounded-full border-[1.5px] border-field-border group-hover:bg-surface-muted">
+                <IconChevronRight width={28} height={28} />
+              </span>
+              {t("drive.next")}
             </button>
           </div>
 
-          <p role="status" aria-live="polite" className="min-h-5 text-center text-sm text-ink">
+          <p role="status" aria-live="polite" className="min-h-5 text-center text-body text-ink">
             {statusLine}
           </p>
 
           {nextStop && (
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone pt-3 text-sm">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-stone pt-3 text-caption">
               <p className="text-ink">
-                <span className="text-ink-muted">Próxima parada: </span>
+                <span className="text-ink-muted">{t("drive.nextStop")}</span>
                 <strong>{nextStop.name}</strong>
-                {nextDistance !== null && ` · a ${formatDistance(nextDistance)}`}
-                {positionOn && status === "denied" && <span className="block text-xs text-ink-muted">Sin permiso de ubicación: avanza con «Siguiente».</span>}
+                {nextDistance !== null && t("drive.nextStopDistance", { distance: formatDistance(nextDistance) })}
+                {positionOn && status === "denied" && <span className="block text-caption text-ink-muted">{t("drive.denied")}</span>}
               </p>
               <a
                 href={directionsUrl({ ...nextStop.site, coordinates: nextStop.coordinates })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-stone px-4 font-semibold text-ink hover:bg-surface-muted"
+                className="btn btn-secondary"
               >
                 <IconDirections width={18} height={18} />
-                Cómo llegar
-                <span className="sr-only"> (abre la app de mapas)</span>
+                {t("directions")}
+                <span className="sr-only">{t("drive.directionsSr")}</span>
               </a>
             </div>
           )}
 
-          <details className="rounded-xl border border-stone">
-            <summary className="flex min-h-11 cursor-pointer items-center px-3 text-sm font-semibold text-ink">Texto del audio</summary>
-            <p className="whitespace-pre-line px-3 pb-3 text-sm leading-relaxed text-ink-muted">{item.audio.transcript}</p>
+          <RecordingLanguage shown={item.shown} />
+          <details className="border-y border-stone">
+            <summary className="flex min-h-target cursor-pointer items-center text-body font-semibold text-ink underline underline-offset-4">{t("drive.transcript")}</summary>
+            <div className="flex justify-end">
+              <ReadAloud text={item.audio.transcript} lang={transcriptLang(item.shown, locale) ?? locale} />
+            </div>
+            <p lang={transcriptLang(item.shown, locale)} className="max-w-measure whitespace-pre-line pb-4 text-body text-ink">
+              {item.audio.transcript}
+            </p>
           </details>
         </section>
       )}
 
       <section aria-labelledby={`${id}-list`} className="flex flex-col gap-2">
-        <h2 id={`${id}-list`} className="font-display text-xl text-ink">
-          El programa
+        <h2 id={`${id}-list`} className="font-display text-title text-ink">
+          {t("drive.programme")}
         </h2>
         <ol className="flex flex-col gap-1">
           {items.map((it, i) => (
@@ -372,16 +393,16 @@ export function DriveMode({ routeId }: { routeId: string }) {
                 type="button"
                 onClick={() => goTo(i, started)}
                 aria-current={i === current ? "true" : undefined}
-                className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm ${i === current ? "bg-surface-muted font-semibold text-ink" : "text-ink hover:bg-surface-muted"}`}
+                className={`flex min-h-11 w-full items-center gap-3 rounded-card px-3 py-2 text-left text-caption ${i === current ? "bg-surface-muted font-semibold text-ink" : "text-ink hover:bg-surface-muted"}`}
               >
                 <span className="grid h-6 w-6 shrink-0 place-items-center text-ink-muted" aria-hidden="true">
                   {heard.has(it.id) ? <IconCheck width={16} height={16} /> : it.kind === "leg" ? "·" : it.stopIndex + 1}
                 </span>
                 <span className="flex-1">
                   {it.title}
-                  <span className="sr-only">{heard.has(it.id) ? " (escuchado)" : ""}</span>
+                  <span className="sr-only">{heard.has(it.id) ? t("drive.heard") : ""}</span>
                 </span>
-                <span className="text-xs tabular-nums text-ink-muted">{clock(it.audio.durationSeconds)}</span>
+                <span className="text-caption tabular-nums text-ink-muted">{clock(it.audio.durationSeconds)}</span>
               </button>
             </li>
           ))}
@@ -390,7 +411,7 @@ export function DriveMode({ routeId }: { routeId: string }) {
 
       <OfflinePack
         tourId={`drive:${route.id}`}
-        title={`${route.name} · modo coche`}
+        title={t("drive.packTitle", { name: route.name })}
         href={`/rutas/${route.slug}/coche`}
         pages={[`/rutas/${route.slug}`]}
         stops={stops}

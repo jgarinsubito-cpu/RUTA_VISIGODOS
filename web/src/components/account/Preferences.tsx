@@ -10,14 +10,17 @@ import { useId, useState } from "react";
 import type { TransportMode, VisitorPreferences, VisitorProfile } from "@/domain/types";
 import { TRANSPORT_LABEL } from "@/lib/labels";
 import { actions, useAppState } from "@/state/store";
-import { accountActions, useAccount, type Result } from "@/state/account";
-import { PROFILE_HINT, PROFILE_LABEL } from "@/components/chat/format";
+import { accountActions, textSizeFor, useAccount, type DisplayAnswers, type Result } from "@/state/account";
+import { PROFILE_LABEL } from "@/components/chat/format";
+import { useT } from "@/components/shell/I18nProvider";
 import { AccessNeedsPicker, ChipGroup, InterestTiles, PaceAndGroup } from "./Flairs";
 
 type Display = "largerText" | "reduceMotion";
-const DISPLAY_LABEL: Record<Display, string> = { largerText: "Texto más grande", reduceMotion: "Menos animaciones" };
+const DISPLAY_LABEL = { largerText: "display.largerText", reduceMotion: "display.reduceMotion" } as const satisfies Record<Display, string>;
 
 export function Preferences() {
+  const t = useT("account");
+  const tc = useT("chat");
   const id = useId();
   const signedIn = useAccount((s) => s.status === "signed-in");
   const profile = useAccount((s) => s.profile);
@@ -38,9 +41,17 @@ export function Preferences() {
         }
       : devicePrefs,
   );
-  const [displayDraft, setDisplayDraft] = useState(
-    profile?.accessibilityConsent ? { largerText: profile.accessibility.largerText, reduceMotion: profile.accessibility.reduceMotion } : display,
+  const [displayDraft, setDisplayDraft] = useState<DisplayAnswers>(
+    profile?.accessibilityConsent
+      ? { textSize: textSizeFor(profile.accessibility.largerText, display.textSize), reduceMotion: profile.accessibility.reduceMotion }
+      : display,
   );
+  // The text size can also change from the menu while this form is open: the form follows it.
+  const [liveTextSize, setLiveTextSize] = useState(display.textSize);
+  if (display.textSize !== liveTextSize) {
+    setLiveTextSize(display.textSize);
+    setDisplayDraft((d) => ({ ...d, textSize: display.textSize }));
+  }
   const [consent, setConsent] = useState(profile?.accessibilityConsent ?? false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result | null>(null);
@@ -58,88 +69,93 @@ export function Preferences() {
           interests: prefs.interests,
           pace: prefs.pace,
           group: prefs.group,
-          accessibility: { needs: prefs.accessNeeds, ...displayDraft },
+          accessibility: { needs: prefs.accessNeeds, largerText: displayDraft.textSize !== "normal", reduceMotion: displayDraft.reduceMotion },
           accessibilityConsent: consent,
         })
-      : { ok: true as const, message: "Guardado en este dispositivo." };
+      : { ok: true as const, message: t("prefs.savedDevice") };
     setResult(r);
     setBusy(false);
   }
 
-  const selectedDisplay = (Object.keys(DISPLAY_LABEL) as Display[]).filter((k) => displayDraft[k]);
+  // "Texto más grande" is on at either larger step (the menu chooses which).
+  const displayOn: Record<Display, boolean> = { largerText: displayDraft.textSize !== "normal", reduceMotion: displayDraft.reduceMotion };
+  const selectedDisplay = (Object.keys(DISPLAY_LABEL) as Display[]).filter((k) => displayOn[k]);
 
   const section = "flex flex-col gap-5 border-t border-stone pt-6";
 
   return (
     <form
       aria-labelledby={`${id}-title`}
-      className="flex flex-col gap-6 rounded-2xl border border-stone bg-surface p-5 md:p-7"
+      className="flex flex-col gap-6 rounded-card border border-stone bg-surface p-5 md:p-7"
       onSubmit={(e) => {
         e.preventDefault();
         if (!busy) void save();
       }}
     >
       <div className="flex flex-col gap-1">
-        <h2 id={`${id}-title`} className="font-display text-2xl text-ink">
-          Tus preferencias
+        <h2 id={`${id}-title`} className="font-display text-title text-ink">
+          {t("prefs.title")}
         </h2>
-        <p className="text-sm text-ink-muted">
-          Cambian el orden de lugares y rutas y cómo te responde el asistente.{" "}
-          {signedIn ? "Se guardan en tu cuenta." : "Sin cuenta se guardan en este dispositivo."}
+        <p className="text-caption text-ink-muted">
+          {t("prefs.intro")} {signedIn ? t("prefs.whereAccount") : t("prefs.whereDevice")}
         </p>
       </div>
 
       <InterestTiles selected={prefs.interests} onChange={(interests) => setPrefs((p) => ({ ...p, interests }))} />
 
-      <section aria-label="Cómo viajas" className={section}>
+      <section aria-label={t("prefs.travelSection")} className={section}>
         <PaceAndGroup value={prefs} onChange={setPrefs} />
         <ChipGroup<TransportMode>
-          legend="¿Cómo te desplazas normalmente?"
+          legend={t("prefs.transportLegend")}
           multiple={false}
           options={(Object.keys(TRANSPORT_LABEL) as TransportMode[]).map((t) => ({ value: t, label: TRANSPORT_LABEL[t] }))}
           selected={[transport]}
           onToggle={(t) => setTransport(t)}
         />
         <ChipGroup<VisitorProfile>
-          legend="¿Cómo quieres que te explique?"
+          legend={t("prefs.profileLegend")}
           layout="cards"
           multiple={false}
-          options={(Object.keys(PROFILE_LABEL) as VisitorProfile[]).map((p) => ({ value: p, label: PROFILE_LABEL[p], hint: PROFILE_HINT[p] }))}
+          options={(Object.keys(PROFILE_LABEL) as VisitorProfile[]).map((p) => ({ value: p, label: tc(`profile.${p}`), hint: tc(`profile.${p}.hint`) }))}
           selected={[visitorProfile]}
           onToggle={(p) => setVisitorProfile(p)}
         />
       </section>
 
-      <section aria-label="Accesibilidad" className={section}>
+      <section aria-label={t("prefs.accessSection")} className={section}>
         <AccessNeedsPicker value={prefs.accessNeeds} onChange={(accessNeeds) => setPrefs((p) => ({ ...p, accessNeeds }))} />
         <ChipGroup<Display>
-          legend="Lectura en pantalla"
-          description="Se aplica en toda la app al guardar."
+          legend={t("prefs.displayLegend")}
+          description={t("prefs.displayDescription")}
           multiple
-          options={(Object.keys(DISPLAY_LABEL) as Display[]).map((k) => ({ value: k, label: DISPLAY_LABEL[k] }))}
+          options={(Object.keys(DISPLAY_LABEL) as Display[]).map((k) => ({ value: k, label: t(DISPLAY_LABEL[k]) }))}
           selected={selectedDisplay}
-          onToggle={(k) => setDisplayDraft((d) => ({ ...d, [k]: !d[k] }))}
+          onToggle={(k) =>
+            setDisplayDraft((d) =>
+              k === "largerText" ? { ...d, textSize: d.textSize === "normal" ? "large" : "normal" } : { ...d, reduceMotion: !d.reduceMotion },
+            )
+          }
         />
         {signedIn && (
-          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-xl bg-surface-muted p-4 text-sm text-ink">
+          <label className="flex min-h-11 cursor-pointer items-start gap-3 rounded-card bg-surface-muted p-4 text-body text-ink">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-primary" />
             <span className="flex flex-col gap-0.5">
-              <span className="font-semibold">Guardar mis respuestas de accesibilidad en mi cuenta</span>
-              <span className="text-xs text-ink-muted">
-                Pueden revelar información de salud, así que solo las guardamos si lo aceptas. Sin marcarlo se aplican solo en este
-                dispositivo. Puedes retirar el permiso cuando quieras.
-              </span>
+              <span className="font-semibold">{t("prefs.consentTitle")}</span>
+              <span className="text-caption text-ink-muted">{t("prefs.consentText")}</span>
             </span>
           </label>
         )}
       </section>
 
-      <div className="sticky bottom-[calc(var(--mobile-nav)+env(safe-area-inset-bottom))] -mx-5 -mb-5 flex flex-col gap-2 rounded-b-2xl border-t border-stone bg-surface/95 px-5 py-4 backdrop-blur sm:flex-row sm:items-center md:bottom-0 md:-mx-7 md:-mb-7 md:px-7">
-        <button type="submit" disabled={busy} className="btn-primary inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold disabled:opacity-60">
-          {busy ? "Guardando…" : "Guardar preferencias"}
+      {/* The note stays in the form; only the button and the result ride in the fixed bar, so the bar
+          and the tabs keep under a quarter of a 375×667 screen. */}
+      <p className="text-caption text-ink-muted">{t("prefs.tripUnchanged")}</p>
+      <div className="sticky bottom-[calc(var(--mobile-nav)+env(safe-area-inset-bottom))] -mx-5 -mb-5 flex flex-col gap-2 rounded-b-card border-t border-stone bg-surface px-5 py-3 md:bottom-0 md:flex-row md:items-center md:-mx-7 md:-mb-7 md:px-7">
+        <button type="submit" disabled={busy} className="btn btn-primary">
+          {busy ? t("prefs.busy") : t("prefs.submit")}
         </button>
-        <p aria-live="polite" className={`text-sm ${result && !result.ok ? "text-danger" : "text-ink-muted"}`}>
-          {result?.message ?? "Si tu viaje ya tiene paradas, no cambia: podrás recalcularlo en Mi viaje."}
+        <p aria-live="polite" className={`text-caption empty:sr-only ${result && !result.ok ? "font-semibold text-ink" : "text-ink-muted"}`}>
+          {result?.message}
         </p>
       </div>
     </form>

@@ -7,8 +7,10 @@
  * stop when it has one, otherwise the browser reads the text. Location and progress stay on this
  * device.
  */
-import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import type { T } from "@/i18n/types";
+import { useT } from "@/components/shell/I18nProvider";
 import type { Story } from "@/domain/types";
 import type { TourStop } from "@/domain/tour";
 import { getRoute, getSite, storiesForSite, storiesForStop, stopsForSite, tourStopsForRoute, tourStopsForSite } from "@/data/content";
@@ -20,7 +22,8 @@ import { formatDuration, KIND_LABEL, TRANSPORT_LABEL } from "@/lib/labels";
 import { useGeolocation, type GeoStatus } from "@/lib/useGeolocation";
 import { useSpeech } from "@/lib/useSpeech";
 import { SiteImage } from "@/components/shared/SiteImage";
-import { toLightbox, Zoomable } from "@/components/shared/Lightbox";
+import { Zoomable } from "@/components/shared/Lightbox";
+import { toLightbox } from "@/components/shared/lightbox-image";
 import { Gallery, Paragraphs } from "@/components/shared/Gallery";
 import { AudioPlayer } from "./AudioPlayer";
 import { OfflinePack, useOnline } from "./OfflinePack";
@@ -53,21 +56,26 @@ import {
 
 type View = "start" | "tour";
 
-const secondaryButton =
-  "inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-stone px-3.5 text-sm font-semibold text-ink transition-colors hover:bg-surface-muted disabled:opacity-50";
+const secondaryButton = "btn btn-secondary gap-1.5 px-3.5";
+
+/**
+ * Sticky to the bottom of the screen, just above the phone's bottom nav (docs/rediseno-visual.md
+ * 4.1.1): the visit's step bar, and the start button while it is lower than the screen.
+ */
+const THUMB = "sticky bottom-[calc(var(--mobile-nav)+env(safe-area-inset-bottom))] z-20 md:bottom-0";
 
 /**
  * What is read and shown at a stop: its published stories (with the claims they rest on); for a
  * place without stops, or a stop that is the only one of its place, the place's stories; else a
  * practical description, which is not a validated claim.
  */
-function narration(t: TourStop): { title: string; text: string; stories: Story[] } {
+function narration(t: TourStop, tr: T<"tour">): { title: string; text: string; stories: Story[] } {
   const own = t.stop ? storiesForStop(t.stop.id) : [];
   const stories = own.length > 0 ? own : !t.stop || stopsForSite(t.site.id).length === 1 ? storiesForSite(t.site.id) : [];
   if (stories.length > 0) {
     return { title: stories[0].title.replace(/ \(\d+\/\d+\)$/, ""), text: stories.map((s) => s.body).join("\n\n"), stories };
   }
-  return { title: t.stop ? t.stop.name : "Sobre este lugar", text: t.stop?.tagline ?? t.site.summary, stories: [] };
+  return { title: t.stop ? t.stop.name : tr("aboutPlace"), text: t.stop?.tagline ?? t.site.summary, stories: [] };
 }
 
 /** The photo of a stop: the first of its gallery, else its place's. */
@@ -77,21 +85,30 @@ function stopPicture(t: TourStop) {
 
 export type TourSourceRef = { kind: "route"; id: string } | { kind: "site"; id: string };
 
+/** A translated sentence with one placeholder rendered as a node (the other values already filled in). */
+function withNode(text: string, token: string, node: ReactNode): ReactNode {
+  return text.split(`{${token}}`).map((part, i) => (
+    <Fragment key={i}>
+      {i > 0 && node}
+      {part}
+    </Fragment>
+  ));
+}
+
 function LocationLine({ status, fix, target }: { status: GeoStatus; fix: { lat: number; lng: number; accuracy: number } | null; target: TourStop }) {
-  if (status === "locating") return <>Buscando tu ubicación…</>;
-  if (status === "denied") return <>Sin permiso de ubicación. Puedes seguir el recorrido a mano.</>;
-  if (status === "unavailable") return <>Ubicación no disponible en este dispositivo.</>;
+  const t = useT("tour");
+  if (status === "locating") return <>{t("location.locating")}</>;
+  if (status === "denied") return <>{t("location.denied")}</>;
+  if (status === "unavailable") return <>{t("location.unavailable")}</>;
   if (!fix) return null;
-  if (fix.accuracy > MAX_ACCURACY_M) return <>Señal de ubicación imprecisa (± {formatDistance(fix.accuracy)}).</>;
-  return (
-    <>
-      <span className="font-semibold text-ink">{formatDistance(distanceMeters(fix, target.coordinates))}</span> hasta{" "}
-      {target.name}
-    </>
-  );
+  if (MAX_ACCURACY_M < fix.accuracy) return <>{t("location.imprecise", { distance: formatDistance(fix.accuracy) })}</>;
+  const distance = <span className="font-semibold text-ink">{formatDistance(distanceMeters(fix, target.coordinates))}</span>;
+  return <>{withNode(t("location.distanceTo", { name: target.name }), "distance", distance)}</>;
 }
 
 export function GuidedTour({ source }: { source: TourSourceRef }) {
+  const t = useT("tour");
+  const shared = useT("shared");
   const route = source.kind === "route" ? getRoute(source.id) : undefined;
   const place = source.kind === "site" ? getSite(source.id) : undefined;
   const tourId = source.id;
@@ -123,22 +140,22 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
 
   if ((!route && !place) || stops.length === 0 || !stop) return null;
   const first = stops[0];
-  const title = route ? route.name : `Visita guiada · ${place!.name}`;
+  const title = route ? route.name : t("visitTitle", { name: place!.name });
   const backHref = route ? `/rutas/${route.slug}` : `/lugares/${place!.slug}`;
   const backLabel = route ? route.name : place!.name;
   const tourHref = route ? `/rutas/${route.slug}/recorrido` : `/lugares/${place!.slug}/visita`;
   // Pages the tour links to, saved with it: the route or place page and each place's page.
-  const tourPages = [backHref, ...new Set(stops.map((t) => `/lugares/${t.site.slug}`))];
+  const tourPages = [backHref, ...new Set(stops.map((s) => `/lugares/${s.site.slug}`))];
   const illustrated = route?.illustratedMap;
-  const stopNumbers = new Map(stops.map((t, i) => [t.id, i + 1]));
-  const stopNames = new Map(stops.map((t) => [t.id, t.name]));
+  const stopNumbers = new Map(stops.map((s, i) => [s.id, i + 1]));
+  const stopNames = new Map(stops.map((s) => [s.id, s.name]));
   const isDemo = route ? route.demo : place!.demo;
   // Every stop indoors (a museum): location cannot detect arrivals, so it is not asked for.
-  const allManual = stops.every((t) => t.manualOnly);
-  const audioMinutes = Math.round(stops.reduce((sum, t) => sum + (t.stop?.audio?.durationSeconds ?? 0), 0) / 60);
+  const allManual = stops.every((s) => s.manualOnly);
+  const audioMinutes = Math.round(stops.reduce((sum, s) => sum + (s.stop?.audio?.durationSeconds ?? 0), 0) / 60);
   const meta = route
-    ? `${TRANSPORT_LABEL[route.transport]} · Aprox. ${formatDuration(routeMinutes(route))}`
-    : `A pie · Aprox. ${formatDuration(Math.max(place!.visitMinutes, audioMinutes))}`;
+    ? t("meta.route", { transport: TRANSPORT_LABEL[route.transport], duration: formatDuration(routeMinutes(route)) })
+    : t("meta.walk", { duration: formatDuration(Math.max(place!.visitMinutes, audioMinutes)) });
 
   function start(mode: "live" | "virtual", withLocation: boolean) {
     speech.stop();
@@ -155,33 +172,68 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
 
   if (view === "start") {
     return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6 px-4 pb-12 pt-4 md:px-8 md:pt-8">
+      <div className="mx-auto flex w-full max-w-content flex-col gap-5 px-4 pb-12 pt-4 md:px-8 md:pt-8">
         <Link
           href={backHref}
-          className="-ml-2 inline-flex min-h-11 items-center gap-1 self-start rounded-full px-2 text-sm font-semibold text-ink-muted hover:text-ink"
+          className="back-link"
         >
           <IconChevronLeft width={18} />
           {backLabel}
         </Link>
 
         <figure>
-          <SiteImage site={stopPicture(first)} aspect="aspect-[4/3]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 672px, 100vw" />
-          <figcaption className="mt-2 flex items-center gap-1.5 text-xs text-ink-muted">
+          <SiteImage site={stopPicture(first)} aspect="aspect-[16/10] md:aspect-[4/3]" rounded="rounded-card" whole priority sizes="(min-width: 768px) 672px, 100vw" />
+          <figcaption className="mt-2 flex items-center gap-1.5 text-caption text-ink-muted">
             <IconPin width={14} />
-            Punto de inicio: {first.name}
+            {t("startPoint", { name: first.name })}
           </figcaption>
         </figure>
 
         <header className="flex flex-col gap-2">
-          <p className="text-xs text-ink-muted">
-            Recorrido guiado · {stops.length} paradas · {meta}
-            {audioMinutes > 0 && ` · ${audioMinutes} min de audio`}
+          <p className="text-caption text-ink-muted">
+            {audioMinutes > 0
+              ? t("header.withAudio", { stops: stops.length, meta, minutes: audioMinutes })
+              : t("header", { stops: stops.length, meta })}
           </p>
-          <h1 className="font-display text-3xl leading-tight text-ink md:text-4xl">{title}</h1>
-          {isDemo && <DemoBadge />}
+          <h1 className="font-display text-heading leading-tight text-ink md:text-heading-lg">{title}</h1>
+          {isDemo && <DemoBadge className="self-start" />}
         </header>
 
-        <div aria-live="polite" className="flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-surface-muted px-4 text-center text-sm text-ink-muted">
+        {/* The primary stays within reach of the thumb until its place in the page comes up: it is a
+            direct child of the page column, because a sticky element only moves inside its parent. */}
+          {saved && !finished ? (
+            <>
+              <div className={`${THUMB} -mx-4 bg-ivory px-4 py-2 md:static md:m-0 md:p-0`}>
+                <button type="button" onClick={() => { setLocating(live); setView("tour"); }} className="btn btn-primary w-full">
+                  <IconResume width={18} />
+                  {t("start.continue", { current: index + 1, total: stops.length })}
+                </button>
+              </div>
+              <button type="button" onClick={() => start("live", !allManual)} className="btn btn-tertiary self-center">
+                {t("start.restart")}
+              </button>
+            </>
+          ) : (
+            <>
+              <div className={`${THUMB} -mx-4 bg-ivory px-4 py-2 md:static md:m-0 md:p-0`}>
+                <button type="button" onClick={() => start("live", !allManual)} className="btn btn-primary w-full">
+                  <IconPlay width={17} />
+                  {allManual ? t("start.visit") : t("start.tour")}
+                </button>
+              </div>
+              <p className="text-center text-caption text-ink-muted">
+                {allManual ? t("start.indoorNote") : t("start.locationNote")}
+              </p>
+            </>
+          )}
+          {!allManual && (
+            <button type="button" onClick={() => start("virtual", false)} className="btn btn-secondary">
+              <IconHeadphones width={18} />
+              {saved && !finished ? t("start.restartVirtual") : t("start.virtual")}
+            </button>
+          )}
+
+        <div aria-live="polite" className="notice min-h-12 items-center justify-center text-center">
           <IconPin width={18} className="shrink-0 text-ink" />
           {locating ? (
             <span>
@@ -189,103 +241,67 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
             </span>
           ) : (
             <button type="button" onClick={() => setLocating(true)} className="min-h-11 font-semibold text-ink underline underline-offset-4">
-              Ver la distancia hasta el inicio
+              {t("start.distance")}
             </button>
           )}
         </div>
 
-        <div className="flex flex-col gap-2">
-          {saved && !finished ? (
-            <>
-              <button type="button" onClick={() => { setLocating(live); setView("tour"); }} className="btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-body font-semibold">
-                <IconResume width={18} />
-                Continuar · parada {index + 1} de {stops.length}
-              </button>
-              <button type="button" onClick={() => start("live", !allManual)} className="min-h-11 text-sm font-semibold text-ink-muted underline-offset-4 hover:underline">
-                Empezar de nuevo
-              </button>
-            </>
-          ) : (
-            <>
-              <button type="button" onClick={() => start("live", !allManual)} className="btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-body font-semibold">
-                <IconPlay width={17} />
-                {allManual ? "Empezar la visita" : "Empezar recorrido"}
-              </button>
-              <p className="text-center text-xs text-ink-muted">
-                {allManual
-                  ? "Es una visita en interior: avanzas a mano de una parada a la siguiente."
-                  : "Pediremos tu ubicación para detectar cuándo llegas a cada parada."}
-              </p>
-            </>
-          )}
-          {!allManual && (
-            <button
-              type="button"
-              onClick={() => start("virtual", false)}
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-stone px-6 text-body font-semibold text-ink transition-colors hover:bg-surface-muted"
-            >
-              <IconHeadphones width={18} />
-              {saved && !finished ? "Empezar de nuevo en virtual" : "Recorrido virtual, sin ubicación"}
-            </button>
-          )}
-        </div>
+        <OfflinePack tourId={tourId} title={title} href={tourHref} pages={tourPages} stops={stops} extra={illustrated ? [illustrated.src] : []} />
 
         {illustrated && <IllustratedRouteMap map={illustrated} stopNumbers={stopNumbers} stopNames={stopNames} />}
 
-        <ol className="flex flex-col divide-y divide-stone rounded-2xl border border-stone bg-surface">
-          {stops.map((t, i) => (
-            <li key={t.id} className="flex items-baseline gap-3 px-4 py-3">
-              <span className="w-5 shrink-0 text-sm font-semibold tabular-nums text-ink-muted">{i + 1}</span>
+        <ol className="flex flex-col divide-y divide-stone border-y border-stone">
+          {stops.map((s, i) => (
+            <li key={s.id} className="flex items-baseline gap-3 py-3">
+              <span className="w-5 shrink-0 text-caption font-semibold tabular-nums text-ink-muted">{i + 1}</span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold text-ink">{t.name}</span>
-                {route && t.stop && t.site.name !== t.name && <span className="block text-xs text-ink-muted">{t.site.name}</span>}
+                <span className="block text-body font-semibold text-ink">{s.name}</span>
+                {route && s.stop && s.site.name !== s.name && <span className="block text-caption text-ink-muted">{s.site.name}</span>}
               </span>
-              {t.stop?.audio && (
-                <span className="shrink-0 text-xs tabular-nums text-ink-muted">
-                  <span className="sr-only">Audio de </span>
-                  {Math.max(1, Math.round(t.stop.audio.durationSeconds / 60))} min
+              {s.stop?.audio && (
+                <span className="shrink-0 text-caption tabular-nums text-ink-muted">
+                  <span className="sr-only">{t("list.audio", { minutes: Math.max(1, Math.round(s.stop.audio.durationSeconds / 60)) })}</span>
+                  <span aria-hidden="true">{t("list.minutes", { minutes: Math.max(1, Math.round(s.stop.audio.durationSeconds / 60)) })}</span>
                 </span>
               )}
             </li>
           ))}
         </ol>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="flex flex-wrap gap-2">
           <a href={directionsUrl({ ...first.site, name: first.name, coordinates: first.coordinates })} target="_blank" rel="noreferrer" className={secondaryButton}>
             <IconDirections width={18} />
-            Cómo llegar
-            <span className="sr-only"> al inicio (abre Google Maps en otra pestaña)</span>
+            {t("directions")}
+            <span className="sr-only">{t("directions.startSr")}</span>
           </a>
           <button type="button" onClick={() => setHowOpen((o) => !o)} aria-expanded={howOpen} className={secondaryButton}>
             <IconInfo width={18} />
-            Cómo funciona
+            {t("how")}
           </button>
         </div>
         {howOpen && (
-          <ul className="flex list-disc flex-col gap-1.5 rounded-2xl border border-stone px-8 py-4 text-sm leading-relaxed text-ink-muted">
-            <li>Cuando llegas a una parada, se abre sola y vibra el móvil. También puedes avanzar a mano.</li>
-            <li>El recorrido virtual no usa tu ubicación: avanzas cuando quieras, desde cualquier lugar.</li>
-            <li>Pulsa «Escuchar» para oír cada parada; nunca suena sin que lo pidas. Cada audio tiene su transcripción.</li>
-            <li>En los interiores el GPS no es fiable: allí avanzas a mano.</li>
-            <li>Tu ubicación solo se usa en este dispositivo: no se guarda ni se envía.</li>
-            <li>Algunas ubicaciones son aproximadas: la llegada puede detectarse antes o después.</li>
+          <ul className="flex max-w-measure list-disc flex-col gap-1.5 pl-5 text-body text-ink">
+            <li>{t("how.arrival")}</li>
+            <li>{t("how.virtual")}</li>
+            <li>{t("how.listen")}</li>
+            <li>{t("how.indoor")}</li>
+            <li>{t("how.privacy")}</li>
+            <li>{t("how.approximate")}</li>
           </ul>
         )}
 
-        <OfflinePack tourId={tourId} title={title} href={tourHref} pages={tourPages} stops={stops} extra={illustrated ? [illustrated.src] : []} />
-
-        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-ink-muted">
+        <ul className="flex flex-col gap-2 text-caption text-ink-muted">
           <li className="inline-flex items-center gap-1.5">
             <IconHeadphones width={15} />
-            Lleva auriculares
+            {t("tip.headphones")}
           </li>
           <li className="inline-flex items-center gap-1.5">
             <IconBattery width={15} />
-            Carga el móvil
+            {t("tip.charge")}
           </li>
           <li className="inline-flex items-center gap-1.5">
             <IconLocate width={15} />
-            Ubicación solo en este dispositivo
+            {t("tip.location")}
           </li>
         </ul>
       </div>
@@ -293,14 +309,14 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
   }
 
   const reached = saved?.visitedStopIds.includes(stop.id) ?? false;
-  const text = narration(stop);
+  const text = narration(stop, t);
   const audio = stop.stop?.audio;
   const moreImages = stop.stop?.gallery.slice(1) ?? [];
   const picture = stopPicture(stop).image;
   const last = index === stops.length - 1;
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 px-4 pb-12 pt-4 md:px-8 md:pt-8">
+    <div className="mx-auto flex w-full max-w-content flex-col gap-5 px-4 pt-4 md:px-8 md:pt-8">
       <div className="flex items-center justify-between gap-3">
         <button
           type="button"
@@ -308,17 +324,17 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
             speech.stop();
             setView("start");
           }}
-          className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-ink-muted hover:text-ink"
+          className="back-link"
         >
           <IconChevronLeft width={18} />
-          Recorrido
+          {t("backToTour")}
         </button>
-        <p className="text-sm font-semibold text-ink">
-          Parada {index + 1} de {stops.length}
+        <p className="text-body font-semibold text-ink">
+          {t("stopOf", { current: index + 1, total: stops.length })}
         </p>
       </div>
 
-      <ol aria-label="Progreso del recorrido" className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${stops.length}, minmax(0, 1fr))` }}>
+      <ol aria-label={t("progress.label")} className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${stops.length}, minmax(0, 1fr))` }}>
         {stops.map((s, i) => {
           const done = saved?.visitedStopIds.includes(s.id);
           return (
@@ -327,7 +343,7 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
                 type="button"
                 onClick={() => go(i)}
                 aria-current={i === index ? "step" : undefined}
-                aria-label={`Parada ${i + 1}: ${s.name}${done ? " (visitada)" : ""}`}
+                aria-label={t(done ? "progress.stopVisited" : "progress.stop", { number: i + 1, name: s.name })}
                 className="flex min-h-11 w-full items-center"
               >
                 <span
@@ -343,11 +359,11 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
 
       <figure className="flex flex-col gap-1.5">
         {picture ? (
-          <Zoomable key={stop.id} images={[toLightbox(picture)]} className="rounded-3xl">
-            <SiteImage site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 672px, 100vw" />
+          <Zoomable key={stop.id} images={[toLightbox(picture, shared)]}>
+            <SiteImage site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-card" whole priority sizes="(min-width: 768px) 672px, 100vw" />
           </Zoomable>
         ) : (
-          <SiteImage key={stop.id} site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-3xl" priority sizes="(min-width: 768px) 672px, 100vw" />
+          <SiteImage key={stop.id} site={stopPicture(stop)} aspect="aspect-[16/10]" rounded="rounded-card" whole priority sizes="(min-width: 768px) 672px, 100vw" />
         )}
         {picture && (
           <figcaption className="text-2xs text-ink-muted">
@@ -358,10 +374,10 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
       </figure>
 
       <header className="flex flex-col gap-1.5">
-        <p className="text-xs text-ink-muted">
+        <p className="text-caption text-ink-muted">
           {stop.site.locality} · {stop.stop ? stop.site.name : (stop.site.category ?? KIND_LABEL[stop.site.kind])}
         </p>
-        <h1 className="font-display text-3xl leading-tight text-ink">{stop.name}</h1>
+        <h1 className="font-display text-heading leading-tight text-ink">{stop.name}</h1>
         <p className="flex flex-wrap items-center gap-x-2">
           {stop.site.demo && <DemoBadge />}
           {!stop.site.visigothic && <NonVisigothicBadge />}
@@ -369,26 +385,26 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
       </header>
 
       {!online && (
-        <p role="status" className="rounded-2xl border border-stone px-4 py-2.5 text-sm text-ink-muted">
-          Sin conexión: el recorrido sigue funcionando con lo descargado. El asistente y el mapa vuelven con la conexión.
+        <p role="status" className="notice notice-warn">
+          {t("offlineNotice")}
         </p>
       )}
 
-      <p aria-live="polite" className="flex min-h-12 items-center gap-2 rounded-2xl bg-surface-muted px-4 text-sm text-ink-muted">
+      <p aria-live="polite" className="notice min-h-12 items-center">
         {reached ? (
           <>
             <IconCheck width={18} className="shrink-0 text-ok" />
-            <span className="font-semibold text-ink">Has llegado a {stop.name}</span>
+            <span className="font-semibold text-ink">{t("arrived", { name: stop.name })}</span>
           </>
         ) : saved?.mode === "virtual" ? (
           <>
             <IconHeadphones width={18} className="shrink-0" />
-            Recorrido virtual: avanza cuando quieras.
+            {t("virtualHint")}
           </>
         ) : stop.manualOnly ? (
           <>
             <IconInfo width={18} className="shrink-0" />
-            Parada en interior: avanza a mano cuando estés en ella.
+            {t("indoorHint")}
           </>
         ) : locating ? (
           <>
@@ -401,23 +417,23 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
           <>
             <IconLocate width={18} className="shrink-0" />
             <button type="button" onClick={() => setLocating(true)} className="min-h-11 font-semibold text-ink underline underline-offset-4">
-              Activar ubicación para detectar la llegada
+              {t("enableLocation")}
             </button>
           </>
         )}
       </p>
 
-      <section aria-labelledby="tour-story" className="flex flex-col gap-3 rounded-3xl border border-stone bg-surface p-5">
-        <h2 id="tour-story" className="font-display text-xl text-ink">
+      <section aria-labelledby="tour-story" className="flex max-w-measure flex-col gap-4">
+        <h2 id="tour-story" className="font-display text-title text-ink">
           {text.title}
         </h2>
-        {audio && <AudioPlayer audio={audio} title={stop.name} />}
+        {audio && <AudioPlayer audio={audio} title={stop.name} shown={stop.stop?.shown} />}
         <Paragraphs text={text.text} className="text-body leading-relaxed text-ink" />
         {text.stories.length > 0 ? (
           <>
             <details className="border-t border-stone pt-2">
-              <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-ink underline-offset-4 hover:underline">
-                En qué se basa este texto
+              <summary className="min-h-11 cursor-pointer content-center text-body font-semibold text-ink underline-offset-4 hover:underline">
+                {t("basis")}
               </summary>
               <div className="mt-2 flex flex-col gap-3">
                 {text.stories.map((story) => (
@@ -428,7 +444,7 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
             </details>
           </>
         ) : (
-          <p className="text-xs text-ink-muted">Descripción práctica; la historia con fuentes está en la ficha del lugar.</p>
+          <p className="text-caption text-ink-muted">{t("practical")}</p>
         )}
         <div className="flex flex-wrap gap-2">
           {!audio && speech.supported && (
@@ -439,65 +455,77 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
               className={secondaryButton}
             >
               {speech.speaking ? <IconPause width={18} /> : <IconSpeaker width={18} />}
-              {speech.speaking ? "Detener" : "Escuchar"}
+              {speech.speaking ? t("stopSpeaking") : t("listen")}
             </button>
           )}
           <a href={directionsUrl({ ...stop.site, name: stop.name, coordinates: stop.coordinates })} target="_blank" rel="noreferrer" className={secondaryButton}>
             <IconDirections width={18} />
-            Cómo llegar
-            <span className="sr-only"> (abre Google Maps en otra pestaña)</span>
+            {t("directions")}
+            <span className="sr-only">{t("directions.sr")}</span>
           </a>
           <Link href={`/lugares/${stop.site.slug}`} className={secondaryButton}>
-            Ver ficha
+            {t("viewPlace")}
           </Link>
         </div>
         {(live || stop.manualOnly) && saved?.mode !== "virtual" && !reached && (
           <button
             type="button"
             onClick={() => actions.markTourArrival(stop.id, index)}
-            className="self-start text-sm font-semibold text-ink-muted underline underline-offset-4 hover:text-ink"
+            className="btn btn-tertiary self-start"
           >
-            Ya estoy aquí
+            {t("imHere")}
           </button>
         )}
       </section>
 
-      {stop.stop?.podcasts && <StopPodcasts podcasts={stop.stop.podcasts} />}
+      {stop.stop?.podcasts && <StopPodcasts podcasts={stop.stop.podcasts} shown={stop.stop.shown} />}
       {stop.stop?.models && <StopModels models={stop.stop.models} />}
-      {stop.stop?.videos && <StopVideos videos={stop.stop.videos} />}
+      {stop.stop?.videos && <StopVideos videos={stop.stop.videos} shown={stop.stop.shown} />}
       {stop.stop?.panoramas && <StopPanoramas panoramas={stop.stop.panoramas} />}
       {stop.stop?.videos360 && <StopVideos360 videos={stop.stop.videos360} />}
       {stop.stop && (
         <PiecesSection
           headingId={`pieces-${stop.stop.id}`}
-          title="Lo que se halló aquí"
+          title={t("pieces")}
           items={pieces().filter((p) => p.originStopId === stop.stop!.id)}
           from="stop"
           level={3}
         />
       )}
 
-      {moreImages.length > 0 && <Gallery images={moreImages} label={`Imágenes de ${stop.name}`} />}
+      {moreImages.length > 0 && <Gallery images={moreImages} label={t("gallery", { name: stop.name })} />}
 
       {illustrated && (
-        <details className="rounded-2xl border border-stone bg-surface p-3">
-          <summary className="min-h-11 cursor-pointer content-center text-sm font-semibold text-ink">Ver en el mapa del recorrido</summary>
+        <details className="border-y border-stone">
+          <summary className="min-h-target cursor-pointer content-center text-body font-semibold text-ink">{t("mapDetails")}</summary>
           <div className="mt-2">
             <IllustratedRouteMap
               map={illustrated}
               stopNumbers={stopNumbers}
               stopNames={stopNames}
               current={stop.id}
-              onPin={(id) => go(stops.findIndex((t) => t.id === id))}
+              onPin={(id) => go(stops.findIndex((s) => s.id === id))}
             />
           </div>
         </details>
       )}
 
-      <div className="grid grid-cols-2 gap-2">
-        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} className={secondaryButton}>
-          <IconChevronLeft width={18} />
-          Anterior
+      {/* Step bar (4.1.1): one 64px row over the bottom nav, so the stop keeps about 80% of a
+          375×667 screen. The line repeats the progress above for the eye; the steps are there. */}
+      <div className={`${THUMB} -mx-4 mt-7 border-t border-stone bg-surface px-4 pb-2 md:-mx-8 md:px-8`}>
+        <div aria-hidden="true" className="mb-2 flex gap-1 pt-1">
+          {stops.map((s, i) => (
+            <span
+              key={s.id}
+              className={`h-1 flex-1 rounded-full ${i === index ? "bg-ink" : saved?.visitedStopIds.includes(s.id) ? "bg-ink/45" : "bg-stone"}`}
+            />
+          ))}
+        </div>
+      <div className="grid grid-cols-[auto_1fr] gap-2">
+        <button type="button" onClick={() => go(index - 1)} disabled={index === 0} className="btn btn-secondary gap-1.5 px-3">
+          {/* Below 360 px the arrows give way so both labels stay on one line. */}
+          <IconChevronLeft width={18} className="max-[359px]:hidden" />
+          {t("previous")}
         </button>
         {last ? (
           <button
@@ -508,16 +536,17 @@ export function GuidedTour({ source }: { source: TourSourceRef }) {
               setLocating(false);
               setView("start");
             }}
-            className="btn-primary inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-semibold"
+            className="btn btn-primary gap-1.5 px-3"
           >
-            Terminar recorrido
+            {t("finish")}
           </button>
         ) : (
-          <button type="button" onClick={() => go(index + 1)} className="btn-primary inline-flex min-h-12 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-semibold">
-            Siguiente parada
-            <IconChevronRight width={18} />
+          <button type="button" onClick={() => go(index + 1)} className="btn btn-primary gap-1.5 px-3">
+            {t("nextStop")}
+            <IconChevronRight width={18} className="max-[359px]:hidden" />
           </button>
         )}
+      </div>
       </div>
 
     </div>

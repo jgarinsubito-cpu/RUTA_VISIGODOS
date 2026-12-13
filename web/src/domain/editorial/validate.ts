@@ -11,6 +11,7 @@ import type { Catalog, Showcase, Site } from "@/domain/types";
 import { normalize } from "@/domain/assistant/text";
 import { GENERIC_HERITAGE_KEYWORDS, PLAN_KEYWORDS, TRAVEL_KEYWORDS, keywordHits, siteNames } from "@/domain/assistant/vocabulary";
 import type { RecordKind } from "./schema";
+import { translationIssues } from "@/domain/content-i18n";
 
 export interface CatalogIssue {
   severity: "error" | "warning";
@@ -74,6 +75,22 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
   }
 
   validateShowcase(showcase, siteById, error, warn);
+
+  /* Translations: only text fields, current with the Spanish original, never partial (content-i18n). */
+  for (const [kind, list] of [
+    ["site", sites],
+    ["stop", stops],
+    ["service", services],
+    ["piece", catalog.pieces ?? []],
+    ["claim", claims],
+    ["story", stories],
+    ["route", routes],
+    ["showcase", [{ ...showcase, id: SHOWCASE_ID }]],
+  ] as const) {
+    for (const record of list) {
+      for (const issue of translationIssues(kind, record)) (issue.severity === "error" ? error : warn)(kind, record.id, issue.message);
+    }
+  }
 
   /* Places */
   const localities = new Set(showcase.localities);
@@ -222,6 +239,7 @@ export function validateCatalog(catalog: Catalog, previous: Catalog | null = nul
     for (const keyword of route.keywords ?? []) {
       if (!isMatchForm(keyword)) error("route", route.id, `Escribe la palabra clave «${keyword}» en minúsculas y sin tildes.`);
     }
+    if (route.hidden) warn("route", route.id, "Ruta oculta: no se verá en la web ni la propondrá el asistente hasta desmarcar «Ocultar en la web».");
     for (const stopId of route.tourStopIds ?? []) {
       const stop = stopById.get(stopId);
       if (!stop) error("route", route.id, `Su recorrido guiado pasa por una parada que no está publicada («${stopId}»).`);

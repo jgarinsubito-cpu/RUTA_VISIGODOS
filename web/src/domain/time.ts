@@ -7,36 +7,7 @@ export type Weekday = 1 | 2 | 3 | 4 | 5 | 6 | 7;
 
 export const WEEKDAYS: Weekday[] = [1, 2, 3, 4, 5, 6, 7];
 
-export const WEEKDAY_SHORT: Record<Weekday, string> = {
-  1: "Lun",
-  2: "Mar",
-  3: "Mié",
-  4: "Jue",
-  5: "Vie",
-  6: "Sáb",
-  7: "Dom",
-};
-
-export const WEEKDAY_LONG: Record<Weekday, string> = {
-  1: "lunes",
-  2: "martes",
-  3: "miércoles",
-  4: "jueves",
-  5: "viernes",
-  6: "sábado",
-  7: "domingo",
-};
-
-/** "los lunes", "los sábados": the recurring form used in closure notes. */
-export const WEEKDAY_PLURAL: Record<Weekday, string> = {
-  1: "lunes",
-  2: "martes",
-  3: "miércoles",
-  4: "jueves",
-  5: "viernes",
-  6: "sábados",
-  7: "domingos",
-};
+// Weekday words are visitor text: namespace "common" (weekday.short.N, weekday.long.N, weekday.plural.N).
 
 /**
  * ISO weekday (1 = Monday … 7 = Sunday) of a local Europe/Madrid calendar date "YYYY-MM-DD".

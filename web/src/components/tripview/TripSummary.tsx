@@ -3,9 +3,10 @@
 import type { Trip } from "@/domain/types";
 import { getSite } from "@/data/content";
 import { formatClock, parseClock } from "@/domain/time";
-import { WARN_TRAVEL_ESTIMATE } from "@/domain/warnings";
-import { formatDuration } from "@/lib/labels";
+import { travelEstimateNote } from "@/domain/warnings";
+import { useT } from "@/components/shell/I18nProvider";
 import { IconClock, IconInfo } from "@/components/shell/icons";
+import { durationText } from "@/components/trip/tripText";
 
 export function tripTotals(trip: Trip) {
   const stops = trip.stops;
@@ -38,45 +39,45 @@ export function tripVerification(trip: Trip): "provisional" | "verified" | "demo
 }
 
 export function TripStatus({ trip }: { trip: Trip }) {
+  const t = useT("trip");
   const status = tripVerification(trip);
   if (status === "verified") {
     return (
-      <p className="inline-flex items-center gap-1.5 text-sm font-medium text-ok">
-        <IconClock width={16} height={16} />
-        Plan verificado con horarios confirmados
+      <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
+        <IconClock width={16} height={16} className="shrink-0 text-ok" />
+        {t("status.verified")}
       </p>
     );
   }
   const label =
-    status === "provisional"
-      ? "Plan provisional: hay datos sin verificar"
-      : status === "demo"
-        ? "Plan de demostración"
-        : "Horarios verificados; accesibilidad sin verificar";
+    status === "provisional" ? t("status.provisional") : status === "demo" ? t("status.demo") : t("status.accessUnverified");
   return (
-    <p className="text-sm font-medium text-warn">{label}</p>
+    <p className="inline-flex items-center gap-1.5 text-caption font-semibold text-ink">
+      <IconInfo width={16} height={16} className="shrink-0 text-warn" />
+      {label}
+    </p>
   );
 }
 
 export function TripTotals({ trip }: { trip: Trip }) {
+  const t = useT("trip");
   const { visit, travel, start, end, days } = tripTotals(trip);
   const overEnd = end !== undefined && end > parseClock(trip.context.endTime);
   return (
     <div className="flex flex-col gap-1">
       <p className="text-body text-ink">
         <span className="font-semibold tabular-nums">
-          {days > 1 ? `${days} días` : start !== undefined && end !== undefined ? `${formatClock(start)}–${formatClock(end)}` : "—"}
+          {days > 1 ? t.plural("days", days) : start !== undefined && end !== undefined ? `${formatClock(start)}–${formatClock(end)}` : "—"}
         </span>
         <span className="text-ink-muted">
           {" · "}
-          {trip.stops.length} {trip.stops.length === 1 ? "parada" : "paradas"} · {formatDuration(visit)} de visita · ≈{" "}
-          {formatDuration(travel)} de trayectos
+          {t("totals.detail", { stops: t.plural("stops", trip.stops.length), visit: durationText(t, visit), travel: durationText(t, travel) })}
         </span>
       </p>
       {overEnd && (
-        <p className="flex items-center gap-1.5 text-sm text-danger">
-          <IconInfo width={16} height={16} className="shrink-0" />
-          Terminarías después de tu hora de fin ({trip.context.endTime}).
+        <p className="flex items-center gap-1.5 text-caption font-semibold text-ink">
+          <IconInfo width={16} height={16} className="shrink-0 text-danger" />
+          {t("totals.overEnd", { time: trip.context.endTime })}
         </p>
       )}
     </div>
@@ -85,6 +86,7 @@ export function TripTotals({ trip }: { trip: Trip }) {
 
 /** Trip-wide notes only; each stop already shows its own warnings in the timeline. */
 export function TripWarnings({ trip }: { trip: Trip }) {
+  const t = useT("warnings");
   if (trip.stops.length < 2) return null;
-  return <p className="text-xs text-ink-muted">{WARN_TRAVEL_ESTIMATE}</p>;
+  return <p className="text-caption text-ink-muted">{travelEstimateNote(t)}</p>;
 }

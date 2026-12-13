@@ -6,6 +6,7 @@
  * the app must not be published as v1.0 while any is left (see `pendingLegalFields`). Do not
  * invent them. The texts are a draft until a lawyer has reviewed them (`reviewedByLawyer`).
  */
+import { INTL_TAG, type Locale } from "@/i18n/locales";
 
 export interface LegalOwner {
   /** Company name (razón social). */
@@ -38,7 +39,7 @@ export interface DataRecipient {
 
 export const LEGAL = {
   /** Date of the texts, shown on every page (update it whenever a text changes). */
-  updated: "2026-11-05",
+  updated: "2026-12-11",
   /** false while the texts are a draft. The pages say so at the top. */
   reviewedByLawyer: false,
   product: "Ruta Visigoda de Toledo",
@@ -69,8 +70,8 @@ export const RECIPIENTS: Record<string, DataRecipient> = {
   hosting: {
     id: "hosting",
     name: "[Proveedor de alojamiento de la app]",
-    role: "Sirve la app y ejecuta el asistente.",
-    data: "Dirección IP y datos técnicos de cada petición, y el texto de las preguntas al asistente mientras se responden.",
+    role: "Sirve la app y ejecuta tu guía (la inteligencia artificial de la app).",
+    data: "Dirección IP y datos técnicos de cada petición, y el texto de las preguntas a tu guía mientras se responden.",
     location: "[Ubicación de los servidores y garantía si está fuera del Espacio Económico Europeo]",
     kind: "encargado",
   },
@@ -86,7 +87,7 @@ export const RECIPIENTS: Record<string, DataRecipient> = {
   anthropic: {
     id: "anthropic",
     name: "Anthropic (modelo Claude)",
-    role: "Redacta las respuestas del asistente a partir de las fuentes validadas.",
+    role: "Redacta las respuestas de tu guía a partir de las fuentes validadas.",
     data: "Tu pregunta, los últimos mensajes de la conversación, el contexto del viaje (zona, fecha, horario, transporte) y tus preferencias, incluidas las necesidades de accesibilidad que hayas indicado. No recibe tu nombre, tu correo ni tu IP.",
     location: "Estados Unidos, con cláusulas contractuales tipo de la Comisión Europea [confirmar en el contrato con el proveedor].",
     kind: "encargado",
@@ -95,7 +96,7 @@ export const RECIPIENTS: Record<string, DataRecipient> = {
   deepseek: {
     id: "deepseek",
     name: "DeepSeek",
-    role: "Redacta las respuestas del asistente a partir de las fuentes validadas.",
+    role: "Redacta las respuestas de tu guía a partir de las fuentes validadas.",
     data: "Tu pregunta, los últimos mensajes de la conversación, el contexto del viaje y tus preferencias, incluidas las necesidades de accesibilidad que hayas indicado. No recibe tu nombre, tu correo ni tu IP.",
     location: "República Popular China, país sin decisión de adecuación de la Comisión Europea [requiere garantías del art. 46 RGPD; no recomendado en producción].",
     kind: "encargado",
@@ -104,8 +105,8 @@ export const RECIPIENTS: Record<string, DataRecipient> = {
   google: {
     id: "google",
     name: "Google",
-    role: "Inicio de sesión con Google (si lo eliges) y el enlace «Cómo llegar», que abre Google Maps.",
-    data: "tu nombre y tu correo cuando entras con Google, y el destino y tus datos de navegación cuando abres «Cómo llegar».",
+    role: "Inicio de sesión con Google (si lo eliges), el enlace «Cómo llegar», que abre Google Maps, y «Servicios cercanos», que muestra datos de Google Maps en la ficha de cada lugar y en la página Servicios (/servicios).",
+    data: "tu nombre y tu correo cuando entras con Google; el destino y tus datos de navegación cuando abres «Cómo llegar»; y, cuando abres «Servicios cercanos» o buscas en él desde la página Servicios, tu dirección IP, datos técnicos del navegador y la zona del lugar, no tu ubicación.",
     location: "Según la política de Google.",
     kind: "responsable",
     policyUrl: "https://policies.google.com/privacy",
@@ -120,6 +121,13 @@ export const RECIPIENTS: Record<string, DataRecipient> = {
     policyUrl: "https://osmfoundation.org/wiki/Privacy_Policy",
   },
 };
+
+/**
+ * Google's own terms for end users of Google Maps content («Servicios cercanos»): the aviso legal and
+ * the privacy page link both, as the Google Maps Platform terms require.
+ */
+export const GOOGLE_MAPS_TERMS_URL = "https://maps.google.com/help/terms_maps/";
+export const GOOGLE_PRIVACY_URL = "https://policies.google.com/privacy";
 
 /** Which model provider answers, as the assistant chooses it (domain/assistant/index.ts): Claude first, then DeepSeek. Server only. */
 export function assistantRecipient(env: Record<string, string | undefined> = process.env): DataRecipient | null {
@@ -145,14 +153,18 @@ export function pendingLegalFields(): string[] {
   return out;
 }
 
-/** "5 de noviembre de 2026" */
-export function legalDate(iso: string = LEGAL.updated): string {
-  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
+/** "5 de noviembre de 2026", in the page's language. */
+export function legalDate(iso: string = LEGAL.updated, locale: Locale = "es"): string {
+  return new Intl.DateTimeFormat(INTL_TAG[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T12:00:00Z`));
 }
+
+/** A "[…]" placeholder: a value still to be filled in or confirmed. Never shown to visitors as is. */
+export const PENDING_PART = /\[[^\]]+\]/;
 
 /**
  * People and organisations credited on /creditos besides what the catalog credits item by item.
- * Roles marked "[confirmar]" must be confirmed by each person before publishing.
+ * Roles marked "[confirmar]" must be confirmed by each person before publishing: until then the
+ * entry is not shown (`confirmedProjectCredits`).
  */
 export const PROJECT_CREDITS: { heading: string; entries: { name: string; role: string }[] }[] = [
   {
@@ -185,6 +197,13 @@ export const PROJECT_CREDITS: { heading: string; entries: { name: string; role: 
   },
 ];
 
+/** The project credits visitors see: entries with a "[…]" placeholder wait, and an empty group goes. */
+export function confirmedProjectCredits(): typeof PROJECT_CREDITS {
+  return PROJECT_CREDITS.map((g) => ({ ...g, entries: g.entries.filter((e) => !PENDING_PART.test(e.name) && !PENDING_PART.test(e.role)) })).filter(
+    (g) => g.entries.length > 0,
+  );
+}
+
 /**
  * Grant publicity. Rule 5 of the Ministry's 2026 call for innovation in the cultural and creative
  * industries: every funded activity carries the exact text "Actividad subvencionada por el
@@ -197,14 +216,21 @@ export const FUNDING = {
   project:
     "Proyecto «Del tesoro al territorio: plataforma inteligente de interpretación del legado visigodo en Toledo», de SNEO Mestizaje Projects. Ayudas a proyectos profesionales y empresariales para el fomento de la innovación en las industrias culturales y creativas, 2026.",
   /**
-   * The official logo file in /public (download it from the Ministry's page for these grants and
-   * keep its proportions). null until the file is added: the footer shows a marked placeholder.
+   * The official logo file in /public: the colour lock-up of the Ministerio de Cultura and
+   * Industrias Culturales (CCIC), unaltered, transparent and with no margin of its own (the plate
+   * around it gives the clear space), with the file's own size in pixels to keep its proportions.
+   * If it were null, the grant mark (logo and sentence) would not be shown, in the footer or on
+   * /creditos, so no placeholder reaches visitors.
    */
-  logo: null as { src: string; width: number; height: number } | null,
-  logoAlt: "Gobierno de España. Ministerio de Cultura",
+  logo: { src: "/logos/ministerio-de-cultura-ccic.png", width: 513, height: 134 } as { src: string; width: number; height: number } | null,
+  logoAlt: "Logotipos del Ministerio de Cultura y de Industrias Culturales",
 };
 
-/** The scientific validator, presented in the footer. Its own description; keep it approved by the association. */
+/**
+ * The scientific validator, presented in the footer. Its own description; keep it approved by the
+ * association. The footer shows it from the "legal" catalog (footer.validatorSummary/Role), in each
+ * language: keep the Spanish there identical to these texts.
+ */
 export const VALIDATOR = {
   name: "Asociación Urbs Regia",
   url: "https://urbsregia.eu",
@@ -212,3 +238,55 @@ export const VALIDATOR = {
     "Asociación cultural sin ánimo de lucro, con sede en Toledo, dedicada a la investigación, la puesta en valor y la difusión del patrimonio visigodo de Toledo y su territorio. Promueve el itinerario cultural «Orígenes de Europa» y edita la revista Urbs Regia.",
   role: "Es el asesor científico de esta ruta: valida los relatos, las afirmaciones y las reconstrucciones antes de publicarlos.",
 };
+
+/** What the app keeps in the browser. Keep this table in step with the storage keys in the code. */
+export const DEVICE_STORAGE: { name: string; kind: string; what: string; lasts: string }[] = [
+  {
+    name: "ruta-visigoda:v2",
+    kind: "Almacenamiento local",
+    what: "Tu viaje, lugares guardados, conversaciones con el asistente, contexto de la visita y avance de los recorridos guiados.",
+    lasts: "Hasta que lo borres",
+  },
+  {
+    name: "ruta-visigoda:display",
+    kind: "Almacenamiento local",
+    what: "Ajustes de lectura: tamaño del texto y reducción de movimiento.",
+    lasts: "Hasta que lo borres",
+  },
+  {
+    name: "ruta-visigoda:signup-prompt",
+    kind: "Almacenamiento local",
+    what: "Que ya cerraste la invitación a crear una cuenta, para no repetirla.",
+    lasts: "Hasta que lo borres",
+  },
+  {
+    name: "ruta-visigoda:auth",
+    kind: "Almacenamiento local",
+    what: "Solo con cuenta: la sesión iniciada, para no pedirte la contraseña en cada visita.",
+    lasts: "Hasta que cierres la sesión",
+  },
+  {
+    name: "NEXT_LOCALE",
+    kind: "Cookie de preferencia",
+    what: "El idioma que eliges en el selector de idioma, para mostrarte la app en ese idioma. No sirve para seguirte ni se comparte.",
+    lasts: "1 año",
+  },
+  {
+    name: "Pregunta pendiente",
+    kind: "Almacenamiento de sesión",
+    what: "La pregunta que lanzas desde una ficha mientras se abre el chat.",
+    lasts: "Se borra al leerla o al cerrar la pestaña",
+  },
+  {
+    name: "rv-shell-…",
+    kind: "Caché de la app",
+    what: "Páginas y archivos ya vistos, para que la app abra rápido y funcione con mala cobertura.",
+    lasts: "Se renueva con cada versión",
+  },
+  {
+    name: "rv-packs-v1",
+    kind: "Caché de la app",
+    what: "Los recorridos que descargas para usar sin conexión (textos, audios, imágenes y modelos 3D).",
+    lasts: "Hasta que borres la descarga",
+  },
+];

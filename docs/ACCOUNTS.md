@@ -24,7 +24,7 @@ Staff of the content admin sign in with these same accounts; their role lives in
 | One-time sign-up invitation after the 2nd question | `web/src/components/account/SignupPrompt.tsx` |
 | Table + row-level security | `web/supabase/migrations/20260929120000_profiles.sql` |
 
-Signing in applies the saved preferences through `actions.setContext`, so a trip that already has stops is never rescheduled without review (product rule 3). Larger text and less motion also work for guests and are kept on the device (`html[data-text-size]`, `html[data-motion]`).
+Signing in applies the saved preferences through `actions.setContext`, so a trip that already has stops is never rescheduled without review (product rule 3). Larger text and less motion also work for guests and are kept on the device (`html[data-text-size]`, `html[data-motion]`). On the device the larger text has two steps (112.5 % and 125 %), chosen in the menu («Tamaño del texto»); the account screen's «Texto más grande» is on at either step, and the account stores only that yes or no (`largerText`), so signing in keeps a larger step already chosen here.
 
 ## Configuration
 

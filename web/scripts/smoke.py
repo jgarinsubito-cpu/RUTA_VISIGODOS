@@ -37,7 +37,7 @@ def run(p, label, vp):
         page.wait_for_load_state('networkidle')
 
     def ask(q):
-        goto('/asistente')
+        goto('/tu-guia')
         box = page.get_by_placeholder('Pregunta sobre la ruta…')
         box.fill(q)
         box.press('Enter')
@@ -45,7 +45,7 @@ def run(p, label, vp):
         page.get_by_text('Buscando en las fichas…').wait_for(state='detached', timeout=30000)
 
     step('home', lambda: (goto('/'), shot('01-home')))
-    step('chat-empty', lambda: (goto('/asistente'), shot('02-asistente-empty')))
+    step('chat-empty', lambda: (goto('/tu-guia'), shot('02-asistente-empty')))
 
     def guarr():
         ask('¿Qué es el Tesoro de Guarrazar?')
@@ -84,7 +84,7 @@ def run(p, label, vp):
                        ('07-lugar-guarrazar', '/lugares/huerta-de-guarrazar'),
                        ('08-ruta-capital', '/rutas/la-capital-de-un-reino')]:
         step(name, lambda path=path, name=name: (goto(path), page.wait_for_timeout(1200), shot(name)))
-    for path in ['/', '/asistente', '/mi-viaje', '/mapa', '/guardados', '/rutas', '/cuenta',
+    for path in ['/', '/tu-guia', '/mi-viaje', '/mapa', '/guardados', '/rutas', '/cuenta',
                  '/lugares/huerta-de-guarrazar', '/rutas/la-capital-de-un-reino', '/rutas/la-capital-de-un-reino/recorrido']:
         goto(path)
         w = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')

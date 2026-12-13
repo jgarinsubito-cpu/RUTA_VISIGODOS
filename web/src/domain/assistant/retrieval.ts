@@ -5,7 +5,7 @@
 import { perCatalog, publishedClaims, sites } from "@/data/content";
 import type { Site, SiteId, ValidatedClaim } from "@/domain/types";
 import { GENERIC_TERMS, STOPWORDS, hasPhrase, normalize, stem, tokens, unique } from "./text";
-import { siteNames } from "./vocabulary";
+import { QUESTION_SCAFFOLDING, siteNames } from "./vocabulary";
 
 export { siteNames } from "./vocabulary";
 
@@ -75,7 +75,9 @@ const claimIndex = perCatalog((): ClaimIndex[] =>
 export function topicalTerms(message: string, aliasWords: Set<string> = new Set()): string[] {
   return unique(
     tokens(message)
-      .filter((w) => w.length >= 3 && !STOPWORDS.has(w) && !GENERIC_TERMS.has(w) && !aliasWords.has(w))
+      .filter(
+        (w) => w.length >= 3 && !STOPWORDS.has(w) && !GENERIC_TERMS.has(w) && !QUESTION_SCAFFOLDING.has(w) && !aliasWords.has(w),
+      )
       .map(stem),
   );
 }

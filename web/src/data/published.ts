@@ -11,14 +11,16 @@ import "server-only";
 import { cache } from "react";
 import { parseCatalog } from "@/domain/editorial/schema";
 import { hasErrors, validateCatalog } from "@/domain/editorial/validate";
+import { SUPABASE_PUBLIC_KEY, SUPABASE_URL } from "@/lib/supabase-env";
 import { catalogVersion, setCatalog } from "./content";
+import { withBundledTranslations } from "./translation-overlay";
 
 export const CATALOG_TAG = "catalog";
 /** Seconds a cached snapshot is served before it is checked again; publishing refreshes it at once. */
 const REVALIDATE_SECONDS = 300;
 
-const URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const URL = SUPABASE_URL;
+const KEY = SUPABASE_PUBLIC_KEY;
 
 interface SnapshotRow {
   version: number;
@@ -64,7 +66,8 @@ export const loadPublishedCatalog = cache(async (): Promise<PublishedInfo> => {
       } else if (hasErrors(validateCatalog(parsed.value))) {
         warnOnce(`rules:${row.version}`, `snapshot ${row.version} ignored: it breaks catalog rules`);
       } else {
-        setCatalog(parsed.value, row.version);
+        // The translations that ship with the app are added to what was published (src/data/translation-overlay.ts).
+        setCatalog(withBundledTranslations(parsed.value), row.version);
         publishedAt = row.published_at;
       }
     }

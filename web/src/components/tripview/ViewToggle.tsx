@@ -1,5 +1,6 @@
 "use client";
 /** Mobile map/list switch (segmented control). State is conveyed by aria-pressed and text weight. */
+import { useT } from "@/components/shell/I18nProvider";
 import { IconMap, IconRoute } from "@/components/shell/icons";
 
 export type ViewMode = "list" | "map";
@@ -7,7 +8,7 @@ export type ViewMode = "list" | "map";
 export function ViewToggle({
   value,
   onChange,
-  label = "Cambiar vista",
+  label,
   className = "",
 }: {
   value: ViewMode;
@@ -15,12 +16,13 @@ export function ViewToggle({
   label?: string;
   className?: string;
 }) {
+  const t = useT("trip");
   const options = [
-    { id: "list" as const, text: "Lista", Icon: IconRoute },
-    { id: "map" as const, text: "Mapa", Icon: IconMap },
+    { id: "list" as const, text: t("view.list"), Icon: IconRoute },
+    { id: "map" as const, text: t("view.map"), Icon: IconMap },
   ];
   return (
-    <div role="group" aria-label={label} className={`inline-flex rounded-full border border-stone bg-surface p-1 ${className}`}>
+    <div role="group" aria-label={label ?? t("view.label")} className={`inline-flex shrink-0 rounded-control border-[1.5px] border-field-border bg-surface p-0.5 ${className}`}>
       {options.map(({ id, text, Icon }) => {
         const active = value === id;
         return (
@@ -29,7 +31,7 @@ export function ViewToggle({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(id)}
-            className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-sm ${
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-control px-3.5 text-caption ${
               active ? "bg-primary font-semibold text-on-primary" : "font-medium text-ink-muted hover:bg-surface-muted"
             }`}
           >

@@ -1,7 +1,8 @@
 "use client";
 /**
  * Registers the service worker (public/sw.js) that keeps the app and downloaded tours working
- * without coverage. Production only: in development it would serve stale pages.
+ * without coverage. Production only: in development it would serve stale pages, and the root
+ * layout removes any worker a production build left on the same address (lib/sw-reset.ts).
  */
 import { useEffect } from "react";
 

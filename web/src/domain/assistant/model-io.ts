@@ -7,10 +7,12 @@ import { z } from "zod";
 import { getPublishedClaim, getRoute, getSite, localities, routes, sites } from "@/data/content";
 import { routeMinutes } from "@/domain/planner";
 import { ACCESS_NEED_LABEL, GROUP_LABEL, PACE_LABEL } from "@/lib/labels";
+import { SHOW_PENDING_VALIDATION } from "@/lib/pending-validation";
 import type { AssistantAnswer, AssistantMode, Citation } from "@/domain/types";
+import { DEFAULT_LOCALE, LOCALE_ENGLISH_NAMES, type Locale } from "@/i18n/locales";
 import { type ComposeInput, citationFor } from "./compose-local";
 import { accessSentence, durationLabel, hoursSentence } from "./operational";
-import { describesAction, mentionedSites, operationalWordingOk, validateAnswer } from "./validate";
+import { citesPendingClaim, describesAction, mentionedSites, operationalWordingOk, statesValidation, validateAnswer } from "./validate";
 
 export type ModelProvider = Exclude<AssistantAnswer["provider"], "local">;
 
@@ -24,11 +26,23 @@ export const OutputSchema = z.object({
 });
 export type ModelOutput = z.infer<typeof OutputSchema>;
 
+/**
+ * How the model treats claims pending validation. With the seal shown it is told which they are and
+ * says so; hidden (NEXT_PUBLIC_SHOW_PENDING_VALIDATION, off by default) it is not told, and it calls
+ * no claim validated: such an answer is still discarded (finalizeModelAnswer).
+ */
+function pendingRule(): string {
+  return SHOW_PENDING_VALIDATION
+    ? '- Una ficha con pendienteDeValidacion=true todavía no la ha validado el asesor científico: si la usas, di en esa misma frase que está "pendiente de validación" y nunca la presentes como validada o confirmada.'
+    : "- No digas que una ficha está validada, confirmada o revisada por el asesor científico, ni hables de etiquetas o sellos de validación.";
+}
+
 /** Rules for every answer; systemPrompt opens with the current catalog's towns. */
-const RULES = `Reglas:
+const rules = () => `Reglas:
 - Responde siempre en español, con frases breves y claras (2-5 frases por párrafo, máximo 3 párrafos).
 - Para cualquier afirmación histórica usa EXCLUSIVAMENTE las fichas de <fichas_aprobadas>. No añadas fechas, nombres ni hechos que no estén en ellas, aunque los conozcas.
 - Respeta el nivel de evidencia de cada ficha: D = "Está documentado que…"; I = "Según <atribución>, …"; H = "Una hipótesis plantea que…"; T = "Según la tradición, …". Nunca presentes una I, H o T como hecho seguro.
+${pendingRule()}
 - Incluye en citedClaimIds el id de cada ficha que uses. Si ninguna ficha responde a la pregunta histórica, di con honestidad "No consta en las fuentes aprobadas…", ofrece lo que sí está documentado y marca abstained=true.
 - Para datos prácticos (duración, horarios, accesibilidad, rutas) usa solo <lugares> y <rutas>. Los horarios "de ejemplo" deben decirse como "horario de ejemplo (no verificado)" y los desconocidos como "sin verificar"; nunca digas que un lugar está abierto o es accesible si no está verificado.
 - Menciona los lugares con tokens [[id-del-lugar]] (por ejemplo [[site-guarrazar]]) usando solo los ids de <lugares>. Los lugares con visigodo=false son "patrimonio no visigodo" y debe indicarse.
@@ -58,9 +72,25 @@ Modo abierto (activado por el visitante). Estas reglas sustituyen a las anterior
 - Puedes responder preguntas relacionadas con el viaje aunque no estén en la ruta (otros monumentos, gastronomía, contexto histórico). Solo reconduce con amabilidad los temas totalmente ajenos.
 - No inventes datos prácticos (precios, horarios, teléfonos, reservas): remite a la web oficial. Las reglas sobre horarios y accesibilidad no cambian.`;
 
-export function systemPrompt(mode: AssistantMode = "strict"): string {
-  const base = `Eres el asistente de "Ruta Visigoda de Toledo", una guía cultural para visitantes de ${localities().join(" y ")}.\n\n${RULES}`;
-  return mode === "open" ? base.replace("\n- generalKnowledge: false.", "") + OPEN_MODE_RULES : base;
+/**
+ * The visitor's language when it is not Spanish. The data stays as published (Spanish); the model
+ * translates what it says, never what it cites.
+ */
+function languageRules(locale: Locale): string {
+  const language = LOCALE_ENGLISH_NAMES[locale];
+  return `
+
+Idioma del visitante: ${language}. Answer in ${language}.
+- Escribe "text" y "suggestedPrompts" en ${language}, aunque los datos, el historial o la pregunta estén en español u otro idioma. Donde las reglas anteriores dicen "en español", entiende ${language}.
+- Traduce fielmente el contenido de las fichas, sin añadir ni quitar nada. Usa el equivalente exacto en ${language} de las fórmulas de evidencia (D "Está documentado que…", I "Según <atribución>, …", H "Una hipótesis plantea que…", T "Según la tradición, …"); el nivel de evidencia de cada ficha no cambia.
+- No traduzcas los títulos de las fuentes, los nombres propios de las atribuciones ni los tokens [[id-del-lugar]].
+- Di en ${language} el equivalente exacto de "horario de ejemplo (no verificado)", "sin verificar" y "patrimonio no visigodo"; nunca digas que un lugar está abierto o es accesible si no está verificado.`;
+}
+
+export function systemPrompt(mode: AssistantMode = "strict", locale: Locale = DEFAULT_LOCALE): string {
+  const base = `Eres «Tu guía» de "Ruta Visigoda de Toledo", una guía cultural para visitantes de ${localities().join(" y ")}.\n\n${rules()}`;
+  const prompt = mode === "open" ? base.replace("\n- generalKnowledge: false.", "") + OPEN_MODE_RULES : base;
+  return locale === DEFAULT_LOCALE ? prompt : prompt + languageRules(locale);
 }
 
 /** JSON with <, > and & escaped, so visitor text can never open or close a data tag. */
@@ -80,7 +110,7 @@ function actionData(local: AssistantAnswer): string | null {
 }
 
 function buildData(input: ComposeInput, local: AssistantAnswer): string {
-  const { req, intent, sites: resolved, retrieval } = input;
+  const { req, intent, sites: resolved, retrieval, t } = input;
   const claims = retrieval.claims.map(({ claim }) => ({
     id: claim.id,
     lugar: claim.siteId,
@@ -88,6 +118,7 @@ function buildData(input: ComposeInput, local: AssistantAnswer): string {
     texto: claim.text,
     ...(claim.attribution ? { atribucion: claim.attribution } : {}),
     fuente: claim.source.page ? `${claim.source.title}, p. ${claim.source.page}` : claim.source.title,
+    ...(SHOW_PENDING_VALIDATION && claim.validation === "pending" ? { pendienteDeValidacion: true } : {}),
   }));
   // The catalog is small: pass every site so plans and "related place" tokens stay resolvable.
   const siteRecords = sites().map((s) => ({
@@ -95,9 +126,9 @@ function buildData(input: ComposeInput, local: AssistantAnswer): string {
     nombre: s.name,
     localidad: s.locality,
     visigodo: s.visigothic,
-    visita: durationLabel(s.visitMinutes),
-    horario: hoursSentence(s),
-    accesibilidad: accessSentence(s),
+    visita: durationLabel(s.visitMinutes, t),
+    horario: hoursSentence(s, t),
+    accesibilidad: accessSentence(s, t),
     temas: s.themes,
     ubicacionAproximada: s.coordinates.approximate,
     enMiViaje: req.tripSiteIds.includes(s.id),
@@ -107,7 +138,7 @@ function buildData(input: ComposeInput, local: AssistantAnswer): string {
     id: r.id,
     nombre: r.name,
     paradas: r.stopIds,
-    duracion: durationLabel(routeMinutes(r)),
+    duracion: durationLabel(routeMinutes(r), t),
     transporte: r.transport === "car" ? "coche" : "a pie",
     limitaciones: r.limitations,
   }));
@@ -179,6 +210,13 @@ export function finalizeModelAnswer(
     return null;
   }
 
+  // A claim pending validation must never read as validated (product rule 2), with the seal shown or
+  // hidden: the local answer never calls it validated (and, with the seal shown, marks it).
+  if (citesPendingClaim(citations) && statesValidation(out.text)) {
+    console.warn(`[assistant] ${provider} answer discarded: presents a claim pending validation as validated`);
+    return null;
+  }
+
   // The button under the text must be the option the text describes.
   const action =
     local.suggestedAction && describesAction(out.text, local.suggestedAction) ? local.suggestedAction : undefined;
@@ -196,7 +234,7 @@ export function finalizeModelAnswer(
     abstained: out.abstained,
     provider,
     ...(generalKnowledge ? { generalKnowledge } : {}),
-  });
+  }, input.t);
   // A heritage or mixed answer the validator had to replace is worse than the local one.
   if (answer.abstained && !out.abstained) {
     console.warn(`[assistant] ${provider} answer discarded: historical answer without a valid citation`);

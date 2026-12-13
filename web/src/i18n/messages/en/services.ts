@@ -1,0 +1,126 @@
+/** Namespace "services" in English. Mirrors es/services.ts key for key. */
+import type { NamespaceMessages } from "@/i18n/types";
+
+const messages: NamespaceMessages<"services"> = {
+  "meta.title": "Services",
+  "meta.description": "Where to eat, sleep, hire a car, guided visits and other services on the Visigothic route of Toledo.",
+
+  // Public ranking criteria (Reglamento (UE) 2019/1150), in order.
+  "ranking.1": "First, services linked to a place on your itinerary that day (the guided visit of the site, the restaurant next to it).",
+  "ranking.2":
+    "Next, those that, according to their checked opening hours, are open when you need them. Those without checked hours come after, and closed ones don't appear.",
+  "ranking.3": "If you're travelling as a family or need step-free access, those that meet this come first.",
+  "ranking.4": "Finally, the distance from where you'll be at that moment.",
+  "ranking.5": "Sponsoring or being a member of the network doesn't change this order. Sponsored content is labelled as such.",
+
+  // Why a service appears (ranking reasons).
+  "reason.linked": "Linked to {sites}",
+  "reason.open": "Open at that time according to its checked hours",
+  "reason.family": "Suitable for families",
+  "reason.stepFree": "Checked step-free access",
+  "reason.meters": "{m} m away",
+  "reason.km": "About {km} km away",
+
+  // Where the visitor will be when a slot comes.
+  "where.near": "near {site}",
+  "where.after": "after {site}",
+  "where.overnight": "to start day {day} in {town}",
+  "where.car": "for the itinerary, near {town}",
+  "when.lunch": "Around {time}, {where}.",
+  "when.other": "{where}.",
+
+  // Service card.
+  "card.example": "Example",
+  "card.exampleTitle": "Example service: not a real business",
+  "card.exampleSr": ": not a real business",
+  "card.sponsored": "Sponsored",
+  "card.sponsoredTitle": "Paid visibility: it doesn't change the order",
+  "card.exampleBadge": "Example: not a real business",
+  "card.sponsoredBadge": "Sponsored · Paid visibility: it doesn't change the order",
+  "card.checked.demo": "Example for testing the planner: not a real business.",
+  "card.checked.never": "Details not checked with the business: confirm them before you go.",
+  "card.checked.stale": "Details checked on {date}, more than 90 days ago: they may have changed.",
+  "card.checked.ok": "Details checked with the business on {date}.",
+  "card.price.1": "Budget price",
+  "card.price.2": "Mid-range price",
+  "card.price.3": "High price",
+  "card.price.4": "Very high price",
+  "card.reasons": "Why it appears here",
+  "card.price": "Price",
+  "card.hours": "Opening hours",
+  "card.booking": "Booking",
+  "card.bookable": "Advance booking possible, directly with the business",
+  "card.notBookable": "No booking",
+  "card.address": "Address",
+  "card.book": "Book",
+  "card.bookSr": " on the {name} website (opens in a new tab)",
+  "card.call": "Call",
+  "card.callSr": " {name}",
+  "card.web": "Website",
+  "card.webSr": " of {name} (opens in a new tab)",
+  "card.email": "Email",
+  "card.emailSr": " {name}",
+
+  // /servicios directory.
+  "directory.eyebrow": "Services",
+  "directory.title": "Eating, sleeping and getting around on the route",
+  "directory.intro": "Network businesses in Toledo and the surrounding area. To add them to your trip at the right moment, plan your itinerary and choose them day by day in",
+  "directory.introLink": "My trip",
+  "directory.examples":
+    "Services marked “Example” are for testing the planner: they are not real businesses. They will be replaced by the businesses that join the network.",
+  "directory.empty": "No businesses have joined the network yet.",
+  "directory.googleOnly": "Restaurants, accommodation, car parks and pharmacies near each place on the route, according to Google Maps.",
+  "directory.googleNote": "The results of {link} don't follow these criteria: Google sets the order.",
+  "directory.type": "Type",
+  "directory.allTypes": "All",
+  "directory.town": "Town",
+  "directory.allTowns": "All",
+  "directory.none": "There are no services of that type in that town.",
+  "directory.rankingTitle": "How we order services",
+  "directory.rankingIntro":
+    "These criteria apply to the businesses in the network. When the planner suggests where to eat, sleep or which guided visit to take, it follows them, in this order:",
+  "directory.neverSponsored":
+    "Heritage content (stories, place pages, audio and your guide's answers) is never sponsored. Each business's details carry the date they were checked with it; the app doesn't book or take payment: you book directly with each business.",
+  "directory.join": "Do you have a business on the route and want to appear? Any business that meets the conditions can join: write to",
+
+  // Services in Mi viaje.
+  "trip.title": "Services for your trip",
+  "trip.intro": "Where to eat, sleep, hire a car and what guided visits there are at your stops. The app doesn't book or take payment: you book with each business.",
+  "trip.howWeOrder": "How we order services",
+  "trip.yourDay": "Your day",
+  "trip.day": "Day {day}",
+  "slot.lunch": "Where to eat",
+  "slot.overnight": "Where to stay",
+  "slot.car": "Car hire",
+  "slot.label": "{slot}, day {day}",
+  "choose.lunch": "Eat here",
+  "choose.overnight": "Stay here",
+  "choose.car": "Choose this car",
+  "choose.activity": "Add to the day",
+  "trip.removeFromTrip": "Remove from trip",
+  "trip.removeFromDay": "Remove from day",
+  "trip.otherOptions": "See other options ({count})",
+  "trip.noneHere": "There are no network businesses for this in the area yet.",
+  "trip.activitiesLabel": "Guided visits and experiences, day {day}",
+  "trip.activitiesTitle": "Guided visits and experiences at your stops",
+  "trip.nearby": "Near your stops: parking, cafés, tourist info ({count})",
+  "nearby.cat.comer": "Eat",
+  "nearby.cat.dormir": "Sleep",
+  "nearby.cat.aparcar": "Park",
+  "nearby.cat.farmacia": "Pharmacy",
+  "nearby.link.comer": "Restaurants",
+  "nearby.link.dormir": "Accommodation",
+  "nearby.link.aparcar": "Car parks",
+  "nearby.link.farmacia": "Pharmacies",
+  "nearby.query.comer": "restaurants",
+  "nearby.query.dormir": "accommodation",
+  "nearby.query.aparcar": "parking",
+  "nearby.query.farmacia": "pharmacy",
+  "nearby.search": "{category} near {name}, {town}",
+  "nearbyFinder.title": "Nearby services, according to Google Maps",
+  "nearbyFinder.introNetwork":
+    "Restaurants, accommodation, car parks and pharmacies near each place on the route. They are not businesses of the network: Google Maps shows them and also decides the order, from nearest to farthest. “How we order services” applies only to the businesses in the network.",
+  "nearbyFinder.intro": "Choose a place on the route and what to look for. Google Maps shows the results and decides their order, from nearest to farthest.",
+};
+
+export default messages;

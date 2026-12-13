@@ -1,12 +1,16 @@
 "use client";
 /**
  * /servicios: every service of the network, filtered by type and town, and how the planner orders
- * them (public criteria, Reglamento (UE) 2019/1150). Heritage content is never sponsored.
+ * them (public criteria, Reglamento (UE) 2019/1150). Heritage content is never sponsored. Below,
+ * `nearby`: «Servicios cercanos, según Google Maps» (NearbyServicesFinder), which Google orders.
+ * With no business of the network published and `nearby` shown, the page is only Google's part:
+ * no empty-network box, no ranking criteria, no invitation, and a subtitle that names no network.
  */
-import Link from "next/link";
-import { useId, useState } from "react";
+import { Link } from "@/i18n/navigation";
+import { useT } from "@/components/shell/I18nProvider";
+import { useId, useState, type ReactNode } from "react";
 import { localities, services } from "@/data/content";
-import { RANKING_CRITERIA } from "@/domain/services";
+import { rankingCriteria } from "@/domain/services";
 import type { ServiceCategory } from "@/domain/types";
 import { LEGAL } from "@/data/legal";
 import { SERVICE_CATEGORY_PLURAL } from "@/lib/labels";
@@ -15,9 +19,13 @@ import { ServiceCard } from "./ServiceCard";
 
 const ORDER: ServiceCategory[] = ["restaurant", "cafe", "lodging", "car-rental", "guided-visit", "experience", "transport", "parking", "shop", "tourist-office"];
 const chip =
-  "relative inline-flex min-h-11 cursor-pointer items-center rounded-full border border-stone px-4 text-sm text-ink hover:border-ink/40 has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:font-semibold has-[:checked]:text-on-primary has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
+  "chip relative cursor-pointer select-none text-body has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink";
 
-export function ServiceDirectory() {
+/** Marks where the link goes inside a translated sentence. */
+const LINK_MARK = "\u0001";
+
+export function ServiceDirectory({ nearby }: { nearby?: ReactNode }) {
+  const t = useT("services");
   const id = useId();
   const all = services();
   const towns = localities();
@@ -27,37 +35,44 @@ export function ServiceDirectory() {
   const shown = all.filter((s) => (category === "all" || s.category === category) && (town === "all" || s.locality === town));
   const groups = present.map((c) => ({ c, list: shown.filter((s) => s.category === c).sort((a, b) => a.name.localeCompare(b.name, "es")) })).filter((g) => g.list.length);
   const examples = all.some((s) => s.demo);
+  // Read from the published data (how many businesses there are), never from a switch.
+  const googleOnly = all.length === 0 && nearby != null;
+  const googleNote = t("directory.googleNote", { link: LINK_MARK }).split(LINK_MARK);
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-5 md:px-8 md:py-8">
       <header className="flex flex-col gap-2">
-        <p className="text-2xs font-semibold uppercase tracking-wider text-accent">Servicios</p>
-        <h1 className="font-display text-3xl leading-tight text-ink md:text-4xl">Comer, dormir y moverse por la ruta</h1>
-        <p className="max-w-2xl text-lead leading-relaxed text-ink-muted">
-          Empresas de la red en Toledo y su territorio. Para añadirlas a tu viaje en el momento adecuado, organiza tu recorrido y elígelas día a día en{" "}
-          <Link href="/mi-viaje" className="font-semibold text-ink underline underline-offset-4">
-            Mi viaje
-          </Link>
-          .
-        </p>
+        <p className="eyebrow">{t("directory.eyebrow")}</p>
+        <h1 className="font-display text-heading leading-tight text-ink md:text-heading-lg">{t("directory.title")}</h1>
+        {googleOnly ? (
+          <p className="max-w-2xl text-lead leading-relaxed text-ink-muted">{t("directory.googleOnly")}</p>
+        ) : (
+          <p className="max-w-2xl text-lead leading-relaxed text-ink-muted">
+            {t("directory.intro")}{" "}
+            <Link href="/mi-viaje" className="font-semibold text-ink underline underline-offset-4">
+              {t("directory.introLink")}
+            </Link>
+            .
+          </p>
+        )}
         {examples && (
-          <p className="rounded-xl border border-warn/40 bg-warn-soft p-3 text-sm text-ink">
-            Los servicios marcados como «Ejemplo» sirven para probar el planificador: no son empresas reales. Se sustituirán por las empresas que se adhieran a la red.
+          <p className="rounded-card border border-warn/40 bg-warn-soft p-3 text-body text-ink">
+            {t("directory.examples")}
           </p>
         )}
       </header>
 
-      {all.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-stone p-6 text-sm text-ink-muted">Todavía no hay empresas adheridas en la red.</p>
+      {googleOnly ? null : all.length === 0 ? (
+        <p className="rounded-card border border-dashed border-stone p-6 text-caption text-ink-muted">{t("directory.empty")}</p>
       ) : (
         <>
           <div className="flex flex-col gap-3">
             <fieldset className="flex flex-col">
-              <legend className="mb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">Tipo</legend>
+              <legend className="mb-1 text-caption font-semibold text-ink-muted">{t("directory.type")}</legend>
               <div className="flex flex-wrap gap-2">
                 <label className={chip}>
                   <input type="radio" name={`${id}-cat`} checked={category === "all"} onChange={() => setCategory("all")} className="sr-only" />
-                  Todos
+                  {t("directory.allTypes")}
                 </label>
                 {present.map((c) => (
                   <label key={c} className={chip}>
@@ -68,12 +83,12 @@ export function ServiceDirectory() {
               </div>
             </fieldset>
             <label className="flex max-w-xs flex-col gap-1">
-              <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Localidad</span>
-              <select value={town} onChange={(e) => setTown(e.target.value)} className="min-h-11 rounded-xl border border-stone bg-surface px-3 text-sm text-ink">
-                <option value="all">Todas</option>
-                {towns.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
+              <span className="text-caption font-semibold text-ink-muted">{t("directory.town")}</span>
+              <select value={town} onChange={(e) => setTown(e.target.value)} className="field">
+                <option value="all">{t("directory.allTowns")}</option>
+                {towns.map((name) => (
+                  <option key={name} value={name}>
+                    {name}
                   </option>
                 ))}
               </select>
@@ -81,10 +96,10 @@ export function ServiceDirectory() {
           </div>
 
           <div aria-live="polite" className="flex flex-col gap-8">
-            {groups.length === 0 && <p className="text-sm text-ink-muted">No hay servicios de ese tipo en esa localidad.</p>}
+            {groups.length === 0 && <p className="text-caption text-ink-muted">{t("directory.none")}</p>}
             {groups.map(({ c, list }) => (
               <section key={c} aria-labelledby={`${id}-${c}`} className="flex flex-col gap-3">
-                <h2 id={`${id}-${c}`} className="font-display text-2xl text-ink">
+                <h2 id={`${id}-${c}`} className="font-display text-title text-ink">
                   {SERVICE_CATEGORY_PLURAL[c]}
                 </h2>
                 <ul className="grid gap-3 md:grid-cols-2">
@@ -100,24 +115,34 @@ export function ServiceDirectory() {
         </>
       )}
 
-      <section id="como-ordenamos" aria-labelledby={`${id}-orden`} className="flex scroll-mt-6 flex-col gap-2 rounded-2xl border border-stone bg-surface p-4 md:p-5">
-        <h2 id={`${id}-orden`} className="font-display text-2xl text-ink">
-          Cómo ordenamos los servicios
-        </h2>
-        <p className="text-sm text-ink-muted">Cuando el planificador te propone dónde comer, dormir o qué visita guiada hacer, sigue estos criterios, en este orden:</p>
-        <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-sm text-ink">
-          {RANKING_CRITERIA.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ol>
-        <p className="text-sm text-ink-muted">
-          Los contenidos sobre el patrimonio (relatos, fichas, audios y respuestas del asistente) nunca se patrocinan. Los datos de cada empresa llevan la fecha en que se comprobaron con ella; la app no
-          reserva ni cobra: reservas directamente con cada empresa.
-        </p>
-        <p className="text-sm text-ink-muted">
-          ¿Tienes una empresa en la ruta y quieres aparecer? Cualquier empresa que cumpla las condiciones puede adherirse: escribe a <Val>{LEGAL.owner.email}</Val>.
-        </p>
-      </section>
+      {!googleOnly && (
+        <section id="como-ordenamos" aria-labelledby={`${id}-orden`} className="flex scroll-mt-6 flex-col gap-2 rounded-card border border-stone bg-surface p-4 md:p-5">
+          <h2 id={`${id}-orden`} className="font-display text-title text-ink">
+            {t("directory.rankingTitle")}
+          </h2>
+          <p className="text-caption text-ink-muted">{t("directory.rankingIntro")}</p>
+          <ol className="flex list-decimal flex-col gap-1.5 pl-5 text-body text-ink">
+            {rankingCriteria(t).map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ol>
+          <p className="text-caption text-ink-muted">{t("directory.neverSponsored")}</p>
+          <p className="text-caption text-ink-muted">
+            {t("directory.join")} <Val>{LEGAL.owner.email}</Val>.
+          </p>
+          {nearby && (
+            <p className="text-caption text-ink-muted">
+              {googleNote[0]}
+              <a href="#servicios-cercanos" className="font-semibold text-ink underline underline-offset-4">
+                {t("nearbyFinder.title")}
+              </a>
+              {googleNote[1]}
+            </p>
+          )}
+        </section>
+      )}
+
+      {nearby}
     </div>
   );
 }

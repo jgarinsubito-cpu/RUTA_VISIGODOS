@@ -44,6 +44,28 @@ const mediaSrc = z
   .regex(/^(\/media\/[\w./-]+|https:\/\/[^\s"'<>]+)$/, "Debe ser una ruta /media/… o una dirección https://");
 const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Hora en formato HH:MM");
 
+/**
+ * Translations of a record's text (domain/content-i18n.ts): which fields a kind translates and
+ * whether a translation is current are checked in ./validate; here only the shape.
+ */
+const TranslationEntrySchema = z.object({
+  fields: z.record(z.string().max(80), z.union([z.string().trim().max(12000), z.array(z.string().trim().max(400)).max(30)])),
+  machine: z.boolean().optional(),
+  source: z.string().regex(/^[0-9a-f]{8}$/, "Huella del texto original no válida"),
+});
+const TranslationsSchema = z
+  .object({
+    ca: TranslationEntrySchema.optional(),
+    eu: TranslationEntrySchema.optional(),
+    gl: TranslationEntrySchema.optional(),
+    en: TranslationEntrySchema.optional(),
+    fr: TranslationEntrySchema.optional(),
+    pt: TranslationEntrySchema.optional(),
+    de: TranslationEntrySchema.optional(),
+    it: TranslationEntrySchema.optional(),
+  })
+  .optional();
+
 export const SourceRefSchema = z.object({
   title: text(300),
   page: text(40).optional(),
@@ -114,6 +136,7 @@ const siteShape = {
   suggestedPrompts: z.array(text(140)).max(6).optional(),
   narrativeOrder: z.number().int().min(1).max(99).optional(),
   demo: z.boolean(),
+  translations: TranslationsSchema,
 };
 
 /** A place as an editor writes it: claim and story links are derived when the catalog is built. */
@@ -128,6 +151,7 @@ const claimShape = {
   attribution: text(300).optional(),
   source: SourceRefSchema,
   keywords: z.array(text(60)).max(30),
+  translations: TranslationsSchema,
   validation: z.enum(["pending"]).optional(),
 };
 
@@ -148,6 +172,7 @@ export const StorySchema = z.object({
   claimIds: z.array(id).min(1, "Elige al menos una ficha").max(10),
   audience: z.enum(["general", "family", "expert"]),
   minutes: z.number().int().min(1).max(30),
+  translations: TranslationsSchema,
 });
 
 export const StopModelSchema = z.object({
@@ -233,7 +258,9 @@ export const RouteSchema = z.object({
   tourStopIds: z.array(id).max(60).optional(),
   illustratedMap: IllustratedMapSchema.optional(),
   legs: z.array(z.object({ toStopId: id, audio: StopAudioSchema })).max(60).optional(),
+  hidden: z.boolean().optional(),
   demo: z.boolean(),
+  translations: TranslationsSchema,
 });
 
 const stopShape = {
@@ -252,6 +279,7 @@ const stopShape = {
   models: z.array(StopModelSchema).max(12).optional(),
   videos: z.array(StopVideoSchema).max(8).optional(),
   videos360: z.array(StopVideo360Schema).max(6).optional(),
+  translations: TranslationsSchema,
   panoramas: z.array(StopPanoramaSchema).max(6).optional(),
 };
 
@@ -293,6 +321,7 @@ export const PieceSchema = z.object({
     .max(8),
   claimIds: z.array(id).max(20),
   demo: z.boolean(),
+  translations: TranslationsSchema,
 });
 
 export const SERVICE_CATEGORIES = [
@@ -336,6 +365,7 @@ export const ServiceSchema = z.object({
   checkedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Fecha en formato AAAA-MM-DD").nullable(),
   image: PlaceImageSchema.optional(),
   demo: z.boolean(),
+  translations: TranslationsSchema,
 });
 
 const groupCopy = z.object({ title: text(80), intro: text(300) });
@@ -357,6 +387,7 @@ export const ShowcaseSchema = z.object({
   areaHints: z.record(z.string(), text(200)),
   transportHints: z.object({ walk: text(200), car: text(200) }),
   familyPrompt: text(140),
+  translations: TranslationsSchema,
 });
 
 export const CatalogSchema = z.object({

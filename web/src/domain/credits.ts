@@ -93,7 +93,7 @@ export function collectCredits(catalog: Catalog): Credits {
   const pieceImages = (catalog.pieces ?? []).flatMap((p) =>
     p.images.filter((im) => im.permission === "granted").map((im) => ({ where: p.museum.name, name: p.name, credit: im.credit })),
   );
-  const maps = catalog.routes.flatMap((r) => (r.illustratedMap ? [{ where: r.name, credit: r.illustratedMap.credit }] : []));
+  const maps = catalog.routes.flatMap((r) => (r.illustratedMap && !r.hidden ? [{ where: r.name, credit: r.illustratedMap.credit }] : []));
 
   const sourceCount = new Map<string, { title: string; url?: string; claims: number }>();
   for (const claim of catalog.claims) {

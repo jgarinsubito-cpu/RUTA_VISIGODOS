@@ -5,6 +5,9 @@
  * Catalog coordinates are approximate (demo), so zones are generous and approximate stops get a
  * wider one. Fixes worse than MAX_ACCURACY_M are ignored rather than guessed from.
  */
+import type { Locale } from "@/i18n/locales";
+import { INTL_TAG } from "@/i18n/locales";
+import { activeLocale } from "@/i18n/runtime";
 import type { Coordinates, Site } from "./types";
 import { haversineKm } from "./travel";
 
@@ -85,9 +88,10 @@ export function siteZone(site: Site): FenceZone {
 }
 
 /** "0 m", "40 m", "850 m", "1,2 km", "15 km" (Spanish decimal comma). */
-export function formatDistance(meters: number): string {
+export function formatDistance(meters: number, locale: Locale = activeLocale()): string {
   const m = Math.max(0, meters);
-  if (m < 1000) return `${Math.round(m / 10) * 10} m`;
+  const number = (n: number, digits: number) => new Intl.NumberFormat(INTL_TAG[locale], { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(n);
+  if (m < 1000) return `${number(Math.round(m / 10) * 10, 0)} m`;
   const km = m / 1000;
-  return km < 10 ? `${km.toFixed(1).replace(".", ",")} km` : `${Math.round(km)} km`;
+  return km < 10 ? `${number(km, 1)} km` : `${number(Math.round(km), 0)} km`;
 }

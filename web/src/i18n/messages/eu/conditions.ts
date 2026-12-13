@@ -1,0 +1,73 @@
+/** Namespace "conditions" in Basque. Mirrors es/conditions.ts key for key. */
+import type { NamespaceMessages } from "@/i18n/types";
+
+const messages: NamespaceMessages<"conditions"> = {
+  "incident.accident": "Istripua",
+  "incident.works": "Obrak",
+  "incident.restriction": "Zirkulazio-murrizketa",
+  "incident.congestion": "Auto-ilarak",
+  "incident.road": "Errepidearen egoera",
+  "incident.obstacle": "Oztopoa bidean",
+  "incident.other": "Gorabehera",
+
+  "names.others": "beste {count} leku",
+  between: "{from} eta {to} artean",
+
+  "rain.title": "Euria egin dezake {where} aldean ({value} %)",
+  "rain.detail": "Euri-probabilitatea %{value} da {when}, {names} kanpoan bisitatzen ari zaren bitartean.",
+  "storm.title": "Ekaitzak izan daitezke {where} aldean ({value} %)",
+  "storm.detail": "Ekaitz-probabilitatea %{value} da {when}. Landan eta leku garaietan, babestu trumoiak entzuten badituzu. {names} eragiten ditu.",
+  "heat.title": "Beroa {where} aldean: {value} °C arte",
+  "heat.detail": "Egunaren erdiko orduak beroak izango dira hemen: {names}. Eraman ura eta txapela, eta utzi itzala edo museoak arratsalderako.",
+  "frost.title": "Izotza goizean goiz {where} aldean ({value} °C)",
+  "frost.detail": "Tenperatura minimoa {value} °C. Kontuz izotzak harturiko lurrarekin hemen: {names}.",
+  "wind.title": "Haize-boladak {where} aldean ({value} km/h)",
+  "wind.detail": "{value} km/h arteko boladak. Hemen: {names}, urrundu hondatutako hormetatik eta zuhaitzetatik.",
+  "source.aemet": "Iturria: AEMET",
+  "source.aemetIssued": "Iturria: AEMET, {time}ko iragarpena",
+
+  "traffic.onRoad": "{label}: {road}",
+  "traffic.near": "{names} inguruan",
+  "traffic.onTheWay": "zure bidaiako bi geldiuneren arteko bidean",
+  "traffic.detail": "{title}, {where}.",
+  "traffic.until": "{date} arte aurreikusita.",
+  "traffic.dateTime": "{day}/{month}, {time}",
+  "source.dgt": "Iturria: DGT",
+  "source.dgtAt": "Iturria: DGT, {time}ean kontsultatua",
+
+  "why.outdoorFirst": "Kanpoko lekuak lehenago bisitatzen dira, eta museoak euri-probabilitate handieneko orduetarako uzten dira.",
+  "why.indoorFirst": "Museoak lehenago bisitatzen dira, eta kanpoko lekuak ordurik lehorrenetarako uzten dira.",
+  "why.swapDays": "{a} eta {b} egunak trukatzen dira, landa-bisita egun lehorrenean egiteko.",
+  "why.note": "Euria saihesteko (AEMETen iragarpena): {why}",
+
+  "kind.rain": "Euria",
+  "kind.storm": "Ekaitza",
+  "kind.heat": "Beroa",
+  "kind.frost": "Izotza",
+  "kind.wind": "Haizea",
+  "kind.traffic": "Trafikoa",
+  "severity.warning": "Abisua",
+  "severity.info": "Kontuan hartzeko",
+  dayDate: "{day}. eguna, {date}",
+  title: "Eguraldia eta trafikoa",
+  tooEarly: "Eguraldiaren iragarpena astebete lehenago iristen da. Begiratu berriro {date}tik aurrera.",
+  loading: "Eguraldia eta trafikoa kontsultatzen…",
+  error: "Ezin izan ditut eguraldia eta trafikoa kontsultatu. Minutu batzuk barru saiatuko naiz berriro.",
+  "unavailable.both": "Orain ezin ditut eguraldia eta trafikoa kontsultatu.",
+  "none.traffic": "Ez dago trafiko-abisurik zure bidaiarako.",
+  "none.weather": "Ez dago eguraldi-abisurik zure bidaiarako.",
+  "none.all": "Ez dago abisurik zure bidaiarako: ez da eurik ez trafiko-gorabeherarik aurreikusten zure geldiuneen inguruan.",
+  "unavailable.weather": "Orain ezin dut eguraldia kontsultatu.",
+  "unavailable.traffic": "Orain ezin dut trafikoa kontsultatu.",
+  "proposal.offer": "Zure bidaia berrantola dezaket, kanpoko lekuak ordurik lehorrenetan gera daitezen.",
+  "proposal.see": "Ikusi proposatutako aldaketa",
+  disclaimer: "Iragarpenak dira, ez ziurtasunak: berrikusi itzazu irten aurretik. Denbora errealeko trafikorako, erabili zure mapa-aplikazioa.",
+
+  "alert.region": "Zure gidaren abisua zure bidaiari buruz",
+  "alert.from": "Zure gida · abisua zure bidaiarako",
+  "alert.close": "Itxi abisua",
+  "alert.seeChange": "Ikusi proposatzen dudan aldaketa",
+  "alert.seeTrip": "Ikusi Nire bidaian",
+};
+
+export default messages;

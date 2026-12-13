@@ -6,6 +6,7 @@
 import { useId, useRef, useState } from "react";
 import { actions, useAppState } from "@/state/store";
 import { IconChat, IconPlus } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 import { usePopover } from "./usePopover";
 
 function Chevron({ open }: { open: boolean }) {
@@ -28,9 +29,10 @@ function Chevron({ open }: { open: boolean }) {
   );
 }
 
-const item = "flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-left text-sm";
+const item = "flex min-h-11 w-full items-center gap-2 rounded-card px-3 text-left text-caption";
 
 export function ConversationMenu() {
+  const t = useT("chat");
   const conversations = useAppState((s) => s.conversations);
   const activeId = useAppState((s) => s.activeConversationId);
   const active = conversations.find((c) => c.id === activeId) ?? null;
@@ -40,7 +42,7 @@ export function ConversationMenu() {
   const panelRef = useRef<HTMLDivElement>(null);
   const refocusDelete = useRef(false);
   const menuId = useId();
-  const title = active?.title || "Nuevo chat";
+  const title = active?.title || t("newChat");
 
   function close(returnFocus = true) {
     setOpen(false);
@@ -59,9 +61,9 @@ export function ConversationMenu() {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => (open ? close(false) : setOpen(true))}
-        className="flex min-h-11 max-w-full items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink hover:bg-surface-muted"
+        className="flex min-h-11 max-w-full items-center gap-1.5 rounded-control px-3 text-body font-semibold text-ink hover:bg-surface-muted"
       >
-        <span className="sr-only">Conversación: </span>
+        <span className="sr-only">{t("menu.conversationSr")}</span>
         <span className="truncate">{title}</span>
         <Chevron open={open} />
       </button>
@@ -71,9 +73,9 @@ export function ConversationMenu() {
           ref={panelRef}
           id={menuId}
           role="dialog"
-          aria-label="Conversaciones"
+          aria-label={t("menu.label")}
           tabIndex={-1}
-          className="absolute left-0 top-full z-30 mt-2 flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-1 rounded-2xl border border-stone bg-surface p-2 shadow-lg"
+          className="absolute left-0 top-full z-30 mt-2 flex w-[min(20rem,calc(100vw-2rem))] flex-col gap-1 rounded-card border border-stone bg-surface p-2 shadow-overlay"
         >
           <button
             type="button"
@@ -85,15 +87,15 @@ export function ConversationMenu() {
             className={`${item} font-semibold text-ink hover:bg-surface-muted`}
           >
             <IconPlus width={18} height={18} />
-            Nuevo chat
+            {t("newChat")}
           </button>
 
           {recent.length > 0 && (
             <div className="border-t border-stone pt-1">
-              <p className="px-3 pb-1 pt-2 text-2xs font-semibold uppercase tracking-wider text-ink-muted">
-                Chats recientes en este dispositivo
+              <p className="px-3 pb-1 pt-2 text-caption font-semibold text-ink-muted">
+                {t("menu.recent")}
               </p>
-              <ul className="max-h-64 overflow-y-auto">
+              <ul className="relative max-h-64 overflow-y-auto">
                 {recent.map((c) => (
                   <li key={c.id}>
                     <button
@@ -107,7 +109,7 @@ export function ConversationMenu() {
                     >
                       <IconChat width={16} height={16} className="shrink-0" />
                       <span className="truncate">{c.title}</span>
-                      {c.id === activeId && <span className="sr-only"> (actual)</span>}
+                      {c.id === activeId && <span className="sr-only">{t("menu.currentSr")}</span>}
                     </button>
                   </li>
                 ))}
@@ -118,20 +120,20 @@ export function ConversationMenu() {
           {active && (
             <div className="border-t border-stone pt-1">
               {confirming ? (
-                <div role="group" aria-label="Confirmar eliminación" className="flex flex-col gap-2 px-3 py-2">
-                  <p className="text-sm text-ink">¿Eliminar este chat? Se borrará de este dispositivo.</p>
+                <div role="group" aria-label={t("menu.confirmLabel")} className="flex flex-col gap-2 px-3 py-2">
+                  <p className="text-body text-ink">{t("menu.confirmText")}</p>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       ref={(el) => el?.focus()}
                       onClick={() => {
                         actions.deleteConversation(active.id);
-                        actions.notify("Chat eliminado de este dispositivo");
+                        actions.notify(t("menu.deleted"));
                         close();
                       }}
-                      className="min-h-11 rounded-full border border-danger px-4 text-sm font-semibold text-danger hover:bg-surface-muted"
+                      className="btn btn-danger"
                     >
-                      Eliminar
+                      {t("menu.delete")}
                     </button>
                     <button
                       type="button"
@@ -139,9 +141,9 @@ export function ConversationMenu() {
                         refocusDelete.current = true;
                         setConfirming(false);
                       }}
-                      className="min-h-11 rounded-full border border-stone px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+                      className="btn btn-secondary"
                     >
-                      Cancelar
+                      {t("menu.cancel")}
                     </button>
                   </div>
                 </div>
@@ -160,7 +162,7 @@ export function ConversationMenu() {
                   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
                     <path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" />
                   </svg>
-                  Eliminar chat
+                  {t("menu.deleteChat")}
                 </button>
               )}
             </div>

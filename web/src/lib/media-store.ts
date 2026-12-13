@@ -2,8 +2,9 @@
  * Where each bundled media path (/images/…, /media/…) lives in the content store (Supabase
  * Storage), for the importer's `--subir-medios`. Pure: no network, no file system.
  *
- * The buckets are the ones the admin uploads to (docs/ADMIN.md): place-images, stop-audio,
- * stop-models, plus stop-videos for 360° videos.
+ * The buckets are the ones the admin uploads to (docs/ADMIN.md): place-images (also for 360°
+ * panoramas and podcast photos), stop-audio (narrations and podcasts), stop-models, plus stop-videos
+ * for 360° videos and for the ordinary videos of stops (with their covers and WebVTT subtitles).
  */
 
 export type MediaBucket = "place-images" | "stop-audio" | "stop-models" | "stop-videos";
@@ -33,12 +34,15 @@ const CONTENT_TYPES: Record<string, string> = {
   usdz: "model/vnd.usdz+zip",
   json: "application/json",
   mp4: "video/mp4",
+  vtt: "text/vtt",
 };
 
 const IMAGE = ["jpg", "jpeg", "png", "webp"];
 const AUDIO = ["mp3", "m4a", "aac", "ogg"];
 const MODEL = ["glb", "gltf", "usdz", "json"];
 const VIDEO = ["mp4", "jpg", "jpeg"];
+/** An ordinary video of a stop, its cover and its subtitles (migration 20261208120000_stop_videos_vtt). */
+const STOP_VIDEO = [...VIDEO, "vtt"];
 
 /** Storage object names: ASCII letters, digits, dot, dash and underscore; folders kept. */
 export function storageKey(name: string): string {
@@ -71,8 +75,14 @@ export function mediaTarget(src: string, videoBase = "/media/360/"): MediaTarget
   if (videoBase.startsWith("/media/") && (key = under(videoBase, "360", VIDEO))) return { bucket: "stop-videos", key, contentType };
   if ((key = under("/images/ruta/", "ruta", IMAGE))) return { bucket: "place-images", key, contentType, maxBytes: 5 * MB };
   if ((key = under("/media/piezas/", "piezas", IMAGE))) return { bucket: "place-images", key, contentType, maxBytes: 5 * MB };
+  // 360° still panoramas: images, so not under the 360° videos' base.
+  if ((key = under("/media/panoramas/", "panoramas", IMAGE))) return { bucket: "place-images", key, contentType, maxBytes: 5 * MB };
   if ((key = under("/media/audio/", "ruta", AUDIO))) return { bucket: "stop-audio", key, contentType, maxBytes: 30 * MB };
+  // Podcasts of stops (docs/PODCASTS.md): the recording with the narrations, the photo of who speaks with the images.
+  if ((key = under("/media/podcast/", "podcast", AUDIO))) return { bucket: "stop-audio", key, contentType, maxBytes: 30 * MB };
+  if ((key = under("/media/podcast/", "podcast", IMAGE))) return { bucket: "place-images", key, contentType, maxBytes: 5 * MB };
   if ((key = under("/media/3d/", "ruta", MODEL))) return { bucket: "stop-models", key, contentType, maxBytes: 50 * MB };
+  if ((key = under("/media/video/", "video", STOP_VIDEO))) return { bucket: "stop-videos", key, contentType };
   return null;
 }
 

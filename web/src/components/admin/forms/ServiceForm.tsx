@@ -22,7 +22,7 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
 
   return (
     <>
-      <Section title="Servicio">
+      <Section paths={["category", "locality", "name", "slug", "summary"]} title="Servicio">
         <div className="grid gap-4 md:grid-cols-2">
           <TextField
             label="Nombre"
@@ -78,7 +78,7 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
         />
       </Section>
 
-      <Section title="Ubicación">
+      <Section paths={["address", "coordinates"]} title="Ubicación">
         <div className="grid gap-4 md:grid-cols-3">
           <NumberField label="Latitud" step="any" value={data.coordinates.lat} path="coordinates.lat" onChange={(lat) => set({ coordinates: { ...data.coordinates, lat } })} />
           <NumberField label="Longitud" step="any" value={data.coordinates.lng} path="coordinates.lng" onChange={(lng) => set({ coordinates: { ...data.coordinates, lng } })} />
@@ -90,9 +90,9 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
           onChange={(approximate) => set({ coordinates: { ...data.coordinates, approximate } })}
         />
         <fieldset className="flex flex-col gap-1">
-          <legend className="mb-1 text-sm font-semibold text-ink">Lugares a los que está vinculado</legend>
-          <p className="text-xs text-ink-muted">Por ejemplo, la visita guiada de un yacimiento o el restaurante junto a él. El planificador lo propone con esos lugares.</p>
-          <div className="flex max-h-56 flex-col overflow-y-auto rounded-xl border border-stone p-2">
+          <legend className="mb-1 text-caption font-semibold text-ink">Lugares a los que está vinculado</legend>
+          <p className="text-2xs text-ink-muted">Por ejemplo, la visita guiada de un yacimiento o el restaurante junto a él. El planificador lo propone con esos lugares.</p>
+          <div className="flex max-h-56 flex-col overflow-y-auto rounded-card border border-stone p-2">
             {sites.map((site) => (
               <CheckField
                 key={site.id}
@@ -105,7 +105,7 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
         </fieldset>
       </Section>
 
-      <Section title="Contacto y reserva" description="La app no cobra ni reserva: enlaza la reserva de la propia empresa o su contacto.">
+      <Section paths={["contact"]} title="Contacto y reserva" description="La app no cobra ni reserva: enlaza la reserva de la propia empresa o su contacto.">
         <CheckField label="Admite reserva previa" checked={data.reservable} onChange={(reservable) => set({ reservable })} />
         <div className="grid gap-4 md:grid-cols-2">
           <TextField
@@ -130,7 +130,7 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
         </div>
       </Section>
 
-      <Section title="Precio y público">
+      <Section paths={["priceLevel", "priceNote"]} title="Precio y público">
         <div className="grid gap-4 md:grid-cols-2">
           <SelectField<"" | "1" | "2" | "3" | "4">
             label="Nivel de precio"
@@ -158,11 +158,11 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
         <CheckField label="Adecuado para familias con niños" checked={data.familyFriendly === true} onChange={(familyFriendly) => set({ familyFriendly: familyFriendly || undefined })} />
       </Section>
 
-      <Section title="Horario">
+      <Section paths={["hours"]} title="Horario">
         <HoursEditor hours={data.hours} onChange={(hours) => set({ hours })} />
       </Section>
 
-      <Section title="Accesibilidad">
+      <Section paths={["access"]} title="Accesibilidad">
         <SelectField<"verified" | "unknown">
           label="Estado"
           value={data.access.status}
@@ -179,7 +179,7 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
         )}
       </Section>
 
-      <Section title="Verificación" description="Los datos de servicios cambian: la web muestra cuándo se comprobaron y avisa si hace más de 90 días.">
+      <Section paths={["checkedOn"]} title="Verificación" description="Los datos de servicios cambian: la web muestra cuándo se comprobaron y avisa si hace más de 90 días.">
         <TextField
           label="Comprobado con la empresa el"
           optional
@@ -189,7 +189,7 @@ export function ServiceForm({ data, set, catalog, isNew, locked }: FormProps<"se
           hint="Fecha en que la empresa confirmó horario, precio y contacto."
           onChange={(checkedOn) => set({ checkedOn: checkedOn || null })}
         />
-        <button type="button" onClick={() => set({ checkedOn: today() })} className="self-start text-sm font-semibold text-ink underline underline-offset-4">
+        <button type="button" onClick={() => set({ checkedOn: today() })} className="btn btn-tertiary self-start">
           Marcar como comprobado hoy
         </button>
       </Section>

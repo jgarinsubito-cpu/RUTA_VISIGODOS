@@ -60,7 +60,7 @@ describe("collectCredits", () => {
         podcasts: [{ src: "/media/podcast/r.mp3", name: "El hallazgo, por Rojas", durationSeconds: 240, transcript: "Texto", credit: "Entrevista: Equipo" }],
         videos: [{ src: "/media/video/rojas.mp4", name: "El hallazgo", description: "Entrevista", durationSeconds: 120, credit: "Grabación: Equipo" }],
         videos360: [{ src: "/media/360/b-4k.mp4", name: "La basílica en 360°", description: "Vista", durationSeconds: 60, credit: "Grabación: Equipo" }],
-        panoramas: [{ src: "/media/360/b.webp", name: "Interior", description: "Vista", certainty: "hypothesis", source: "Panel", credit: "Render: Equipo" }],
+        panoramas: [{ src: "/media/panoramas/b.webp", name: "Interior", description: "Vista", certainty: "hypothesis", source: "Panel", credit: "Render: Equipo" }],
       },
       {
         id: "s2",

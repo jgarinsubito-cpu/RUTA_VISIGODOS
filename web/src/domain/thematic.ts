@@ -16,7 +16,7 @@
  * Pure: the result is a plan for proposePlan(), which the visitor reviews before anything changes.
  */
 import { sites as contentSites } from "@/data/content";
-import { schedulePlan, addDays, MAX_DAYS, type PlanEntry, type PlannerOptions } from "./planner";
+import { schedulePlan, addDays, activePlannerT, MAX_DAYS, type PlanEntry, type PlannerOptions } from "./planner";
 import { parseClock } from "./time";
 import { estimateTravelProvider } from "./travel";
 import type { Coordinates, Locality, Site, SiteId, TravelPace, TripContext } from "./types";
@@ -112,7 +112,9 @@ export function composeThematicPlan(req: ThematicRequest, options: ThematicOptio
   const context: TripContext = { ...req.context, days, lunchBreak: true };
   const ordered = orderForThemes(req, options);
   const lookup = new Map((options.sites ?? contentSites()).map((s) => [s.id, s]));
-  const plannerOptions: PlannerOptions = { getSite: options.getSite ?? ((id) => lookup.get(id)), travel: options.travel, getService: options.getService };
+  const tr = options.t ?? activePlannerT();
+  const t = tr.domain;
+  const plannerOptions: PlannerOptions = { getSite: options.getSite ?? ((id) => lookup.get(id)), travel: options.travel, getService: options.getService, t: tr };
   const window = parseClock(context.endTime) - parseClock(context.startTime);
   const cap = Math.min(window, PACE_MINUTES[req.pace] ?? window);
 
@@ -134,7 +136,7 @@ export function composeThematicPlan(req: ThematicRequest, options: ThematicOptio
     const last = r.stops[r.stops.length - 1];
     const lunch = r.breaks.reduce((n, b) => n + (b.end - b.start), 0);
     const busy = last.departure - first.arrival - lunch;
-    return busy <= cap ? { ok: true, travel } : { ok: false, reason: "No cabe en el ritmo elegido", travel };
+    return busy <= cap ? { ok: true, travel } : { ok: false, reason: t("thematic.pace"), travel };
   };
 
   const primary = ordered.filter((s) => s.visigothic);
@@ -151,10 +153,10 @@ export function composeThematicPlan(req: ThematicRequest, options: ThematicOptio
         placed = true;
         day = d;
       } else if (dayLists[d].length === 0 && d === days - 1) {
-        leftovers.push({ siteId: site.id, reason: attempt.reason ?? "No cabe en los días elegidos" });
+        leftovers.push({ siteId: site.id, reason: attempt.reason ?? t("thematic.days") });
       }
     }
-    if (!placed && !leftovers.some((l) => l.siteId === site.id)) leftovers.push({ siteId: site.id, reason: "No cabe en los días elegidos" });
+    if (!placed && !leftovers.some((l) => l.siteId === site.id)) leftovers.push({ siteId: site.id, reason: t("thematic.days") });
   }
 
   // The rest fills the gaps: each where it adds the least travel.
@@ -169,7 +171,7 @@ export function composeThematicPlan(req: ThematicRequest, options: ThematicOptio
       }
     }
     if (best) dayLists[best.day].splice(best.at, 0, site.id);
-    else leftovers.push({ siteId: site.id, reason: "No cabe en los días elegidos" });
+    else leftovers.push({ siteId: site.id, reason: t("thematic.days") });
   }
 
   return {

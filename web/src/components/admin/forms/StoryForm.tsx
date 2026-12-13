@@ -13,7 +13,7 @@ export function StoryForm({ data, set, catalog, records }: FormProps<"story">) {
   const stops = (catalog.stops ?? []).filter((s) => s.siteId === data.siteId).sort((a, b) => a.order - b.order);
   return (
     <>
-      <Section title="Relato" description="Un texto breve para leer o escuchar en el lugar.">
+      <Section paths={["audience", "body", "minutes", "siteId", "stopId", "title"]} title="Relato" description="Un texto breve para leer o escuchar en el lugar.">
         <SelectField
           label="Lugar"
           value={data.siteId}
@@ -52,9 +52,9 @@ export function StoryForm({ data, set, catalog, records }: FormProps<"story">) {
         </div>
       </Section>
 
-      <Section title="Fichas en las que se basa" description="Deben estar publicadas cuando se publique el relato.">
+      <Section paths={["claimIds"]} title="Fichas en las que se basa" description="Deben estar publicadas cuando se publique el relato.">
         {claims.length === 0 ? (
-          <p className="text-sm text-ink-muted">{data.siteId ? "Este lugar aún no tiene fichas." : "Elige primero el lugar."}</p>
+          <p className="text-caption text-ink-muted">{data.siteId ? "Este lugar aún no tiene fichas." : "Elige primero el lugar."}</p>
         ) : (
           <fieldset>
             <legend className="sr-only">Fichas</legend>
@@ -64,16 +64,16 @@ export function StoryForm({ data, set, catalog, records }: FormProps<"story">) {
                 const on = data.claimIds.includes(claim.id);
                 return (
                   <li key={claim.id}>
-                    <label className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm ${on ? "border-ink" : "border-stone"}`}>
+                    <label className={`flex cursor-pointer items-start gap-3 rounded-card border p-3 text-caption ${on ? "border-ink" : "border-stone"}`}>
                       <input
                         type="checkbox"
                         checked={on}
                         onChange={(e) => set({ claimIds: e.target.checked ? [...data.claimIds, claim.id] : data.claimIds.filter((id) => id !== claim.id) })}
-                        className="mt-0.5 h-5 w-5 shrink-0 accent-primary"
+                        className="mt-0.5 size-5 shrink-0 accent-primary"
                       />
                       <span className="flex flex-col gap-1">
                         <span className="text-ink">{d.text}</span>
-                        <span className="flex flex-wrap items-center gap-2 text-xs text-ink-muted">
+                        <span className="flex flex-wrap items-center gap-2 text-2xs text-ink-muted">
                           {EVIDENCE_LABEL[d.evidence]} <StatusBadge status={claim.status} retire={claim.retire} />
                         </span>
                       </span>

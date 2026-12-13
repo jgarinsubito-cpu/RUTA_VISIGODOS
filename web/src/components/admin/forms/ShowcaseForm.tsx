@@ -14,7 +14,7 @@ export function ShowcaseForm({ data, set, catalog }: FormProps<"showcase">) {
 
   return (
     <>
-      <Section title="Zona y temas" description="Lo que los lugares eligen en sus campos «Localidad» y «Temas».">
+      <Section paths={["localities", "regionName", "themes"]} title="Zona y temas" description="Lo que los lugares eligen en sus campos «Localidad» y «Temas».">
         <LinesField
           label="Localidades"
           value={data.localities}
@@ -38,7 +38,7 @@ export function ShowcaseForm({ data, set, catalog }: FormProps<"showcase">) {
         />
       </Section>
 
-      <Section title="Portada">
+      <Section paths={["heroIntro", "heroSiteId", "heroTitle", "placeGroups"]} title="Portada">
         <SelectField label="Lugar de la foto principal" value={data.heroSiteId} path="heroSiteId" options={sites} onChange={(heroSiteId) => set({ heroSiteId })} />
         <TextField label="Titular" value={data.heroTitle} path="heroTitle" onChange={(heroTitle) => set({ heroTitle: heroTitle ?? "" })} />
         <TextField
@@ -79,7 +79,7 @@ export function ShowcaseForm({ data, set, catalog }: FormProps<"showcase">) {
         </div>
       </Section>
 
-      <Section title="Asistente" description="Las preguntas que se ofrecen y lo que dice cuando no puede responder.">
+      <Section paths={["assistantExamples", "assistantIntro", "familyPrompt", "generalPrompts", "heritageKeywords", "starterPrompts"]} title="Asistente" description="Las preguntas que se ofrecen y lo que dice cuando no puede responder.">
         <TextField
           label="Bienvenida"
           value={data.assistantIntro}
@@ -103,10 +103,10 @@ export function ShowcaseForm({ data, set, catalog }: FormProps<"showcase">) {
         />
         <TextField label="Pregunta para familias" value={data.familyPrompt} path="familyPrompt" onChange={(familyPrompt) => set({ familyPrompt: familyPrompt ?? "" })} />
         <fieldset className="flex flex-col gap-3">
-          <legend className="text-sm font-semibold text-ink">Ejemplos cuando no puede responder</legend>
-          <p className="text-xs text-ink-muted">«Puedo contarte lo que sí recogen las fichas aprobadas, por ejemplo…» (máximo 6).</p>
+          <legend className="text-caption font-semibold text-ink">Ejemplos cuando no puede responder</legend>
+          <p className="text-2xs text-ink-muted">«Puedo contarte lo que sí recogen las fichas aprobadas, por ejemplo…» (máximo 6).</p>
           {examples.map((example, i) => (
-            <div key={i} className="grid gap-3 rounded-xl border border-stone p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:items-end">
+            <div key={i} className="grid gap-3 rounded-card border border-stone p-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto] md:items-end">
               <SelectField label="Lugar" value={example.siteId} path={`assistantExamples.${i}.siteId`} options={sites} onChange={(siteId) => setExample(i, { siteId })} />
               <TextField
                 label="Tema"
@@ -140,7 +140,7 @@ export function ShowcaseForm({ data, set, catalog }: FormProps<"showcase">) {
         />
       </Section>
 
-      <Section title="Cómo llegar y ayudas">
+      <Section paths={["areaHints", "gettingThere", "transportHints"]} title="Cómo llegar y ayudas">
         {data.localities.map((town) => (
           <TextField
             key={`there-${town}`}

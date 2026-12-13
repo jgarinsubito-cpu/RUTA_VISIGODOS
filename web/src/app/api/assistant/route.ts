@@ -8,6 +8,8 @@ import { ACCESS_NEEDS, ASSISTANT_MODES, type AssistantRequest } from "@/domain/t
 import { validArea } from "@/data/content";
 import { loadPublishedCatalog } from "@/data/published";
 import { createTokenBucket } from "@/lib/rateLimit";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/i18n/locales";
+import { getT } from "@/i18n/messages";
 
 export const runtime = "nodejs";
 
@@ -40,6 +42,11 @@ const RequestSchema = z.object({
     })
     .optional(),
   mode: z.enum(ASSISTANT_MODES).default("strict"),
+  // The visitor's language; anything unknown answers in Spanish.
+  locale: z
+    .unknown()
+    .optional()
+    .transform((value): Locale => (isLocale(value) ? value : DEFAULT_LOCALE)),
 });
 
 function badRequest(error: string, issues?: unknown) {
@@ -97,6 +104,9 @@ export async function POST(request: Request) {
   const req: AssistantRequest = { ...parsed.data, context: { ...parsed.data.context, area: validArea(parsed.data.context.area) } };
   const key = clientKey(request);
   // Over the limit the visitor still gets the deterministic local answer.
-  const answer = await answerQuestion(req, { allowModel: () => modelBucket(key) && globalBucket("all") });
+  const answer = await answerQuestion(req, {
+    allowModel: () => modelBucket(key) && globalBucket("all"),
+    t: getT(req.locale ?? DEFAULT_LOCALE, "assistant"),
+  });
   return Response.json(answer, { headers: { "Cache-Control": "no-store" } });
 }

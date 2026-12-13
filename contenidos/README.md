@@ -7,12 +7,10 @@ Esta carpeta lleva los contenidos definitivos (recorridos, paradas, relatos, loc
 | Archivo | Quién lo edita | Para qué |
 | --- | --- | --- |
 | `config-importacion.json` | Contenidos | Datos de cada recorrido (nombre, resumen, transporte, temas) y ajustes por parada (visigoda o no, tipo, localidad). Lo marcado con «revisar» está por confirmar. |
-| `creditos-imagenes.csv` | Contenidos | Autor y licencia de cada imagen, y la URL de origen (`https://…`) si procede de una página pública como Wikimedia Commons. Las imágenes propias o cedidas al proyecto dejan `url_fuente` vacía. Sin autor y licencia, la imagen no se publica. Se crea a partir de `salida/creditos-imagenes.plantilla.csv`. |
+| `creditos-imagenes.csv` | Contenidos | Autor, licencia y URL de origen de cada imagen. Sin estos tres datos, la imagen no se publica. Se crea a partir de `salida/creditos-imagenes.plantilla.csv`. |
 | `afirmaciones.json` | Se genera con `afirmaciones_fuente.py`; lo actualiza `aplicar_validacion.py` | Afirmaciones de cada parada con nivel D/I/H/T, fuente y estado (`borrador`, `validada`, `pendiente-fuente`). Solo las validadas entran en el gestor. Sin ellas, el relato no entra como historia (el gestor exige que cada historia cite al menos una). |
 | `afirmaciones_fuente.py` | Contenidos | Borrador de las afirmaciones, casadas con las fichas maestras (FM-01, FM-02, FM-03) y las fichas de la Ruta 1. |
 | `tabla_validacion.py`, `aplicar_validacion.py` | Contenidos | Generan la tabla de validación en Excel para Rojas / Urbs Regia y aplican sus decisiones a `afirmaciones.json`. |
-| `3d/` | Contenidos | Modelos 3D que viven en el repositorio: las reconstrucciones de la basílica, el hospital de peregrinos y el edificio del manantial de Guarrazar, comprimidas con meshopt, y las seis maquetas esquemáticas del 4/11 (conjunto, planta y restitución del hospital, sector e hipótesis del manantial, huella del Área 5), sin comprimir. El importador los busca aquí antes que en `3d/` de `--origen`. |
-| `360/` | Contenidos | Panorámicas 360° (imagen fija, 2:1) que viven en el repositorio, como el interior de la basílica de Guarrazar. Se declaran en `panoramas360` de cada parada de `ruta.json`. |
 | `salida/` | El script | `catalogo.json` (versión completa), `registros.json` (filas para el gestor), `extensiones.json` (audio, galería y 3D, para la futura entidad Parada), `informe.md` y la plantilla de créditos. |
 
 Formato de `afirmaciones.json`:
@@ -43,7 +41,7 @@ python3 aplicar_validacion.py Validacion.xlsx --validador "J. M. Rojas"
 
 Después se vuelve a ejecutar el importador.
 
-Para enseñar la plataforma completa antes de que termine la validación, `--pendientes-de-validacion` importa también las afirmaciones no validadas, marcadas: la app las muestra con la etiqueta «Pendiente de validación» en la ficha, en el recorrido y en las fuentes del asistente. Admite `--subir`. Al validarlas y volver a importar con `--actualizar`, la etiqueta desaparece. Para ver cómo quedaría todo con los borradores, `--incluir-borradores` (nunca junto con `--subir`).
+Para enseñar la plataforma completa antes de que termine la validación, `--pendientes-de-validacion` importa también las afirmaciones no validadas, marcadas: con `NEXT_PUBLIC_SHOW_PENDING_VALIDATION=1` la app las muestra con la etiqueta «Pendiente de validación» en la ficha, en el recorrido y en las fuentes del asistente; sin esa variable (lo normal desde el 11/12/2026, por decisión del PO) la marca queda en los datos pero no se ve. Admite `--subir`. Al validarlas y volver a importar con `--actualizar`, la etiqueta desaparece. Para ver cómo quedaría todo con los borradores, `--incluir-borradores` (nunca junto con `--subir`).
 
 ## Dónde se editan los textos
 
@@ -105,6 +103,3 @@ NEXT_PUBLIC_SUPABASE_URL=… NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=… GESTOR_EMA
 - Horarios y accesibilidad quedan «sin verificar» hasta que producción los compruebe.
 - Las coordenadas son aproximadas salvo las de «toma de campo». Las paradas sin coordenada usan el centro de su recorrido y salen en el informe.
 
-## Datos de visita (horario, dirección, web oficial)
-
-Van en `visita` de `config-importacion.json`, por la dirección del lugar en la web (por ejemplo `museo-de-santa-cruz`). Un horario solo se importa como verificado si lleva `comprobado` (la fecha en que se miró la fuente oficial) y un horario semanal o `siempreAbierto`. Sin eso, el lugar sigue «Sin verificar» y solo cambia la nota. El horario es semanal: los cambios de temporada y los festivos se escriben en `nota`. Cada entrada anota su `fuente`.

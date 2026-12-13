@@ -13,6 +13,7 @@ import { useAccount } from "@/state/account";
 import { actions, useAppState } from "@/state/store";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { IconChevronLeft, IconClose } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 import { AuthPanel } from "./AuthForms";
 import { AccessNeedsPicker, InterestTiles, PaceAndGroup } from "./Flairs";
 
@@ -20,16 +21,8 @@ const DISMISSED_KEY = "ruta-visigoda:signup-prompt";
 /** Shown after this many questions from the visitor on this device. */
 export const PROMPT_AFTER_MESSAGES = 2;
 
-const STEPS = [
-  { key: "interests", title: "¿Qué te gustaría descubrir?", intro: "Elige todos los que quieras: ordenamos lugares y rutas según esto y el asistente te recomienda mejor." },
-  { key: "style", title: "¿Cómo viajas?", intro: "Ajustamos cuántas paradas te proponemos y el tono de las respuestas." },
-  { key: "access", title: "Accesibilidad", intro: "Opcional. Se queda en este dispositivo salvo que aceptes guardarlo en tu cuenta." },
-  {
-    key: "account",
-    title: "Guarda tus preferencias",
-    intro: "Ya se aplican aquí. Con una cuenta gratuita las tendrás en cualquier dispositivo. Tu viaje y tus chats siguen en este dispositivo.",
-  },
-] as const;
+/** One question per step; title and intro: account "onboarding.<key>.title" / ".intro". */
+const STEPS = [{ key: "interests" }, { key: "style" }, { key: "access" }, { key: "account" }] as const;
 
 function wasDismissed(): boolean {
   if (typeof window === "undefined") return true;
@@ -50,6 +43,7 @@ function rememberDismissed() {
 
 /** `ready`: the chat is idle (latest answer shown, nothing being reviewed). */
 export function SignupPrompt({ ready }: { ready: boolean }) {
+  const t = useT("account");
   const status = useAccount((s) => s.status);
   const questions = useAppState((s) => s.conversations.reduce((n, c) => n + c.messages.filter((m) => m.role === "user").length, 0));
   const devicePrefs = useAppState((s) => s.preferences);
@@ -92,7 +86,7 @@ export function SignupPrompt({ ready }: { ready: boolean }) {
         aria-labelledby={titleId}
         aria-describedby={descId}
         tabIndex={-1}
-        className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-surface shadow-xl focus:outline-none md:max-w-2xl md:rounded-2xl"
+        className="relative flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-sheet bg-surface shadow-overlay focus:outline-none md:max-w-2xl md:rounded-card"
       >
         <header className="flex flex-col gap-3 border-b border-stone px-5 pb-4 pt-3">
           <div className="flex items-center gap-2">
@@ -100,21 +94,21 @@ export function SignupPrompt({ ready }: { ready: boolean }) {
               <button
                 type="button"
                 onClick={() => go(step - 1)}
-                className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-ink-muted hover:text-ink"
+                className="back-link"
               >
                 <IconChevronLeft width={18} height={18} />
-                Atrás
+                {t("onboarding.back")}
               </button>
             ) : (
-              <span className="text-sm font-semibold text-ink-muted">Personaliza tu visita</span>
+              <span className="text-caption font-semibold text-ink-muted">{t("onboarding.heading")}</span>
             )}
-            <span className="ml-auto text-xs text-ink-muted">
-              Paso {step + 1} de {STEPS.length}
+            <span className="ml-auto text-caption text-ink-muted">
+              {t("onboarding.step", { step: step + 1, total: STEPS.length })}
             </span>
             <button
               type="button"
               onClick={dismiss}
-              aria-label="Cerrar"
+              aria-label={t("onboarding.close")}
               className="-mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-surface-muted"
             >
               <IconClose />
@@ -126,16 +120,16 @@ export function SignupPrompt({ ready }: { ready: boolean }) {
             ))}
           </div>
           <div className="flex flex-col gap-1">
-            <h2 id={titleId} tabIndex={-1} data-autofocus className="font-display text-2xl leading-tight text-ink focus:outline-none">
-              {current.title}
+            <h2 id={titleId} tabIndex={-1} data-autofocus className="font-display text-title leading-tight text-ink focus:outline-none">
+              {t(`onboarding.${current.key}.title`)}
             </h2>
-            <p id={descId} className="text-sm text-ink-muted">
-              {current.intro}
+            <p id={descId} className="text-caption text-ink-muted">
+              {t(`onboarding.${current.key}.intro`)}
             </p>
           </div>
         </header>
 
-        <div ref={bodyRef} className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+        <div ref={bodyRef} className="relative min-h-0 flex-1 overflow-y-auto px-5 py-5">
           {current.key === "interests" && (
             <InterestTiles visibleLegend={false} selected={prefs.interests} onChange={(interests) => setPrefs((p) => ({ ...p, interests }))} />
           )}
@@ -148,20 +142,20 @@ export function SignupPrompt({ ready }: { ready: boolean }) {
 
         <footer className="flex items-center gap-3 border-t border-stone px-5 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-3 md:pb-4">
           {last ? (
-            <button type="button" onClick={dismiss} className="ml-auto min-h-11 rounded-full px-4 text-sm font-semibold text-ink-muted hover:text-ink">
-              Seguir sin cuenta
+            <button type="button" onClick={dismiss} className="ml-auto min-h-11 rounded-control px-4 text-body font-semibold text-ink-muted hover:text-ink">
+              {t("onboarding.withoutAccount")}
             </button>
           ) : (
             <>
-              <button type="button" onClick={() => go(step + 1)} className="min-h-11 rounded-full px-3 text-sm font-semibold text-ink-muted hover:text-ink">
-                Saltar
+              <button type="button" onClick={() => go(step + 1)} className="min-h-11 rounded-control px-3 text-body font-semibold text-ink-muted hover:text-ink">
+                {t("onboarding.skip")}
               </button>
               <button
                 type="button"
                 onClick={() => go(step + 1)}
-                className="btn-primary ml-auto inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-semibold"
+                className="btn btn-primary ml-auto"
               >
-                Continuar
+                {t("onboarding.continue")}
               </button>
             </>
           )}

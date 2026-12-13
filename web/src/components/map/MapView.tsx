@@ -15,6 +15,9 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { getSite } from "@/data/content";
+import { DEMO_NOTICE } from "@/lib/demo-notice";
+import { useT } from "@/components/shell/I18nProvider";
+import type { T } from "@/i18n/types";
 import { prefersReducedMotion } from "@/lib/motion";
 import { groupPoints } from "./cluster";
 import type { MapViewProps } from "./types";
@@ -30,7 +33,7 @@ function markerIcon(opts: { number?: number; visigothic: boolean; selected: bool
   const ring = opts.selected ? "ring-4 ring-accent/60" : "";
   const html =
     opts.number !== undefined
-      ? `<span class="grid h-full w-full place-items-center border-2 border-surface bg-primary text-sm font-semibold text-on-primary shadow-md ${shape} ${ring}">${opts.number}</span>`
+      ? `<span class="grid h-full w-full place-items-center border-2 border-surface bg-primary text-caption font-semibold text-on-primary shadow-md ${shape} ${ring}">${opts.number}</span>`
       : `<span class="grid h-full w-full place-items-center border-2 bg-surface shadow-md ${shape} ${ring} ${
           opts.visigothic ? "border-primary" : "border-dashed border-ink-muted"
         }"><span class="h-2 w-2 ${shape} ${opts.visigothic ? "bg-primary" : "bg-ink-muted"}"></span></span>`;
@@ -45,7 +48,7 @@ function markerIcon(opts: { number?: number; visigothic: boolean; selected: bool
 function clusterIcon(count: number) {
   const size = 38;
   return L.divIcon({
-    html: `<span class="grid h-full w-full place-items-center rounded-full border-2 border-primary bg-surface text-sm font-semibold text-ink shadow-md">${count}</span>`,
+    html: `<span class="grid h-full w-full place-items-center rounded-full border-2 border-primary bg-surface text-body font-semibold text-ink shadow-md">${count}</span>`,
     className: "rv-marker",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
@@ -60,25 +63,25 @@ interface MarkerEntry {
   approximate: boolean;
 }
 
-function markerTitle(entry: MarkerEntry, selected: boolean): string {
+function markerTitle(entry: MarkerEntry, selected: boolean, t: T<"map">): string {
   return [
-    entry.number !== undefined ? `Parada ${entry.number}: ${entry.name}` : entry.name,
-    entry.visigothic ? "" : "patrimonio no visigodo",
-    entry.approximate ? "ubicación aproximada" : "",
-    selected ? "seleccionado" : "",
+    entry.number !== undefined ? t("marker.stop", { number: entry.number, name: entry.name }) : entry.name,
+    entry.visigothic ? "" : t("marker.nonVisigothic"),
+    entry.approximate ? t("marker.approximate") : "",
+    selected ? t("marker.selected") : "",
   ]
     .filter(Boolean)
     .join(", ");
 }
 
 /** Update one marker in place (setIcon reuses the divIcon element, so keyboard focus survives). */
-function applySelection(entry: MarkerEntry, selected: boolean) {
+function applySelection(entry: MarkerEntry, selected: boolean, t: T<"map">) {
   const { marker } = entry;
   marker.setIcon(markerIcon({ number: entry.number, visigothic: entry.visigothic, selected }));
   marker.setZIndexOffset(selected ? 1000 : entry.number !== undefined ? 500 : 0);
   const el = marker.getElement();
   if (!el) return;
-  const title = markerTitle(entry, selected);
+  const title = markerTitle(entry, selected, t);
   el.setAttribute("title", title);
   el.setAttribute("aria-label", title);
   if (selected) el.setAttribute("aria-current", "true");
@@ -86,6 +89,9 @@ function applySelection(entry: MarkerEntry, selected: boolean) {
 }
 
 export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSelect, className = "" }: MapViewProps) {
+  const t = useT("map");
+  // Marker titles are written from effects and Leaflet handlers: read the translator from a ref.
+  const tRef = useRef(t);
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const layerRef = useRef<L.LayerGroup | null>(null);
@@ -99,6 +105,7 @@ export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSe
   useEffect(() => {
     onSelectRef.current = onSelect;
     selectedRef.current = selectedSiteId;
+    tRef.current = t;
   });
 
   /**
@@ -142,7 +149,7 @@ export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSe
           zoomIn();
         });
         cluster.addTo(clusters);
-        const label = `${group.length} lugares cercanos: ${entries.map((e) => e.name).join(", ")}. Acercar el mapa`;
+        const label = tRef.current("cluster", { count: group.length, names: entries.map((e) => e.name).join(", ") });
         const el = cluster.getElement();
         el?.setAttribute("title", label);
         el?.setAttribute("aria-label", label);
@@ -152,7 +159,7 @@ export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSe
         if (visible && !layer.hasLayer(entry.marker)) {
           layer.addLayer(entry.marker);
           // Re-adding creates a new icon element: restore its title, label and selection state.
-          applySelection(entry, id === selected);
+          applySelection(entry, id === selected, tRef.current);
         } else if (!visible && layer.hasLayer(entry.marker)) {
           layer.removeLayer(entry.marker);
         }
@@ -235,7 +242,7 @@ export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSe
         onSelectRef.current?.(id);
       });
       entry.marker.addTo(layer);
-      applySelection(entry, id === selectedId);
+      applySelection(entry, id === selectedId, tRef.current);
       markersRef.current.set(id, entry);
     }
     appliedRef.current = selectedId ?? null;
@@ -265,9 +272,9 @@ export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSe
     const previous = appliedRef.current;
     if (previous !== selectedSiteId) {
       const before = previous ? markers.get(previous) : undefined;
-      if (before) applySelection(before, false);
+      if (before) applySelection(before, false, tRef.current);
       const after = selectedSiteId ? markers.get(selectedSiteId) : undefined;
-      if (after) applySelection(after, true);
+      if (after) applySelection(after, true, tRef.current);
       appliedRef.current = selectedSiteId;
       reclusterRef.current();
     }
@@ -278,12 +285,19 @@ export function MapView({ siteIds, tripSiteIds = [], selectedSiteId = null, onSe
     if (!map.getBounds().contains(pos)) map.panTo(pos, { animate: !prefersReducedMotion() });
   }, [selectedSiteId, siteKey, tripKey]);
 
+  // Said only when true: some marker on this map is approximate; «Demo» goes with the prototype
+  // notice and leaves with it (NEXT_PUBLIC_DEMO_NOTICE, lib/demo-notice.ts).
+  const approximate = siteIds.some((id) => getSite(id)?.coordinates.approximate);
+  const cornerNote = [approximate && t("approximateNote"), DEMO_NOTICE && t("demo")].filter(Boolean).join(" · ");
+
   return (
-    <div role="region" aria-label="Mapa de lugares" className={`relative isolate min-h-64 overflow-hidden rounded-2xl border border-stone ${className}`}>
-      <div ref={containerRef} className="h-full min-h-64 w-full bg-surface-muted" />
-      <p className="pointer-events-none absolute right-2 top-2 z-[1000] rounded-md bg-surface/90 px-2 py-1 text-xs font-medium text-ink-muted">
-        Ubicaciones aproximadas · Demo
-      </p>
+    <div role="region" aria-label={t("region")} className={`relative isolate min-h-40 overflow-hidden rounded-card border border-stone ${className}`}>
+      <div ref={containerRef} className="h-full min-h-40 w-full bg-surface-muted" />
+      {cornerNote && (
+        <p className="pointer-events-none absolute right-2 top-2 z-[1000] rounded-control bg-surface/90 px-2 py-1 text-caption font-medium text-ink-muted">
+          {cornerNote}
+        </p>
+      )}
     </div>
   );
 }

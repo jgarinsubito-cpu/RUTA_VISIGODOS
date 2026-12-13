@@ -1,5 +1,5 @@
 -- Ruta Visigoda · instalación completa de la base de datos en un proyecto Supabase NUEVO.
--- Son las siete migraciones de migrations/ unidas en orden. No editar a mano: si cambia una
+-- Son las ocho migraciones de migrations/ unidas en orden. No editar a mano: si cambia una
 -- migración, regenerar desde web/supabase con:
 --   for f in migrations/*.sql; do echo "-- $f"; cat "$f"; done  (o el comando del commit que lo creó)
 -- Uso: Supabase → SQL Editor → New query → pegar todo → Run. Se puede ejecutar más de una vez.
@@ -468,3 +468,16 @@ drop policy if exists "stop_videos_delete_staff" on storage.objects;
 create policy "stop_videos_delete_staff" on storage.objects
   for delete to authenticated
   using (bucket_id = 'stop-videos' and (select public.is_staff()));
+
+
+-- ======================================================================
+-- 20261208120000_stop_videos_vtt.sql
+-- ======================================================================
+
+-- Subtitles (WebVTT) for the videos of stops. The importer's --subir-medios uploads them to
+-- stop-videos next to each MP4 and its JPG cover (/media/video/ in src/lib/media-store.ts), and the
+-- player reads them from the store's domain (<video crossOrigin="anonymous">). Apply after
+-- 20261202120000_stop_videos.sql.
+update storage.buckets
+  set allowed_mime_types = array['video/mp4', 'image/jpeg', 'text/vtt']
+  where id = 'stop-videos';

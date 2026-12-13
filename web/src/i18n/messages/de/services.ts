@@ -1,0 +1,126 @@
+/** Namespace "services" in German. Mirrors es/services.ts key for key. */
+import type { NamespaceMessages } from "@/i18n/types";
+
+const messages: NamespaceMessages<"services"> = {
+  "meta.title": "Dienstleistungen",
+  "meta.description": "Essen, übernachten, Auto mieten, Führungen und weitere Dienstleistungen auf der westgotischen Route von Toledo.",
+
+  // Public ranking criteria (Reglamento (UE) 2019/1150), in order.
+  "ranking.1": "Zuerst die Dienstleistungen, die mit einem Ort Ihrer Tour an diesem Tag verbunden sind (die Führung durch die Fundstätte, das Restaurant direkt daneben).",
+  "ranking.2":
+    "Danach die, die laut ihren überprüften Öffnungszeiten zu der Uhrzeit geöffnet haben, zu der Sie sie brauchen. Die ohne überprüfte Öffnungszeiten kommen danach, geschlossene erscheinen nicht.",
+  "ranking.3": "Wenn Sie mit Familie reisen oder stufenlosen Zugang brauchen, zuerst die, die das erfüllen.",
+  "ranking.4": "Zuletzt die Entfernung zu dem Ort, an dem Sie zu diesem Zeitpunkt sein werden.",
+  "ranking.5": "Sponsoring oder die Mitgliedschaft im Netzwerk ändern diese Reihenfolge nicht. Gesponsertes wird als solches gekennzeichnet.",
+
+  // Why a service appears (ranking reasons).
+  "reason.linked": "Verbunden mit {sites}",
+  "reason.open": "Laut überprüften Öffnungszeiten zu dieser Uhrzeit geöffnet",
+  "reason.family": "Für Familien geeignet",
+  "reason.stepFree": "Stufenloser Zugang überprüft",
+  "reason.meters": "{m} m entfernt",
+  "reason.km": "Etwa {km} km entfernt",
+
+  // Where the visitor will be when a slot comes.
+  "where.near": "in der Nähe von {site}",
+  "where.after": "nach {site}",
+  "where.overnight": "um Tag {day} in {town} zu beginnen",
+  "where.car": "für die Tour, in der Nähe von {town}",
+  "when.lunch": "Gegen {time} Uhr, {where}.",
+  "when.other": "{where}.",
+
+  // Service card.
+  "card.example": "Beispiel",
+  "card.exampleTitle": "Beispieldienstleistung: kein echtes Unternehmen",
+  "card.exampleSr": ": kein echtes Unternehmen",
+  "card.sponsored": "Gesponsert",
+  "card.sponsoredTitle": "Bezahlte Sichtbarkeit: ändert die Reihenfolge nicht",
+  "card.exampleBadge": "Beispiel: kein echtes Unternehmen",
+  "card.sponsoredBadge": "Gesponsert · Bezahlte Sichtbarkeit: ändert die Reihenfolge nicht",
+  "card.checked.demo": "Beispiel zum Testen des Planers: kein echtes Unternehmen.",
+  "card.checked.never": "Daten nicht mit dem Unternehmen überprüft: Bestätigen Sie sie, bevor Sie hingehen.",
+  "card.checked.stale": "Daten am {date} überprüft, vor mehr als 90 Tagen: Sie können sich geändert haben.",
+  "card.checked.ok": "Daten am {date} mit dem Unternehmen überprüft.",
+  "card.price.1": "Günstig",
+  "card.price.2": "Mittlere Preisklasse",
+  "card.price.3": "Gehobene Preisklasse",
+  "card.price.4": "Sehr gehobene Preisklasse",
+  "card.reasons": "Warum es hier erscheint",
+  "card.price": "Preis",
+  "card.hours": "Öffnungszeiten",
+  "card.booking": "Reservierung",
+  "card.bookable": "Vorab reservierbar, direkt beim Unternehmen",
+  "card.notBookable": "Keine Reservierung",
+  "card.address": "Adresse",
+  "card.book": "Reservieren",
+  "card.bookSr": " auf der Website von {name} (öffnet in einem neuen Tab)",
+  "card.call": "Anrufen",
+  "card.callSr": " bei {name}",
+  "card.web": "Website",
+  "card.webSr": " von {name} (öffnet in einem neuen Tab)",
+  "card.email": "E-Mail",
+  "card.emailSr": " an {name}",
+
+  // /servicios directory.
+  "directory.eyebrow": "Dienstleistungen",
+  "directory.title": "Essen, übernachten und unterwegs sein entlang der Route",
+  "directory.intro": "Unternehmen des Netzwerks in Toledo und Umgebung. Um sie im richtigen Moment zu Ihrer Reise hinzuzufügen, planen Sie Ihre Tour und wählen Sie sie Tag für Tag aus in",
+  "directory.introLink": "Meine Reise",
+  "directory.examples":
+    "Die als „Beispiel“ gekennzeichneten Dienstleistungen dienen zum Testen des Planers: Es sind keine echten Unternehmen. Sie werden durch die Unternehmen ersetzt, die dem Netzwerk beitreten.",
+  "directory.empty": "Dem Netzwerk sind noch keine Unternehmen beigetreten.",
+  "directory.googleOnly": "Restaurants, Unterkünfte, Parkplätze und Apotheken in der Nähe jedes Ortes der Route, laut Google Maps.",
+  "directory.googleNote": "Die Ergebnisse unter {link} folgen diesen Kriterien nicht: Die Reihenfolge bestimmt Google.",
+  "directory.type": "Art",
+  "directory.allTypes": "Alle",
+  "directory.town": "Ort",
+  "directory.allTowns": "Alle",
+  "directory.none": "An diesem Ort gibt es keine Dienstleistungen dieser Art.",
+  "directory.rankingTitle": "Wie wir die Dienstleistungen ordnen",
+  "directory.rankingIntro":
+    "Diese Kriterien gelten für die Unternehmen des Netzwerks. Wenn der Planer Ihnen vorschlägt, wo Sie essen, übernachten oder welche Führung Sie machen können, folgt er ihnen in dieser Reihenfolge:",
+  "directory.neverSponsored":
+    "Inhalte zum Kulturerbe (Geschichten, Infoseiten, Audios und Antworten Ihres Guides) werden nie gesponsert. Die Daten jedes Unternehmens tragen das Datum, an dem sie mit ihm überprüft wurden; die App reserviert nicht und kassiert nicht: Sie reservieren direkt beim jeweiligen Unternehmen.",
+  "directory.join": "Sie haben ein Unternehmen an der Route und möchten hier erscheinen? Jedes Unternehmen, das die Bedingungen erfüllt, kann beitreten: Schreiben Sie an",
+
+  // Services in Mi viaje.
+  "trip.title": "Dienstleistungen für Ihre Reise",
+  "trip.intro": "Wo Sie essen, übernachten, ein Auto mieten können und welche Führungen es an Ihren Stationen gibt. Die App reserviert nicht und kassiert nicht: Sie reservieren beim jeweiligen Unternehmen.",
+  "trip.howWeOrder": "Wie wir die Dienstleistungen ordnen",
+  "trip.yourDay": "Ihr Tag",
+  "trip.day": "Tag {day}",
+  "slot.lunch": "Essen",
+  "slot.overnight": "Übernachten",
+  "slot.car": "Autovermietung",
+  "slot.label": "{slot}, Tag {day}",
+  "choose.lunch": "Hier essen",
+  "choose.overnight": "Hier übernachten",
+  "choose.car": "Dieses Auto wählen",
+  "choose.activity": "Zum Tag hinzufügen",
+  "trip.removeFromTrip": "Aus der Reise entfernen",
+  "trip.removeFromDay": "Aus dem Tag entfernen",
+  "trip.otherOptions": "Weitere Optionen ansehen ({count})",
+  "trip.noneHere": "Für diesen Zweck gibt es in der Gegend noch keine Unternehmen des Netzwerks.",
+  "trip.activitiesLabel": "Führungen und Erlebnisse, Tag {day}",
+  "trip.activitiesTitle": "Führungen und Erlebnisse an Ihren Stationen",
+  "trip.nearby": "In der Nähe Ihrer Stationen: Parkplätze, Cafés, Touristeninformation ({count})",
+  "nearby.cat.comer": "Essen",
+  "nearby.cat.dormir": "Übernachten",
+  "nearby.cat.aparcar": "Parken",
+  "nearby.cat.farmacia": "Apotheke",
+  "nearby.link.comer": "Restaurants",
+  "nearby.link.dormir": "Unterkünfte",
+  "nearby.link.aparcar": "Parkplätze",
+  "nearby.link.farmacia": "Apotheken",
+  "nearby.query.comer": "Restaurants",
+  "nearby.query.dormir": "Unterkunft",
+  "nearby.query.aparcar": "Parkplatz",
+  "nearby.query.farmacia": "Apotheke",
+  "nearby.search": "{category} in der Nähe von {name}, {town}",
+  "nearbyFinder.title": "Dienstleistungen in der Nähe, laut Google Maps",
+  "nearbyFinder.introNetwork":
+    "Restaurants, Unterkünfte, Parkplätze und Apotheken in der Nähe jedes Ortes der Route. Es sind keine Unternehmen des Netzwerks: Google Maps zeigt sie an und bestimmt auch die Reihenfolge, vom nächsten zum entferntesten. „Wie wir die Dienstleistungen ordnen“ gilt nur für die Unternehmen des Netzwerks.",
+  "nearbyFinder.intro": "Wählen Sie einen Ort der Route und wonach Sie suchen. Google Maps zeigt die Ergebnisse an und bestimmt ihre Reihenfolge, vom nächsten zum entferntesten.",
+};
+
+export default messages;

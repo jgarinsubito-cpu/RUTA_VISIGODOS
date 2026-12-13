@@ -1,6 +1,6 @@
 /**
- * In-app hand-off of a question from Explorar to /asistente. Only a question the visitor typed or
- * tapped in this tab is sent automatically; an /asistente?q= link from anywhere else only
+ * In-app hand-off of a question from Explorar to /tu-guia. Only a question the visitor typed or
+ * tapped in this tab is sent automatically; a /tu-guia?q= link from anywhere else only
  * prefills the composer, so a crafted link cannot send a message on the visitor's behalf.
  */
 const KEY = "ruta-visigoda:ask";

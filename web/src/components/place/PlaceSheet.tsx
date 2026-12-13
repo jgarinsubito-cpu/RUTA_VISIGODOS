@@ -11,6 +11,7 @@ import { getSite } from "@/data/content";
 import { useFocusTrap } from "@/lib/useFocusTrap";
 import { useSheetFlag } from "@/lib/useSheetFlag";
 import { IconChevronLeft, IconClose } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
 import { PlacePanel } from "./PlacePanel";
 
 export function PlaceSheet({
@@ -22,12 +23,14 @@ export function PlaceSheet({
   onClose: () => void;
   variant: "fullscreen" | "bottom";
 }) {
+  const t = useT("place");
+  const common = useT("common");
   const ref = useRef<HTMLDivElement>(null);
   const titleId = useId();
   // Stays active under a proposal review: the stacked trap hands keys to the dialog on top.
   useFocusTrap(ref, true, onClose);
   useSheetFlag();
-  const name = getSite(siteId)?.name ?? "Lugar";
+  const name = getSite(siteId)?.name ?? t("fallbackName");
 
   const panel = (
     <div className="min-h-0 flex-1">
@@ -50,13 +53,13 @@ export function PlaceSheet({
             type="button"
             data-autofocus
             onClick={onClose}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full pl-1 pr-3 text-sm font-semibold text-primary hover:bg-surface-muted"
+            className="back-link ml-0 shrink-0 self-center"
           >
             <IconChevronLeft width={20} height={20} />
-            Volver al chat
+            {t("backToChat")}
           </button>
-          <p id={titleId} className="min-w-0 flex-1 truncate text-right text-sm font-semibold text-ink-muted">
-            <span className="sr-only">Ficha del lugar: </span>
+          <p id={titleId} className="min-w-0 flex-1 truncate text-right text-caption font-semibold text-ink-muted">
+            <span className="sr-only">{t("sheetTitle")} </span>
             {name}
           </p>
         </div>
@@ -74,20 +77,20 @@ export function PlaceSheet({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-2xl bg-ivory pb-[env(safe-area-inset-bottom)] shadow-xl"
+        className="relative flex h-[88dvh] w-full flex-col overflow-hidden rounded-t-sheet bg-ivory pb-[env(safe-area-inset-bottom)] shadow-overlay"
       >
         <div className="flex items-center justify-between gap-2 border-b border-stone bg-surface px-4 pb-1.5 pt-2">
           <span aria-hidden="true" className="absolute left-1/2 top-1.5 h-1 w-10 -translate-x-1/2 rounded-full bg-stone" />
-          <p id={titleId} className="min-w-0 truncate pt-1 text-sm font-semibold text-ink">
+          <p id={titleId} className="min-w-0 truncate pt-1 text-body font-semibold text-ink">
             {name}
           </p>
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-ink-muted hover:bg-surface-muted hover:text-ink"
+            className="inline-flex min-h-target shrink-0 items-center gap-1.5 rounded-control px-3 text-body font-semibold text-ink hover:bg-surface-muted"
           >
             <IconClose width={18} height={18} />
-            Cerrar
+            {common("close")}
           </button>
         </div>
         {panel}

@@ -40,8 +40,8 @@ En `contenidos/ruta.json`, dentro de la parada:
 ]
 ```
 
-- `file` es un archivo de `contenidos/podcast/`. La duración se mide sola. `--copiar-medios` lo copia a `web/public/media/podcast`.
-- `image` (opcional) es la foto de quien habla en el lugar donde lo cuenta: un JPG o WebP apaisado (16:9, unos 1280 × 720) en `contenidos/podcast/`, normalmente una captura del vídeo de la entrevista. Necesita `imageAlt`, que dice quién aparece y dónde; sin él, la foto no se importa. Entra en la descarga sin conexión.
+- `file` es un archivo de `podcast/` dentro de la carpeta `--origen` del importador (los medios no van a git; en el repositorio del autor están en `contenidos/podcast/`). La duración se mide sola. `--copiar-medios` lo copia a `web/public/media/podcast`; `--subir-medios` sube el MP3 al almacén `stop-audio` y la foto a `place-images`, los dos con el prefijo `podcast/`.
+- `image` (opcional) es la foto de quien habla en el lugar donde lo cuenta: un JPG o WebP apaisado (16:9, unos 1280 × 720) en `contenidos/podcast/`, normalmente una captura del vídeo de la entrevista, en la misma carpeta `podcast/`. Necesita `imageAlt`, que dice quién aparece y dónde; sin él, la foto no se importa. Entra en la descarga sin conexión.
 - Un pódcast sin archivo o sin transcripción no se importa. El informe lo lista en «Pódcast».
 
 También se pueden añadir o corregir a mano en `/admin`, en la ficha de la parada, sección «Pódcast».

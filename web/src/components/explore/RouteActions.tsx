@@ -3,7 +3,8 @@
  * Route detail actions. "Adaptar esta ruta" asks the planner for a proposal and hands it to the
  * review dialog (ProposalReview); the trip only changes if the visitor accepts there.
  */
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useT } from "@/components/shell/I18nProvider";
 import { getRoute } from "@/data/content";
 import { proposeFromRoute } from "@/domain/planner";
 import { actions, getAppState, useAppState } from "@/state/store";
@@ -11,6 +12,7 @@ import { IconChat, IconHeadphones, IconRoute, IconTrip } from "@/components/shel
 import { assistantHref } from "./AskComposer";
 
 export function RouteActions({ routeId }: { routeId: string }) {
+  const t = useT("explore");
   const route = getRoute(routeId);
   const pending = useAppState((s) => s.pendingProposal !== null);
   const following = useAppState((s) => s.trip.sourceRouteId === routeId && s.trip.stops.length > 0);
@@ -23,55 +25,53 @@ export function RouteActions({ routeId }: { routeId: string }) {
     try {
       actions.propose(proposeFromRoute(getAppState().trip, route));
     } catch {
-      actions.notify("No se pudo calcular la ruta para tu viaje. Inténtalo de nuevo.");
+      actions.notify(t("route.error"));
     }
   }
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+      {/* One primary, the two ways to do the route side by side, asking as plain text (4.4). */}
+      <div className="grid grid-cols-1 gap-2 md:flex md:flex-wrap md:items-center">
         <button
           type="button"
           onClick={adapt}
           disabled={pending}
           aria-describedby={`route-adapt-help-${route.id}`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 btn-primary rounded-full px-5 text-sm font-semibold disabled:cursor-not-allowed"
+          className="btn btn-primary"
         >
           <IconTrip width={18} height={18} />
-          Adaptar esta ruta
+          {t("route.adapt")}
         </button>
         <Link
-          href={assistantHref(`Cuéntame sobre la ruta «${route.name}»`)}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stone bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-muted"
-        >
-          <IconChat width={18} height={18} />
-          Preguntar sobre esta ruta
-        </Link>
-        <Link
           href={`/rutas/${route.slug}/recorrido`}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stone bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-muted"
+          className="btn btn-secondary gap-1.5"
         >
           <IconHeadphones width={18} height={18} />
-          Recorrido guiado
+          {t("route.guided")}
         </Link>
         {route.transport === "car" && (
-          <Link
-            href={`/rutas/${route.slug}/coche`}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stone bg-surface px-5 text-sm font-semibold text-ink hover:bg-surface-muted"
-          >
+          <Link href={`/rutas/${route.slug}/coche`} className="btn btn-secondary gap-1.5">
             <IconRoute width={18} height={18} />
-            Modo coche
+            {t("route.car")}
           </Link>
         )}
+        <Link
+          href={assistantHref(t("route.askPrompt", { name: route.name }))}
+          className="btn btn-tertiary justify-self-start"
+        >
+          <IconChat width={18} height={18} />
+          {t("route.ask")}
+        </Link>
       </div>
-      <p id={`route-adapt-help-${route.id}`} className="text-xs text-ink-muted">
+      <p id={`route-adapt-help-${route.id}`} className="text-caption text-ink-muted">
         {pending
-          ? "Hay un cambio pendiente de revisar. Acéptalo o descártalo antes de adaptar otra ruta."
+          ? t("route.help.pending")
           : following
-            ? "Tu viaje ya sigue esta ruta. Puedes volver a adaptarla con tu fecha y horario actuales."
+            ? t("route.help.following")
             : hasStops
-              ? "Verás antes y después: la ruta sustituiría las paradas de tu viaje actual. Nada cambia hasta que aceptes."
-              : "Calcularemos horarios con tu fecha y hora de inicio. Nada cambia hasta que aceptes."}
+              ? t("route.help.replace")
+              : t("route.help.new")}
       </p>
     </div>
   );

@@ -6,8 +6,8 @@
  *
  * Paused on guided-tour screens: the tour detects arrival at its own stops.
  */
-import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { usePathname } from "@/i18n/navigation";
 import { getSite, sites } from "@/data/content";
 import { nextNearbyAlert, stillNear } from "@/domain/nearby";
 import { useGeolocation } from "@/lib/useGeolocation";

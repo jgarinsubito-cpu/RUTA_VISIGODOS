@@ -1,20 +1,24 @@
 "use client";
 /**
- * The 360° videos of a stop. Each one is a card with its name, length, description and credit;
- * the viewer (three.js) and the video load only when the visitor opens it. Inside, the visitor
- * looks around by dragging, with the arrow keys, or by moving the phone (opt-in: iPhone asks for
- * permission). Phones and "save data" connections get the light version.
+ * The 360° videos of a stop, each with its name, length, description and credit; the viewer
+ * (three.js) and the video load only when the visitor opens it, in the frame the cover already
+ * holds. Inside, the visitor looks around by dragging, with the arrow keys, with the buttons under
+ * the picture, or by moving the phone (opt-in: iPhone asks for permission). Phones and "save data" connections get the light version.
  *
  * The videos are streamed: they are not part of an offline download (docs/VIDEO360.md).
  */
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { StopVideo360 } from "@/domain/types";
 import { IconPause, IconPlay, IconSpeaker } from "@/components/shell/icons";
+import { useT } from "@/components/shell/I18nProvider";
+import type { T } from "@/i18n/types";
+import { CONTROL, FullscreenButton, turnLook, useFullscreen, VIEW_FRAME, VIEW_WRAP, ViewControls, zoomLook } from "./ViewerControls";
 
-function formatLength(seconds: number): string {
-  const m = Math.floor(seconds / 60);
-  const s = seconds % 60;
-  return m > 0 ? `${m} min${s ? ` ${s} s` : ""}` : `${s} s`;
+function formatLength(seconds: number, t: T<"tour">): string {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds % 60;
+  if (minutes === 0) return t("video.length.sec", { seconds: rest });
+  return rest ? t("video.length.minSec", { minutes, seconds: rest }) : t("video.length.min", { minutes });
 }
 
 /** The light version on phones and when the browser asks to save data. */
@@ -34,7 +38,10 @@ const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(mi
 
 /** The viewer itself: a sphere textured with the video, seen from inside. */
 function Viewer({ video, onClose }: { video: StopVideo360; onClose: () => void }) {
+  const t = useT("tour");
   const box = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const fullscreen = useFullscreen(wrap);
   const media = useRef<HTMLVideoElement>(null);
   const look = useRef({ lon: video.startYaw ?? 0, lat: 0, fov: 75 });
   const gyro = useRef<{ alpha0: number; lon0: number } | null>(null);
@@ -43,7 +50,6 @@ function Viewer({ video, onClose }: { video: StopVideo360; onClose: () => void }
   const [muted, setMuted] = useState(false);
   const [gyroOn, setGyroOn] = useState(false);
   const gyroAvailable = useSyncExternalStore(noSubscribe, hasGyro, () => false);
-  const canFullscreen = useSyncExternalStore(noSubscribe, () => Boolean(document.fullscreenEnabled), () => false);
 
   useEffect(() => {
     const el = box.current;
@@ -208,18 +214,24 @@ function Viewer({ video, onClose }: { video: StopVideo360; onClose: () => void }
     e.preventDefault();
   }
 
-  const btn = "relative grid h-11 min-w-11 place-items-center rounded-full bg-surface/90 text-ink shadow-sm hover:bg-surface";
+  /** A button press: change the view and keep moving the phone in step (the loop draws it). */
+  function act(change: () => void) {
+    const lon = look.current.lon;
+    change();
+    if (gyro.current) gyro.current.lon0 += look.current.lon - lon;
+  }
 
   return (
     <div className="flex flex-col gap-2">
+      <div ref={wrap} className={VIEW_WRAP}>
       <div
         ref={box}
         tabIndex={0}
         role="application"
-        aria-roledescription="visor 360°"
-        aria-label={`Vídeo 360°: ${video.name}. Arrastra o usa las flechas para mirar alrededor, + y − para acercar, espacio para reproducir o pausar.`}
+        aria-roledescription={t("video.roledescription")}
+        aria-label={t("video.label", { name: video.name })}
         onKeyDown={onKey}
-        className="relative h-72 w-full cursor-grab overflow-hidden rounded-xl bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:cursor-grabbing md:h-[28rem] [&:fullscreen]:h-full [&:fullscreen]:rounded-none"
+        className={`${VIEW_FRAME} cursor-grab bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:cursor-grabbing`}
       >
         <video
           ref={media}
@@ -236,57 +248,52 @@ function Viewer({ video, onClose }: { video: StopVideo360; onClose: () => void }
           className="hidden"
         />
         {status !== "ready" && (
-          <p role="status" className="absolute inset-0 grid place-items-center p-4 text-center text-sm text-surface">
-            {status === "loading" ? "Cargando el visor 360°…" : "No se pudo cargar el vídeo. Comprueba la conexión."}
+          <p role="status" className="absolute inset-0 grid place-items-center p-4 text-center text-caption text-surface">
+            {status === "loading" ? t("video.loading") : t("video.failed")}
           </p>
         )}
-        <div className="absolute inset-x-2 bottom-2 flex gap-2">
-          <button type="button" onClick={togglePlay} className={btn} aria-label={playing ? "Pausar" : "Reproducir"} title={playing ? "Pausar" : "Reproducir"}>
-            {playing ? <IconPause width={20} /> : <IconPlay width={20} />}
+      </div>
+      <ViewControls
+        onTurn={(dir) => act(() => turnLook(look.current, dir))}
+        onZoom={(dir) => act(() => zoomLook(look.current, dir))}
+        onReset={() => act(() => (look.current = { lon: video.startYaw ?? 0, lat: 0, fov: 75 }))}
+      >
+        <button type="button" onClick={togglePlay} className={CONTROL}>
+          {playing ? <IconPause width={18} /> : <IconPlay width={18} />}
+          {playing ? t("pause") : t("play")}
+        </button>
+        <button type="button" onClick={() => setMuted((m) => !m)} className={CONTROL} aria-pressed={muted}>
+          <IconSpeaker width={18} />
+          {t("video.mute")}
+        </button>
+        {gyroAvailable && (
+          <button type="button" onClick={toggleGyro} className={CONTROL} aria-pressed={gyroOn}>
+            {gyroOn ? t("video.gyroOff") : t("video.gyroOn")}
           </button>
-          <button type="button" onClick={() => setMuted((m) => !m)} className={btn} aria-label="Silenciar" aria-pressed={muted} title={muted ? "Activar sonido" : "Silenciar"}>
-            <IconSpeaker width={20} />
-            {muted && <span aria-hidden className="absolute h-0.5 w-6 rotate-45 rounded bg-ink" />}
-          </button>
-          {gyroAvailable && (
-            <button type="button" onClick={toggleGyro} className={`${btn} w-auto px-3 text-sm font-semibold`} aria-pressed={gyroOn}>
-              {gyroOn ? "Mover con el dedo" : "Mover con el móvil"}
-            </button>
-          )}
-          {canFullscreen && (
-            <button
-              type="button"
-              onClick={() => (document.fullscreenElement ? document.exitFullscreen() : box.current?.requestFullscreen())}
-              className={`${btn} ml-auto`}
-              aria-label="Pantalla completa"
-              title="Pantalla completa"
-            >
-              <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
-                <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
-              </svg>
-            </button>
-          )}
-        </div>
+        )}
+        <FullscreenButton fullscreen={fullscreen} />
+      </ViewControls>
       </div>
       <button
         type="button"
         onClick={onClose}
-        className="inline-flex min-h-11 items-center self-start rounded-full border border-stone px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+        className="btn btn-secondary self-start"
       >
-        Cerrar el vídeo
+        {t("video.close")}
       </button>
     </div>
   );
 }
 
 function Video({ video }: { video: StopVideo360 }) {
+  const t = useT("tour");
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
-    <li className="flex flex-col gap-2 rounded-2xl border border-stone bg-surface p-3">
+    <li className="flex flex-col gap-2">
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <h3 className="text-sm font-semibold text-ink">{video.name}</h3>
-        <span className="text-xs text-ink-muted">Vídeo 360° · {formatLength(video.durationSeconds)}</span>
+        <h3 className="text-body font-semibold text-ink">{video.name}</h3>
+        <span className="text-caption text-ink-muted">{t("video.meta", { length: formatLength(video.durationSeconds, t) })}</span>
       </div>
       {open ? (
         <Viewer
@@ -297,32 +304,30 @@ function Video({ video }: { video: StopVideo360 }) {
           }}
         />
       ) : (
-        <button
-          ref={toggle}
-          type="button"
-          onClick={() => setOpen(true)}
-          className="inline-flex min-h-11 items-center self-start rounded-full border border-stone px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
-        >
-          Ver en 360°
-        </button>
+        <div className={`${VIEW_FRAME} grid place-items-center bg-surface-muted`}>
+          <button ref={toggle} type="button" onClick={() => setOpen(true)} className="btn btn-secondary bg-surface">
+            {t("video.open")}
+          </button>
+        </div>
       )}
-      <p className="text-sm leading-relaxed text-ink">{video.description}</p>
-      {video.credit && <p className="text-xs text-ink-muted">{video.credit}</p>}
+      <p className="text-body leading-relaxed text-ink">{video.description}</p>
+      {video.credit && <p className="text-caption text-ink-muted">{video.credit}</p>}
     </li>
   );
 }
 
 export function StopVideos360({ videos }: { videos: readonly StopVideo360[] }) {
+  const t = useT("tour");
   if (videos.length === 0) return null;
   return (
-    <section aria-label="Vídeos 360°" className="flex flex-col gap-2">
-      <h3 className="font-display text-lg text-ink">En 360°</h3>
-      <ul className="flex flex-col gap-3">
+    <section aria-label={t("video.sectionLabel")} className="flex flex-col gap-2">
+      <h3 className="font-display text-title text-ink">{t("video.heading")}</h3>
+      <ul className="flex flex-col gap-8">
         {videos.map((v) => (
           <Video key={v.src} video={v} />
         ))}
       </ul>
-      <p className="text-xs text-ink-muted">Los vídeos 360° necesitan conexión: no se guardan al descargar el recorrido. Mejor con wifi.</p>
+      <p className="text-caption text-ink-muted">{t("video.note")}</p>
     </section>
   );
 }

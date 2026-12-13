@@ -3,7 +3,7 @@
  * the lunch break comes, where to sleep before the next day, a rental car on the first day, the
  * guided visits and experiences of the day's places, and other services near them.
  *
- * Order (public, Reglamento (UE) 2019/1150 — see RANKING_CRITERIA):
+ * Order (public, Reglamento (UE) 2019/1150 — see rankingCriteria):
  *  1. linked to a place of that day;
  *  2. open at that time according to its checked hours (unknown hours go after; closed ones are left out);
  *  3. suited to the visitor (families, step-free access) when they asked for it;
@@ -17,15 +17,17 @@ import { addDays, tripDays } from "./planner";
 import { isoWeekday, parseClock } from "./time";
 import { estimateTravelProvider, type TravelTimeProvider } from "./travel";
 import type { Coordinates, Service, ServiceCategory, ServiceSlot, Site, SiteId, Trip, TripStop } from "./types";
+import { INTL_TAG } from "@/i18n/locales";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
 
-/** The criteria, in order, as the app explains them to visitors and businesses. */
-export const RANKING_CRITERIA = [
-  "Primero, los servicios vinculados a un lugar de tu recorrido de ese día (la visita guiada del yacimiento, el restaurante junto a él).",
-  "Después, los que según su horario comprobado abren a la hora en que los necesitas. Los que no tienen horario comprobado van detrás y los cerrados no aparecen.",
-  "Si viajas en familia o necesitas acceso sin escalones, antes los que lo cumplen.",
-  "Por último, la distancia a donde estarás en ese momento.",
-  "Patrocinar o estar adherido a la red no cambia este orden. Lo patrocinado se rotula como tal.",
-] as const;
+/** Message keys of the criteria, in order, as the app explains them to visitors and businesses. */
+export const RANKING_CRITERIA_KEYS = ["ranking.1", "ranking.2", "ranking.3", "ranking.4", "ranking.5"] as const;
+
+/** The public ranking criteria, in order, worded in the translator's language. */
+export function rankingCriteria(t: T<"services"> = activeT("services")): string[] {
+  return RANKING_CRITERIA_KEYS.map((key) => t(key));
+}
 
 /** Data older than this is shown with a warning. */
 export const STALE_DAYS = 90;
@@ -70,6 +72,8 @@ export interface SuggestOptions {
   limit?: number;
   /** "Today" for staleness (tests). */
   now?: number;
+  /** Translator for reasons and places; rendering code passes its own (useT). */
+  t?: T<"services">;
 }
 
 const NEARBY: ServiceCategory[] = ["cafe", "parking", "tourist-office", "shop", "transport"];
@@ -77,6 +81,14 @@ const NEARBY: ServiceCategory[] = ["cafe", "parking", "tourist-office", "shop", 
 export const LUNCH_MAX_KM: Record<Trip["context"]["transport"], number> = { car: 10, walk: 1.5 };
 /** How far "near the day's places" reaches. */
 const NEARBY_KM = 1.5;
+
+/**
+ * The contact a visitor is shown. A demo service is not a real business, so its placeholder links
+ * (kept only because every published service needs a contact) never reach the page.
+ */
+export function shownContact(service: Service): Service["contact"] {
+  return service.demo ? {} : service.contact;
+}
 
 export function isStale(service: Service, now = Date.now()): boolean {
   if (service.demo) return false;
@@ -106,10 +118,16 @@ interface RankContext {
   travel: TravelTimeProvider;
   siteName: (id: SiteId) => string;
   now: number;
+  /** Translator for the reasons (the active language when absent). */
+  t?: T<"services">;
 }
 
 /** Rank services by the public criteria; closed ones are left out. */
 export function rankServices(list: readonly Service[], ctx: RankContext): ServiceSuggestion[] {
+  const t = ctx.t ?? activeT("services");
+  const tag = INTL_TAG[t.locale];
+  const and = new Intl.ListFormat(tag, { type: "conjunction" });
+  const oneDecimal = new Intl.NumberFormat(tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const scored = list
     .map((service) => {
       const open = openAt(service, ctx.date, ctx.time);
@@ -117,11 +135,11 @@ export function rankServices(list: readonly Service[], ctx: RankContext): Servic
       const fitsVisitor = (!ctx.family || service.familyFriendly === true) && (!ctx.stepFree || (service.access.status === "verified" && service.access.stepFree === true));
       const km = ctx.travel.distanceKm(ctx.near, service.coordinates, ctx.transport);
       const reasons: string[] = [];
-      if (linkedTo.length) reasons.push(`Vinculado a ${linkedTo.map(ctx.siteName).join(" y ")}`);
-      if (open === true) reasons.push("Abierto a esa hora según su horario comprobado");
-      if (ctx.family && service.familyFriendly) reasons.push("Adecuado para familias");
-      if (ctx.stepFree && service.access.status === "verified" && service.access.stepFree) reasons.push("Acceso sin escalones comprobado");
-      reasons.push(km < 1 ? `A ${Math.max(100, Math.round(km * 10) * 100)} m` : `A unos ${km.toFixed(1).replace(".", ",")} km`);
+      if (linkedTo.length) reasons.push(t("reason.linked", { sites: and.format(linkedTo.map(ctx.siteName)) }));
+      if (open === true) reasons.push(t("reason.open"));
+      if (ctx.family && service.familyFriendly) reasons.push(t("reason.family"));
+      if (ctx.stepFree && service.access.status === "verified" && service.access.stepFree) reasons.push(t("reason.stepFree"));
+      reasons.push(km < 1 ? t("reason.meters", { m: Math.max(100, Math.round(km * 10) * 100) }) : t("reason.km", { km: oneDecimal.format(km) }));
       return { service, reasons, km, open, stale: isStale(service, ctx.now), linked: linkedTo.length > 0, fitsVisitor };
     })
     .filter((x) => x.open !== false);
@@ -148,11 +166,12 @@ export function suggestForTrip(trip: Trip, options: SuggestOptions = {}): DaySer
   const travel = options.travel ?? estimateTravelProvider;
   const limit = options.limit ?? 3;
   const now = options.now ?? Date.now();
+  const t = options.t ?? activeT("services");
   const { context } = trip;
   const days = tripDays(context);
   const of = (cats: ServiceCategory[]) => all.filter((s) => cats.includes(s.category));
   const siteName = (id: SiteId) => getSite(id)?.name ?? id;
-  const base = { family: context.profile === "family", stepFree: context.stepFreeRequired, transport: context.transport, travel, siteName, now };
+  const base = { family: context.profile === "family", stepFree: context.stepFreeRequired, transport: context.transport, travel, siteName, now, t };
   const result: DayServices[] = [];
 
   for (let day = 0; day < days; day++) {
@@ -180,7 +199,7 @@ export function suggestForTrip(trip: Trip, options: SuggestOptions = {}): DaySer
         const reachable = of(["restaurant"]).filter((r) => travel.distanceKm(site.coordinates, r.coordinates, context.transport) <= LUNCH_MAX_KM[context.transport]);
         entry.lunch = {
           slot: "lunch",
-          where: beforeIndex < 0 ? `cerca de ${site.name}` : `después de ${site.name}`,
+          where: t(beforeIndex < 0 ? "where.near" : "where.after", { site: site.name }),
           time: lunchTime,
           options: rankServices(reachable, { ...base, near: site.coordinates, date, time: lunchTime, linked: around }).slice(0, limit),
         };
@@ -194,7 +213,7 @@ export function suggestForTrip(trip: Trip, options: SuggestOptions = {}): DaySer
       if (site) {
         entry.overnight = {
           slot: "overnight",
-          where: `para empezar el día ${day + 2} en ${site.locality}`,
+          where: t("where.overnight", { day: day + 2, town: site.locality }),
           time: null,
           options: rankServices(of(["lodging"]), { ...base, near: site.coordinates, date: null, time: null, linked: new Set() }).slice(0, limit),
         };
@@ -206,7 +225,7 @@ export function suggestForTrip(trip: Trip, options: SuggestOptions = {}): DaySer
       const site = sitesOfDay[0];
       entry.car = {
         slot: "car",
-        where: `para el recorrido, cerca de ${site.locality}`,
+        where: t("where.car", { town: site.locality }),
         time: dayStart,
         options: rankServices(of(["car-rental"]), { ...base, near: site.coordinates, date, time: dayStart, linked: new Set() }).slice(0, limit),
       };

@@ -2,6 +2,7 @@
  * Core domain model for Ruta Visigoda (see ../../../PLAN.md, "Core data and editorial workflow").
  * UI components consume these types; business rules live in src/domain, never in components.
  */
+import type { Locale } from "@/i18n/locales";
 
 /** A town the route covers, one of the catalog's `Showcase.localities` (content, not code). */
 export type Locality = string;
@@ -35,7 +36,36 @@ export interface SourceRef {
   url?: string;
 }
 
-export interface ValidatedClaim {
+/**
+ * Translations of a record's text (domain/content-i18n.ts): per language, the translated fields,
+ * whether a machine made them, and the fingerprint of the Spanish text they were made from.
+ */
+export interface TranslationEntry {
+  /** Translatable field (dotted path for nested ones) → translated text. */
+  fields: Record<string, string | string[]>;
+  /** Machine translation: shown with a visible note; the Spanish original stays the reference. */
+  machine?: boolean;
+  /** sourceFingerprint() of the Spanish fields when translated; a mismatch means it is stale. */
+  source: string;
+}
+export type Translations = Partial<Record<"ca" | "eu" | "gl" | "en" | "fr" | "pt" | "de" | "it", TranslationEntry>>;
+
+/** Set on a record localized for a visitor: which language its text is shown in. */
+export interface ContentLanguage {
+  lang: "es" | "ca" | "eu" | "gl" | "en" | "fr" | "pt" | "de" | "it";
+  /** No usable translation: the Spanish original is shown ("Sin traducir"). */
+  fallback: boolean;
+  machine: boolean;
+}
+
+/** Fields every translatable record has. */
+interface Translatable {
+  translations?: Translations;
+  /** Present only on localized records (never stored). */
+  shown?: ContentLanguage;
+}
+
+export interface ValidatedClaim extends Translatable {
   id: ClaimId;
   siteId: SiteId;
   text: string;
@@ -54,7 +84,7 @@ export interface ValidatedClaim {
   validation?: "pending";
 }
 
-export interface Story {
+export interface Story extends Translatable {
   id: StoryId;
   siteId: SiteId;
   /** The stop of its place this story is told at (guided tour); absent = the place as a whole. */
@@ -95,7 +125,7 @@ export interface AccessInfo {
 
 export type SiteKind = "museum" | "archaeological" | "monument" | "landscape" | "service";
 
-/** Photo placeholder tone: a design token (--tone-*), never a hard-coded colour. */
+/** Photo placeholder tone, kept in the data; the placeholder now shows piedra with the rosette (docs/identidad-visual.md). */
 export type PlaceTone = "ochre" | "moss" | "terracotta" | "umber" | "stone" | "slate";
 
 /** Licensed photograph of a place, with the attribution its licence requires. */
@@ -119,7 +149,7 @@ export interface PlaceImage {
   focus?: string;
 }
 
-export interface Site {
+export interface Site extends Translatable {
   id: SiteId;
   slug: string;
   name: string;
@@ -189,7 +219,7 @@ export interface PieceImage {
  * definición funcional asks for ("esta pieza viene de…"). What the label says is transcribed as
  * it is; what can be claimed about it goes in claims, with their evidence level and source.
  */
-export interface Piece {
+export interface Piece extends Translatable {
   id: PieceId;
   slug: string;
   name: string;
@@ -246,7 +276,7 @@ export interface ServiceContact {
   email?: string;
 }
 
-export interface Service {
+export interface Service extends Translatable {
   id: ServiceId;
   slug: string;
   name: string;
@@ -279,7 +309,7 @@ export interface Service {
   demo: boolean;
 }
 
-export interface Route {
+export interface Route extends Translatable {
   id: RouteId;
   slug: string;
   name: string;
@@ -304,6 +334,11 @@ export interface Route {
    * driving: nothing to look at.
    */
   legs?: RouteLeg[];
+  /**
+   * Hidden from visitors and the assistant without deleting anything: the route, its pages and its
+   * car mode go; its places stay as places. Set and cleared in /admin («Ocultar en la web»).
+   */
+  hidden?: boolean;
   demo: boolean;
 }
 
@@ -447,7 +482,7 @@ export interface StopPodcast {
  * a room, a viewpoint. The planner works with places; the tour, the audio and the stop-by-stop
  * stories work with stops.
  */
-export interface Stop {
+export interface Stop extends Translatable {
   id: StopId;
   siteId: SiteId;
   /** Order inside its place, from 1. */
@@ -654,7 +689,7 @@ export interface PlaceGroupCopy {
  * Curated entry points and the route's own vocabulary: which towns and themes exist, which place
  * and words lead the home page, and which questions get people started.
  */
-export interface Showcase {
+export interface Showcase extends Translatable {
   /** Towns the route covers, in display order. Every place names one of them. */
   localities: Locality[];
   /** The whole area, offered as the "everywhere" trip choice, e.g. "Toledo y Guadamur". */
@@ -753,6 +788,8 @@ export interface AssistantRequest {
   preferences?: VisitorPreferences;
   /** "strict" (default): history only from published claims. "open": see ASSISTANT_MODES. */
   mode?: AssistantMode;
+  /** The visitor's language: the answer is written in it (Spanish when absent). */
+  locale?: Locale;
 }
 
 /**

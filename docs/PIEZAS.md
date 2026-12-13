@@ -74,7 +74,21 @@ No se han incluido, por falta de cartela legible o por no ser de época visigoda
 
 ### Fotos
 
+**Cómo se ven.** La foto de una pieza nunca se recorta: en su tarjeta (`PieceCard`) va entera, centrada sobre piedra y, si es vertical, con 384 px de alto como máximo. Las fotos verticales de lugares y paradas (las coronas del Museo de los Concilios, una pilastra) también se ven enteras en la cabecera de la ficha, en la de la parada y en la galería (`showsWhole` en `components/shared/SiteImage.tsx`). Las horizontales siguen recortándose con su foco, y las tarjetas recortan siempre.
+
 **Santa Cruz.** Permiso del museo concedido (11/12/2026): las fotos ya se muestran. Falta el nombre de quien las hizo; mientras tanto el crédito es «Foto cedida al proyecto · Museo de Santa Cruz». Son provisionales, sacadas de las enviadas por WhatsApp. Para sustituirlas por las de alta calidad, se guardan con el mismo nombre en `contenidos/piezas/`. La autoría va en el crédito de cada foto.
+
+El 10/12/2026 el PO decidió marcar las 4 fotos con permiso para que se vean: `"permiso": "concedido"`, con la nota en `permiso_nota`. Ese mismo día se subieron desde `/admin/piezas` con la sesión del gestor y quedaron en revisión, con el crédito provisional «Foto: Museo de Santa Cruz» (pendiente de que lo confirme el PO).
+
+El 11/12/2026 el PO fijó el crédito de las 4 fotos: «Foto cedida al proyecto · Museo de Santa Cruz», sin nombre de autor hasta que se confirme la autoría. Está en `piezas.json` y en el campo «Crédito» de cada foto de la pieza en `/admin/piezas` (`images[].credit` del registro).
+
+**Fotos mejoradas con IA (11/12/2026).** El PO entregó versiones nuevas de las fotos de las 26 piezas (22 de Concilios y 4 de Santa Cruz), de MC01–MC04 (paradas de Concilios; MC01 es también la foto principal del lugar), de las 6 fotos de pódcast de Concilios y de la foto principal del Museo de Santa Cruz. Todas salieron de Magnific AI: lo declaran sus credenciales C2PA («enhance-magnific-precision», contenido compuesto con medios generados por IA). Agrandan la foto y le añaden detalle fino (textura, rayas) que la pieza puede no tener. Las versiones de Photoshop del commit 80a4cf1 del PO son las mismas fotos antes de esa mejora. El PO decidió usar las mejoradas, con la leyenda « · Imagen mejorada con IA» al final del crédito:
+
+- en las piezas, en `images[].credit` (y en `credito` de `piezas.json`): por ejemplo, «Foto cedida al proyecto · Museo de Santa Cruz · Imagen mejorada con IA»;
+- en las fotos de lugares y paradas, al final de la licencia (`license`), porque su línea de crédito es «autor · licencia»;
+- las fotos de pódcast no tienen campo de crédito: cambió su archivo, pero no llevan la leyenda.
+
+Se reemplazaron en el almacén con la misma clave, normalizadas al mismo lado máximo que la versión anterior y a un peso parecido (JPEG sin metadatos), con `web/scripts/cargar-fotos.ts`, que pone al día solo medidas y créditos y deja los registros en revisión. Los originales del PO y las copias de lo que había antes están en `~/Documents/visigodos-medios/` (`fotos-propuestas-2026-12-11/` y `fotos-cargadas/`), fuera del repo.
 
 **Museo de Santa Cruz.**
 

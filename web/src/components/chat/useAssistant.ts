@@ -6,6 +6,7 @@
  */
 import { useRef, useState } from "react";
 import type { ChatMessage } from "@/domain/types";
+import { DEFAULT_LOCALE, type Locale } from "@/i18n/locales";
 import { actions, getAppState, newId, useAppState } from "@/state/store";
 import { buildRequest, isAnswer } from "./format";
 
@@ -18,7 +19,8 @@ export interface AssistantFailure {
   timedOut: boolean;
 }
 
-export function useAssistant() {
+/** `locale`: the page language, sent so the assistant answers in it. */
+export function useAssistant(locale: Locale = DEFAULT_LOCALE) {
   const [pendingConversationId, setPending] = useState<string | null>(null);
   // Per conversation: sending in one chat must not discard another chat's retry option.
   const [failures, setFailures] = useState<Record<string, AssistantFailure>>({});
@@ -45,6 +47,7 @@ export function useAssistant() {
         s.trip.stops.map((st) => st.siteId),
         s.preferences,
         s.assistantMode,
+        locale,
       );
       const res = await fetch("/api/assistant", {
         method: "POST",

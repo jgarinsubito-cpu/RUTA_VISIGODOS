@@ -1,7 +1,5 @@
 # Vídeos 360°
 
-> Los vídeos corrientes (entrevistas, piezas explicadas) son otro tipo de contenido: ver `docs/VIDEOS.md`.
-
 Las paradas pueden llevar vídeos 360° (equirrectangulares, 2:1). En la ficha del lugar y en el recorrido guiado aparecen en la sección «En 360°». Cada vídeo es una tarjeta con su nombre, su duración, una descripción de lo que se ve y su crédito. El visor se carga solo cuando el visitante pulsa «Ver en 360°».
 
 ## Cómo se ve
@@ -82,6 +80,16 @@ Una parada también puede llevar panorámicas 360°: imágenes fijas equirrectan
 - Si la panorámica es una reconstrucción, lleva el mismo sello de certeza que los modelos 3D (excavado, restituido, hipótesis, huella) y en qué se basa. Una fotografía del lugar no lleva sello.
 - El gestor exige una descripción de al menos 40 caracteres y avisa si falta el crédito.
 - Pesan poco (la del interior de la basílica de Guarrazar, 1,7 MB): **sí entran en la descarga sin conexión**.
-- Tamaño recomendado: 4096 × 2048 px, en WebP o JPEG.
+- Tamaño recomendado: 4096 × 2048 px, en WebP o JPEG, y **5 MB como máximo** (el límite del almacén `place-images`).
 
-Código: `web/src/components/tour/StopPanoramas.tsx` (three.js). El tipo es `StopPanorama` en `domain/types.ts`. En `contenidos/ruta.json` se declaran en `panoramas360` de la parada (`file`, `name`, `text`; `status` si es una reconstrucción; `src`, `credit` y `startYaw` opcionales) y el archivo va en `contenidos/360/`. `--copiar-medios` lo copia a `web/public/media/360`.
+Código: `web/src/components/tour/StopPanoramas.tsx` (three.js). El tipo es `StopPanorama` en `domain/types.ts`.
+
+**Importación.** En `contenidos/ruta.json` se declaran en `panoramas360` de la parada (`file`, `name`, `text`; `status` si es una reconstrucción; `src`, `credit` y `startYaw` opcionales). El archivo **no va en git**: va en la carpeta de medios que se pasa con `--origen`, en `<--origen>/panoramas/`. El importador:
+
+- genera `src` `/media/panoramas/<archivo>`. No usa `/media/360/`, que es de los vídeos 360°: ahí una imagen no tiene almacén;
+- con `--copiar-medios`, la copia a `web/public/media/panoramas/` (solo para probar en local: `web/public/media/` no va en git);
+- con `--subir --subir-medios`, la sube al almacén `place-images`, en la carpeta `panoramas/`, y la parada enlaza su dirección pública.
+
+Si falta el archivo, la panorámica no se importa y el informe la lista en «Medios que faltan en el origen» como `panoramas/<archivo>`.
+
+También se pueden añadir o corregir a mano en `/admin`, en la ficha de la parada, sección «Panorámicas 360°», escribiendo la dirección de la imagen.

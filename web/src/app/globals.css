@@ -1,76 +1,150 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — minimal and neutral. Warm off-white page, white cards, soft grey borders,
- * near-black ink; one solid ink colour for primary actions and selection. Treasure colours
- * (oro, granate) appear only in the brand mark and small status marks.
- *   ivory = page, surface = cards, surface-muted = soft fill, stone = borders,
- *   primary = solid actions and selection (ink), accent = warm label colour (eyebrows, links).
- * Type scale (see @theme): text-2xs 11px (eyebrows, nav labels only), text-caption 13px,
- * text-body 15px (reading text), text-lead 17px, text-display / text-display-lg (headlines).
+ * Screens for the enlarged 3D model (components/tour/StopModels.tsx). roomy: wide and tall enough
+ * for a window over the dimmed page. landscape-short: a phone lying down, where the buttons stand
+ * beside the model so it keeps the height. They never match together.
+ */
+@custom-variant roomy (@media (min-width: 48rem) and (min-height: 32.01rem));
+@custom-variant landscape-short (@media (orientation: landscape) and (max-height: 32rem));
+
+/*
+ * Design tokens — identidad «caliza» (docs/identidad-visual.md, from the project's design guide).
+ * Limestone page, ivory cards, stone fills and charcoal ink; garnet for the brand, actions and
+ * accent text. Antique gold is ornament only (the rosette border): never text, field outlines,
+ * focus or icons that mean something. Secondary colours only where they carry meaning
+ * (vitreous green = "ok").
+ *   ivory = page (caliza), surface = cards (marfil), surface-muted = soft fill (piedra),
+ *   stone = decorative dividers, field-border = outlines of fields and controls,
+ *   primary = solid actions and selection (granate), accent = garnet label colour (eyebrows, links).
+ * Lato for the interface and reading; Noto Serif Display only in titles of 22px or more.
+ * Type scale (see @theme), for readers of every age outdoors: text-2xs 13px (bottom-bar labels and
+ * seals only), text-caption 15px (metadata, credits, hints), text-body 17px (reading text and
+ * controls), text-lead 20px, text-title 22px (section headings), text-heading / text-heading-lg
+ * 32/40px (screen titles), text-display / text-display-lg 40/56px (home only).
+ * Colour mode and high contrast (state/appearance.ts) only choose among these colours.
  */
 :root {
-  --ivory: #f3f2ee;
-  --surface: #ffffff;
-  --surface-muted: #e9e7e1;
-  --stone: #d3d0c8;
-  --ink: #111111;
-  /* 8:1 on the page, 9:1 on cards. */
-  --ink-muted: #4a4945;
-  /* Warm label colour (eyebrows, links): 5.5:1 on the page. */
-  --accent: #7a6232;
-  --primary: #171717;
-  --primary-hover: #3a3a3a;
-  --on-primary: #ffffff;
+  /* Caliza, marfil and piedra. */
+  --ivory: #f6f3ed;
+  --surface: #fffdf9;
+  --surface-muted: #ede6d8;
+  --stone: #d9d0bf;
+  /* Carbón: 13.6:1 on the page. */
+  --ink: #252722;
+  /* 7.9:1 on the page, 8.6:1 on cards, 7:1 on piedra. */
+  --ink-muted: #4a4c45;
+  /* Granate as text (eyebrows, links, the brand mark): 8.7:1 on the page. */
+  --accent: #742e36;
+  --primary: #742e36;
+  --primary-hover: #5c232a;
+  /* Marfil on granate: 9.5:1. */
+  --on-primary: #fffdf9;
   /* Text on photographs (always light: photos sit under a dark gradient in both modes). */
   --on-photo: #ffffff;
-  --accent-soft: #f4efe4;
+  --accent-soft: #f3e7e5;
   --warn: #8a5300;
-  --warn-soft: #fbf4e6;
+  --warn-soft: #f8efdf;
   --danger: #9b2c2c;
-  --ok: #3f6212;
-  --ok-soft: #eef4e4;
-  /* Brand marks only. */
-  --oro: #b98d2e;
-  --granate: #9b2335;
-  --shadow: rgb(23 23 23 / 0.08);
+  /* Verde vítreo: 6.9:1 on the page. */
+  --ok: #3e594c;
+  --ok-soft: #e6ede9;
+  /* Oro antiguo: ornament only (2.4:1 on the page, never for text or meaning). */
+  --oro: #b59a60;
+  --granate: #742e36;
+  /* The footer band under the gold rosettes (oro on it: 3.6:1, decorative). */
+  --cenefa: #742e36;
+  --shadow: rgb(37 39 34 / 0.1);
   /* Modal backdrop: always dims, never lightens (ink inverts in dark mode). */
-  --scrim: rgb(10 10 10 / 0.45);
-  /* Height of the mobile bottom navigation (above the safe area). */
-  --mobile-nav: 3.5rem;
+  --scrim: rgb(20 21 18 / 0.45);
+  /* Plate under official logos drawn black on transparent (the Ministry's): marfil in both modes. */
+  --logo-plate: #fffdf9;
+  /* Outlines of fields and controls need 3:1 (WCAG 1.4.11); stone (1.4:1) is for dividers only. */
+  --field-border: var(--ink-muted);
+  /* Phone bars (AppShell): the bottom navigation (above the safe area) and the top bar. */
+  --mobile-nav: 4rem;
+  --top-bar: 3.5rem;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  /* Photo placeholders (Site.imageTone): shown while a photo loads or when there is none. */
-  --tone-ochre: linear-gradient(135deg, #7a6a2e 0%, #b9a25a 55%, #e8dcb5 100%);
-  --tone-moss: linear-gradient(135deg, #4f5a3a 0%, #8f9a64 55%, #d9dcb8 100%);
-  --tone-terracotta: linear-gradient(135deg, #8a4b2a 0%, #c98a5a 55%, #efd6bd 100%);
-  --tone-umber: linear-gradient(135deg, #6a5238 0%, #b08e62 55%, #ecdcc1 100%);
-  --tone-stone: linear-gradient(135deg, #6b6457 0%, #aea593 55%, #e8e2d4 100%);
-  --tone-slate: linear-gradient(135deg, #4d5b6b 0%, #8e9fae 55%, #dde4e8 100%);
 }
 
+/*
+ * Dark, derived from the same palette: carbón surfaces, caliza ink, a light granate for actions
+ * and accent text (carbón on it: 7.6:1). The system's choice unless "Claro" is chosen in the menu,
+ * or "Oscuro" chosen there (html[data-theme], state/appearance.ts). The two blocks must stay
+ * identical: a test compares them.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --ivory: #0a0a0a;
-    --surface: #1a1a1a;
-    --surface-muted: #262626;
-    --stone: #3d3d3d;
-    --ink: #f5f5f5;
-    --ink-muted: #b8b8b8;
-    --accent: #cbb488;
-    --primary: #ededed;
-    --primary-hover: #ffffff;
-    --on-primary: #111111;
-    --accent-soft: #23211c;
+  :root:not([data-theme="light"]) {
+    --ivory: #1a1b18;
+    --surface: #252722;
+    --surface-muted: #30322c;
+    --stone: #464840;
+    --ink: #f6f3ed;
+    --ink-muted: #cfc7b8;
+    --accent: #d8aeb0;
+    --primary: #d8aeb0;
+    --primary-hover: #e4c3c4;
+    --on-primary: #252722;
+    --accent-soft: #3a2a2c;
     --warn: #e0a560;
-    --warn-soft: #251e14;
+    --warn-soft: #2b2216;
     --danger: #f19999;
-    --ok: #b5d67c;
-    --ok-soft: #1f2618;
-    --oro: #d4b25e;
-    --granate: #f09aa6;
+    --ok: #9cc0ad;
+    --ok-soft: #1f2a24;
+    --oro: #b59a60;
+    --granate: #d8aeb0;
+    --cenefa: #4b2228;
     --shadow: rgb(0 0 0 / 0.5);
     --scrim: rgb(0 0 0 / 0.6);
   }
+}
+
+:root[data-theme="dark"] {
+  --ivory: #1a1b18;
+  --surface: #252722;
+  --surface-muted: #30322c;
+  --stone: #464840;
+  --ink: #f6f3ed;
+  --ink-muted: #cfc7b8;
+  --accent: #d8aeb0;
+  --primary: #d8aeb0;
+  --primary-hover: #e4c3c4;
+  --on-primary: #252722;
+  --accent-soft: #3a2a2c;
+  --warn: #e0a560;
+  --warn-soft: #2b2216;
+  --danger: #f19999;
+  --ok: #9cc0ad;
+  --ok-soft: #1f2a24;
+  --oro: #b59a60;
+  --granate: #d8aeb0;
+  --cenefa: #4b2228;
+  --shadow: rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.6);
+}
+
+/*
+ * High contrast: the system's setting, or "Alto contraste" in the menu (html[data-contrast]).
+ * Secondary text, labels, status words and field outlines take the ink of the current mode; no
+ * colour is added. Same specificity as the dark blocks (the :not only matches it) and later, so it
+ * applies in both modes.
+ */
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="none"]) {
+    --ink-muted: var(--ink);
+    --accent: var(--ink);
+    --warn: var(--ink);
+    --ok: var(--ink);
+    --danger: var(--ink);
+  }
+}
+
+:root[data-contrast="more"] {
+  --ink-muted: var(--ink);
+  --accent: var(--ink);
+  --warn: var(--ink);
+  --ok: var(--ink);
+  --danger: var(--ink);
 }
 
 @theme inline {
@@ -92,22 +166,59 @@
   --color-ok: var(--ok);
   --color-ok-soft: var(--ok-soft);
   --color-scrim: var(--scrim);
+  --color-logo-plate: var(--logo-plate);
   --color-oro: var(--oro);
   --color-granate: var(--granate);
-  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-playfair), Georgia, serif;
-  --text-2xs: 0.6875rem;
-  --text-2xs--line-height: 1rem;
-  --text-caption: 0.8125rem;
-  --text-caption--line-height: 1.125rem;
-  --text-body: 0.9375rem;
-  --text-body--line-height: 1.5rem;
-  --text-lead: 1.0625rem;
-  --text-lead--line-height: 1.65;
-  --text-display: 2.6rem;
-  --text-display--line-height: 1.04;
-  --text-display-lg: 4rem;
-  --text-display-lg--line-height: 1.04;
+  --color-cenefa: var(--cenefa);
+  --color-field-border: var(--field-border);
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-noto-serif), Georgia, serif;
+
+  /* Type scale, in rem so "Texto más grande" scales all of it. */
+  --text-2xs: 0.8125rem;
+  --text-2xs--line-height: 1.125rem;
+  --text-caption: 0.9375rem;
+  --text-caption--line-height: 1.375rem;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.875rem;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.75rem;
+  --text-heading: 2rem;
+  --text-heading--line-height: 2.375rem;
+  --text-heading-lg: 2.5rem;
+  --text-heading-lg--line-height: 2.875rem;
+  --text-display: 2.5rem;
+  --text-display--line-height: 1.1;
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 1.05;
+
+  /* Space: side margins (gutter, gutter-lg from md), gaps between blocks (section, section-lg),
+     inside them (stack, tight) and touch targets (target 48px, target-min 44px). */
+  --spacing-gutter: 1rem;
+  --spacing-gutter-lg: 2.5rem;
+  --spacing-section: 3rem;
+  --spacing-section-lg: 4.5rem;
+  --spacing-stack: 1rem;
+  --spacing-tight: 0.5rem;
+  --spacing-target: 3rem;
+  --spacing-target-min: 2.75rem;
+
+  /* Columns: reading measure, reading pages, list pages. */
+  --container-measure: 68ch;
+  --container-content: 45rem;
+  --container-wide: 75rem;
+
+  /* Radii: cards, media and photos; form fields; top corners of sheets. No pills: rounded-full is for circles. */
+  --radius-card: 0.5rem;
+  --radius-field: 0.25rem;
+  /* Buttons, chips and seals: the same 4px as fields (the guide asks for 4–8px). */
+  --radius-control: 0.25rem;
+  --radius-sheet: 0.5rem;
+
+  /* The only shadow: layers that float over the page (sheets, dialogs, toasts). */
+  --shadow-overlay: 0 12px 32px var(--shadow);
 }
 
 html {
@@ -117,21 +228,31 @@ html {
 }
 
 @media (prefers-color-scheme: dark) {
-  html {
+  html:not([data-theme="light"]) {
     color-scheme: dark;
   }
 }
 
-/* "Texto más grande" (account screen): every rem-based size scales with the root. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* "Texto más grande" (menu and account screen), two steps: every rem-based size scales with the root. */
 html[data-text-size="large"] {
   font-size: 112.5%;
+}
+
+html[data-text-size="larger"] {
+  font-size: 125%;
 }
 
 body {
   background: var(--ivory);
   color: var(--ink);
   font-family: var(--font-sans);
-  font-size: 1rem;
+  /* Reading size; the line height stays proportional so any larger text inherits it well. */
+  @apply text-body;
+  line-height: 1.5;
 }
 
 /* In the base layer so component utilities (e.g. a composer's focus-within ring) can refine it. */
@@ -143,6 +264,27 @@ body {
 }
 
 @layer components {
+  /*
+   * Buttons (docs/rediseno-visual.md 4.3): `btn` gives the shape (48px, 4px corners, 17px semibold, text
+   * that wraps instead of overflowing), and one level gives the weight: btn-primary (solid granate, one
+   * per screen), btn-secondary (1.5px ink outline), btn-tertiary (underlined text, same target),
+   * btn-danger (outline with the danger word colour). Utilities in the markup refine the layout.
+   */
+  .btn {
+    @apply inline-flex min-h-target items-center justify-center gap-2 rounded-control px-5 py-2 text-center text-body font-semibold;
+    line-height: 1.25;
+    transition:
+      background-color 160ms var(--ease-out),
+      color 160ms var(--ease-out),
+      transform 160ms var(--ease-out);
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
   /* Primary action: solid ink (white in dark mode). */
   .btn-primary {
     background: var(--primary);
@@ -151,21 +293,162 @@ body {
       background-color 160ms var(--ease-out),
       transform 160ms var(--ease-out);
   }
-  .btn-primary:hover {
+  .btn-primary:hover:not(:disabled) {
     background: var(--primary-hover);
-  }
-  .btn-primary:active {
-    transform: scale(0.98);
   }
   .btn-primary:disabled {
     opacity: 0.5;
   }
-
-  /* Staggered entrance for lists: set --i on each item. */
-  .rise {
-    animation: rise 520ms var(--ease-out) both;
-    animation-delay: calc(min(var(--i, 0), 8) * 50ms);
+  .btn-secondary,
+  .btn-danger {
+    border: 1.5px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
   }
+  .btn-danger {
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+  .btn-secondary:hover:not(:disabled),
+  .btn-danger:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
+  .btn-tertiary {
+    @apply px-1 underline underline-offset-4;
+    color: var(--ink);
+  }
+  .btn-tertiary:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Text fields and selects: 48px, 17px (iOS zooms below 16px), 1.5px outline at 3:1 or more. */
+  .field {
+    @apply min-h-target w-full min-w-0 rounded-field bg-surface px-4 py-2 text-body text-ink;
+    border: 1.5px solid var(--field-border);
+  }
+  .field::placeholder {
+    color: var(--ink-muted);
+  }
+
+  /* Chips and segmented choices: 48px, 4px corners; the chosen one is solid granate and bold, not only coloured. */
+  .chip {
+    @apply inline-flex min-h-target shrink-0 items-center justify-center gap-1.5 rounded-control px-4 text-caption font-medium text-ink;
+    border: 1.5px solid var(--field-border);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .chip:hover {
+    background: var(--surface-muted);
+  }
+  .chip[aria-pressed="true"],
+  .chip[aria-current="page"],
+  .chip:has(:checked) {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+  }
+
+  /*
+   * Status notice: the only box left inside content. Soft state fill, the icon in the state colour,
+   * the words in ink (AAA) so the state is said, not only coloured.
+   */
+  .notice {
+    @apply flex items-start gap-3 rounded-card bg-surface-muted px-4 py-3 text-caption text-ink;
+  }
+  .notice-warn {
+    background: var(--warn-soft);
+  }
+  .notice-ok {
+    background: var(--ok-soft);
+  }
+
+  /* Audio position: a thicker track and a 24px thumb, easier to grab than the native one. */
+  .seek {
+    appearance: none;
+    background: transparent;
+  }
+  .seek::-webkit-slider-runnable-track {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--field-border);
+  }
+  .seek::-moz-range-track {
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: var(--field-border);
+  }
+  .seek::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -0.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    border: 2px solid var(--surface);
+  }
+  .seek::-moz-range-thumb {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 9999px;
+    background: var(--primary);
+    border: 2px solid var(--surface);
+  }
+
+  /* "Volver": chevron and words, 48px, always the first thing in the column (4.3). */
+  .back-link {
+    @apply -ml-2 inline-flex min-h-target items-center gap-1 self-start rounded-control px-2 text-body font-semibold text-ink;
+  }
+  .back-link:hover {
+    background: var(--surface-muted);
+  }
+
+  /* Section label: one per screen at most, lower case, never small capitals. */
+  .eyebrow {
+    @apply text-caption font-semibold text-accent;
+  }
+
+  /*
+   * The quatrefoil rosette (docs/identidad-visual.md), drawn in CSS as a mask so the colour comes from
+   * a token and no SVG travels in the page's JavaScript. Ornament only: never in a fixed bar, thin
+   * line, no shadow; pseudo-elements and empty aria-hidden elements stay out of the accessibility tree.
+   * rosette-band: on a block (the footer), the band across its top: granate (cenefa) 40px high with a
+   * row of 24px gold rosettes; the block's content starts below it.
+   * rosette: on a positioned block (the frame of a missing image in SiteImage), one granate rosette at
+   * 30% under its content, centred, half the block's height up to 128px.
+   */
+  .rosette-band {
+    position: relative;
+    padding-top: 2.5rem;
+  }
+  .rosette-band::before,
+  .rosette-band::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+  }
+  .rosette-band::before {
+    top: 0;
+    height: 2.5rem;
+    background-color: var(--color-cenefa);
+  }
+  .rosette-band::after {
+    top: 0.5rem;
+    height: 1.5rem;
+    background-color: var(--color-oro);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 12A6 6 0 0 1 12 3.5A6 6 0 0 1 12 12ZM12 12A6 6 0 0 1 20.5 12A6 6 0 0 1 12 12ZM12 12A6 6 0 0 1 12 20.5A6 6 0 0 1 12 12ZM12 12A6 6 0 0 1 3.5 12A6 6 0 0 1 12 12ZM20.5 12H22.5M1.5 12H3.5M24 10.5L22.5 12L24 13.5M0 10.5L1.5 12L0 13.5'/%3E%3C/svg%3E") center / 1.5rem 1.5rem repeat-x;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 12A6 6 0 0 1 12 3.5A6 6 0 0 1 12 12ZM12 12A6 6 0 0 1 20.5 12A6 6 0 0 1 12 12ZM12 12A6 6 0 0 1 12 20.5A6 6 0 0 1 12 12ZM12 12A6 6 0 0 1 3.5 12A6 6 0 0 1 12 12ZM20.5 12H22.5M1.5 12H3.5M24 10.5L22.5 12L24 13.5M0 10.5L1.5 12L0 13.5'/%3E%3C/svg%3E") center / 1.5rem 1.5rem repeat-x;
+  }
+  .rosette::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-accent);
+    opacity: 0.3;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black'%3E%3Ccircle cx='50' cy='50' r='46' vector-effect='non-scaling-stroke'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M50 50A34 34 0 0 1 50 4A34 34 0 0 1 50 50ZM50 50A34 34 0 0 1 96 50A34 34 0 0 1 50 50ZM50 50A34 34 0 0 1 50 96A34 34 0 0 1 50 50ZM50 50A34 34 0 0 1 4 50A34 34 0 0 1 50 50ZM50 42A19.4 19.4 0 0 1 50 16A19.4 19.4 0 0 1 50 42ZM58 50A19.4 19.4 0 0 1 84 50A19.4 19.4 0 0 1 58 50ZM50 58A19.4 19.4 0 0 1 50 84A19.4 19.4 0 0 1 50 58ZM42 50A19.4 19.4 0 0 1 16 50A19.4 19.4 0 0 1 42 50Z'/%3E%3C/svg%3E") center / auto min(50%, 8rem) no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='black'%3E%3Ccircle cx='50' cy='50' r='46' vector-effect='non-scaling-stroke'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M50 50A34 34 0 0 1 50 4A34 34 0 0 1 50 50ZM50 50A34 34 0 0 1 96 50A34 34 0 0 1 50 50ZM50 50A34 34 0 0 1 50 96A34 34 0 0 1 50 50ZM50 50A34 34 0 0 1 4 50A34 34 0 0 1 50 50ZM50 42A19.4 19.4 0 0 1 50 16A19.4 19.4 0 0 1 50 42ZM58 50A19.4 19.4 0 0 1 84 50A19.4 19.4 0 0 1 58 50ZM50 58A19.4 19.4 0 0 1 50 84A19.4 19.4 0 0 1 50 58ZM42 50A19.4 19.4 0 0 1 16 50A19.4 19.4 0 0 1 42 50Z'/%3E%3C/svg%3E") center / auto min(50%, 8rem) no-repeat;
+  }
+
 }
 
 .heart-pop {
@@ -176,6 +459,7 @@ body {
   animation: slide-in-right 380ms var(--ease-out) both;
 }
 
+/* Entrance of floating alerts (nearby place, trip advisory): explains that something arrived. */
 @keyframes rise {
   from {
     opacity: 0;
@@ -244,6 +528,14 @@ body {
   }
 }
 
+/* Leaflet's zoom buttons at 48px, easier to hit outdoors (4.4 Mapa). Leaflet's CSS loads with the map. */
+.leaflet-container .leaflet-control-zoom.leaflet-bar a {
+  width: 3rem;
+  height: 3rem;
+  line-height: 3rem;
+  font-size: 1.5rem;
+}
+
 /* While a place sheet is open (useSheetFlag), lift the toast above the sheet's Guardar / Añadir bar. */
 body[data-sheet] [data-toast-region] {
   bottom: calc(var(--mobile-nav) + 3.5rem + env(safe-area-inset-bottom));
@@ -279,4 +571,37 @@ html[data-motion="reduce"]::view-transition-new(*),
 html[data-motion="reduce"]::view-transition-group(*) {
   animation-duration: 0s !important;
   animation-delay: 0s !important;
+}
+
+/*
+ * Google's Places UI Kit in «Servicios cercanos» (components/place/NearbyResults.tsx,
+ * docs/SERVICIOS-CERCANOS.md): the caliza type, colours and corners through the custom properties
+ * Google documents, following the app's colour mode and text size. Nothing here hides, moves or
+ * recolours Google's attribution (it keeps Google's own grey or white).
+ */
+gmp-place-search,
+gmp-place-details-compact {
+  display: block;
+  width: 100%;
+  border: none;
+  font-size: var(--text-body);
+  color-scheme: inherit;
+  background-color: var(--surface);
+  --gmp-mat-font-family: var(--font-sans);
+  --gmp-mat-color-surface: var(--surface);
+  --gmp-mat-color-on-surface: var(--ink);
+  --gmp-mat-color-on-surface-variant: var(--ink-muted);
+  --gmp-mat-color-primary: var(--primary);
+  --gmp-mat-color-outline-decorative: var(--stone);
+  --gmp-mat-color-secondary-container: var(--surface-muted);
+  --gmp-mat-color-on-secondary-container: var(--ink);
+  --gmp-mat-color-neutral-container: var(--surface-muted);
+  --gmp-mat-color-on-neutral-container: var(--ink-muted);
+  --gmp-mat-color-positive: var(--ok);
+  --gmp-mat-color-negative: var(--danger);
+  --gmp-mat-color-info: var(--ink);
+  --gmp-card-border-radius: var(--radius-card);
+  --gmp-thumbnail-border-radius: var(--radius-control);
+  --gmp-button-border-radius: var(--radius-control);
+  --gmp-dialog-border-radius: var(--radius-sheet);
 }

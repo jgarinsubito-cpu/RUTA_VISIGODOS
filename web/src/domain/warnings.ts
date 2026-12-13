@@ -1,60 +1,61 @@
 /**
- * Stop warnings: Spanish wording and trip-wide grouping. The planner emits structured
+ * Stop warnings: wording (message namespace "warnings") and trip-wide grouping. The planner emits structured
  * StopWarning values; everything a visitor reads about them is rendered here, so the same warning
  * reads the same in the trip, the review dialog and the assistant.
  */
 import type { StopWarning, StopWarningCode, TripStop } from "./types";
-import { formatClock, WEEKDAY_PLURAL } from "./time";
+import { formatClock } from "./time";
+import { activeT } from "@/i18n/runtime";
+import type { T } from "@/i18n/types";
 
-export const WARN_NO_DATE = "Elige una fecha para comprobar horarios";
-export const WARN_EXAMPLE_HOURS = "Horario de ejemplo (no verificado)";
-export const WARN_UNKNOWN_HOURS = "Horario sin verificar";
-export const WARN_ACCESS = "Accesibilidad sin verificar";
-export const WARN_TOO_FAR = "Demasiado lejos para ir a pie";
-export const WARN_TRAVEL_ESTIMATE = "Tiempos de desplazamiento aproximados (estimación, no ruta real)";
+/** Translators a warning text needs. Rendering code passes its own (useT); others get the active language. */
+export interface WarningT {
+  warnings: T<"warnings">;
+  common: T<"common">;
+}
 
-/** Facts from verified hours are stated; placeholder hours are phrased conditionally and say so. */
-function qualify(verified: boolean, fact: string, conditional: string): string {
-  return verified ? fact : `Según el horario de ejemplo (no verificado), ${conditional}`;
+function activeWarningT(): WarningT {
+  return { warnings: activeT("warnings"), common: activeT("common") };
 }
 
 /** Full sentence for one warning at `siteName`. */
-export function describeWarning(w: StopWarning, siteName: string): string {
+export function describeWarning(w: StopWarning, siteName: string, tr: WarningT = activeWarningT()): string {
+  const t = tr.warnings;
+  // Facts from verified hours are stated; placeholder hours are phrased conditionally and say so.
+  const qualify = (fact: string, conditional: string) => ("verified" in w && w.verified ? fact : t("conditional", { fact: conditional }));
   switch (w.code) {
     case "no-date":
-      return WARN_NO_DATE;
+      return t("noDate");
     case "example-hours":
-      return WARN_EXAMPLE_HOURS;
+      return t("exampleHours");
     case "unknown-hours":
-      return WARN_UNKNOWN_HOURS;
+      return t("unknownHours");
     case "access-unverified":
-      return WARN_ACCESS;
+      return t("access");
     case "too-far-walk":
-      return WARN_TOO_FAR;
+      return t("tooFar");
     case "wait":
-      return `Espera hasta las ${formatClock(w.until)} (${w.verified ? "abre a esa hora" : "abriría a esa hora según el horario de ejemplo"})`;
-    case "closed-day":
-      return qualify(w.verified, `${siteName} cierra los ${WEEKDAY_PLURAL[w.weekday]}`, `${siteName} cerraría los ${WEEKDAY_PLURAL[w.weekday]}`);
+      return t(w.verified ? "wait" : "wait.example", { time: formatClock(w.until) });
+    case "closed-day": {
+      const params = { site: siteName, weekdays: tr.common(`weekday.plural.${w.weekday}`) };
+      return qualify(t("closedDay", params), t("closedDay.example", params));
+    }
     case "closed-on-arrival": {
-      const close = formatClock(w.close);
-      const arrival = formatClock(w.arrival);
-      return qualify(
-        w.verified,
-        `${siteName} cierra a las ${close} y ya estará cerrado al llegar (${arrival})`,
-        `${siteName} cerraría a las ${close} y ya estaría cerrado al llegar (${arrival})`,
-      );
+      const params = { site: siteName, close: formatClock(w.close), arrival: formatClock(w.arrival) };
+      return qualify(t("closedOnArrival", params), t("closedOnArrival.example", params));
     }
     case "no-time": {
-      const close = formatClock(w.close);
-      return qualify(
-        w.verified,
-        `${siteName} cierra a las ${close} y no da tiempo a la visita`,
-        `${siteName} cerraría a las ${close} y no daría tiempo a la visita`,
-      );
+      const params = { site: siteName, close: formatClock(w.close) };
+      return qualify(t("noTime", params), t("noTime.example", params));
     }
     case "past-end":
-      return `La visita a ${siteName} terminaría a las ${formatClock(w.departure)}, después de tu hora de fin (${w.endTime})`;
+      return t("pastEnd", { site: siteName, departure: formatClock(w.departure), end: w.endTime });
   }
+}
+
+/** "Travel times are estimates": said once for a trip with travel between stops. */
+export function travelEstimateNote(t: T<"warnings"> = activeT("warnings")): string {
+  return t("travelEstimate");
 }
 
 /** Stable identity for comparing warnings across a before/after proposal. */
@@ -89,6 +90,8 @@ export function groupWarnings(stops: TripStop[]): WarningGroups {
 }
 
 /** Wording for a trip-wide warning from groupWarnings. */
-export function describeSharedWarning(w: StopWarning): string {
-  return w.code === "no-date" ? WARN_NO_DATE : `En todas las paradas: ${describeWarning(w, "").toLowerCase()}`;
+export function describeSharedWarning(w: StopWarning, tr: WarningT = activeWarningT()): string {
+  if (w.code === "no-date") return tr.warnings("noDate");
+  const text = describeWarning(w, "", tr);
+  return tr.warnings("allStops", { warning: text.charAt(0).toLocaleLowerCase(tr.warnings.locale) + text.slice(1) });
 }

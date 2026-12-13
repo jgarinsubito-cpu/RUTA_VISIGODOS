@@ -5,9 +5,11 @@
  */
 import type { ItineraryProposal, ServiceId, ServiceSlot, SiteId, Trip, TripContext } from "@/domain/types";
 import { proposeAdd, proposeMove, proposeMoveToDay, proposePlan, proposeRemove, proposeService, reschedule, type PlanEntry } from "@/domain/planner";
+import { activeT } from "@/i18n/runtime";
 import { actions, getAppState } from "@/state/store";
 
-const FAILED = "No se pudo calcular el cambio en tu viaje. Inténtalo de nuevo.";
+// Built in event handlers, outside rendering: the page's active language.
+const tripT = () => activeT("trip");
 
 /** Build a proposal from the current trip and open it for review. Ignored while another is pending. */
 export function proposeChange(make: (trip: Trip) => ItineraryProposal): boolean {
@@ -17,7 +19,7 @@ export function proposeChange(make: (trip: Trip) => ItineraryProposal): boolean 
     actions.propose(make(trip));
     return true;
   } catch {
-    actions.notify(FAILED);
+    actions.notify(tripT()("proposal.failed"));
     return false;
   }
 }
@@ -25,7 +27,7 @@ export function proposeChange(make: (trip: Trip) => ItineraryProposal): boolean 
 export function requestAdd(siteId: SiteId) {
   const { trip } = getAppState();
   if (trip.stops.some((s) => s.siteId === siteId)) {
-    actions.notify("Ya está en tu viaje");
+    actions.notify(tripT()("proposal.alreadyInTrip"));
     return;
   }
   proposeChange((t) => proposeAdd(t, siteId));
@@ -77,7 +79,7 @@ export function requestContextChange(next: TripContext) {
   if (pendingProposal) return;
   actions.setContext(next);
   if (trip.stops.length === 0) {
-    actions.notify("Preferencias del viaje actualizadas en este dispositivo");
+    actions.notify(tripT()("proposal.contextSaved"));
     return;
   }
   proposeChange((t) => reschedule(t, next));

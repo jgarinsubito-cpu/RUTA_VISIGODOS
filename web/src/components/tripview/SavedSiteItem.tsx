@@ -1,33 +1,36 @@
 "use client";
 /** One saved idea: the SiteCard plus "Añadir a mi viaje" (proposal flow) and "Quitar" (unsave). */
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useT } from "@/components/shell/I18nProvider";
 import type { Site } from "@/domain/types";
 import { formatClock } from "@/domain/planner";
 import { actions, useAppState } from "@/state/store";
 import { IconClose, IconPlus, IconTrip } from "@/components/shell/icons";
 import { SiteCard } from "@/components/shared/SiteCard";
+import { PLACE_ITEM } from "@/components/shared/placeList";
 import { requestAdd } from "./proposals";
 
 export function SavedSiteItem({ site, onRemoved }: { site: Site; onRemoved?: () => void }) {
   const stop = useAppState((s) => s.trip.stops.find((st) => st.siteId === site.id));
   const pending = useAppState((s) => s.pendingProposal !== null);
+  const t = useT("trip");
 
   return (
-    <li className="flex flex-col gap-2">
-      <SiteCard site={site} />
+    <li className={`flex flex-col gap-2 ${PLACE_ITEM}`}>
+      {/* The trip status is said once, in the row below (the card's own line would repeat it). */}
+      <SiteCard site={site} indicators={false} />
       <div className="flex flex-wrap items-center gap-2">
         {stop ? (
           <>
-            <p className="inline-flex min-h-11 flex-1 items-center gap-1.5 text-sm font-semibold text-ok">
-              <IconTrip width={18} height={18} />
-              Ya en tu viaje · {formatClock(stop.visitStart ?? stop.arrival)}
-              {stop.status === "provisional" && <span className="font-medium text-warn">(provisional)</span>}
+            <p className="flex min-h-11 flex-1 basis-48 items-center gap-1.5 text-body font-semibold text-ink">
+              <IconTrip width={18} height={18} className="shrink-0 text-ok" />
+              <span>
+                {t("saved.inTrip", { time: formatClock(stop.visitStart ?? stop.arrival) })}
+                {stop.status === "provisional" && <span className="font-medium"> {t("saved.provisional")}</span>}
+              </span>
             </p>
-            <Link
-              href="/mi-viaje"
-              className="inline-flex min-h-11 items-center rounded-full px-3 text-sm font-semibold text-primary underline-offset-2 hover:underline"
-            >
-              Ver en Mi viaje
+            <Link href="/mi-viaje" className="btn btn-tertiary">
+              {t("saved.seeInTrip")}
             </Link>
           </>
         ) : (
@@ -35,11 +38,11 @@ export function SavedSiteItem({ site, onRemoved }: { site: Site; onRemoved?: () 
             type="button"
             onClick={() => requestAdd(site.id)}
             disabled={pending}
-            aria-label={`Añadir ${site.name} a mi viaje`}
-            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover disabled:opacity-60"
+            aria-label={t("saved.addLabel", { name: site.name })}
+            className="btn btn-primary flex-1"
           >
             <IconPlus width={18} height={18} />
-            Añadir a mi viaje
+            {t("saved.add")}
           </button>
         )}
         <button
@@ -48,11 +51,11 @@ export function SavedSiteItem({ site, onRemoved }: { site: Site; onRemoved?: () 
             actions.toggleSaved(site.id);
             onRemoved?.();
           }}
-          aria-label={`Quitar ${site.name} de Guardados`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-stone bg-surface px-4 text-sm font-semibold text-ink hover:bg-surface-muted"
+          aria-label={t("saved.removeLabel", { name: site.name })}
+          className="btn btn-secondary gap-1.5"
         >
           <IconClose width={16} height={16} />
-          Quitar
+          {t("saved.remove")}
         </button>
       </div>
     </li>
