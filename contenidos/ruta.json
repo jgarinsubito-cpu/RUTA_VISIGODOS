@@ -605,9 +605,9 @@
     "GM07",
     "GM08"
    ],
-   "lat": 39.814194,
-   "lon": -4.118556,
-   "coordnote": "39.814194, -4.118556 (toma de campo)",
+   "lat": 39.814223,
+   "lon": -4.118467,
+   "coordnote": "39.814223, -4.118467 (dato de Garin, 13/12/2026)",
    "models3d": [
     {
      "file": "delubrum_sector.glb",
@@ -681,7 +681,9 @@
    "audio": "g5.mp3",
    "audiolabel": "Locución",
    "photos": [],
-   "coordnote": "Ubicación pendiente de toma en campo",
+   "lat": 39.814205,
+   "lon": -4.118085,
+   "coordnote": "Necrópolis 39.814205, -4.118085 (punto de la parada) · Lugar del hallazgo 39.814193, -4.118417 (datos de Garin, 13/12/2026)",
    "models3d": [
     {
      "file": "pieza_corona_arquillos_guarrazar.glb",
