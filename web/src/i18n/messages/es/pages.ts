@@ -26,6 +26,8 @@ const messages = {
   "accesibilidad.title": "Accesibilidad",
   "accesibilidad.description": "Cómo hacemos accesible Ruta Visigoda, qué limitaciones conocemos y cómo avisarnos.",
   "creditos.title": "Créditos",
+  "introduccion.title": "Antes de empezar",
+  "introduccion.description": "Quiénes fueron los visigodos, por qué Toledo y qué vas a encontrar en la ruta.",
   "creditos.description":
     "Quién hace Ruta Visigoda de Toledo: equipo, validación científica, fuentes, fotografías, locuciones y reconstrucciones.",
 

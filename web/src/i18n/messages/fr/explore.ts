@@ -20,6 +20,7 @@ const messages: NamespaceMessages<"explore"> = {
   "hero.intro": "{intro} Explorez à votre rythme, créez un voyage adapté à votre journée ou interrogez votre guide, une intelligence artificielle qui répond avec les sources de l'itinéraire.",
   "hero.createTrip": "Créer mon voyage",
   "hero.explore": "Explorer l'itinéraire",
+  "hero.introduction": "{title} : qui étaient les Wisigoths et ce que contient cet itinéraire",
   "hero.tripStops.one": "Vous avez {count} étape dans votre voyage sur cet appareil.",
   "hero.tripStops.other": "Vous avez {count} étapes dans votre voyage sur cet appareil.",
   "hero.viewTrip": "Voir Mon voyage",

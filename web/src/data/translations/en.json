@@ -1851,10 +1851,21 @@
    "Plan the territory route by car"
   ],
   "familyPrompt": "Family plan around Toledo and Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo and its territory",
   "areaHints.Guadamur": "About 15 km from Toledo; reached by car.",
-  "areaHints.Polán": "Near Guadamur; reached by car."
+  "areaHints.Polán": "Near Guadamur; reached by car.",
+  "introTitle": "Before you start",
+  "introContextTitle": "A kingdom with its capital in Toledo",
+  "introContext": "The Visigoths were a people of Germanic origin who entered the Roman Empire in the 4th century and came to rule Hispania. In the second half of the 6th century they settled their court in Toledo, which for a century and a half was the royal seat: the city of the king, the court and the councils.\nHere Leovigild adopted a throne and royal robes and minted his own coinage. Here, in 589, King Reccared and his bishops accepted the Catholic faith at the Third Council of Toledo. And its kings offered churches gold crowns like those of the Guarrazar Treasure.\nThe kingdom ended in 711, with the Islamic conquest. What remains of that world is scattered: beneath the ground of the Vega Baja, in a field in Guadamur where a treasure came to light in 1858, and in the display cases of a museum. This route brings them together.",
+  "introContentsTitle": "What you will find",
+  "introContents": [
+   "Three visits on foot: the Guarrazar site, the Vega Baja and the Museo de los Concilios.",
+   "Two routes by car: Toledo and Guadamur, and the Guarrazar territory.",
+   "At each stop: a story to read or listen to, photos and, where available, podcasts with the archaeologist Juan Manuel Rojas, videos, 3D reconstructions and 360° views.",
+   "A guide and a planner: to ask about the route and organise your visit."
+  ],
+  "introReading": "Every fact says what it rests on: documented, an author's interpretation, hypothesis or tradition. The reconstructions say what has been excavated and what is a proposal."
  },
  "story:story-territorio-1-1": {
   "title": "El agua de Guarrazar (1/2)",

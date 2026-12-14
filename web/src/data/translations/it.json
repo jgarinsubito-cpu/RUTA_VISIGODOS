@@ -1851,10 +1851,21 @@
    "Pianifica l'itinerario del territorio in auto"
   ],
   "familyPrompt": "Programma con bambini per Toledo e Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo e il suo territorio",
   "areaHints.Guadamur": "A circa 15 km da Toledo; si raggiunge in auto.",
-  "areaHints.Polán": "Vicino a Guadamur; si raggiunge in auto."
+  "areaHints.Polán": "Vicino a Guadamur; si raggiunge in auto.",
+  "introTitle": "Prima di iniziare",
+  "introContextTitle": "Un regno con capitale a Toledo",
+  "introContext": "I Visigoti furono un popolo di origine germanica che entrò nell’Impero romano nel IV secolo e finì per governare la Hispania. Nella seconda metà del VI secolo stabilirono la loro corte a Toledo, che per un secolo e mezzo fu la sede regia: la città del re, della corte e dei concili.\nQui Leovigildo adottò il trono e le vesti regali e coniò una moneta propria. Qui, nell’anno 589, il re Recaredo e i suoi vescovi accettarono la fede cattolica nel III Concilio di Toledo. E i suoi re offrirono alle chiese corone d’oro come quelle del Tesoro di Guarrazar.\nIl regno finì nel 711, con la conquista islamica. Ciò che resta di quel mondo è sparso: sotto il suolo della Vega Baja, in un campo di Guadamur dove nel 1858 venne alla luce un tesoro, e nelle vetrine di un museo. Questo itinerario li unisce.",
+  "introContentsTitle": "Che cosa troverai",
+  "introContents": [
+   "Tre visite a piedi: il sito di Guarrazar, la Vega Baja e il Museo de los Concilios.",
+   "Due itinerari in auto: Toledo e Guadamur, e il territorio di Guarrazar.",
+   "In ogni tappa: un racconto da leggere o da ascoltare, foto e, dove ci sono, podcast con l’archeologo Juan Manuel Rojas, video, ricostruzioni in 3D e viste a 360°.",
+   "Una guida e un pianificatore: per fare domande sull’itinerario e organizzare la tua visita."
+  ],
+  "introReading": "Ogni dato dice su che cosa si basa: documentato, interpretazione di un autore, ipotesi o tradizione. Le ricostruzioni dicono che cosa è stato scavato e che cosa è una proposta."
  },
  "story:story-territorio-1-1": {
   "title": "L'acqua di Guarrazar (1/2)",

@@ -203,6 +203,23 @@
     ],
     "tituloPortada": "La ruta de la Toledo visigoda",
     "introPortada": "La ciudad que fue sede regia del reino visigodo y el territorio del Tesoro de Guarrazar, contados parada a parada.",
+    "introduccion": {
+      "titulo": "Antes de empezar",
+      "tituloContexto": "Un reino con capital en Toledo",
+      "contexto": [
+        "Los visigodos fueron un pueblo de origen germánico que entró en el Imperio romano en el siglo IV y acabó gobernando Hispania. En la segunda mitad del siglo VI fijaron su corte en Toledo, que durante siglo y medio fue la sede regia: la ciudad del rey, de la corte y de los concilios.",
+        "Aquí Leovigildo adoptó trono y vestiduras reales y acuñó moneda propia. Aquí, en el año 589, el rey Recaredo y sus obispos aceptaron la fe católica en el III Concilio de Toledo. Y sus reyes ofrecieron a las iglesias coronas de oro como las del Tesoro de Guarrazar.",
+        "El reino terminó en 711, con la conquista islámica. Lo que queda de aquel mundo está repartido: bajo el suelo de la Vega Baja, en un campo de Guadamur donde en 1858 apareció un tesoro, y en las vitrinas de un museo. Esta ruta los une."
+      ],
+      "tituloContenidos": "Qué vas a encontrar",
+      "contenidos": [
+        "Tres visitas a pie: el yacimiento de Guarrazar, la Vega Baja y el Museo de los Concilios.",
+        "Dos rutas en coche: Toledo y Guadamur, y el territorio de Guarrazar.",
+        "En cada parada: un relato para leer o escuchar, fotos y, donde los hay, pódcast con el arqueólogo Juan Manuel Rojas, vídeos, reconstrucciones en 3D y vistas en 360°.",
+        "Un guía y un planificador: para preguntar sobre la ruta y organizar tu visita."
+      ],
+      "comoLeerlo": "Cada dato dice en qué se apoya: documentado, interpretación de un autor, hipótesis o tradición. Las reconstrucciones dicen qué está excavado y qué es propuesta."
+    },
     "comoLlegar": {
       "Toledo": "Está en Toledo; el planificador calcula el trayecto cuando lo añades a tu viaje.",
       "Guadamur": "Está en Guadamur, fuera de Toledo: se llega en coche y el planificador calcula el trayecto cuando lo añades a tu viaje.",

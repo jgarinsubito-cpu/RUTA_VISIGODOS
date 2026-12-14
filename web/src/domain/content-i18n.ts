@@ -30,6 +30,12 @@ export const TRANSLATABLE_FIELDS = {
   showcase: [
     "heroTitle",
     "heroIntro",
+    "introTitle",
+    "introContextTitle",
+    "introContext",
+    "introContentsTitle",
+    "introContents",
+    "introReading",
     "placeGroups.visigothic.title",
     "placeGroups.visigothic.intro",
     "placeGroups.other.title",

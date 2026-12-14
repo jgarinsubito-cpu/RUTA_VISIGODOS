@@ -1851,10 +1851,21 @@
    "Planifie l'itinéraire du territoire en voiture"
   ],
   "familyPrompt": "Programme en famille à Toledo et Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo et son territoire",
   "areaHints.Guadamur": "À environ 15 km de Toledo ; on y va en voiture.",
-  "areaHints.Polán": "Près de Guadamur ; on y va en voiture."
+  "areaHints.Polán": "Près de Guadamur ; on y va en voiture.",
+  "introTitle": "Avant de commencer",
+  "introContextTitle": "Un royaume dont la capitale était Tolède",
+  "introContext": "Les Wisigoths étaient un peuple d’origine germanique qui entra dans l’Empire romain au IVe siècle et finit par gouverner l’Hispanie. Dans la seconde moitié du VIe siècle, ils établirent leur cour à Tolède, qui fut pendant un siècle et demi le siège royal : la ville du roi, de la cour et des conciles.\nC’est ici que Léovigild adopta le trône et les vêtements royaux et frappa sa propre monnaie. C’est ici qu’en 589 le roi Récarède et ses évêques acceptèrent la foi catholique lors du IIIe concile de Tolède. Et ses rois offrirent aux églises des couronnes d’or comme celles du Trésor de Guarrazar.\nLe royaume prit fin en 711, avec la conquête islamique. Ce qui reste de ce monde est dispersé : sous le sol de la Vega Baja, dans un champ de Guadamur où un trésor apparut en 1858, et dans les vitrines d’un musée. Cet itinéraire les réunit.",
+  "introContentsTitle": "Ce que vous allez trouver",
+  "introContents": [
+   "Trois visites à pied : le site de Guarrazar, la Vega Baja et le Museo de los Concilios.",
+   "Deux itinéraires en voiture : Tolède et Guadamur, et le territoire de Guarrazar.",
+   "À chaque arrêt : un récit à lire ou à écouter, des photos et, lorsqu’il y en a, des podcasts avec l’archéologue Juan Manuel Rojas, des vidéos, des reconstitutions en 3D et des vues à 360°.",
+   "Un guide et un planificateur : pour poser des questions sur l’itinéraire et organiser votre visite."
+  ],
+  "introReading": "Chaque donnée indique sur quoi elle s’appuie : documenté, interprétation d’un auteur, hypothèse ou tradition. Les reconstitutions indiquent ce qui a été fouillé et ce qui est une proposition."
  },
  "story:story-territorio-1-1": {
   "title": "L'eau de Guarrazar (1/2)",

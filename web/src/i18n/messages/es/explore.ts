@@ -18,6 +18,7 @@ const messages = {
   "hero.intro": "{intro} Explora a tu ritmo, crea un viaje que encaje en tu día o pregunta a tu guía, una inteligencia artificial que responde con las fuentes de la ruta.",
   "hero.createTrip": "Crear mi viaje",
   "hero.explore": "Explorar la ruta",
+  "hero.introduction": "{title}: quiénes fueron los visigodos y qué hay en esta ruta",
   "hero.tripStops.one": "Tienes {count} parada en tu viaje en este dispositivo.",
   "hero.tripStops.other": "Tienes {count} paradas en tu viaje en este dispositivo.",
   "hero.viewTrip": "Ver Mi viaje",

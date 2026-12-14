@@ -28,6 +28,8 @@ const messages: NamespaceMessages<"pages"> = {
   "accesibilidad.title": "Accessibilitat",
   "accesibilidad.description": "Com fem accessible Ruta Visigoda, quines limitacions coneixem i com avisar-nos.",
   "creditos.title": "Crèdits",
+  "introduccion.title": "Abans de començar",
+  "introduccion.description": "Qui van ser els visigots, per què Toledo i què trobaràs a la ruta.",
   "creditos.description":
     "Qui fa Ruta Visigoda de Toledo: equip, validació científica, fonts, fotografies, locucions i reconstruccions.",
 

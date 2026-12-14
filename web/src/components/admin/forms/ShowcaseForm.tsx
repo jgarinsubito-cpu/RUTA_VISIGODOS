@@ -79,6 +79,41 @@ export function ShowcaseForm({ data, set, catalog }: FormProps<"showcase">) {
         </div>
       </Section>
 
+      <Section
+        paths={["introTitle", "introContextTitle", "introContext", "introContentsTitle", "introContents", "introReading"]}
+        title="Introducción"
+        description="La página «Antes de empezar», enlazada desde la portada: el contexto histórico y qué hay en la ruta. Sin título o sin contexto, no se muestra."
+      >
+        <TextField label="Título" value={data.introTitle ?? ""} path="introTitle" hint="Es también el texto del enlace de la portada." onChange={(introTitle) => set({ introTitle: introTitle || undefined })} />
+        <TextField label="Contexto histórico: título" value={data.introContextTitle ?? ""} path="introContextTitle" onChange={(introContextTitle) => set({ introContextTitle: introContextTitle || undefined })} />
+        <TextField
+          label="Contexto histórico"
+          multiline
+          rows={8}
+          value={data.introContext ?? ""}
+          path="introContext"
+          hint="Un párrafo por línea. Lo que afirme debe estar validado, como el resto de contenidos."
+          onChange={(introContext) => set({ introContext: introContext || undefined })}
+        />
+        <TextField label="Contenidos: título" value={data.introContentsTitle ?? ""} path="introContentsTitle" onChange={(introContentsTitle) => set({ introContentsTitle: introContentsTitle || undefined })} />
+        <LinesField
+          label="Contenidos"
+          value={data.introContents ?? []}
+          path="introContents"
+          hint="Uno por línea. Si empieza por un rótulo terminado en dos puntos («Tres visitas a pie: …»), el rótulo va en negrita."
+          onChange={(introContents) => set({ introContents: introContents?.length ? introContents : undefined })}
+        />
+        <TextField
+          label="Cómo leerlo"
+          multiline
+          rows={3}
+          value={data.introReading ?? ""}
+          path="introReading"
+          hint="Los niveles de evidencia y las reconstrucciones, en una o dos frases."
+          onChange={(introReading) => set({ introReading: introReading || undefined })}
+        />
+      </Section>
+
       <Section paths={["assistantExamples", "assistantIntro", "familyPrompt", "generalPrompts", "heritageKeywords", "starterPrompts"]} title="Asistente" description="Las preguntas que se ofrecen y lo que dice cuando no puede responder.">
         <TextField
           label="Bienvenida"

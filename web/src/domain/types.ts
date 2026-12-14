@@ -705,6 +705,21 @@ export interface Showcase extends Translatable {
   heroSiteId: SiteId;
   heroTitle: string;
   heroIntro: string;
+  /**
+   * Introduction to the route («Antes de empezar»), on its own page linked from the home hero: who
+   * the Visigoths were and why Toledo, what the route holds and how to read it. Asked for after the
+   * field test of 12/12/2026. All of it is content, written and validated like the rest; the page and
+   * its link show only when there is a title and a context text.
+   */
+  introTitle?: string;
+  introContextTitle?: string;
+  /** Paragraphs separated by line breaks. */
+  introContext?: string;
+  introContentsTitle?: string;
+  /** One entry per kind of content; an entry may start with a short label ended by a colon. */
+  introContents?: string[];
+  /** How to read the evidence levels and the reconstructions. */
+  introReading?: string;
   /** Home page groups: Visigothic places first, then other heritage near the route. */
   placeGroups: { visigothic: PlaceGroupCopy; other: PlaceGroupCopy };
   /** One line under the greeting of an empty assistant chat. */

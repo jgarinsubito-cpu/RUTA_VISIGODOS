@@ -20,6 +20,7 @@ const messages: NamespaceMessages<"explore"> = {
   "hero.intro": "{intro} Arakatu zure erritmoan, sortu zure egunera egokitzen den bidaia bat edo galdetu zure gidari, ibilbideko iturriekin erantzuten duen adimen artifizial bati.",
   "hero.createTrip": "Sortu nire bidaia",
   "hero.explore": "Arakatu ibilbidea",
+  "hero.introduction": "{title}: nor izan ziren bisigodoak eta zer dagoen ibilbide honetan",
   "hero.tripStops.one": "Zure bidaian geldiune {count} duzu gailu honetan.",
   "hero.tripStops.other": "Zure bidaian {count} geldiune dituzu gailu honetan.",
   "hero.viewTrip": "Ikusi Nire bidaia",

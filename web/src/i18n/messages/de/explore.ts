@@ -20,6 +20,7 @@ const messages: NamespaceMessages<"explore"> = {
   "hero.intro": "{intro} Erkunden Sie in Ihrem Tempo, stellen Sie eine Reise zusammen, die in Ihren Tag passt, oder fragen Sie Ihren Guide, eine künstliche Intelligenz, die mit den Quellen der Route antwortet.",
   "hero.createTrip": "Meine Reise erstellen",
   "hero.explore": "Die Route erkunden",
+  "hero.introduction": "{title}: wer die Westgoten waren und was diese Route bietet",
   "hero.tripStops.one": "Sie haben {count} Station in Ihrer Reise auf diesem Gerät.",
   "hero.tripStops.other": "Sie haben {count} Stationen in Ihrer Reise auf diesem Gerät.",
   "hero.viewTrip": "Meine Reise ansehen",

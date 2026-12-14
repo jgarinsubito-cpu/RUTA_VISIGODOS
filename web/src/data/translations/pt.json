@@ -1851,10 +1851,21 @@
    "Planeie a rota do território de carro"
   ],
   "familyPrompt": "Plano com crianças por Toledo e Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo e o seu território",
   "areaHints.Guadamur": "A cerca de 15 km de Toledo; chega-se de carro.",
-  "areaHints.Polán": "Perto de Guadamur; chega-se de carro."
+  "areaHints.Polán": "Perto de Guadamur; chega-se de carro.",
+  "introTitle": "Antes de começar",
+  "introContextTitle": "Um reino com capital em Toledo",
+  "introContext": "Os visigodos foram um povo de origem germânica que entrou no Império Romano no século IV e acabou por governar a Hispânia. Na segunda metade do século VI fixaram a sua corte em Toledo, que durante século e meio foi a sede régia: a cidade do rei, da corte e dos concílios.\nAqui Leovigildo adotou trono e vestes reais e cunhou moeda própria. Aqui, no ano 589, o rei Recaredo e os seus bispos aceitaram a fé católica no III Concílio de Toledo. E os seus reis ofereceram às igrejas coroas de ouro como as do Tesouro de Guarrazar.\nO reino terminou em 711, com a conquista islâmica. O que resta desse mundo está disperso: sob o solo da Vega Baja, num campo de Guadamur onde em 1858 apareceu um tesouro, e nas vitrinas de um museu. Esta rota une-os.",
+  "introContentsTitle": "O que vai encontrar",
+  "introContents": [
+   "Três visitas a pé: o sítio arqueológico de Guarrazar, a Vega Baja e o Museo de los Concilios.",
+   "Duas rotas de carro: Toledo e Guadamur, e o território de Guarrazar.",
+   "Em cada paragem: um relato para ler ou ouvir, fotografias e, onde os há, podcasts com o arqueólogo Juan Manuel Rojas, vídeos, reconstituições em 3D e vistas em 360°.",
+   "Um guia e um planeador: para perguntar sobre a rota e organizar a sua visita."
+  ],
+  "introReading": "Cada dado diz em que se apoia: documentado, interpretação de um autor, hipótese ou tradição. As reconstituições dizem o que está escavado e o que é proposta."
  },
  "story:story-territorio-1-1": {
   "title": "A água de Guarrazar (1/2)",

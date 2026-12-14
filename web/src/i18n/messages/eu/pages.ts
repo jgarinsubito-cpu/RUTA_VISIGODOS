@@ -27,6 +27,8 @@ const messages: NamespaceMessages<"pages"> = {
   "accesibilidad.title": "Irisgarritasuna",
   "accesibilidad.description": "Nola egiten dugun Ruta Visigoda irisgarri, ze mugatasun ezagutzen ditugun eta nola abisatu.",
   "creditos.title": "Kredituak",
+  "introduccion.title": "Hasi aurretik",
+  "introduccion.description": "Nor izan ziren bisigodoak, zergatik Toledo eta zer aurkituko duzun ibilbidean.",
   "creditos.description":
     "Nork egiten duen Toledoko Ruta Visigoda: taldea, baliozkotze zientifikoa, iturriak, argazkiak, hotsegiteak eta berreraikuntzak.",
 

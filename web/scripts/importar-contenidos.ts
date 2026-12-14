@@ -210,6 +210,8 @@ interface Config {
     lugarPortada: string;
     tituloPortada: string;
     introPortada: string;
+    /** «Antes de empezar»: contexto histórico (un párrafo por entrada), contenidos de la ruta y cómo leerla. */
+    introduccion?: { titulo: string; tituloContexto: string; contexto: string[]; tituloContenidos: string; contenidos: string[]; comoLeerlo: string };
     comoLlegar: Record<string, string>;
     ayudaZonas: Record<string, string>;
     ayudaTransporte: { walk: string; car: string };
@@ -1043,6 +1045,16 @@ const showcase: Showcase = {
   heroSiteId: heroSite.id,
   heroTitle: config.portada.tituloPortada,
   heroIntro: config.portada.introPortada,
+  ...(config.portada.introduccion
+    ? {
+        introTitle: config.portada.introduccion.titulo,
+        introContextTitle: config.portada.introduccion.tituloContexto,
+        introContext: config.portada.introduccion.contexto.join("\n"),
+        introContentsTitle: config.portada.introduccion.tituloContenidos,
+        introContents: config.portada.introduccion.contenidos,
+        introReading: config.portada.introduccion.comoLeerlo,
+      }
+    : {}),
   placeGroups: {
     visigothic: { title: "Huella visigoda", intro: "Los lugares donde se conserva o se estudia la Toledo visigoda." },
     other: { title: "Para completar la visita", intro: "Patrimonio de otras épocas a lo largo de la ruta." },

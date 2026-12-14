@@ -20,6 +20,7 @@ import { PLACE_ITEM, PLACE_LIST } from "@/components/shared/placeList";
 import { splitMessage } from "@/components/shared/splitMessage";
 import type { Site } from "@/domain/types";
 import { AskComposer } from "./AskComposer";
+import { hasIntroduction } from "./Introduction";
 import {
   ALL_LOCALITIES,
   availableThemes,
@@ -184,6 +185,13 @@ export function ExploreHome() {
           <p className="max-w-measure text-lead text-ink-muted">
             {t("hero.intro", { intro: copy.heroIntro })}
           </p>
+          {hasIntroduction(copy) && (
+            <p>
+              <Link href="/introduccion" className="text-body font-semibold text-primary underline underline-offset-4">
+                {t("hero.introduction", { title: copy.introTitle ?? "" })}
+              </Link>
+            </p>
+          )}
           <div className="flex flex-col gap-2 pt-1 md:flex-row">
             <Link
               href="/rutas"

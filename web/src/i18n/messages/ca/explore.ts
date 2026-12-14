@@ -20,6 +20,7 @@ const messages: NamespaceMessages<"explore"> = {
   "hero.intro": "{intro} Explora al teu ritme, crea un viatge que encaixi en el teu dia o pregunta a la teva guia, una intel·ligència artificial que respon amb les fonts de la ruta.",
   "hero.createTrip": "Crea el meu viatge",
   "hero.explore": "Explora la ruta",
+  "hero.introduction": "{title}: qui van ser els visigots i què hi ha en aquesta ruta",
   "hero.tripStops.one": "Tens {count} parada al teu viatge en aquest dispositiu.",
   "hero.tripStops.other": "Tens {count} parades al teu viatge en aquest dispositiu.",
   "hero.viewTrip": "Obre El meu viatge",

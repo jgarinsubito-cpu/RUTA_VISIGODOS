@@ -20,6 +20,7 @@ const messages: NamespaceMessages<"explore"> = {
   "hero.intro": "{intro} Explore ao seu ritmo, crie uma viagem que caiba no seu dia ou pergunte ao seu guia, uma inteligência artificial que responde com as fontes da rota.",
   "hero.createTrip": "Criar a minha viagem",
   "hero.explore": "Explorar a rota",
+  "hero.introduction": "{title}: quem foram os visigodos e o que há nesta rota",
   "hero.tripStops.one": "Tem {count} paragem na sua viagem neste dispositivo.",
   "hero.tripStops.other": "Tem {count} paragens na sua viagem neste dispositivo.",
   "hero.viewTrip": "Ver A minha viagem",

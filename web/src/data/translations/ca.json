@@ -1851,10 +1851,21 @@
    "Planeja la ruta del territori en cotxe"
   ],
   "familyPrompt": "Pla amb nens per Toledo i Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo i el seu territori",
   "areaHints.Guadamur": "A uns 15 km de Toledo; s'hi arriba en cotxe.",
-  "areaHints.Polán": "A prop de Guadamur; s'hi arriba en cotxe."
+  "areaHints.Polán": "A prop de Guadamur; s'hi arriba en cotxe.",
+  "introTitle": "Abans de començar",
+  "introContextTitle": "Un regne amb capital a Toledo",
+  "introContext": "Els visigots van ser un poble d’origen germànic que va entrar a l’Imperi romà al segle IV i va acabar governant Hispània. A la segona meitat del segle VI van fixar la seva cort a Toledo, que durant un segle i mig va ser la seu règia: la ciutat del rei, de la cort i dels concilis.\nAquí Leovigild va adoptar tron i vestidures reials i va encunyar moneda pròpia. Aquí, l’any 589, el rei Recared i els seus bisbes van acceptar la fe catòlica al III Concili de Toledo. I els seus reis van oferir a les esglésies corones d’or com les del Tresor de Guarrazar.\nEl regne es va acabar el 711, amb la conquesta islàmica. El que queda d’aquell món està repartit: sota el terra de la Vega Baja, en un camp de Guadamur on el 1858 va aparèixer un tresor, i a les vitrines d’un museu. Aquesta ruta els uneix.",
+  "introContentsTitle": "Què hi trobaràs",
+  "introContents": [
+   "Tres visites a peu: el jaciment de Guarrazar, la Vega Baja i el Museo de los Concilios.",
+   "Dues rutes en cotxe: Toledo i Guadamur, i el territori de Guarrazar.",
+   "A cada parada: un relat per llegir o escoltar, fotos i, on n’hi ha, pòdcasts amb l’arqueòleg Juan Manuel Rojas, vídeos, reconstruccions en 3D i vistes en 360°.",
+   "Un guia i un planificador: per preguntar sobre la ruta i organitzar la teva visita."
+  ],
+  "introReading": "Cada dada diu en què es basa: documentat, interpretació d’un autor, hipòtesi o tradició. Les reconstruccions diuen què està excavat i què és proposta."
  },
  "story:story-territorio-1-1": {
   "title": "L'aigua de Guarrazar (1/2)",

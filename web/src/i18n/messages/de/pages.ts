@@ -28,6 +28,8 @@ const messages: NamespaceMessages<"pages"> = {
   "accesibilidad.title": "Barrierefreiheit",
   "accesibilidad.description": "Wie wir Ruta Visigoda barrierefrei gestalten, welche Einschränkungen wir kennen und wie Sie uns Bescheid geben.",
   "creditos.title": "Mitwirkende",
+  "introduccion.title": "Bevor Sie beginnen",
+  "introduccion.description": "Wer die Westgoten waren, warum Toledo und was Sie auf der Route erwartet.",
   "creditos.description":
     "Wer Ruta Visigoda de Toledo gestaltet: Team, wissenschaftliche Prüfung, Quellen, Fotografien, Sprechertexte und Rekonstruktionen.",
 

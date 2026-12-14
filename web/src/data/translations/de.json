@@ -1851,10 +1851,21 @@
    "Plane die Route durch das Gebiet mit dem Auto"
   ],
   "familyPrompt": "Plan mit Kindern durch Toledo und Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo und sein Umland",
   "areaHints.Guadamur": "Etwa 15 km von Toledo entfernt; mit dem Auto erreichbar.",
-  "areaHints.Polán": "In der Nähe von Guadamur; mit dem Auto erreichbar."
+  "areaHints.Polán": "In der Nähe von Guadamur; mit dem Auto erreichbar.",
+  "introTitle": "Bevor Sie beginnen",
+  "introContextTitle": "Ein Königreich mit Hauptstadt Toledo",
+  "introContext": "Die Westgoten waren ein Volk germanischer Herkunft, das im 4. Jahrhundert in das Römische Reich kam und schließlich Hispanien beherrschte. In der zweiten Hälfte des 6. Jahrhunderts ließen sie ihren Hof in Toledo nieder, das anderthalb Jahrhunderte lang Königssitz war: die Stadt des Königs, des Hofes und der Konzilien.\nHier nahm Leovigild Thron und königliche Gewänder an und prägte eigene Münzen. Hier nahmen im Jahr 589 König Rekkared und seine Bischöfe auf dem Dritten Konzil von Toledo den katholischen Glauben an. Und seine Könige stifteten den Kirchen goldene Kronen wie die des Schatzes von Guarrazar.\nDas Reich endete 711 mit der islamischen Eroberung. Was von dieser Welt bleibt, ist verstreut: unter dem Boden der Vega Baja, auf einem Feld in Guadamur, wo 1858 ein Schatz zutage kam, und in den Vitrinen eines Museums. Diese Route verbindet sie.",
+  "introContentsTitle": "Was Sie erwartet",
+  "introContents": [
+   "Drei Besuche zu Fuß: die Fundstätte von Guarrazar, die Vega Baja und das Museo de los Concilios.",
+   "Zwei Routen mit dem Auto: Toledo und Guadamur sowie das Gebiet von Guarrazar.",
+   "An jeder Station: eine Erzählung zum Lesen oder Hören, Fotos und, wo vorhanden, Podcasts mit dem Archäologen Juan Manuel Rojas, Videos, 3D-Rekonstruktionen und 360°-Ansichten.",
+   "Ein Guide und ein Planer: um Fragen zur Route zu stellen und Ihren Besuch zu organisieren."
+  ],
+  "introReading": "Jede Angabe sagt, worauf sie sich stützt: belegt, Interpretation eines Autors, Hypothese oder Überlieferung. Die Rekonstruktionen sagen, was ausgegraben ist und was ein Vorschlag ist."
  },
  "story:story-territorio-1-1": {
   "title": "Das Wasser von Guarrazar (1/2)",

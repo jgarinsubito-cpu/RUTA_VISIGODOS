@@ -1851,10 +1851,21 @@
    "Antolatu lurraldeko ibilbidea autoz"
   ],
   "familyPrompt": "Haurrekin egiteko plana Toledon eta Guarrazarren",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo eta bere lurraldea",
   "areaHints.Guadamur": "Toledotik 15 bat km-ra; autoz iristen da.",
-  "areaHints.Polán": "Guadamurretik gertu; autoz iristen da."
+  "areaHints.Polán": "Guadamurretik gertu; autoz iristen da.",
+  "introTitle": "Hasi aurretik",
+  "introContextTitle": "Toledon hiriburua zuen erresuma",
+  "introContext": "Bisigodoak jatorri germaniarreko herria izan ziren; IV. mendean Erromatar Inperioan sartu eta Hispania gobernatzera iritsi ziren. VI. mendearen bigarren erdian Toledon ezarri zuten gortea, eta mende eta erdiz errege-egoitza izan zen: erregearen, gortearen eta kontzilioen hiria.\nHemen Leovigildok tronua eta errege-jantziak hartu zituen, eta bere txanpona egin zuen. Hemen, 589. urtean, Rekaredo erregeak eta haren apezpikuek fede katolikoa onartu zuten Toledoko III. Kontzilioan. Eta bertako erregeek urrezko koroak eskaini zizkieten elizei, Guarrazarko Altxorrekoak bezalakoak.\nErresuma 711n amaitu zen, konkista islamiarrarekin. Mundu hartatik geratzen dena sakabanatuta dago: Vega Bajako lurpean, 1858an altxor bat agertu zen Guadamurreko soro batean, eta museo bateko erakusleihoetan. Ibilbide honek elkartzen ditu.",
+  "introContentsTitle": "Zer aurkituko duzun",
+  "introContents": [
+   "Hiru bisita oinez: Guarrazarko aztarnategia, Vega Baja eta Museo de los Concilios.",
+   "Bi ibilbide autoz: Toledo eta Guadamur, eta Guarrazarko lurraldea.",
+   "Geldialdi bakoitzean: irakurtzeko edo entzuteko kontakizun bat, argazkiak eta, daudenean, Juan Manuel Rojas arkeologoarekin egindako podcastak, bideoak, 3D berreraikuntzak eta 360°-ko ikuspegiak.",
+   "Gida bat eta plangile bat: ibilbideari buruz galdetzeko eta zure bisita antolatzeko."
+  ],
+  "introReading": "Datu bakoitzak zertan oinarritzen den esaten du: dokumentatua, egile baten interpretazioa, hipotesia edo tradizioa. Berreraikuntzek zer dagoen induskatuta eta zer den proposamena adierazten dute."
  },
  "story:story-territorio-1-1": {
   "title": "Guarrazarko ura (1/2)",

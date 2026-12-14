@@ -1851,10 +1851,21 @@
    "Planifica a ruta do territorio en coche"
   ],
   "familyPrompt": "Plan con nenos por Toledo e Guarrazar",
-  "_fuente": "95311864",
+  "_fuente": "764b480c",
   "regionName": "Toledo e o seu territorio",
   "areaHints.Guadamur": "A uns 15 km de Toledo; chégase en coche.",
-  "areaHints.Polán": "Preto de Guadamur; chégase en coche."
+  "areaHints.Polán": "Preto de Guadamur; chégase en coche.",
+  "introTitle": "Antes de comezar",
+  "introContextTitle": "Un reino con capital en Toledo",
+  "introContext": "Os visigodos foron un pobo de orixe xermánica que entrou no Imperio romano no século IV e acabou gobernando Hispania. Na segunda metade do século VI fixaron a súa corte en Toledo, que durante século e medio foi a sede rexia: a cidade do rei, da corte e dos concilios.\nAquí Leovixildo adoptou trono e vestiduras reais e cuñou moeda propia. Aquí, no ano 589, o rei Recaredo e os seus bispos aceptaron a fe católica no III Concilio de Toledo. E os seus reis ofreceron ás igrexas coroas de ouro coma as do Tesouro de Guarrazar.\nO reino rematou en 711, coa conquista islámica. O que queda daquel mundo está repartido: baixo o chan da Vega Baja, nun campo de Guadamur onde en 1858 apareceu un tesouro, e nas vitrinas dun museo. Esta ruta úneos.",
+  "introContentsTitle": "Que vas atopar",
+  "introContents": [
+   "Tres visitas a pé: o xacemento de Guarrazar, a Vega Baja e o Museo de los Concilios.",
+   "Dúas rutas en coche: Toledo e Guadamur, e o territorio de Guarrazar.",
+   "En cada parada: un relato para ler ou escoitar, fotos e, onde os hai, podcasts co arqueólogo Juan Manuel Rojas, vídeos, reconstrucións en 3D e vistas en 360°.",
+   "Un guía e un planificador: para preguntar sobre a ruta e organizar a túa visita."
+  ],
+  "introReading": "Cada dato di en que se apoia: documentado, interpretación dun autor, hipótese ou tradición. As reconstrucións din que está escavado e que é proposta."
  },
  "story:story-territorio-1-1": {
   "title": "A auga de Guarrazar (1/2)",
